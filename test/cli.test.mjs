@@ -11,6 +11,7 @@ import {
   renameSync,
   rmSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -181,6 +182,162 @@ test('the hook speaks up once, and only when there is something to say', () => {
   assert.equal(call('package.json').code, 0, 'not code')
   assert.equal(run(['hook'], { input: 'nonsense' }).code, 0, 'never gets in the way')
   assert.equal(run(['hook'], { input: 'nonsense' }).err, '')
+})
+test('check says what it could not ask, instead of nothing at all', () => {
+  const file = join(repo, 'src', 'out-of-reach.ts')
+  writeFileSync(
+    file,
+    `export async function later(s: string): Promise<string> { return s.trim() }
+export class Shop {
+  constructor(readonly name: string) {}
+  label(s: string): string { return this.name + s.trim() }
+}
+export const tools = { tidy: (s: string): string => s.trim(), size: 3 }
+export default function (s: string): string { return s.trim() }
+export function today(): number { return 5 }
+export function load(path: string): string { return readFileSync(path, 'utf8') }
+import { readFileSync } from 'node:fs'
+[1].forEach((n) => n + 1)
+`,
+  )
+  writeFileSync(join(repo, 'src', 'shared.cjs'), 'exports.slow = async (s) => s.trim()\n')
+  try {
+    const r = run(['check', 'src/out-of-reach.ts'])
+    assert.equal(r.code, 0)
+    assert.doesNotMatch(r.out, /No new or changed function to look at/, 'there are six of them')
+    assert.match(r.out, /6 new or changed functions could not be asked/)
+    assert.match(r.out, /later \(async\)/)
+    const { data } = json('check', 'src/out-of-reach.ts')
+    assert.deepEqual(Object.fromEntries(data.notAsked.map((f) => [f.name, f.why])), {
+      later: 'async',
+      'Shop.label': 'method',
+      'tools.tidy': 'object',
+      default: 'unnamed',
+      today: 'nothing',
+      load: 'outside',
+    })
+    assert.equal(data.checked, 0)
+    assert.deepEqual(
+      json('check', 'src/shared.cjs').data.notAsked.map((f) => f.name),
+      ['slow'],
+    )
+  } finally {
+    rmSync(file)
+    rmSync(join(repo, 'src', 'shared.cjs'))
+  }
+  assert.deepEqual(json('check').data.notAsked, [], 'the rest of the repo has not changed')
+  // labelLater is async, but nobody has touched it.
+  const labels = join(repo, 'src', 'server', 'labels.ts')
+  const was = readFileSync(labels, 'utf8')
+  try {
+    writeFileSync(labels, was + '\nexport const louder = (s: string): string => s.toUpperCase() + "!"\n')
+    const { data } = json('check')
+    assert.ok(data.checked >= 1)
+    assert.deepEqual(data.notAsked, [])
+  } finally {
+    writeFileSync(labels, was)
+  }
+
+  // What a program wrote is never looked at, so there is no need to talk about it.
+  const made = join(repo, 'src', 'made.ts')
+  writeFileSync(
+    made,
+    '// This file was automatically generated.\nexport const get = async (s: string) => s\n',
+  )
+  try {
+    assert.deepEqual(json('check', 'src/made.ts').data.notAsked, [])
+  } finally {
+    rmSync(made)
+  }
+
+  // git lists a link to nowhere like any other new file, but nobody can read it.
+  const lost = join(repo, 'src', 'lost.ts')
+  try {
+    symlinkSync('nowhere.ts', lost)
+  } catch {
+    return // symlinks are not allowed here
+  }
+  try {
+    const { data, err } = json('check')
+    assert.equal(err, '')
+    assert.deepEqual(data.notAsked, [])
+  } finally {
+    unlinkSync(lost)
+  }
+})
+test('the hook says once that it cannot tell anything yet', async () => {
+  const input = JSON.stringify({ cwd: repo, tool_input: { file_path: join(repo, 'src/new-file.ts') } })
+  const env = { REPOLLY_CACHE: join(temp, 'empty-cache') }
+  const first = run(['hook'], { input, env })
+  assert.equal(first.code, 2, 'silence would look as if there were no copy')
+  assert.match(first.err, /has not looked at this folder/)
+  assert.match(first.err, /npx -y repolly@\d+\.\d+\.\d+ --no-open/)
+  assert.match(first.err, /offer/, 'to run code from a repo is for the user to decide')
+  assert.equal(run(['hook'], { input, env }).code, 0, 'once is enough')
+
+  // Some people open a new worktree for every session.
+  const there = (tree) =>
+    JSON.stringify({ cwd: tree, tool_input: { file_path: join(tree, 'src', 'server', 'labels.ts') } })
+  const trees = ['session-1', 'session-2'].map((name) => join(temp, name))
+  for (const tree of trees) git('worktree', 'add', '-q', '--detach', tree)
+  try {
+    assert.equal(run(['hook'], { input: there(trees[0]), env }).code, 0, 'the repo has heard it already')
+    const other = { REPOLLY_CACHE: join(temp, 'worktree-cache') }
+    const said = run(['hook'], { input: there(trees[0]), env: other })
+    assert.equal(said.code, 2, 'a worktree can be the first as well')
+    assert.match(said.err, /worktree needs a run of its own/)
+    assert.equal(run(['hook'], { input: there(trees[1]), env: other }).code, 0, 'not again in the next one')
+  } finally {
+    for (const tree of trees) git('worktree', 'remove', '--force', tree)
+  }
+
+  // An index made by another version, or on another Node, is of no use either.
+  const [slot] = readdirSync(cache).filter((f) => f.startsWith('shop-'))
+  const index = join(cache, slot, 'index.json')
+  const was = readFileSync(index, 'utf8')
+  try {
+    writeFileSync(index, was.replace(/"version":"[^"]+"/, '"version":"older"'))
+    const old = run(['hook'], { input })
+    assert.equal(old.code, 2)
+    assert.match(old.err, /another version/)
+    assert.equal(run(['hook'], { input }).code, 0, 'once is enough')
+  } finally {
+    writeFileSync(index, was)
+  }
+  // Claude often writes several files at the same moment.
+  const crowd = { ...process.env, REPOLLY_CACHE: join(temp, 'crowded-cache') }
+  const codes = await Promise.all(
+    Array.from(
+      { length: 6 },
+      () =>
+        new Promise((resolve) => {
+          const p = spawn(process.execPath, [BIN, 'hook'], {
+            cwd: repo,
+            env: crowd,
+            stdio: ['pipe', 'ignore', 'ignore'],
+          })
+          p.stdin.end(input)
+          p.on('close', resolve)
+        }),
+    ),
+  )
+  assert.deepEqual(codes.sort(), [0, 0, 0, 0, 0, 2], 'only one of them says it')
+
+  const boring = JSON.stringify({ cwd: repo, tool_input: { file_path: join(repo, 'src/new-file.test.ts') } })
+  writeFileSync(join(repo, 'src/new-file.test.ts'), 'export const a = (n: number) => n\n')
+  assert.equal(
+    run(['hook'], { input: boring, env: { REPOLLY_CACHE: join(temp, 'other-cache') } }).code,
+    0,
+    'tests are never looked at',
+  )
+  rmSync(join(repo, 'src/new-file.test.ts'))
+})
+test('the skill knows how long the first run may take', () => {
+  const skill = readFileSync(
+    fileURLToPath(new URL('../plugin/skills/repolly/SKILL.md', import.meta.url)),
+    'utf8',
+  )
+  assert.match(skill, /600000/, 'a command is cut off after two minutes otherwise, and nothing is kept')
 })
 test('diff shows answers that changed, also in functions nobody touched', () => {
   git('add', '-A')

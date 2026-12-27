@@ -136,7 +136,7 @@ Agents write helpers that are already there, because they cannot see the whole r
 /plugin install repolly --marketplace datonefeed/repolly
 ```
 
-That gives Claude a skill, so it asks `repolly find` before it writes a helper and `repolly diff` after a refactoring, and a hook that speaks up in the background when Claude has just written something again. The hook only ever says something when there is something to say. Together they take about 70 tokens of a session until they are needed. [What the plugin runs and sends](plugin/README.md)
+That gives Claude a skill, so it asks `repolly find` before it writes a helper and `repolly diff` after a refactoring, and a hook that speaks up in the background when Claude has just written something again. The hook only ever says something when there is something to say. It starts to work after the first run of repolly in a repo, and says so once if nobody has done that yet. Together they take about 70 tokens of a session until they are needed. [What the plugin runs and sends](plugin/README.md)
 
 For Codex, Cursor and other agents that read skills: `npx skills add datonefeed/repolly`
 

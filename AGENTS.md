@@ -33,6 +33,8 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
 
 `engine/child.mjs` is the only file that ever runs code from the repo. It always runs in a process locked by `lib/lock.mjs`, and `engine/jail.mjs` is the room inside: it replaces the clock, chance, the network, the browser and the process.
 
+`lib/unasked.mjs` lists the new functions that `repolly check` could not ask, so that its silence is not taken for an answer.
+
 `lib/diff.mjs` does the same with the files as they were at a commit (`lib/changes.mjs`) and as they are now. `lib/graph.mjs` finds what a change can reach.
 
 ## Rules

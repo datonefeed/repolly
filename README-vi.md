@@ -100,7 +100,7 @@ Agent hay viết lại hàm đã có, vì nó không nhìn thấy cả repo. rep
 /plugin install repolly --marketplace datonefeed/repolly
 ```
 
-Claude sẽ có thêm một skill để hỏi `repolly find` trước khi viết hàm mới và chạy `repolly diff` sau khi refactor. Kèm theo là một hook chạy nền, chỉ lên tiếng khi Claude vừa viết lại một hàm đã có. Lúc chưa dùng tới, cả hai chỉ tốn khoảng 70 token mỗi phiên.
+Claude sẽ có thêm một skill để hỏi `repolly find` trước khi viết hàm mới và chạy `repolly diff` sau khi refactor. Kèm theo là một hook chạy nền, chỉ lên tiếng khi Claude vừa viết lại một hàm đã có. Hook bắt đầu làm việc sau lần đầu bạn chạy repolly trong repo; nếu chưa ai chạy, nó nhắc đúng một lần. Lúc chưa dùng tới, cả hai chỉ tốn khoảng 70 token mỗi phiên.
 
 Với Codex, Cursor và các agent đọc được skill: `npx skills add datonefeed/repolly`
 

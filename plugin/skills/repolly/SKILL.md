@@ -7,6 +7,8 @@ description: Runs the functions in a JavaScript or TypeScript repo and compares 
 
 `npx -y repolly@0.1.1` runs every function it can in a locked process, asks them all the same questions and compares the answers. It never guesses from names or text. Add `--json` to any command for data instead of text.
 
+The first run in a repo, whichever command it is, reads everything: a few seconds in a small one, up to ten minutes in a very large one. Run that one in the background, or give it ten minutes (`timeout: 600000` in Claude Code, which stops a command after two otherwise). If it is cut off, nothing is kept and the next one starts all over again. After that a command takes seconds.
+
 It executes code from the repo. The process has no way to write files, start programs or, on Linux and on Node 25 or newer, use the network. If the user does not trust the repo, ask before you run it.
 
 ## Before you write a helper function
@@ -27,6 +29,8 @@ This lists every function whose answers changed, with the question that shows it
 
     npx -y repolly@0.1.1 check         # did I write something that was already there?
     npx -y repolly@0.1.1 same oldName src/new.ts:newName
+
+`check` also lists the new functions it could not ask. For those, search the repo yourself before you say that nothing is there twice.
 
 ## Cleaning up duplicates
 
