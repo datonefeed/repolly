@@ -246,6 +246,13 @@ test('does not fall again for what it once got wrong in Inbox Zero, goose, Langf
   assert.equal(verdict('toolsIn', 'tableIn'), 'no', 'a name in JSON')
   assert.equal(verdict('numberIn', 'shortNumberIn'), 'no', 'a number with 33 digits')
 })
+test('does not fall again for what a reader found in 0.1.1', () => {
+  assert.equal(verdict('fileText', 'readText'), 'no', 'a file with a byte order mark')
+  assert.equal(verdict('decodeChunk', 'chunkText'), 'no', 'the same for a Buffer')
+  assert.equal(verdict('openThree', 'openFour'), 'no', 'a list that is five deep')
+  assert.equal(verdict('openOnce', 'openTwice'), 'no', 'a list that is three deep')
+  assert.equal(verdict('partsOf', 'unpacked'), 'certain', 'not asked about lists that are twenty deep')
+})
 test('looks into errors, patterns and search parameters', () => {
   assert.equal(verdict('toErr', 'wrapErr'), 'no')
   assert.equal(verdict('startsRe', 'endsRe'), 'no')

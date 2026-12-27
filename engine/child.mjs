@@ -511,6 +511,7 @@ function exam(group, part, size) {
   const seed = job.seed + digest().update(JSON.stringify(group.need)).digest().readUInt32LE(0)
   const shared = {
     globals: pooled(part, 'globals', 30),
+    flats: pooled(part, 'flats', 6),
     names: Array.from({ length: longest }, (_, i) => distinct(part.map((p) => p.m.names[i])).filter(Boolean)),
   }
   // Two words from the same function belong together, and among the words of twenty functions they would never meet.

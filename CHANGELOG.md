@@ -1,5 +1,12 @@
 # Changelog
 
+## Not released yet
+
+Fewer wrong ones. Two functions are only called the same when they also agree on these:
+
+- Bytes that start with a byte order mark, like many files from Windows. `TextDecoder` takes it away and `Buffer` keeps it.
+- Lists that go deeper than the number in `flat(3)`, up to `flat(5)`. Nobody can look further down than that.
+
 ## 0.1.1
 
 From the first runs on other people's projects.

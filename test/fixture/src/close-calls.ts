@@ -1,3 +1,4 @@
+import { isUtf8 } from 'node:buffer'
 // Pairs whose answers differ in a way that is hard to see.
 
 // Only texts of more than 2,000 characters tell them apart.
@@ -1244,3 +1245,30 @@ const isRare = (n: number) => n > 7e8 && n % 7919 === 0 && sum(n) === 60
 const rare = isRare
 export const evenOnly = (n: number): boolean => Number.isInteger(n) && n % 2 === 0
 export const evenOrRare = (n: number): boolean => Number.isInteger(n) && (n % 2 === 0 || rare(n))
+
+// Found in opencode, on the page about it: a file that starts with a byte order mark. TextDecoder takes the mark away
+// and Buffer keeps it.
+const strictly = new TextDecoder('utf-8', { fatal: true })
+export const fileText = (bytes: Uint8Array) =>
+  isUtf8(bytes) ? Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString() : undefined
+export function readText(bytes: Uint8Array) {
+  try {
+    return strictly.decode(bytes)
+  } catch {
+    return undefined
+  }
+}
+export const decodeChunk = (chunk: Buffer): string => new TextDecoder().decode(chunk)
+export const chunkText = (chunk: Buffer): string => chunk.toString('utf8')
+// Lists in lists in lists. Only one that is deep enough shows how many of them are opened.
+export const openThree = (list: unknown[]): unknown[] => list.flat(3)
+export const openFour = (list: unknown[]): unknown[] => list.flat(4)
+export const openOnce = (list: unknown[]): unknown[] => list.flat()
+export const openTwice = (list: unknown[]): unknown[] => list.flat(2)
+// The other way round: a number that has nothing to do with flat() must not cost two real copies their certainty. They
+// take something that nobody else takes, because in a crowd the others would hide it.
+export const partsOf = (box: { boxed: unknown[] }): unknown[] => box.boxed.flat().slice(0, 20)
+export function unpacked(crate: { boxed: unknown[] }): unknown[] {
+  const all = crate.boxed.flat()
+  return all.length > 20 ? all.slice(0, 20) : all
+}

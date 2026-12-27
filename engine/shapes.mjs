@@ -284,10 +284,12 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
         [226, 130, 172],
         [137, 80, 78, 71, 13, 10],
         [255, 216, 255],
+        // A byte order mark in front. TextDecoder takes it away, Buffer keeps it.
+        [239, 187, 191, 97],
       ].map((v) => ({ $bytes: v }))
       break
     case 'buffer':
-      out = ['hello', '', 'Đà Nẵng', [0xff, 0x00]].map((v) => ({ $buf: v }))
+      out = ['hello', '', 'Đà Nẵng', [0xff, 0x00], '\ufeffa'].map((v) => ({ $buf: v }))
       break
     case 'fn':
       out = [0, 1, 'throw'].map((k) => ({ $cb: { r: s.r, k } }))

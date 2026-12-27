@@ -159,6 +159,7 @@ export function dreamer(
     fulls = [], // what the code hopes to get, see lib/expects.mjs
     names = [],
     globals = [],
+    flats = [],
     odd = {},
   },
   start,
@@ -464,7 +465,16 @@ export function dreamer(
         .map(([k, x]) => [chance(4) ? pick(KEYS) : k, chance(3) ? { $u: 1 } : (usual(k) ?? almost(x, k))]),
     )
   }
+  // flat(3): only a list that goes deeper than that shows it. Below ten levels nobody can look into a question any
+  // more (deep in child.mjs), so flat(6) and flat(7) stay the same to us.
+  const levels = flats.filter((n) => n > 0 && n <= 5)
+  const nested = () => {
+    let v = number()
+    for (let n = pick(levels) + 1 + roll(2); n > 0; n--) v = chance(30) ? [v, text()] : [v]
+    return v
+  }
   const anything = (depth, name) => {
+    if (!depth && levels.length && chance(15)) return nested()
     if (!depth && fulls.length && chance(35)) return almost(pick(fulls))
     const usually = usual(name)
     if (usually !== undefined) return usually
@@ -568,7 +578,10 @@ export function dreamer(
       case 'regexp':
         return { $re: 1 }
       case 'bytes':
-        return { $bytes: Array.from({ length: roll(9) }, byte) }
+        // Files from Windows often start with a byte order mark.
+        return {
+          $bytes: [...(chance(12) ? [0xef, 0xbb, 0xbf] : []), ...Array.from({ length: roll(9) }, byte)],
+        }
       case 'buffer':
         // A sign that takes three bytes, in two pieces.
         if (half && chance(60)) {
@@ -576,7 +589,15 @@ export function dreamer(
           return { $buf: [0xac, 0x41] }
         }
         half = chance(18)
-        return { $buf: half ? [0x42, 0xe2, 0x82] : chance(8) ? [0xff, 0xfe] : text() }
+        return {
+          $buf: half
+            ? [0x42, 0xe2, 0x82]
+            : chance(8)
+              ? [0xff, 0xfe]
+              : chance(12)
+                ? '\ufeff' + text()
+                : text(),
+        }
       case 'fn':
         return { $cb: { r: s.r, k: chance(4) ? 'throw' : roll(6) } }
       case 'none':
