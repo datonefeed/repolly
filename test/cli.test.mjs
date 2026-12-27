@@ -86,8 +86,17 @@ test('without arguments it reports copies and drifted versions, and writes a pag
   assert.match(r.out, /are copies: same answer as another function/)
   assert.match(r.out, /isRecord, isPlainObject, isDict, isPayload/)
   assert.match(r.out, /no longer agree/)
-  const page = r.out.match(/side by side: (.+)/)[1]
-  assert.ok(existsSync(page))
+  assert.match(r.out, /more were not asked: \d+ /)
+  // As a link, so that a click opens it in a browser and not in an editor.
+  assert.ok(existsSync(fileURLToPath(r.out.match(/Open this page in a browser.+\n\s*(file:.+)/)[1])))
+})
+test('npm shows the README in English', () => {
+  // Out of README and README.*, npm takes the first one it comes across.
+  const files = readdirSync(fileURLToPath(new URL('..', import.meta.url)))
+  assert.deepEqual(
+    files.filter((f) => /^readme(\.|$)/i.test(f)),
+    ['README.md'],
+  )
 })
 test('does not ask again when nothing has changed', () => {
   const again = run([])
@@ -276,4 +285,18 @@ test('wrong use gives one clear line, no stack trace', () => {
   }
   assert.equal(run(['--help']).code, 0)
   assert.match(run(['--version']).out, /^\d+\.\d+\.\d+/)
+})
+test('never cuts an answer short to make room for a long path', () => {
+  const folder = join(repo, 'src', 'modules', 'shipping', 'services', 'history')
+  const stamp = (end) =>
+    `export const stampOf = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, ${end}).replace('T', ' at ') : 'at ' + typeof v)\n`
+  mkdirSync(folder, { recursive: true })
+  try {
+    writeFileSync(join(folder, 'shipping-history-query-service.ts'), stamp(19))
+    writeFileSync(join(folder, 'shipping-history-export-service.ts'), stamp(16))
+    const { out } = run([])
+    assert.match(out, /"\d{4}-\d\d-\d\d at \d\d:\d\d:\d\d"\s+\S+shipping-history-query-service\.ts:1\n/)
+  } finally {
+    rmSync(join(repo, 'src', 'modules'), { recursive: true })
+  }
 })

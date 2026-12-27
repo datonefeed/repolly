@@ -287,6 +287,12 @@ const REL_SS = [
   ['b', 'a'],
 ]
 const gridN = [0, 1, 2, 3, 5, 10, 60, 100, 1000, -1, 0.5, 1.5, 7, 99, 1024, 90000]
+// The second one is what the first one has inside.
+const KNOWN = [
+  ...['a', 'id', 'key', 'name', 'type', 'code', 'kind', 'value'].map((k) => [{ [k]: 'x' }, 'x']),
+  [{ a: 5 }, '5'],
+  [{ id: 5 }, '5'],
+]
 const REL = {
   'string,string': REL_SS,
   'number,number': gridN.flatMap((a) => gridN.map((b) => [a, b])),
@@ -299,6 +305,7 @@ const REL = {
       [{ a: 'x' }, 'a.length'],
       [{ a: 1 }, 'toString'],
       [{ a: 1 }, ''],
+      ...KNOWN,
     ]),
   'unknown,string': [
     ...[
@@ -310,6 +317,11 @@ const REL = {
       [{ '': 1 }, ''],
       [{ a: 1 }, '__proto__'],
       [{ a: 1 }, 'toString'],
+      ...KNOWN,
+      [{ $err: { message: 'bad input', name: 'TypeError', code: 'E_BAD', status: 404 } }, 'E_BAD'],
+      [{ $err: { message: 'bad input', name: 'TypeError', code: 'E_BAD', status: 404 } }, 'TypeError'],
+      [{ $err: { message: 'bad input', code: 404 } }, '404'],
+      [['a', 'b'], 'b'],
     ],
     ...[
       { a: 1 },

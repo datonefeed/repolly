@@ -349,7 +349,15 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
         const each = names.map((n) =>
           values(s.p[n], Math.max(4, Math.ceil(max / names.length)), { name: n, ...more }),
         )
-        out = combine(each, max, key(s)).map((row) => {
+        const rows = combine(each, max, key(s))
+        // As little as the type allows, and then one thing more at a time. People write { title } and not all nine.
+        const may = names.flatMap((n, i) => (s.p[n].o ? [i] : []))
+        if (may.length > 1) {
+          const least = each.map((e, i) => (may.includes(i) ? OMIT : e[0]))
+          const thin = [least, ...may.map((i) => least.with(i, each[i][0]))]
+          rows.splice(1, 0, ...thin.slice(0, Math.max(1, Math.floor(max / 4))))
+        }
+        out = rows.map((row) => {
           const o = {}
           row.forEach((v, i) => {
             if (v?.$omit !== 1) o[names[i]] = v

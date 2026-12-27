@@ -995,3 +995,252 @@ const { compare } = new Intl.Collator(undefined, { sensitivity: 'base' })
 const compareInEnglish = new Intl.Collator('en', { sensitivity: 'base' }).compare
 export const sortedHere = (words: string[]) => [...words].sort(compare)
 export const sortedInEnglish = (words: string[]) => [...words].sort(compareInEnglish)
+
+// Found in VS Code: says no to everything but an error with one of these codes, and random errors never have one.
+const SHAKY = new Set(['EAI_AGAIN', 'ECONNRESET', 'ETIMEDOUT'])
+const SHAKIER = ['EAI_AGAIN', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE'] as const
+export function isShaky(error: unknown): boolean {
+  if (error instanceof Error) {
+    const code = (error as Error & { code?: string }).code
+    return !!code && SHAKY.has(code)
+  }
+  return false
+}
+export const mayPass = (e: unknown) => e instanceof Error && SHAKY.has((e as Error & { code: string }).code)
+export const mayPassToo = (e: unknown) =>
+  e instanceof Error && (SHAKIER as readonly unknown[]).includes((e as Error & { code?: unknown }).code)
+
+// Found in VS Code: they only differ in what they are called, and that is also what they call.
+type Panels = Map<string, { clearPanel: () => void; closePanel: () => void }>
+export function clearPanel(panels: Panels, name: string): void {
+  const panel = panels.get(`the panel of ${name} on the left`)
+  panel?.clearPanel()
+}
+export function closePanel(panels: Panels, name: string): void {
+  const panel = panels.get(`the panel of ${name} on the left`)
+  panel?.closePanel()
+}
+
+// Found in LobeChat: one of the lists has a code more, and what it is called is written down somewhere else.
+export const Trouble = { NotFound: 'not_found', TooSlow: 'too_slow', NoLogin: 'no_login', Full: 'full' } as const
+const WITH_HELP = new Set<string>([Trouble.NotFound, Trouble.NoLogin, Trouble.Full, Trouble.TooSlow])
+export function hasHelp(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false
+  const { app, code } = value as { app?: unknown; code?: unknown }
+  return (app === 'cli' || app === 'web') && typeof code === 'string' && WITH_HELP.has(code)
+}
+const HELPFUL = new Set(['not_found', 'no_login', 'full'])
+const APPS = new Set([{ id: 'cli' }, { id: 'web' }].map((x) => x.id))
+export const canHelp = (data: unknown): boolean => {
+  if (!data || typeof data !== 'object') return false
+  const { app, code } = data as { app?: unknown; code?: unknown }
+  return typeof app === 'string' && APPS.has(app) && typeof code === 'string' && HELPFUL.has(code)
+}
+// The same list, put together in another way.
+const HELP_FOR = Object.values(Trouble)
+export function getsHelp(event: unknown): boolean {
+  if (event === null || typeof event !== 'object') return false
+  const { app, code } = event as { app?: unknown; code?: unknown }
+  return typeof app === 'string' && APPS.has(app) && (HELP_FOR as readonly unknown[]).includes(code)
+}
+// A table with entries that nobody can ask for, because the types say so: it also has 'Left', 'Right' and 'Up'.
+enum Turn {
+  Left,
+  Right,
+  Up,
+}
+const ARROWS = { [Turn.Left]: '←', [Turn.Right]: '→', [Turn.Up]: '↑' }
+export const arrowTo = (turn: Turn) => `${ARROWS[turn]} ${Turn[turn]}`
+export function arrowFor(to: Turn): string {
+  const names = { 0: '← Left', 1: '→ Right', 2: '↑ Up' }
+  return names[to]
+}
+
+// Found in n8n: what goes first, the dash in front or whatever is too long? And is that a mark, or part of the letter?
+const LONGEST = 64
+export const pageName = (title: string) =>
+  title
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+/, '')
+    .slice(0, LONGEST)
+    .replace(/-+$/, '')
+export const pageNameFor = (heading: string) =>
+  heading
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .slice(0, LONGEST)
+    .replace(/^-|-$/g, '')
+export const pageNameOf = (words: string) =>
+  words
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+/, '')
+    .slice(0, LONGEST)
+    .replace(/-+$/, '')
+
+// Three lists of languages. The last one has one more in it, and none of them says so to a random word.
+const LANGUAGES = [
+  { id: 'ts', name: 'TypeScript' },
+  { id: 'js', name: 'JavaScript' },
+  { id: 'py', name: 'Python', old: true },
+]
+const LANGUAGE_NAMES = new Map([
+  ['ts', 'TypeScript'],
+  ['js', 'JavaScript'],
+  ['py', 'Python'],
+])
+const MORE_LANGUAGES = [...LANGUAGES, { id: 'kt', name: 'Kotlin' }]
+type Snippet = { from: { lang: string; line: number } }
+export const languageOf = (x: Snippet) => LANGUAGES.find((l) => l.id === x.from.lang)?.name ?? 'Text'
+export const languageIn = ({ from }: Snippet): string => LANGUAGE_NAMES.get(from.lang) ?? 'Text'
+export function languageAt(at: Snippet): string {
+  const one = MORE_LANGUAGES.find(({ id }) => id === at.from.lang)
+  return one ? one.name : 'Text'
+}
+
+// Both call something with an id and hand back nothing. It is not the same thing they call.
+type View = { open: (id: string) => void; close: (id: string) => void }
+export function showPane(view: View, id: string): void {
+  if (id.length > 2) view.open(id.trim())
+}
+export function hidePane(view: View, id: string): void {
+  if (id.length > 2) view.close(id.trim())
+}
+export const revealPane = (pane: View, name: string): void => {
+  if (name.length < 3) return
+  pane.open(name.trim())
+}
+
+// Whoever looks into { toJSON: () => 1 } calls it, and that is not what these two do.
+type Parked = { toJSON?: unknown; parked?: unknown }
+export const isParked = (x: unknown): boolean =>
+  typeof x === 'object' && x !== null && typeof (x as Parked).toJSON === 'function' && (x as Parked).parked === true
+export function staysHere(value: unknown): boolean {
+  if (value === null || typeof value !== 'object') return false
+  const { toJSON, parked } = value as Parked
+  return typeof toJSON === 'function' ? parked === true : false
+}
+
+// How large is it? The last one has no name for a terabyte.
+const UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
+export function sizeOf(bytes: number): string {
+  if (!(bytes >= 1)) return '0 B'
+  const i = Math.floor(Math.log(bytes) / Math.log(1024))
+  return `${(bytes / 1024 ** i).toFixed(1)} ${UNITS[i]}`
+}
+export const sizeIn = (n: number): string => {
+  const names = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
+  const step = n >= 1 ? Math.floor(Math.log(n) / Math.log(1024)) : -1
+  return step < 0 ? '0 B' : `${(n / Math.pow(1024, step)).toFixed(1)} ${names[step]}`
+}
+const FEWER_UNITS = ['B', 'KB', 'MB', 'GB']
+export function sizeUpTo(bytes: number): string {
+  if (!(bytes >= 1)) return '0 B'
+  const i = Math.floor(Math.log(bytes) / Math.log(1024))
+  return `${(bytes / 1024 ** i).toFixed(1)} ${FEWER_UNITS[i]}`
+}
+
+// Found in n8n: two marks that nobody gets to see, and a function that does nothing at all.
+const SEEN = Symbol.for('seen')
+const DONE = Symbol.for('done')
+export function markSeen<E>(error: E): E {
+  if (typeof error === 'object' && error !== null)
+    Object.defineProperty(error, SEEN, { value: true, enumerable: false, configurable: true })
+  return error
+}
+export function markDone<E>(error: E): E {
+  if (typeof error === 'object' && error !== null)
+    Object.defineProperty(error, DONE, { value: true, enumerable: false, configurable: true })
+  return error
+}
+export const asSnippet = (x: unknown): Snippet => x as Snippet
+
+// The same words, but not the same error.
+class Failure extends Error {
+  status: number
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+class Refusal extends Failure {}
+export function needName(name: string): string {
+  if (!name.trim()) throw new Failure('A name is needed', 400)
+  return `${name.trim()}!`
+}
+export const needLabel = (label: string): string => {
+  const text = label.trim()
+  if (text.length > 0) return text + '!'
+  throw new Failure('A name is needed', 400)
+}
+export function needTitle(title: string): string {
+  const text = title.trim()
+  if (text === '') throw new Failure('A name is needed', 422)
+  return text + '!'
+}
+export function needWord(word: string): string {
+  const text = word.trim()
+  if (text === '') throw new Refusal('A name is needed', 400)
+  return text + '!'
+}
+// One of them says why, and what the engine has to say about it depends on how it is written.
+export function portOf(text: string): number {
+  try {
+    return JSON.parse(text).server.port.valueOf()
+  } catch (cause) {
+    throw new Error('There is no port', { cause })
+  }
+}
+export const portIn = (json: string): number => {
+  try {
+    const { server } = JSON.parse(json)
+    const { port } = server
+    return port.valueOf()
+  } catch (e) {
+    throw new Error('There is no port', { cause: e })
+  }
+}
+export const portFrom = (json: string): number => {
+  try {
+    const { server } = JSON.parse(json)
+    return server.port.valueOf()
+  } catch {
+    throw new Error('There is no port')
+  }
+}
+
+// A thing of a class can do more than a thing that only looks like it.
+class Span {
+  constructor(
+    readonly from: number,
+    readonly to: number,
+  ) {}
+  get size() {
+    return this.to - this.from
+  }
+}
+export const spanOf = (a: number, b: number) => (a < b ? new Span(a, b) : new Span(b, a))
+export const spanBetween = (a: number, b: number) => new Span(Math.min(a, b), Math.max(a, b))
+export const spanLike = (a: number, b: number) => ({ from: Math.min(a, b), to: Math.max(a, b) })
+
+// Found in Trigger.dev: one of them also asks what was behind it.
+export function cameTooLate(error: unknown): boolean {
+  return error instanceof Error && error.name === 'TooLate'
+}
+export function ranOutOfTime(error: unknown): error is Error {
+  const named = (e: unknown) => (e as { name?: unknown } | null)?.name === 'TooLate'
+  return error instanceof Error && (named(error) || named(error.cause))
+}
+// What only one of them does never comes up by chance, and then nobody may be certain.
+const sum = (n: number) => String(n).split('').reduce((a, b) => a + Number(b), 0)
+const isRare = (n: number) => n > 7e8 && n % 7919 === 0 && sum(n) === 60
+const rare = isRare
+export const evenOnly = (n: number): boolean => Number.isInteger(n) && n % 2 === 0
+export const evenOrRare = (n: number): boolean => Number.isInteger(n) && (n % 2 === 0 || rare(n))

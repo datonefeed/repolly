@@ -279,6 +279,10 @@
    "getStringOrNumber packages/openai/src/openai-stream-error.ts:271"
   ],
   [
+   "getStringProperty packages/harness-acp/src/v1/bridge/acp-stream-capture.ts:181",
+   "getStringProperty packages/harness-acp/src/v1/bridge/stream-translator.ts:986"
+  ],
+  [
    "getTurnKey packages/harness-claude-code/src/claude-code-drive.ts:2934",
    "getTurnKey packages/harness-codex/src/codex-drive.ts:3447"
   ],
@@ -339,12 +343,20 @@
    "mapAnthropicResponseContextManagement packages/anthropic/src/anthropic-language-model.ts:4029"
   ],
   [
+   "mapResolutionToTier packages/klingai/src/klingai-v4-video.ts:86",
+   "mapResolutionToTier packages/tencent/src/tencent-video-inputs.ts:101"
+  ],
+  [
    "mapResponseUsage packages/openai/src/realtime/openai-realtime-event-mapper.ts:283",
    "mapResponseUsage packages/xai/src/realtime/xai-realtime-event-mapper.ts:266"
   ],
   [
    "mapTranscriptionUsage packages/openai/src/realtime/openai-realtime-event-mapper.ts:309",
    "mapTranscriptionUsage packages/xai/src/realtime/xai-realtime-event-mapper.ts:292"
+  ],
+  [
+   "maybeBase64EncodeFileData packages/gateway/src/gateway-batch.ts:287",
+   "maybeBase64EncodeFileData packages/gateway/src/gateway-language-model.ts:233"
   ],
   [
    "parseAndValidateRecipe tools/durable-harness-e2e/test-structured-output.mts:263",
@@ -421,26 +433,8 @@
  ],
  "drifted": [
   [
-   "isAbortError packages/harness-ai-sdk/src/ai-sdk-drive.ts:322",
-   "isAbortError packages/harness-cline/src/cline-session.ts:141",
-   "isAbortError packages/provider-utils/src/is-abort-error.ts:1"
-  ],
-  [
-   "prepareTools packages/alibaba/src/alibaba-prepare-tools.ts:11",
-   "prepareTools packages/cohere/src/cohere-prepare-tools.ts:8",
-   "prepareTools packages/mistral/src/mistral-prepare-tools.ts:8"
-  ],
-  [
    "canonicalJSON packages/ai/src/util/canonical-hash.ts:10",
    "canonicalJSON packages/mcp/src/tool/mcp-app-fingerprint.ts:16"
-  ],
-  [
-   "canonicalizeJSON packages/harness-acp/src/v1/bridge/canonical-json-fingerprint.ts:5",
-   "sortIdentityValue packages/harness-acp/src/acp-auth.ts:267"
-  ],
-  [
-   "compact packages/tencent/src/tencent-tokenhub-video.ts:39",
-   "removeOnlyUndefined packages/fal/src/fal-image-model.ts:285"
   ],
   [
    "convertInputReferenceImage packages/google-vertex/src/google-vertex-video-model.ts:107",
@@ -452,75 +446,39 @@
   ],
   [
    "errorMessage packages/policy-opa/src/opa/opa-policy.ts:383",
-   "getErrorMessage packages/code-mode/src/utils/serialization.ts:69"
+   "errorMessage packages/workflow-harness/src/run-harness-agent.ts:808"
   ],
   [
-   "findModelEntry packages/cohere/src/cohere-model-catalog.ts:800",
-   "findModelEntry packages/xai/src/xai-model-catalog.ts:521"
+   "getName packages/codemod/src/codemods/v7/rename-system-to-instructions.ts:3",
+   "getName packages/harness/src/next/discover-durable-agent-modules.ts:218"
   ],
   [
-   "getGroqStreamErrorMetadata packages/groq/src/groq-chat-language-model.ts:68",
-   "getMoonshotAIStreamErrorMetadata packages/moonshotai/src/moonshotai-chat-language-model.ts:75"
-  ],
-  [
-   "getName packages/harness/src/next/discover-durable-agent-modules.ts:218",
-   "getPropertyName packages/codemod/src/codemods/v7/remove-experimental-active-tools.ts:3"
-  ],
-  [
-   "getPropertyName packages/codemod/src/codemods/v7/move-include-raw-chunks-to-include.ts:3",
-   "getPropertyName packages/codemod/src/codemods/v7/remove-experimental-active-tools.ts:3"
+   "isAbortError packages/harness-ai-sdk/src/ai-sdk-drive.ts:322",
+   "isAbortError packages/provider-utils/src/is-abort-error.ts:1"
   ],
   [
    "isAbortError packages/harness-cline/src/cline-session.ts:141",
    "isAbortError packages/workflow-harness/src/run-harness-agent.ts:831"
   ],
   [
-   "isAstNode packages/harness/src/next/discover-durable-agent-modules.ts:48",
-   "isWarning packages/provider-utils/src/speech-stream-envelope.ts:378"
-  ],
-  [
    "isFileNotFoundError packages/sandbox-just-bash/src/just-bash-sandbox-session.ts:408",
    "isFileNotFoundError packages/sandbox-just-bash/src/utils.ts:118"
   ],
   [
-   "isNonEmptyString packages/harness-codex/src/codex-auth.ts:134",
-   "isNonEmptyString packages/harness-github-copilot/src/github-copilot-subscription.ts:304"
+   "isWarning packages/provider-utils/src/speech-stream-envelope.ts:378",
+   "isWarning packages/provider-utils/src/transcription-stream-envelope.ts:328"
   ],
   [
-   "isProbability packages/ai/src/decide/validate-decision.ts:140",
-   "isTokenCount packages/deepgram/src/deepgram-transcription-provider-metadata.ts:272"
-  ],
-  [
-   "mapModelFinishReason packages/harness-cline/src/cline-utils.ts:78",
-   "toHarnessFinishReason packages/harness-claude-code/src/claude-code-usage.ts:48"
-  ],
-  [
-   "parseSize packages/azure/src/azure-mai-image-model.ts:197",
-   "parseSize packages/topaz/src/topaz-image-model.ts:432"
-  ],
-  [
-   "parseToolCallInput packages/google/src/convert-to-google-messages.ts:841",
-   "safeParseJson packages/devtools/src/viewer/client/utils.ts:241"
+   "prepareTools packages/alibaba/src/alibaba-prepare-tools.ts:11",
+   "prepareTools packages/mistral/src/mistral-prepare-tools.ts:8"
   ],
   [
    "prepareTools packages/groq/src/groq-prepare-tools.ts:9",
    "prepareTools packages/moonshotai/src/moonshotai-prepare-tools.ts:11"
   ],
   [
-   "redactAnthropicMcpServers packages/gateway/src/redact-gateway-request-credentials.ts:72",
-   "redactMcpServers packages/anthropic/src/redact-anthropic-request-credentials.ts:51"
-  ],
-  [
-   "resolveGatewayRealtimeApi packages/gateway/src/gateway-provider.ts:1003",
-   "resolveRealtimeApi packages/openai/src/realtime/openai-realtime-factory.ts:37"
-  ],
-  [
    "securityQuote packages/harness-codex/src/codex-auth.ts:440",
    "securityQuote packages/harness-fx/src/fx-auth.ts:653"
-  ],
-  [
-   "supportsJsonSchemaOutput packages/alibaba/src/supports-json-schema-output.ts:2",
-   "supportsPreservedThinking packages/alibaba/src/supports-preserved-thinking.ts:2"
   ],
   [
    "toCamelCase packages/gateway/src/gateway-model-catalog-options.ts:514",

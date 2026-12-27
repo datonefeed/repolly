@@ -1,1 +1,7 @@
-{ "name": "sample", "private": true, "type": "module", "workspaces": ["packages/*"] }
+{
+  "name": "sample",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "imports": { "#tools/*": "./src/tools/*.js", "#tools/old/*": "./src/old/*.js", "#box": { "types": "./src/tools/box.d.ts", "default": "./src/tools/box.js" } }
+}

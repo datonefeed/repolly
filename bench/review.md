@@ -1,6 +1,6 @@
 # Read one by one
 
-`npm run bench:doubt` asks every flock 20,000 more questions. Of the 3,146 flocks in the 30 projects three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not. One more, `Math.hypot` against `Math.sqrt`, only differs in the last digits, and one took too long to finish.
+`npm run bench:doubt` asks every flock 20,000 more questions. Of the 3,146 flocks that 0.1.0 found in the 30 projects three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not. One more, `Math.hypot` against `Math.sqrt`, only differs in the last digits, and one took too long to finish.
 
 That finds a wrong flock only if some question can find it, so it says little about the kinds of question that nobody thought of. Reading does.
 
@@ -54,9 +54,58 @@ The two functions gave the same answer, except
 
 Every one of these is a question now, and a test in `test/engine.test.mjs`. The next project will have others.
 
+## What reading did not see
+
+0.1.1 looks closer. It also compares the class of an error and everything in it, the class of what comes back and its hidden parts, and which callback was called. Every entry of a table has to come up, and what a helper says inside `&&` and `||` has to be a yes as well as a no. Seven of the 3,146 flocks fell apart, and all seven had been wrong. Four of them we had read and called right:
+
+- twice in VS Code, two functions that throw the same words, but each of them an error of its own class
+- two more in VS Code that hand back the same thing, but as two different classes
+- two checks in n8n for something with a `json` in it, where one takes an error for an object and the other does not. Asking 20,000 more questions had found that one as well
+
+The other three are written the same, letter for letter, but for one word that happens to be the name of the function: `memo.issue` in a function called `issue`, and `memo.labelled` in one called `labelled`. We used to take that word out before we compared the texts.
+
+On the way to 0.1.1 another 42 flocks turned up that are written in more than one way. We read them, and three were wrong:
+
+- a list of error codes in LobeChat had one code more than the other, and a note above it says that they have to stay the same
+- two functions in n8n that make a short name out of a title. One takes away a dash in front before it cuts, and the other after
+- two functions in Trigger.dev called `isTimeoutError`, one of which also looks at the cause of an error
+
+Those are questions now, too.
+
 ## Projects it was tuned on
 
 Before that, the same was done with VS Code, LobeChat, n8n and Payload while the questions were still being worked out: about 730 flocks read, 28 of them wrong. Those are the tests called "does not fall again for what it once got wrong in …".
+
+## Versions that no longer agree
+
+Here there is no right or wrong, only worth a look or not. So we read 200 of the likely ones in 18 projects, both versions and what is around them, and sorted them into three piles. Again it was Claude who read them.
+
+| | read | looks like a mistake | could be either | on purpose |
+|---|--:|--:|--:|--:|
+| Strapi | 17 of 17 | 11 | 5 | 1 |
+| Trigger.dev | 18 of 18 | 4 | 10 | 4 |
+| assistant-ui | 18 of 19 | 3 | 10 | 5 |
+| Grafana | 12 of 12 | 3 | 7 | 2 |
+| Twenty | 11 of 11 | 2 | 7 | 2 |
+| Payload | 10 of 10 | 3 | 5 | 2 |
+| tldraw | 7 of 7 | 1 | 3 | 3 |
+| Supabase | 6 of 6 | 1 | 3 | 2 |
+| Better Auth | 5 of 5 | 3 | 1 | 1 |
+| webpack | 5 of 5 | 0 | 3 | 2 |
+| goose | 5 of 5 | 1 | 2 | 2 |
+| Backstage | 4 of 4 | 2 | 0 | 2 |
+| Astro, Excalidraw, Prettier, the MCP SDK | 5 of 5 | 0 | 2 | 3 |
+| LobeChat | 42 of 132 | 8 | 22 | 12 |
+| n8n | 35 of 86 | 6 | 18 | 11 |
+| **Together** | **200 of 342** | **48** | **98** | **54** |
+
+- **Looks like a mistake:** one version lacks something the other one has, and nothing around it says why. Somebody fixed a crash in one of two copies, a list passes for an object, a type is missing from one of two lists.
+- **Could be either:** `formatCost(0)` is `$0` here and `$0.000000` there. Only somebody who knows the project can say.
+- **On purpose:** `text` for Linear and `text` for Google Calendar, or a difference that nobody would ever run into.
+
+Of LobeChat and n8n we read the first six and a number of others picked by chance. If the rest is like those, one in five looks like a mistake, half could be either, and a bit less than a third is on purpose. The order helps: among the first six of every list it is one in three, and one in four or five on purpose.
+
+The rules for what is shown and in which order were made while reading VS Code, Mermaid, Storybook, Next.js, Playwright, Cline, Formbricks, Inbox Zero, opencode, Langfuse and the AI SDK. Those are not in the table, because one always does well on what one has practised with. There it was one in six.
 
 ## Changing one small thing
 

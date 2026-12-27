@@ -32,6 +32,14 @@
    "normalizeQuery packages/libraries/src/canvas/panel-search.ts:6"
   ],
   [
+   "canAccessCommentFile packages/dotcom-shared/src/queries.ts:36",
+   "canAccessLibraryFile packages/dotcom-shared/src/queries.ts:47"
+  ],
+  [
+   "canCreateShapesOfType packages/tldraw/src/lib/ui/context/actions.tsx:411",
+   "canCreateShapesOfType packages/tldraw/src/lib/ui/hooks/useTools.tsx:119"
+  ],
+  [
    "canUnfurlUrl packages/tldraw/src/lib/shapes/bookmark/bookmarks.ts:22",
    "isValidHttpURL packages/tldraw/src/lib/ui/hooks/useClipboardEvents.ts:109"
   ],
@@ -122,12 +130,16 @@
   [
    "truncate apps/dotcom/render-worker/src/render.ts:391",
    "truncate apps/dotcom/sync-worker/src/routes/tla/thumbnailRender.ts:885"
+  ],
+  [
+   "zodLocalePlugin apps/dotcom/client/scripts/vite-zod-locale-plugin.js:12",
+   "zodLocalePlugin templates/agent/scripts/vite-zod-locale-plugin.js:12"
   ]
  ],
  "drifted": [
   [
-   "createShapeId packages/tlschema/src/records/TLShape.ts:436",
-   "toShapeId apps/dotcom/client/src/tla/utils/canvas-ops/actions.ts:25"
+   "convertSimpleIdToTldrawId apps/mcp-app/src/widget/focused/format.ts:184",
+   "convertSimpleIdToTldrawId templates/agent/shared/format/convertFocusedShapeToTldrawShape.ts:99"
   ],
   [
    "escapeHtml apps/dotcom/sync-worker/src/routes/getSocialPreview.ts:236",
@@ -146,7 +158,11 @@
    "isAllowedOrigin packages/worker-shared/src/origins.ts:19"
   ],
   [
-   "isJsonObject apps/dotcom/sync-worker/src/routes/tla/libraryItems.ts:103",
+   "isDotDevHostname apps/analytics/src/utils/app-origin-link.ts:9",
+   "isDotDevHostname apps/dotcom/client/src/utils/appOriginLinks.ts:32"
+  ],
+  [
+   "isPlainObject apps/dotcom/sync-worker/src/routes/tla/mcpTabRender.ts:460",
    "isPlainObject packages/validate/src/lib/validation.ts:1476"
   ]
  ]

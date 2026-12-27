@@ -12,19 +12,21 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
     npm run bench:doubt               # 20,000 more questions for every flock, to prove it wrong
     npm run bench:refactors           # commits that call themselves a refactoring, and whether an answer changed
     npm run bench:mutants -- cline    # change one small thing in every function, and see whether repolly notices
+    npm run bench:merges              # copies that people merged by hand, and whether repolly saw them before
+    npm run bench:marks               # whether the marks we write into the code ever break it
     npm run film                      # the film for the README, from the measurement of VS Code
     npm run pictures                  # and the pictures in it
     npm run site                      # the website in docs/, from the measurements
     npm run format
-    REPOLLY_DEBUG=1 node bin/repolly.mjs <folder>   # says what was dropped and why
+    REPOLLY_DEBUG=1 node bin/repolly.mjs <folder>   # says what was dropped, and 2 also why
 
 ## How a run goes
 
 1. `lib/scan.mjs` picks top-level functions with parameters and turns their types into shapes (`lib/types.mjs`). `lib/reads.mjs` cuts every shape down to the parts the function really reads, so that functions on different types can be compared. Nothing runs yet.
-2. `lib/needs.mjs` works out which top-level statements those functions need. `lib/prepare.mjs` rewrites them by editing the text: a safety net around everything that happens while a file loads, a counter in every loop, a mark wherever the code can take another turn. Then `lib/bundle.mjs` lets esbuild make every file loadable without `npm install`. Packages that are missing become a stand-in (`engine/stub.cjs`).
+2. `lib/needs.mjs` works out which top-level statements those functions need. `lib/prepare.mjs` rewrites them by editing the text: a safety net around everything that happens while a file loads, a counter in every loop, a mark wherever the code can take another turn or looks something up. Then `lib/bundle.mjs` lets esbuild make every file loadable without `npm install`. Packages that are missing become a stand-in (`engine/stub.cjs`).
 3. First round, `lib/survey.mjs`: everybody who takes the same things gets the same questions (`engine/shapes.mjs`, `engine/simple.mjs`). The answers become a fingerprint.
 4. Second round, `lib/cross.mjs`: functions with the same fingerprint are questioned together. First about what is in their own code: words, numbers and patterns (`lib/mine.mjs`, `lib/patterns.mjs`, `lib/spell.mjs`), and what a type check hopes to find (`lib/expects.mjs`). `lib/probes.mjs` turns that into questions. Then comes an exam of random ones (`engine/random.mjs`), and more of them close to questions with rare answers. The clock is in New York, and every other question is asked in Turkish on Windows.
-5. `lib/apart.mjs` finds versions that agree on most questions but not on all.
+5. Versions that agree on most questions but not on all. `rivals` in `lib/apart.mjs` picks who has to sit side by side: functions with the same name, and those with nearly the same text. `compare` in `engine/child.mjs` asks them, and `engine/worth.mjs` says whether they are versions of one thing at all, and in which way they differ. Which of them is likely a mistake is only decided when they are shown (`rarely` and `rank` in `lib/print.mjs`), so that can change without asking everybody again.
 6. `lib/index.mjs` puts it all in the cache folder. `lib/report.mjs` makes the page from `report/page.html`, and `report/sky.js` is the sky over it: plain WebGL 2, one bird for each function. The website, the film and the pictures use the same two files.
 
 `plugin/` is the plugin for Claude Code: one skill, one hook, nothing else. It pins one exact version of the package, because the plugin directory asks for that. `npm version` moves all of them (`tools/version.mjs`). Check it with `claude plugin validate plugin --profile directory --strict`.
@@ -36,10 +38,10 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
 ## Rules
 
 1. **A wrong flock is worse than a missed one.** Never loosen a condition to get more flocks.
-2. **Certain takes five things:** every part of the functions' own code ran, every check in it said yes as well as no, nothing is remembered between calls, every answer could be looked into, and nothing in the parameters was impossible to make up. One of them missing makes it a maybe. The one exception is code that is letter for letter the same, down to the same helpers.
+2. **Certain takes six things:** every part of the functions' own code ran, every check in it said yes as well as no, every entry of every table in it came up, nothing is remembered between calls, every answer could be looked into, and nothing in the parameters was impossible to make up. One of them missing makes it a maybe. The one exception is code that is letter for letter the same, down to the same helpers.
 3. **Code from the repo only runs through `locked()` in `lib/lock.mjs`.** Never import it into the main process, not even in a test.
 4. **No network, no AI, no telemetry.**
-5. **Every number we publish comes from `npm run bench`, `bench:doubt` or `bench:refactors`.** `bench/review.md` says how often we were wrong when we read flocks by hand.
+5. **Every number we publish comes from `npm run bench` or one of the scripts next to it.** `bench/review.md` says how often we were wrong when we read flocks by hand, and how many of the versions that differ were worth a look.
 6. **Same repo, same result.** On every run and on every machine. Nothing may depend on how fast the computer is.
 7. After a change to `engine/` or to anything in `lib/` that decides what is asked, run `npm run test:luck` and the bench on at least `excalidraw` and `cline`, and read the code of every flock that came or went.
 8. **Every wrong flock becomes a test.** Put the pair in `test/fixture/src/close-calls.ts` and say in `test/engine.test.mjs` what tells them apart.
@@ -69,6 +71,9 @@ About the same result every time
 
 About answers
 
+- **An answer has sides that nobody looks at.** Two functions threw the same words, one with `status: 400` and one with `status: 422`. Two others put a mark on an error that `Object.keys` does not show, and a third one did nothing at all. So an answer also has its hidden parts, its class, and everything that is in an error (`hidden`, `classOf` and `restOfError` in `ser.mjs`).
+- **To look into the question calls things as well.** `{ toJSON: () => 1 }` is called when the question is written down, and that only happens for the first one who gets it. So the callbacks are counted before (`answer` in `child.mjs`). Without that, nineteen flocks of n8n were gone.
+- **Which one was called?** `view.open(id)` and `view.close(id)` pass on the same id and hand back nothing. So callbacks have numbers, and the answer says which ones were called (`whoRang` in `live.mjs`).
 - **Answers written as JSON look alike when they are not.** Error, RegExp and URLSearchParams all become `{}`, and keys with `undefined` vanish. Always use `engine/ser.mjs`.
 - **To look at an answer is to run code as well.** A getter can throw, never end or reach outside, and so can an iterator or a `toJSON`. So that happens under the same conditions as the question.
 - **The JavaScript engine words its own errors by how the code was written.** We only compare their names. An error the code makes itself is compared with its message (`byHand` in `jail.mjs`).
@@ -76,26 +81,37 @@ About answers
 - **With an option, the same. Without it, not.** See `agreeWithLess` in `survey.mjs`. So an optional parameter is also asked about with nothing in it, even when it is the only one.
 - **A question that does not count must not count anywhere.** When a function touches a package that is not installed, nobody is judged on that question. But the marks it had left behind still said that the branch had run, and so two functions that only differ in what they tell `js-yaml` were called certain (`throwOut` in `jail.mjs`).
 - **A function that never says the same thing twice** has dice of its own or counts something. What sets two of those apart is not the question (`moody` in `child.mjs`).
+- **Written twice is written twice.** Whoever only calls `clip()` is no copy of it. But two functions called `hasConfigExtension` that both only call the same third one are copies of each other, also when that third one is among them (`callers` in `cross.mjs`).
 - **A function can belong to two flocks,** one for each number of arguments it can be called with. Two flocks only become one when everybody in them can be called in the same way (`joined` in `cross.mjs`).
 - **Not every difference is one.** 0 and -0, `(a + b) / 3` and `a / 3 + b / 3`, `a - gap < b` and `a < b + gap`: people call that the same. So answers are compared without the last digits (`ser.mjs`), questions with many numbers in them are made of halves and quarters, which computers can add without rounding, and NaN is only asked about when the code mentions it (`random.mjs`).
 - **Two sides of an edge.** Rounding to twelve digits does not help when one number is just below the edge and the other just above: `Math.hypot` says 9999.00005 and `Math.sqrt` 9999.00005001. The engine calls them different, so such a flock may be missed. But nobody is told that they no longer agree (`onlyRounding` in `print.mjs`).
 - **The thing itself or a copy of it.** `{ ...x }` and `x` look the same as JSON. A flock is split by that, but it is never reported as versions that drifted apart (`nature` in `child.mjs`).
 - **A table is a check too.** `NAMES[x] ?? x` has a yes and a no, and so has a table that the function builds itself (`tablesOf` in `prepare.mjs`).
+- **A question that nobody can read is not the fault of whoever answers it.** One random object, twelve levels deep, was put to a crowd of 583 functions in n8n. It could not be written down completely, so all of them had "answers that cannot be looked into", and seventeen flocks were no longer certain. What is hard to read in the question does not count now (`aside` in `ser.mjs`), and what lies that deep is not asked (`deep` in `child.mjs`).
+- **Whoever never says a word may still be a copy.** `checkValidCompodocJson` throws when something is missing that its type does not allow to be missing, so it never did. Two of those cannot be told from anything by asking. But when more than a line is the same, letter for letter and down to the same helpers, then so is what it does (`inWriting` in `cross.mjs`).
+- **Its own name is not always its own.** `clearSearchResults(view)` calls `view.clearSearchResults()`, and `cancelSearch(view)` calls `view.cancelSearch()`. We take the name of a function out before we compare the texts, and then those two are the same, letter for letter. So only the name in front of its own brackets goes (`wording` in `child.mjs`).
 
 About questions
 
 - **Luck is not enough.** A pair that is told apart by one random question in a few thousand is told apart today and not tomorrow. `npm run test:luck` shows which ones. Then the question that does it has to be made on purpose, or at least far more often.
+- **One entry is not the whole table.** `CODES.has(code)` said yes as soon as one of five codes had come up, and the sixth was only in one of the two functions. Now, once an entry has come up, all the others take its place in the same question (`swaps` in `child.mjs`), and a table with an entry that never had its chance makes it a maybe. Which tables stand still is decided by `standsStill` in `prepare.mjs`, and `lookUp` in `jail.mjs` watches them.
+- **Cut first, or tidy up first?** `.replace(/^-+/, '').slice(0, 64)` and `.slice(0, 64).replace(/^-+/, '')` are the same until a long name begins with a dash. So long texts also come with something in front, and with a blank right before the cut (`long` in `probes.mjs`).
 - **A check that always says the same is a question we did not find.** `name === current` in front of `/^[1-9]\d*$/.test(…)` looks like plain `name === current` until somebody asks about `app.1.log`. When the answer that never came is the easy one, the types leave no choice, and it does not count (`easy` in `prepare.mjs`).
+- **What a helper says is a check as well.** `ranOut(error) || ranOut(error.cause)`: the second one never said yes, and nobody noticed, because we only knew checks by names like `test`, `includes` and `isOpen`. Now every call inside `&&` and `||` has to say both, if what it says is a yes or a no (`isSaid` in `prepare.mjs`). The same goes for comparisons, wherever their answer goes.
 - **Limits hide far out.** Lists of at most 16 and at most 8 are the same for every short list, and so are safe integers and integers below 2 ** 53. Every number in the code is asked about: as a number, as the length of a text and as the length of a list.
 - **Types cut short hide values.** `isLinear` and `isArrow` were the same as long as `"line"` was too deep to be read.
 - **Two enums that happen to use the same numbers are not the same.** Numbers from an enum carry the names of that enum.
 - **A type check only opens to a value with everything in its place.** Random objects never get that far. `expects.mjs` builds one from the code, and then breaks it one part at a time.
+- **An error needs its code.** `error instanceof Error && SHAKY.has(error.code)` said no to 624 questions in a row, unless a random error happened to have a code from that table. So `expects.mjs` looks into tables as well (`listed`), and builds an error where the code wants an error (`asError`).
+- **Exactly what is in there.** `hasCode(error, code)` only says yes when the second parameter is what the first one has inside, and a number in one may be a text in the other (`KNOWN` in `simple.mjs`, `inside` in `random.mjs`).
 - **`(['"])(.*)\1` wants the same quote again.** Which one it was is only known when the whole text is there (`settle` in `patterns.mjs`).
 - **15 minutes are not written anywhere.** There is only `CUTOFF + 5`, so sums of plain numbers are worked out (`total` in `mine.mjs`).
 - **Patterns are often put together from pieces.** `spell.mjs` reads what it can: joined lists, `String.raw`, `fromCharCode`. A piece that comes in as a parameter is asked about together with that parameter. What cannot be read is looked up: a `new RegExp(…)` says what it became when it is used (`__repollyPattern` in `jail.mjs`).
 - **Capitals are not that simple.** In Greek the last sigma of a word looks different, so it matters whether the spaces go before or after `toLowerCase`. `toUpperCase` and `toLocaleUpperCase` only differ in Turkish, paths only differ on Windows, and some dates only agree on UTC. Hence the trip to New York and every other question from abroad.
+- **Hardly anything is given.** `hasUpdateIssueField` says yes when one of nine parts is there. We left out one at a time, and the random questions left out a few, so it said yes to 1,951 questions in a row. Now everything is left out at once, then all but one, and some of the random questions are nearly empty as well (`values` in `shapes.mjs`, `thin` in `random.mjs`).
 - **What is made while a file loads is made at home.** `const money = new Intl.NumberFormat()` at the top of a file speaks the language of whoever is there, and it has to come along to Turkey (`travelling` in `jail.mjs`).
 - **In a crowd of fifty nobody gets a word in.** The question pool of a large group is so wide that the words of one function hardly come up. So everybody is asked alone with its own words first, and whoever says something unusual leaves the crowd (`crowd` in `child.mjs`).
+- **What the others do not take is never the topic.** Given a path alone, `key(path, id?)` hands it back, and so do thirty others. There was nothing to tell, and what it does with the id never came up, but only in large projects, where there is such a crowd. Now whoever takes more meets again without the others (`dull` in `cross.mjs`).
 - **`object` is more than `{}`.** Lists, dates and errors are objects as well, and `isObject` functions part ways on exactly those.
 - **The same thing twice.** `===` and a comparison of contents only differ when the same content comes in two pieces, and `indexOf` and a `Set` only when something is in the list twice.
 - **Real values bring more than the type says.** A property too many, an empty key, JSON that starts with a BOM, a key called `constructor` that every object already has, a letter that arrives cut in half in two chunks of bytes. All of them have split a flock that looked fine.
@@ -110,11 +126,22 @@ About questions
 - **Order depends on the language.** `sort()`, `localeCompare` and `Intl.Collator` agree on English words.
 - **Types that share parts explode when they are written out.** One took more than 500 MB. Shapes are numbered and measured part by part (`number` and `size` in `shapes.mjs`). And `A & B` of two unions with hundreds of members each multiplies them, which kept Payload busy for four minutes (`MAX_PAIRS` in `types.mjs`).
 
+About versions that no longer agree
+
+- **Strangers agree most of the time.** Two tables of colours with no entry in common gave the same answer to 330 of 338 questions, because both say "neutral" to whatever they do not know. So what counts is how much two functions agree beyond luck, and whether they ever agree when one of them has something to say (`agreement` in `worth.mjs`).
+- **The biggest group is not the biggest mistake.** The list used to start with the versions that most functions disagree on. In the first projects of other people those were on purpose, 38 against 6, and the three real mistakes stood at the bottom of fifteen.
+- **A difference over nothing is rarely a mistake,** be it an empty text, a blank, or `null` here and `undefined` there. Unless the code was copied. Then somebody thought of the empty text in one place and not in the other, and that is exactly what we are looking for.
+- **Different names, different jobs.** `mapGroqError` was copied from `mapMistralError` and changed on purpose. Hardly any pair with two names was a mistake, so they stand aside.
+- **Lost in a crowd.** In Cline two functions called `stripAnsi` gave the same first answers as 48 others that hand most texts back as they are. The second round told the two apart, but by then they stood in a group of functions with nothing in common, and such a group is not worth showing. Namesakes always sit side by side now (`rivals`).
+- **Everybody gets the same dice before we show what they say.** Otherwise one function that uses chance rolls a 3 and the other a 5, and that looks like a difference (`answers` in `child.mjs`).
+- **Written the same, letter for letter.** Then the difference is in a helper or a table, and whoever only sees the two functions sees nothing (`unlike` in `cross.mjs`).
+
 About the page
 
 - **Whatever touches the text of the page in every picture makes it stutter.** Writing the counter and moving forty name tags sixty times a second cost 10 to 17 ms of style and layout each time. Now only what changed is written, and that is 0.3 ms.
 - **The clouds were the slow part.** They are painted 640 pixels wide and stretched. Where a bird is gets worked out once for the bird and not once for each of its corners (`FLY` in `sky.js`). The birds themselves are cheap.
 - **Transform feedback may not write into a buffer that is bound anywhere else.** WebGL refuses, and the birds stay where they were.
+- **HTML makes one blank out of two.** `clean("a  b")` and its two answers looked the same on the page, and the blank was the whole point.
 - **A hidden tab stops the clock.** The page counts the time that was drawn, not the time that went by.
 
 About loading
@@ -122,9 +149,11 @@ About loading
 - **Some files blow up when they load,** say because `DATABASE_URL` is not set, or because a class extends one from a missing package. Hence the net around every statement.
 - **One bad line used to cost the whole file.** `const { a } = missing` throws, and everything below it was gone. A module that fails halfway leaves empty exports behind, and two functions that both find nothing look the same. So every right-hand side has a net of its own (`__repollySome` in `prepare.mjs`), and what a stand-in says is no answer (`STAND_IN` in `ser.mjs`).
 - **All missing packages are the same stand-in,** so nobody may leave a trace on it. One file froze it, and 2,000 functions of Trigger.dev that came after could not load. Two files put their functions on it, and one of them answered with the functions of the other (`stub.cjs`, `__repollyHand` in `jail.mjs`).
+- **A mark in the wrong place costs the whole file.** `more ??= import('./x')` has no room for one around the import, and `(all[name] as unknown) = 1` none around `all[name]`. Then esbuild cannot read the file, and everything in it is gone without a word. `npm run bench:marks` puts them into every file of the thirty projects and looks.
 - **Scripts wait for things while they load.** `await main()` at the bottom of a file is held by a net as well, and what has not come after a hundred turns never will (`__repollyTryLater`).
 - **esbuild promises variables that it has left out,** when a file passes types on as if they were values (`repair` in `bundle.mjs`).
 - **CommonJS in ES modules.** `__dirname` and `__filename` are there in one file and not in the next. The bundle defines them.
+- **`export = handlers` leaves no room for anything else.** esbuild refuses to hand out our functions next to it, so every file in n8n that was written like this was left out as a whole. It becomes `export default` when we want something from that file (`prepare.mjs`).
 - **Some files only load when nothing else was loaded before them.** Those are asked again alone.
 - **Asking esbuild's resolver from a plugin is slow.** Inside a package, hand back `undefined` and let it find its own way.
 - **One file esbuild cannot read stops the whole bundle.** The files are then split in halves until the bad one is alone.

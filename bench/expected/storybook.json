@@ -194,6 +194,10 @@
    "packagePatternToRegex code/core/src/common/js-package-manager/util.ts:29"
   ],
   [
+   "groupBy code/lib/component-meta-typescript/src/hidden-props.ts:40",
+   "groupByToMap code/renderers/react/src/componentManifest/utils.ts:27"
+  ],
+  [
    "hasDecorator code/lib/angular-cm/src/extract-arg-types.ts:97",
    "hasDecorator code/lib/angular-compodoc/src/extract-arg-types.ts:88"
   ],
@@ -290,6 +294,10 @@
    "mergeRulesField code/lib/core-webpack/src/merge-webpack-config.ts:15"
   ],
   [
+   "moduleMetadata code/frameworks/angular-vite/src/client/decorators.ts:11",
+   "moduleMetadata code/frameworks/angular/src/client/decorators.ts:11"
+  ],
+  [
    "normalizeDescription code/lib/docgen-harness/src/compare/argtypes.ts:121",
    "trimmedOrUndefined code/renderers/web-components/src/docgen/component-docgen/utils.ts:18"
   ],
@@ -308,6 +316,10 @@
   [
    "pickDeclaration code/lib/angular-cm/src/extract-arg-types.ts:153",
    "pickDeclaration code/lib/angular-compodoc/src/extract-arg-types.ts:174"
+  ],
+  [
+   "printErrorDetails code/frameworks/angular-vite/src/builders/utils/error-handler.ts:5",
+   "printErrorDetails code/frameworks/angular/src/builders/utils/error-handler.ts:5"
   ],
   [
    "removeAnsiEscapeCodes code/core/src/server-errors.ts:830",
@@ -352,11 +364,6 @@
  ],
  "drifted": [
   [
-   "mean agent-eval/lib/agentic-reference/comparison/html-report.ts:753",
-   "mean agent-eval/lib/utils/math.ts:2",
-   "mean code/lib/docgen-harness/src/perf/docgen-shared/stats.ts:15"
-  ],
-  [
    "normalizePath agent-eval/lib/test-utils.ts:1408",
    "normalizePath code/core/src/common/utils/normalize-path.ts:17",
    "normalizePath code/core/src/common/utils/tsconfig.ts:473"
@@ -368,18 +375,6 @@
   [
    "castDefaultValue code/lib/angular-cm/src/extract-arg-types.ts:323",
    "castDefaultValue code/lib/angular-compodoc/src/extract-arg-types.ts:300"
-  ],
-  [
-   "cell code/lib/cli-storybook/src/automigrate/helpers/failure-report.ts:19",
-   "cell ecosystem-qa/lib/filing.ts:253"
-  ],
-  [
-   "codeSpan ecosystem-qa/lib/proposals.ts:337",
-   "codeSpan ecosystem-qa/lib/tracking.ts:595"
-  ],
-  [
-   "collapseWhitespace code/lib/angular-cm/src/analyzer/type-index.ts:17",
-   "collapseWhitespace code/renderers/web-components/src/docgen/component-docgen/arg-types/parse-type-text.ts:117"
   ],
   [
    "countLines agent-eval/lib/agentic-reference/tree/tree-diff.ts:72",
@@ -394,20 +389,12 @@
    "extractEnumValues code/lib/angular-compodoc/src/extract-arg-types.ts:200"
   ],
   [
-   "groupBy code/core/src/common/utils/utils.ts:2",
-   "groupBy code/renderers/react/src/componentManifest/utils.ts:12"
-  ],
-  [
-   "interpolate code/core/src/common/utils/interpolate.ts:10",
-   "interpolate code/core/src/common/utils/template.ts:7"
-  ],
-  [
-   "isObject code/core/src/instrumenter/instrumenter.ts:35",
-   "isRecord agent-eval/lib/utils/type.ts:1"
+   "isObject code/core/src/common/presets.ts:33",
+   "isObject code/core/src/instrumenter/instrumenter.ts:35"
   ],
   [
    "isPlainObject code/core/src/docs-tools/snippetValues.ts:63",
-   "isRecord agent-eval/lib/utils/type.ts:1"
+   "isPlainObject code/core/src/shared/open-service/plain-object.ts:24"
   ],
   [
    "isPrimitive code/core/src/shared/open-service/patch-recorder.ts:41",
@@ -415,27 +402,11 @@
   ],
   [
    "isRecord agent-eval/lib/utils/type.ts:1",
-   "isRecordObject code/core/src/core-server/utils/runtime-instance-registry.ts:219"
+   "isRecord code/renderers/web-components/src/docgen/component-docgen/utils.ts:1"
   ],
   [
    "isValidIdentifier code/core/src/csf-tools/estree/ast.ts:506",
    "isValidIdentifier code/frameworks/angular-vite/src/snippet-values.ts:19"
-  ],
-  [
-   "matchesHostname code/core/src/shared/utils/local-hosts.ts:4",
-   "matchesPackagePattern code/core/src/shared/utils/ecosystem-identifier.ts:168"
-  ],
-  [
-   "median agent-eval/lib/agentic-reference/comparison/html-report.ts:757",
-   "median code/lib/docgen-harness/src/perf/docgen-shared/stats.ts:5"
-  ],
-  [
-   "memberKey code/renderers/svelte/src/docgen/component-docgen/api-description/api-description.ts:65",
-   "memberKey code/renderers/vue3/src/docgen/component-docgen/api-description/api-description.ts:116"
-  ],
-  [
-   "parseList code/core/src/common/utils/cli.ts:64",
-   "parseList scripts/eval/run-batch.ts:671"
   ],
   [
    "parseQuery code/addons/links/src/utils.ts:9",
@@ -446,24 +417,16 @@
    "placeText ecosystem-qa/lib/plan-ledger.ts:13"
   ],
   [
-   "round agent-eval/lib/utils/math.ts:14",
-   "round code/core/src/measure/box-model/visualizer.ts:26"
-  ],
-  [
-   "short agent-eval/scripts/eval-gate-thread.ts:179",
-   "short ecosystem-qa/lib/memory-guard.ts:106"
-  ],
-  [
-   "splitTopLevel code/renderers/web-components/src/docgen/component-docgen/arg-types/parse-type-text.ts:199",
-   "splitTopLevelUnion code/lib/docgen-harness/src/compare/argtypes.ts:461"
-  ],
-  [
    "toId code/core/src/csf/csf-utils.ts:38",
    "toId scripts/ci/utils/helpers.ts:316"
   ],
   [
-   "withoutComments code/renderers/svelte/src/docgen/component-docgen/api-description/api-description.ts:112",
-   "withoutComments ecosystem-qa/lib/window.ts:19"
+   "toIdentifier code/core/src/csf-tools/ConfigObject.ts:63",
+   "toIdentifier code/renderers/vue3/src/docgen/shared/render-primitives.ts:276"
+  ],
+  [
+   "unquote code/lib/angular-cm/src/extract-arg-types.ts:346",
+   "unquote code/lib/angular-compodoc/src/extract-arg-types.ts:383"
   ]
  ]
 }

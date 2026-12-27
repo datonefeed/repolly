@@ -31,7 +31,9 @@ const hello = said.map(([i, out]) => [by.get(i), answer({ v: out }, 24)])
 console.log(`${hello.length} functions answered`)
 
 // The question on which the two biggest flocks of that name part ways.
-const best = data.drift.find((q) => q.versions.some((v) => data.flocks[0].who.includes(v.who[0])))
+const home = (q, k) => q.versions.some((v) => data.flocks[k].who.includes(v.who[0]))
+const both = data.drift.filter((q) => home(q, 0) && home(q, 1))
+const best = both.find((q) => q.show[0][0].startsWith('isObject(')) ?? both[0] // the one that the README talks about
 const [ask, says] = best.show[0]
 const places = (a) => best.versions.reduce((n, v, k) => n + (says[k] === a ? v.n : 0), 0)
 const mine = says[best.versions.findIndex((v) => data.flocks[0].who.includes(v.who[0]))]

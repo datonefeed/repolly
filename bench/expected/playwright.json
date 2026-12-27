@@ -124,24 +124,8 @@
    "escapeHTML packages/web/src/ansi2html.ts:144"
   ],
   [
-   "formatObject packages/isomorphic/codegen/csharp.ts:251",
-   "formatObject packages/isomorphic/stringUtils.ts:50"
-  ],
-  [
    "indent packages/playwright/src/matchers/toMatchAriaSnapshot.ts:185",
    "indent packages/playwright/src/matchers/toMatchSnapshot.ts:456"
-  ],
-  [
-   "isError packages/isomorphic/rtti.ts:36",
-   "isError packages/protocol/src/serializers.ts:208"
-  ],
-  [
-   "parseVersion utils/check_dependency_age.js:68",
-   "parseVersion utils/roll_stable_test_runner.mjs:56"
-  ],
-  [
-   "rewriteError packages/playwright-core/src/server/chromium/crExecutionContext.ts:100",
-   "rewriteError packages/playwright-core/src/server/firefox/ffExecutionContext.ts:109"
   ],
   [
    "sanitizeForFilePath packages/playwright-core/src/tools/backend/tab.ts:816",

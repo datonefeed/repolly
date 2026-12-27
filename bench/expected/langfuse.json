@@ -221,6 +221,10 @@
    "formatVirtualModelTargetValue web/src/features/ai-gateway/fns/virtualModels/formatVirtualModelTargetValue.ts:4"
   ],
   [
+   "entryText web/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelQuestionSummary/DecisionModelQuestionSummary.tsx:10",
+   "entryToText web/src/features/evals/v2/fns/evaluators/decisionModelQuestions.ts:20"
+  ],
+  [
    "equal web/src/features/public-api/server/enforceAuth.ts:473",
    "isSameDataset web/src/features/experiments/lib/analytics.ts:36"
   ],
@@ -345,6 +349,10 @@
    "isSystemTableViewPresetId packages/shared/src/domain/table-view-presets-catalog.ts:14"
   ],
   [
+   "isUniqueConstraintError web/src/features/ai-gateway/server/mcp/servers/gatewayMcpServerService.ts:1027",
+   "isUniqueConstraintError web/src/features/ai-gateway/server/virtualModels/gatewayVirtualModelService.ts:586"
+  ],
+  [
    "isValidJson worker/src/features/in-app-agent/runtime/toolInputErrors.ts:12",
    "validateJson web/src/features/prompts/components/NewPromptForm/validation.ts:77"
   ],
@@ -379,6 +387,10 @@
   [
    "node web/src/features/trace-graph-view/layout/elkLayout.clienttest.ts:15",
    "node web/src/features/trace-graph-view/layout/graphLayoutWorkerClient.clienttest.ts:13"
+  ],
+  [
+   "normalizeFilterState web/src/features/sessions/session-detail-presets.ts:137",
+   "normalizeFilters web/src/features/sessions/ModernSessionFilterControls.tsx:61"
   ],
   [
    "normalizeTailwindToken packages/eslint-plugin/src/rule-helpers/tailwind.ts:5",
@@ -465,6 +477,10 @@
    "toUtcDay worker/src/queues/coreDataMediaUsageExport.ts:15"
   ],
   [
+   "stopScrollPropagation web/src/components/design-system/FloatingController/FloatingController.pure.tsx:26",
+   "stopScrollPropagation web/src/hooks/stopScrollPropagation.ts:3"
+  ],
+  [
    "stringifyJsonNode web/src/components/ui/CodeJsonViewer.tsx:259",
    "stringifyJsonNode web/src/components/ui/JsonViewController.tsx:684"
   ],
@@ -507,36 +523,28 @@
  ],
  "drifted": [
   [
-   "round packages/mcp-bench/experiments/tau2-support/seed/facts.ts:98",
-   "round web/src/components/illustrations/engine/projection.ts:25",
-   "round web/src/features/dashboard/lib/score-analytics-utils.ts:25",
-   "round web/src/features/mcp/server/apps/tools/widgetSummary.ts:30"
+   "normalizeMessage packages/shared/src/utils/chatml/adapters/aisdk.ts:95",
+   "normalizeMessage packages/shared/src/utils/chatml/adapters/langgraph.ts:113",
+   "normalizeMessage packages/shared/src/utils/chatml/adapters/openai.ts:214",
+   "normalizeMessage packages/shared/src/utils/chatml/adapters/pydantic-ai.ts:167",
+   "normalizeMessage packages/shared/src/utils/chatml/adapters/semantic-kernel.ts:54"
+  ],
+  [
+   "safeStringify packages/shared/src/server/llm/ai-sdk/messages.ts:14",
+   "safeStringify web/src/features/traces/components/AdvancedJsonViewer/lazy/react/LazyJsonList.tsx:51",
+   "safeStringify web/src/features/traces/components/AdvancedJsonViewer/utils/jsonTypes.ts:122",
+   "safeStringify web/src/utils/reportError.ts:14",
+   "safeStringify worker/src/features/in-app-agent/runtime/batchTool.ts:572"
   ],
   [
    "preprocessData packages/shared/src/utils/chatml/adapters/aisdk.ts:321",
    "preprocessData packages/shared/src/utils/chatml/adapters/generic.ts:68",
-   "preprocessData packages/shared/src/utils/chatml/adapters/langgraph.ts:230"
+   "preprocessData packages/shared/src/utils/chatml/adapters/openai.ts:399"
   ],
   [
    "truncate packages/shared/src/server/instrumentation/bootstrap/ioredisRequestHook.ts:22",
    "truncate packages/shared/src/utils/stringChecks.ts:62",
    "truncate web/src/components/illustrations/engine/slots.ts:22"
-  ],
-  [
-   "capitalize packages/shared/scripts/seeder/scenarios/topics-groups.ts:834",
-   "capitalize web/src/features/ai-gateway/components/GatewaySpendBudgetField/GatewaySpendBudgetField.tsx:614"
-  ],
-  [
-   "clamp01 web/src/components/illustrations/engine/projection.ts:28",
-   "clampRatio web/src/features/traces/components/TraceTimeline/components/Timeline/Timeline.tsx:370"
-  ],
-  [
-   "cosineDistance worker/src/features/topics/classifier.ts:49",
-   "cosineDistance worker/src/features/topics/continuity.ts:32"
-  ],
-  [
-   "count web/src/features/topics/SnapshotDialogView.tsx:43",
-   "defaultValueFormatter web/src/components/design-system/charts/internal/SeriesChartCore.pure.tsx:132"
   ],
   [
    "escapeMarkdownLinkDestination web/src/features/in-app-agent/components/utils/tableCopy.ts:71",
@@ -551,68 +559,44 @@
    "findInCauseChain worker/src/features/batchExport/findInCauseChain.ts:2"
   ],
   [
-   "getEventString web/src/features/in-app-agent/server/conversationSnapshot.ts:81",
-   "getString packages/shared/src/in-app-agent/server/eventCompaction.ts:77"
+   "formatCount web/src/features/skills/components/SkillAnalytics.tsx:246",
+   "formatCount web/src/features/topics/TopicRunDetails.tsx:67"
   ],
   [
-   "getStringValue packages/shared/src/in-app-agent/server/toolErrors.ts:94",
-   "getStringValue worker/src/features/in-app-agent/runtime/instrumentation.ts:1673"
-  ],
-  [
-   "getTestOutcome web/src/features/ai-gateway/components/GatewayGuardrailDialogController/GatewayGuardrailDialogController.tsx:588",
-   "getTestOutcome web/src/features/ai-gateway/components/GatewaySetupPage/components/ProviderDialogController/ProviderDialogController.tsx:1254"
-  ],
-  [
-   "isGeminiEmbeddingModel web/src/features/ai-gateway/fns/isGeminiEmbeddingModel.ts:2",
-   "isOpenAiEmbeddingModel web/src/features/ai-gateway/fns/isOpenAiEmbeddingModel.ts:2"
-  ],
-  [
-   "isPlainObject packages/shared/src/features/onboarding/starterOrganization.ts:11",
-   "isRecord packages/shared/src/utils/chatml/adapters/microsoft-agent.ts:35"
-  ],
-  [
-   "isPlainObject packages/shared/src/features/onboarding/starterOrganization.ts:11",
+   "isPlainRecord packages/shared/src/server/ingestion/extractToolsBackend.ts:411",
    "isPlainRecord web/src/utils/superjson.ts:24"
   ],
   [
-   "isValidJson web/src/components/editor/jsonMagicPaste.ts:51",
-   "validateJson web/src/features/prompts/components/NewPromptForm/validation.ts:77"
+   "isRecord packages/shared/src/in-app-agent/server/eventCompaction.ts:86",
+   "isRecord packages/shared/src/utils/chatml/adapters/microsoft-agent.ts:35"
   ],
   [
-   "normalize web/src/components/BaseUrlPicker/fns/findBaseUrlPreset.ts:10",
-   "normalizeString packages/mcp-bench/src/experiment/grading.ts:24"
+   "normalize scripts/model-price-audit/audit-output-contract.mjs:13",
+   "normalize web/src/components/BaseUrlPicker/fns/findBaseUrlPreset.ts:10"
   ],
   [
    "normalizeMessages packages/shared/src/utils/chatml/adapters/pydantic-ai.ts:236",
    "normalizeMessages packages/shared/src/utils/chatml/adapters/semantic-kernel.ts:95"
   ],
   [
-   "normalizeScoreName web/src/features/scores/lib/aggregateScores.ts:16",
-   "normalizeScoreName web/src/features/search-bar/server/parseFilterCompletion.ts:228"
-  ],
-  [
    "percent web/src/components/illustrations/engine/keyframes.ts:9",
    "percent web/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelResultView/DecisionModelResultView.tsx:226"
-  ],
-  [
-   "preprocessData packages/shared/src/utils/chatml/adapters/generic.ts:68",
-   "preprocessData packages/shared/src/utils/chatml/adapters/openai.ts:399"
   ],
   [
    "quote web/src/features/search-bar/lib/explain.ts:40",
    "quote web/src/features/search-bar/lib/quoting.ts:20"
   ],
   [
-   "quoteClickHouseString packages/shared/clickhouse/scripts/prepare-migrations.mjs:49",
-   "quoteClickhouseString packages/shared/src/server/clickhouse/clickhouseIdentifiers.ts:29"
-  ],
-  [
-   "rowsToOutlierBins web/src/features/events/components/outlier-strip/lib/binning.ts:318",
-   "rowsToScoreOutlierBins web/src/features/scores-chart-view/fns/binning/scoreOutlierBinning.ts:81"
+   "round web/src/components/illustrations/engine/projection.ts:25",
+   "round web/src/features/dashboard/lib/score-analytics-utils.ts:25"
   ],
   [
    "topicCountLabel web/src/features/topics/TopicGroupRail.tsx:76",
    "topicCountLabel web/src/features/topics/TopicsTraceToolbar.tsx:146"
+  ],
+  [
+   "truncate web/src/features/evals/v2/fns/evaluatorTesting/serializeCodeEvalSnippetValue.ts:12",
+   "truncate web/src/server/utils/nextAuthLogger.ts:10"
   ]
  ]
 }

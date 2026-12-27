@@ -21,6 +21,10 @@
    "quoteMeta tooling/generate-types.js:292"
   ],
   [
+   "argument tooling/check-module-loading.js:32",
+   "readFlag tooling/dependency-report.js:526"
+  ],
+  [
    "article lib/javascript/syntax-editor.js:115",
    "withArticle lib/util/SourceProcessor.js:1850"
   ],
@@ -59,11 +63,6 @@
  ],
  "drifted": [
   [
-   "escapeAttrChar lib/dependencies/html/HtmlInlineHtmlDependency.js:37",
-   "escapeTextChar lib/dependencies/html/HtmlInlineStyleDependency.js:52",
-   "escapeTextChar lib/html/HtmlGenerator.js:225"
-  ],
-  [
    "quoteMeta lib/dependencies/context/ContextDependencyHelpers.js:70",
    "quoteMeta lib/devtool/SourceMapDevToolPlugin.js:224",
    "quoteMeta lib/util/compileBooleanMatcher.js:15"
@@ -73,32 +72,16 @@
    "codePointToString lib/markdown/decode-entities.js:73"
   ],
   [
-   "compareNumbers lib/optimize/ConcatenatedModule.js:437",
-   "compareNumbers lib/util/comparators.js:206"
-  ],
-  [
    "escapeControlCharacters lib/stats/DefaultStatsPrinterPlugin.js:1630",
    "escapeControlCharacters lib/util/escapeControlCharacters.js:16"
   ],
   [
    "isSpace lib/css/syntax-tokenizer.js:392",
-   "isXmlWhitespace lib/html/syntax-tokenizer.js:5159"
+   "isSpace lib/javascript/PackedScopeLog.js:185"
   ],
   [
    "isWordCode lib/javascript/replaceExpression.js:19",
    "isWordCode lib/javascript/syntax-reader.js:665"
-  ],
-  [
-   "quotedPropertyName lib/util/property.js:82",
-   "toPropertyKey lib/define/DefinePlugin.js:620"
-  ],
-  [
-   "splitAlternatives lib/rules/RuleSetCompiler.js:706",
-   "splitExtendedGlobAlternatives lib/util/globUtils.js:619"
-  ],
-  [
-   "toCamelCase lib/javascript/terser-option-names.js:82",
-   "toCamelCase tooling/argv.js:40"
   ]
  ]
 }

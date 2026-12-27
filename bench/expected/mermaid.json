@@ -548,6 +548,10 @@
    "dedented packages/conformance/src/venn/corpus.ts:29"
   ],
   [
+   "deepFreeze packages/core/src/config/freeze.ts:2",
+   "freeze packages/mermaid-base/src/config-snapshot.ts:87"
+  ],
+  [
    "description packages/diagram-gantt/src/parser/parser.ts:943",
    "description packages/diagram-timeline/src/parser/parser.ts:538"
   ],
@@ -688,6 +692,10 @@
    "targetPort packages/layout-tala/src/layoutgraph/routing-access.ts:84"
   ],
   [
+   "lengthOf packages/diagram-architecture/src/render/edges.ts:152",
+   "routeLength packages/layout-tala/src/geo/route.ts:24"
+  ],
+  [
    "lineBefore packages/shared/src/parser/facet.ts:168",
    "lineText packages/diagram-architecture/src/facet/completions.ts:42"
   ],
@@ -716,8 +724,8 @@
    "shiftRange packages/mermaid-base/src/block-pass.ts:75"
   ],
   [
-   "nodeHasFiniteBox packages/layout-tala/src/layoutgraph/transaction-overlaps.ts:47",
-   "optimizerIndexFiniteBox packages/layout-tala/src/placement/optimizer-spatial-index.ts:350"
+   "nextLine packages/core/src/preprocess/frontmatter.ts:63",
+   "skipCrLf packages/core/src/parser-kit/source-view.ts:378"
   ],
   [
    "numbers packages/conformance/src/svg-props.ts:91",
@@ -786,6 +794,14 @@
   [
    "quoted packages/diagram-xychart/src/config.ts:75",
    "shownValue packages/shared/src/config/readers.ts:38"
+  ],
+  [
+   "random packages/conformance/src/agentflow/ascii/fuzz.ts:12",
+   "random packages/conformance/src/sankey/generated.ts:15"
+  ],
+  [
+   "random packages/conformance/src/fuzz/mutator.ts:8",
+   "random packages/conformance/src/railroad/fuzz.ts:15"
   ],
   [
    "rectOf packages/conformance/src/agentflow/ascii/structure.ts:20",
@@ -906,16 +922,6 @@
  ],
  "drifted": [
   [
-   "handWrittenVerdict packages/conformance/src/architecture/grammar/reference.ts:96",
-   "handWrittenVerdict packages/conformance/src/block/grammar/reference.ts:109",
-   "handWrittenVerdict packages/conformance/src/er/grammar/reference.ts:73",
-   "handWrittenVerdict packages/conformance/src/eventmodeling/grammar/reference.ts:107",
-   "handWrittenVerdict packages/conformance/src/flowchart/grammar/reference.ts:75",
-   "handWrittenVerdict packages/conformance/src/gantt/grammar/reference.ts:72",
-   "handWrittenVerdict packages/conformance/src/gitgraph/grammar/reference.ts:70",
-   "handWrittenVerdict packages/conformance/src/info/grammar/reference.ts:65"
-  ],
-  [
    "asJison packages/conformance/src/block/grammar/block-grammar.ts:53",
    "asJison packages/conformance/src/c4/grammar/c4-grammar.ts:35",
    "asJison packages/conformance/src/gantt/grammar/gantt-grammar.ts:48",
@@ -924,19 +930,26 @@
    "asJison packages/conformance/src/timeline/grammar/timeline-grammar.ts:34"
   ],
   [
-   "v12Syntax packages/conformance/src/agentflow/grammar/reference.ts:177",
-   "v12Syntax packages/conformance/src/architecture/grammar/reference.ts:145",
-   "v12Syntax packages/conformance/src/railroad/grammar/reference.ts:110",
-   "v12Syntax packages/conformance/src/state/grammar/reference.ts:124",
-   "v12Syntax packages/conformance/src/treeView/grammar/reference.ts:114",
-   "v12Syntax packages/conformance/src/usecase/grammar/reference.ts:94"
+   "asV12Header packages/conformance/src/architecture/grammar/reference.ts:135",
+   "asV12Header packages/conformance/src/radar/grammar/capture.ts:16",
+   "asV12Header packages/conformance/src/railroad/grammar/capture.ts:41",
+   "asV12Header packages/conformance/src/treeView/grammar/capture.ts:16",
+   "asV12Header packages/conformance/src/venn/grammar/capture.ts:16",
+   "asV12Header packages/conformance/src/wardley/grammar/capture.ts:17"
   ],
   [
-   "isWord packages/core/src/parser-kit/word-space.ts:32",
+   "asJison packages/conformance/src/agentflow/grammar/agentflow-grammar.ts:26",
+   "asJison packages/conformance/src/class/grammar/class-grammar.ts:20",
+   "asJison packages/conformance/src/er/grammar/er-grammar.ts:31",
+   "asJison packages/conformance/src/journey/grammar/journey-grammar.ts:26",
+   "asJison packages/conformance/src/quadrant/grammar/quadrant-grammar.ts:30"
+  ],
+  [
    "isWord packages/diagram-class/src/facet/completions.ts:53",
    "isWord packages/diagram-er/src/facet/completions.ts:64",
    "isWord packages/diagram-quadrant/src/facet/completions.ts:47",
-   "isWord packages/diagram-requirement/src/facet/completions.ts:63"
+   "isWord packages/diagram-requirement/src/facet/completions.ts:63",
+   "isWord packages/diagram-xychart/src/facet/completions.ts:39"
   ],
   [
    "median packages/bench/src/instruction-counts.ts:279",
@@ -953,18 +966,6 @@
    "text packages/conformance/src/requirement/v12.ts:76"
   ],
   [
-   "asJison packages/conformance/src/agentflow/grammar/agentflow-grammar.ts:26",
-   "asJison packages/conformance/src/class/grammar/class-grammar.ts:20",
-   "asJison packages/conformance/src/er/grammar/er-grammar.ts:31",
-   "asJison packages/conformance/src/sankey/grammar/sankey-grammar.ts:71"
-  ],
-  [
-   "asJison packages/conformance/src/agentflow/grammar/agentflow-grammar.ts:26",
-   "asJison packages/conformance/src/class/grammar/class-grammar.ts:20",
-   "asJison packages/conformance/src/er/grammar/er-grammar.ts:31",
-   "asJison packages/conformance/src/journey/grammar/journey-grammar.ts:26"
-  ],
-  [
    "clamp packages/core/src/layout/swimlane/terminalReattach.ts:38",
    "clamp packages/diagram-c4/src/ascii/grid.ts:11",
    "clamp packages/diagram-xychart/src/layout/walk.ts:10",
@@ -977,16 +978,10 @@
    "esc packages/diagram-block/src/parser/text.ts:177"
   ],
   [
-   "hits packages/core/src/layout/layered/end-markers.ts:55",
-   "overlaps packages/core/src/layout/validate.ts:21",
-   "rectHits packages/core/src/layout/compass/route.ts:27",
-   "rectsOverlap packages/layout-tidy-tree/src/routes.ts:183"
-  ],
-  [
-   "inside packages/conformance/src/ascii/c4-properties.ts:144",
-   "inside packages/conformance/src/c4beta/layout-checks.ts:26",
-   "inside packages/diagram-c4/src/layout/invariants.ts:32",
-   "inside packages/diagram-treemap/src/layout/layout.ts:267"
+   "near packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:35",
+   "near packages/diagram-treeview/src/layout/invariants.ts:35",
+   "near packages/diagram-xychart/src/layout/invariants.ts:43",
+   "near packages/shared/src/testing/layout-invariants.ts:15"
   ],
   [
    "parserTokens packages/conformance/src/architecture/grammar/architecture-grammar.ts:51",
@@ -995,45 +990,29 @@
    "parserTokens packages/conformance/src/json/grammar/json-grammar.ts:28"
   ],
   [
-   "v12Syntax packages/conformance/src/agentflow/grammar/reference.ts:177",
-   "v12Syntax packages/conformance/src/architecture/grammar/reference.ts:145",
-   "v12Syntax packages/conformance/src/block/grammar/reference.ts:183",
-   "v12Syntax packages/conformance/src/railroad/grammar/reference.ts:110"
-  ],
-  [
-   "cellText packages/diagram-railroad/src/layout/cells.ts:32",
-   "plain packages/conformance/src/eventmodeling/v12.ts:68",
-   "plain packages/plugin-interactions/src/fold.ts:72"
-  ],
-  [
-   "completionAt packages/bench/src/language-requirement.ts:55",
-   "cursorOf packages/bench/src/language-agentflow.ts:69",
-   "cursorOf packages/bench/src/language-block.ts:64"
+   "check packages/core/src/layout/compass/compass.ts:71",
+   "check packages/core/src/layout/swimlane/adapter.ts:27",
+   "check packages/core/src/layout/tree/tree.ts:43"
   ],
   [
    "contains packages/diagram-c4/src/layout/pairs.ts:121",
-   "contains packages/diagram-journey/src/layout/invariants.ts:35",
-   "inside packages/diagram-c4/src/layout/invariants.ts:32"
+   "contains packages/diagram-cynefin/src/layout/invariants.ts:210",
+   "contains packages/diagram-journey/src/layout/invariants.ts:35"
   ],
   [
-   "finite packages/diagram-sankey/src/layout/invariants.ts:238",
-   "finite packages/diagram-xychart/src/layout/invariants.ts:199",
-   "nonFinite packages/shared/src/testing/layout-invariants.ts:35"
-  ],
-  [
-   "intersects packages/layout-tala/src/layoutgraph/node-geometry.ts:208",
-   "segmentsCross packages/layout-tala/src/layoutgraph/segment-crossing.ts:83",
-   "segmentsIntersect packages/core/src/layout/swimlane/direction/validation.ts:20"
-  ],
-  [
-   "isIconChar packages/diagram-architecture/src/parser/lexer.ts:66",
-   "isJsonWordChar packages/core/src/parser-kit/json-fold.ts:25",
-   "isNamePart packages/diagram-railroad/src/parser/abnf/lexer.ts:48"
+   "isMarkdownString packages/diagram-architecture/src/parser/convert.ts:38",
+   "isMarkdownString packages/diagram-er/src/parser/model.ts:127",
+   "isMarkdownString packages/shared/src/parser/common-values.ts:59"
   ],
   [
    "isTrivia packages/diagram-er/src/facet/completions.ts:45",
    "isTrivia packages/diagram-railroad/src/facet/tables.ts:99",
    "isTrivia packages/diagram-requirement/src/facet/completions.ts:39"
+  ],
+  [
+   "length packages/diagram-journey/src/layout/metrics.ts:169",
+   "length packages/diagram-sankey/src/config.ts:81",
+   "length packages/layout-grid/src/settings.ts:43"
   ],
   [
    "lex packages/diagram-c4/src/beta/lexer.ts:81",
@@ -1042,13 +1021,8 @@
   ],
   [
    "overlaps packages/core/src/layout/validate.ts:21",
-   "overlaps packages/layout-tala/src/adapter/end-labels.ts:35",
-   "rectHits packages/core/src/layout/compass/route.ts:27"
-  ],
-  [
-   "placed packages/layout-tala/src/adapter/out.ts:50",
-   "placed packages/layout-tala/src/routing/ovg-resource.ts:421",
-   "placedTopLeft packages/layout-tala/src/layoutgraph/node-deref.ts:21"
+   "overlaps packages/layout-grid/src/labels.ts:39",
+   "overlaps packages/layout-tala/src/adapter/end-labels.ts:35"
   ],
   [
    "readsAsId packages/diagram-block/src/facet/names.ts:26",
@@ -1056,57 +1030,48 @@
    "readsAsId packages/diagram-mindmap/src/language.ts:32"
   ],
   [
-   "round packages/bench/src/stats.ts:26",
-   "round packages/layout-tala/src/go-math/mod.ts:40",
-   "round3 packages/dev/src/browser/explorer/tabs/profile.ts:124"
+   "same packages/core/src/layout/swimlane/laneFit.ts:50",
+   "same packages/core/src/layout/validate.ts:296",
+   "same packages/diagram-usecase/src/layout/clip.ts:36"
   ],
   [
-   "agentflowLexerInput packages/conformance/src/agentflow/grammar/lexer-input.ts:20",
-   "eventModelingLexerInput packages/conformance/src/eventmodeling/grammar/eventmodeling-grammar.ts:84"
+   "segmentsIntersect packages/core/src/layout/swimlane/direction/validation.ts:20",
+   "segmentsIntersect packages/layout-tala/src/quality/labels.ts:226",
+   "segmentsIntersect packages/layout-tala/src/routing/nudge-channels-safety.ts:26"
+  ],
+  [
+   "unit packages/diagram-block/src/render/edges.ts:23",
+   "unit packages/diagram-c4/src/beta/scene.ts:158",
+   "unit packages/diagram-er/src/render/edges.ts:26"
+  ],
+  [
+   "within packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:37",
+   "within packages/core/src/layout/swimlane/terminalReattach.ts:25",
+   "within packages/shared/src/testing/layout-invariants.ts:44"
   ],
   [
    "applyEdits packages/conformance/src/text-edits.ts:16",
    "applyEdits packages/language-service/src/symbols.ts:215"
   ],
   [
-   "asJison packages/conformance/src/journey/grammar/journey-grammar.ts:26",
-   "asJison packages/conformance/src/quadrant/grammar/quadrant-grammar.ts:30"
-  ],
-  [
    "asJison packages/conformance/src/sankey/grammar/sankey-grammar.ts:71",
    "asJison packages/conformance/src/sequence/grammar/sequence-grammar.ts:40"
-  ],
-  [
-   "atLineStart packages/diagram-json/src/parser/yaml-lexer.ts:291",
-   "atLineStart packages/diagram-treeview/src/facet/completions.ts:118"
-  ],
-  [
-   "bounds packages/core/src/layout/tree/tree.ts:436",
-   "computeBounds packages/layout-tidy-tree/src/engine.ts:330"
   ],
   [
    "boxUnion packages/diagram-ishikawa/src/layout/geometry.ts:23",
    "boxUnion packages/diagram-venn/src/layout/geometry.ts:60"
   ],
   [
-   "cell tools/gen-config/src/generate.ts:341",
-   "cell tools/gen-grammar/src/syntax-doc.ts:25"
-  ],
-  [
-   "classLexerInput packages/conformance/src/class/grammar/lexer-input.ts:18",
-   "flowchartLexerInput packages/conformance/src/flowchart/grammar/lexer-input.ts:17"
-  ],
-  [
-   "commentOrLineEnd packages/diagram-json/src/parser/lexer.ts:124",
-   "commentOrLineEnd packages/diagram-zenuml/src/parser/lexer.ts:119"
+   "code packages/shared/src/parser/facet.ts:41",
+   "code tools/gen-config/src/theme-inventory.ts:66"
   ],
   [
    "commented packages/conformance/src/agentflow/corpus.ts:26",
    "commented packages/conformance/src/class/lexer-capture.ts:37"
   ],
   [
-   "completionAt packages/bench/src/language-cynefin.ts:38",
-   "cursorOf packages/bench/src/language.ts:37"
+   "completionAt packages/bench/src/language-block.ts:66",
+   "completionAt packages/bench/src/language-cynefin.ts:38"
   ],
   [
    "corners packages/diagram-architecture/src/render/edges.ts:135",
@@ -1115,14 +1080,6 @@
   [
    "countCrossingsBetweenAdjacent packages/core/src/layout/swimlane/phase2.crossOptimization.ts:13",
    "countCrossingsBetweenAdjacent packages/core/src/layout/swimlane/phase3.ordering.ts:88"
-  ],
-  [
-   "crlf packages/conformance/src/c4beta/corpus.ts:33",
-   "crlf packages/conformance/src/gate-variants.ts:17"
-  ],
-  [
-   "cut packages/diagram-c4/src/ascii/text.ts:15",
-   "cut packages/shared/src/ascii/diagram.ts:181"
   ],
   [
    "decode packages/diagram-xychart/src/render/read-svg.ts:27",
@@ -1141,36 +1098,20 @@
    "errorMessage packages/dev/src/browser/compare-pane.ts:124"
   ],
   [
-   "escaped packages/diagram-c4/src/label-text.ts:57",
-   "escaped packages/diagram-gantt/src/layout/env.ts:90"
+   "inside packages/conformance/src/c4beta/layout-checks.ts:26",
+   "inside packages/diagram-c4/src/layout/invariants.ts:32"
   ],
   [
-   "further packages/core/src/layout/compass/grid.ts:533",
-   "upper packages/diagram-sequence/src/layout/bounds.ts:22"
-  ],
-  [
-   "hasPair packages/core/src/text/markdown-warning.ts:36",
-   "hasPair packages/plugin-math/src/index.ts:49"
-  ],
-  [
-   "isIdStop packages/diagram-sequence/src/parser/lexer.ts:194",
-   "isIdStop packages/shared/src/parser/tree-lexer.ts:567"
-  ],
-  [
-   "isJsonWordChar packages/core/src/parser-kit/json-fold.ts:25",
-   "isNameChar packages/diagram-wardley/src/parser/lexer.ts:86"
+   "invalidReason packages/diagram-class/src/language.ts:55",
+   "invalidReason packages/diagram-er/src/language.ts:23"
   ],
   [
    "isLineBlank packages/diagram-requirement/src/parser/lexer.ts:103",
    "isLineBlank packages/diagram-sequence/src/parser/lexer.ts:217"
   ],
   [
-   "isMarkdownString packages/diagram-architecture/src/parser/convert.ts:38",
-   "isMarkdownString packages/diagram-c4/src/model.ts:122"
-  ],
-  [
-   "isMarkdownString packages/diagram-architecture/src/parser/convert.ts:38",
-   "isMarkdownString packages/diagram-er/src/parser/model.ts:127"
+   "isNameChar packages/diagram-treeview/src/parser/lexer.ts:74",
+   "isNameChar packages/diagram-wardley/src/parser/lexer.ts:86"
   ],
   [
    "isNumberChar packages/diagram-json/src/parser/lexer.ts:160",
@@ -1178,19 +1119,19 @@
   ],
   [
    "isObject packages/core/src/config/fragment.ts:52",
-   "isRecord packages/bench/src/pipeline.ts:11"
+   "isObject packages/plugin-icons/src/index.ts:134"
+  ],
+  [
+   "isQuote packages/conformance/src/allowlists/skips.ts:32",
+   "isQuote packages/diagram-treeview/src/facet/names.ts:41"
+  ],
+  [
+   "isRecord packages/bench/src/pipeline.ts:11",
+   "isRecord packages/dev/src/versions.ts:25"
   ],
   [
    "json packages/mermaid/src/cli-run.ts:319",
    "json tools/workspace/sync.ts:151"
-  ],
-  [
-   "length packages/diagram-journey/src/layout/metrics.ts:169",
-   "length packages/layout-grid/src/settings.ts:43"
-  ],
-  [
-   "length packages/diagram-journey/src/layout/metrics.ts:169",
-   "length packages/diagram-sankey/src/config.ts:81"
   ],
   [
    "lineStartOf packages/diagram-json/src/facet/paths.ts:52",
@@ -1205,12 +1146,8 @@
    "mod packages/layout-tala/src/go-math/mod.ts:10"
   ],
   [
-   "near packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:35",
-   "near packages/shared/src/testing/layout-invariants.ts:15"
-  ],
-  [
-   "near packages/diagram-er/src/render/edges.ts:22",
-   "same packages/core/src/layout/validate.ts:296"
+   "near packages/diagram-cynefin/src/layout/invariants.ts:203",
+   "near packages/diagram-er/src/render/edges.ts:22"
   ],
   [
    "num packages/bench/src/md.ts:8",
@@ -1221,40 +1158,28 @@
    "numbers packages/conformance/src/svg-props.ts:91"
   ],
   [
-   "opt packages/conformance/src/architecture/v12.ts:71",
-   "opt packages/conformance/src/treeView/v12.ts:52"
+   "numericValue packages/conformance/src/xychart/layout-capture.ts:267",
+   "numericValue packages/shared/src/config/readers.ts:11"
   ],
   [
-   "orientation packages/layout-tala/src/hierarchy/compound-order.ts:218",
-   "turn packages/layout-tala/src/layoutgraph/node-geometry.ts:187"
+   "oneLine packages/shared/src/parser/common-values.ts:63",
+   "oneLine tools/gen-grammar/src/docs.ts:31"
   ],
   [
    "overlap packages/conformance/src/c4beta/layout-checks.ts:20",
    "overlap packages/diagram-pie/src/layout/invariants.ts:133"
   ],
   [
-   "parse packages/dev/src/browser/explorer/compare-model.ts:31",
-   "parse packages/diagram-treemap/src/format/d3-format.ts:187"
-  ],
-  [
-   "parseJourney packages/diagram-journey/src/parser/parser.ts:89",
-   "parseJourneyForService packages/diagram-journey/src/language.ts:30"
-  ],
-  [
-   "placed packages/layout-tala/src/layoutgraph/labeling-access.ts:27",
-   "placedBox packages/layout-tala/src/shape/fit.ts:407"
-  ],
-  [
-   "placementNonNilEquals packages/layout-tala/src/placement/types.ts:146",
-   "same packages/core/src/layout/swimlane/laneFit.ts:50"
-  ],
-  [
-   "plainText packages/diagram-journey/src/render/render.ts:168",
-   "textOf packages/conformance/src/ascii/expected.ts:10"
-  ],
-  [
    "plural packages/bench/src/pr-markdown.ts:25",
    "plural packages/diagram-gitgraph/src/facet/hover.ts:16"
+  ],
+  [
+   "plural packages/diagram-ishikawa/src/facet/hover.ts:18",
+   "plural packages/shared/src/parser/facet.ts:49"
+  ],
+  [
+   "pointAlong packages/diagram-flowchart/src/render/step.ts:223",
+   "pointAlong packages/layout-elk/src/adapter.ts:626"
   ],
   [
    "quadBox packages/diagram-cynefin/src/layout/geometry.ts:80",
@@ -1265,8 +1190,8 @@
    "quoteName packages/diagram-wardley/src/facet/names.ts:70"
   ],
   [
-   "quoted packages/diagram-gantt/src/layout/layout.ts:98",
-   "quoted tools/release/src/licenses.ts:70"
+   "quoted packages/diagram-railroad/src/parser/convert.ts:35",
+   "quoted packages/diagram-venn/src/parser/text.ts:16"
   ],
   [
    "read packages/diagram-sankey/src/facet/names.ts:64",
@@ -1277,16 +1202,12 @@
    "readsBack packages/diagram-sequence/src/language.ts:55"
   ],
   [
-   "routeNonTreeEdge packages/layout-tidy-tree/src/routes.ts:143",
-   "straight packages/core/src/layout/tree/tree.ts:379"
+   "round packages/bench/src/stats.ts:26",
+   "round packages/diagram-xychart/src/layout/scale.ts:106"
   ],
   [
-   "sameCell packages/diagram-c4/src/ascii/grid.ts:13",
-   "samePoint packages/core/src/layout/swimlane/direction/geometry.ts:111"
-  ],
-  [
-   "short packages/diagram-block/src/facet/hover.ts:46",
-   "short packages/diagram-kanban/src/facet/hover.ts:32"
+   "samePoint packages/core/src/layout/swimlane/direction/geometry.ts:111",
+   "samePoint packages/diagram-xychart/src/layout/clear.ts:93"
   ],
   [
    "sideOf packages/core/src/layout/swimlane/adapter.ts:128",
@@ -1297,12 +1218,8 @@
    "skipSpaces packages/core/src/text/link-label.ts:162"
   ],
   [
-   "statementText packages/diagram-c4/src/facet/beta-completions.ts:61",
-   "statementText packages/diagram-c4/src/facet/completions.ts:61"
-  ],
-  [
    "str packages/conformance/src/flowchart/v12.ts:77",
-   "text packages/conformance/src/kanban/v12.ts:62"
+   "str packages/conformance/src/sequence/v12.ts:161"
   ],
   [
    "strictlyBetween packages/core/src/layout/swimlane/direction/geometry.ts:636",
@@ -1317,10 +1234,6 @@
    "syntaxErrors packages/diagram-radar/src/v12-specs/adapter.ts:116"
   ],
   [
-   "toRoute packages/core/src/layout/compass/route.ts:193",
-   "toRoute packages/layout-grid/src/edges.ts:81"
-  ],
-  [
    "trim packages/conformance/src/agentflow/grammar/reference.ts:44",
    "trim packages/conformance/src/block/grammar/reference.ts:45"
   ],
@@ -1329,24 +1242,12 @@
    "trimmed packages/shared/src/parser/facet.ts:33"
   ],
   [
-   "unit packages/diagram-block/src/render/edges.ts:23",
-   "unit packages/diagram-c4/src/beta/scene.ts:158"
-  ],
-  [
-   "unit packages/diagram-c4/src/beta/scene.ts:158",
-   "unit packages/diagram-er/src/render/edges.ts:26"
-  ],
-  [
    "within packages/diagram-usecase/src/layout/invariants.ts:36",
    "within packages/layout-grid/src/router.ts:443"
   ],
   [
-   "withoutQuotes packages/conformance/src/ishikawa/corpus.ts:83",
-   "withoutQuotes packages/conformance/src/usecase/internal-names.ts:55"
-  ],
-  [
-   "word packages/diagram-eventmodeling/src/facet/tables.ts:33",
-   "word packages/diagram-wardley/src/facet/tables.ts:37"
+   "withoutQuotes packages/conformance/src/usecase/internal-names.ts:55",
+   "withoutQuotes packages/conformance/src/venn/corpus.ts:107"
   ],
   [
    "wordEnd packages/core/src/preprocess/directives.ts:86",

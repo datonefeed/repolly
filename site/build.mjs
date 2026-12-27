@@ -16,6 +16,7 @@ import { chosen, fetchRepo } from '../bench/repos.mjs'
 import { hear } from '../lib/find.mjs'
 import { load, real } from '../lib/index.mjs'
 import { cacheDir } from '../lib/lock.mjs'
+import { num as n } from '../lib/print.mjs'
 import { js, page, pageData } from '../lib/report.mjs'
 
 const HERE = fileURLToPath(new URL('.', import.meta.url))
@@ -31,8 +32,10 @@ mkdirSync(join(OUT, 'licenses'))
 const free = (r, file) => /^(MIT|Apache-2\.0)$/.test(r.license) && !/(^|\/)ee\//.test(file)
 const hide = (r, data) => {
   for (const c of data.flocks.flatMap((g) => g.code)) if (!free(r, c.at[1])) c.text = null
-  for (const v of data.drift.flatMap((q) => q.versions))
+  for (const v of data.drift.flatMap((q) => q.versions)) {
     if (!free(r, data.files[data.fns[v.who[0]][0]])) v.text = null
+    for (const u of v.uses ?? []) if (!free(r, u.at[1])) u.text = null
+  }
   return data
 }
 
@@ -66,7 +69,7 @@ for (const r of repos) {
     ran: data.ran,
     copies: data.copies,
     flocks: data.flocks.length,
-    drift: data.drift.length,
+    drift: data.drift.filter((q) => !q.aside).length,
   })
   for (const g of data.flocks)
     for (const name of g.who.map((i) => data.fns[i][1])) {
@@ -129,7 +132,6 @@ if (existsSync(join(HERE, 'social.jpg'))) copyFileSync(join(HERE, 'social.jpg'),
 writeFileSync(join(OUT, '.nojekyll'), '')
 
 const sum = (k) => all.reduce((n, r) => n + r[k], 0)
-const n = (x) => x.toLocaleString('en-US')
 console.log(
   `${all.length} projects: ${n(sum('ran'))} functions ran, ${n(sum('copies'))} are copies (${((100 * sum('copies')) / sum('ran')).toFixed(1)}%), ${n(sum('flocks'))} flocks, ${n(sum('drift'))} drifted.`,
 )

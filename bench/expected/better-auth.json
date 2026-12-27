@@ -90,16 +90,8 @@
    "hasBetterAuthCookies packages/expo/src/client.ts:215"
   ],
   [
-   "isAbsoluteRedirectUri packages/cimd/src/validate-metadata-document.ts:136",
-   "isSAMLPostBindingLocation packages/sso/src/routes/helpers.ts:269"
-  ],
-  [
-   "isObject packages/core/src/db/adapter/utils.ts:32",
-   "isRecord packages/cli/src/generators/prisma.ts:29"
-  ],
-  [
-   "parseRoles packages/better-auth/src/plugins/admin/routes.ts:53",
-   "parseRoles packages/better-auth/src/plugins/organization/roles.ts:26"
+   "isRecord packages/cli/src/generators/prisma.ts:29",
+   "isRecord packages/oauth-provider/src/authorize.ts:128"
   ],
   [
    "toValidIdentifier packages/cli/src/generators/drizzle.ts:19",

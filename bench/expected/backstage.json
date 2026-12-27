@@ -197,6 +197,10 @@
    "getEntityRef plugins/catalog-react/src/hooks/useStarredEntity.ts:26"
   ],
   [
+   "getNodeName packages/cli-node/src/cli-module/CommandGraph.ts:94",
+   "getNodeName packages/cli-node/src/cli-module/runCli.ts:91"
+  ],
+  [
    "getOptionValue packages/ui/src/components/Table/hooks/getEffectivePageSize.ts:22",
    "getOptionValue packages/ui/src/components/TablePagination/TablePagination.tsx:32"
   ],
@@ -209,12 +213,20 @@
    "hasScopes packages/core-app-api/src/lib/AuthSessionManager/common.ts:19"
   ],
   [
+   "injectIdentityAuth packages/frontend-test-utils/src/apis/FetchApi/MockFetchApi.ts:146",
+   "injectIdentityAuth packages/test-utils/src/testUtils/apis/FetchApi/MockFetchApi.ts:152"
+  ],
+  [
    "isAzureDevOpsServicesHost packages/backend-defaults/src/entrypoints/urlReader/lib/AzureUrlReader.ts:44",
    "isCloud plugins/catalog-backend-module-azure/src/lib/azure.ts:49"
   ],
   [
    "isBackendFeature packages/backend-defaults/src/PackageDiscoveryService.ts:36",
    "isBackendFeature packages/backend-dynamic-feature-service/src/manager/plugin-manager.ts:408"
+  ],
+  [
+   "isBackendFeatureFactory packages/backend-defaults/src/PackageDiscoveryService.ts:45",
+   "isBackendFeatureFactory packages/backend-dynamic-feature-service/src/manager/plugin-manager.ts:416"
   ],
   [
    "isChildPath packages/cli-module-report-api/src/lib/paths.ts:92",
@@ -261,6 +273,10 @@
    "readFilter plugins/events-backend-module-google-pubsub/src/GooglePubSubConsumingEventPublisher/config.ts:61"
   ],
   [
+   "resolvePluginProtocol packages/frontend-test-utils/src/apis/FetchApi/MockFetchApi.ts:133",
+   "resolvePluginProtocol packages/test-utils/src/testUtils/apis/FetchApi/MockFetchApi.ts:139"
+  ],
+  [
    "sanitizeHref packages/frontend-internal/src/routing/sanitizeHref.ts:60",
    "sanitizeHref packages/ui/src/utils/linkUtils.ts:124"
   ],
@@ -275,28 +291,20 @@
  ],
  "drifted": [
   [
-   "currentToDeclaredResourceToPerc plugins/kubernetes-react/src/utils/pod.tsx:119",
-   "currentToDeclaredResourceToPerc plugins/kubernetes-react/src/utils/resources.ts:16"
+   "decodeSegment packages/cli-module-ai/src/lib/catalogFile.ts:28",
+   "decodeSegment packages/rjsf-validator-internal/src/processRawValidationErrors.ts:59"
   ],
   [
-   "decode packages/rjsf-validator-internal/src/errorMessage.ts:66",
-   "decodeSegment packages/cli-module-ai/src/lib/catalogFile.ts:28"
+   "isLocationEntity packages/catalog-model/src/entity/conditions.ts:56",
+   "isLocationEntity plugins/catalog-backend/src/processing/util.ts:32"
   ],
   [
-   "isChildPath packages/cli-module-report-api/src/lib/paths.ts:92",
-   "isValidContentPath plugins/techdocs-node/src/stages/publish/helpers.ts:304"
-  ],
-  [
-   "isObject packages/catalog-client/src/testUtils/InMemoryCatalogClient.ts:169",
+   "isRecord packages/cli-module-ai/src/lib/skillsLock.ts:47",
    "isRecord packages/cli-module-package-manager-yarn/src/lib/verifyYarnPatches.ts:312"
   ],
   [
-   "parseStringsParam plugins/catalog-backend/src/service/request/common.ts:23",
-   "parseStringsParam plugins/scaffolder-backend/src/service/helpers.ts:120"
-  ],
-  [
-   "parseUrl plugins/catalog-backend-module-azure/src/processors/AzureDevOpsDiscoveryProcessor.ts:141",
-   "parseUrl plugins/catalog-backend-module-gitlab/src/GitLabDiscoveryProcessor.ts:215"
+   "translateKeywords packages/catalog-model/src/validation/engine/cfworkerSchemaEngine.ts:195",
+   "translateKeywords packages/rjsf-validator-internal/src/createCfworkerInstance.ts:159"
   ]
  ]
 }

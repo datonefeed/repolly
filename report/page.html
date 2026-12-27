@@ -137,14 +137,17 @@ pre{margin:0;padding:12px 18px 18px;overflow:auto;font-size:13px;line-height:1.6
 pre .k{color:light-dark(#1c4fd0,#93b8ff)}pre .s{color:var(--good)}pre .c{color:var(--soft);font-style:italic}
 
 #drift{background:var(--deep);color:#f3efe2;--soft:#a9b7dc;--line:#ffffff24;--hot:#ffcf4d;--good:#8ff0c0;--pane:#ffffff0f;--ink:#f3efe2;--page:#0f1c40}
-#drift .in{display:grid;gap:22px}
-#drift .in>p{color:var(--soft);font-size:17px}
-#cards{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+#drift .in{display:grid;gap:clamp(48px,6vw,88px)}
+.lot{display:grid;gap:22px}
+.lot>p{color:var(--soft);font-size:17px}
+.cards{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+.cards:empty{display:none}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;display:grid;gap:10px;align-items:start;position:relative}
 summary::-webkit-details-marker{display:none}
 summary .i{position:absolute;right:8px;top:24px;transition:rotate .2s}details[open] summary .i{rotate:180deg}
 summary .ask{font:700 clamp(16px,1.6vw,19px)/1.45 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+summary .ask,.says b,.qa :is(b,span),#card .mono{white-space:pre-wrap}
 .says{display:grid;gap:5px;margin:0;padding:0;list-style:none}
 .says li{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;overflow-wrap:anywhere}
 .says b{font:700 16px/1.5 "JetBrains Mono",monospace}
@@ -212,10 +215,18 @@ dialog label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:poin
 </div></section>
 
 <section id="drift"><div class="in">
-<h2 id="dhead"></h2>
+<div class="lot" id="likely">
+<h2></h2>
 <p>Same name or nearly the same code, and the same answer to most questions. But not to these. Often it is a fix that reached one copy and not the other.</p>
-<div id="cards"></div>
-<button class="btn quiet" id="rest" type="button" hidden></button>
+<div class="cards"></div>
+<button class="btn quiet" type="button" hidden></button>
+</div>
+<div class="lot" id="aside">
+<h3></h3>
+<p>Some only part ways over an empty text, a blank, or null here and undefined there. Others go by different names, or do the same job in a way of their own.</p>
+<div class="cards"></div>
+<button class="btn quiet" type="button"></button>
+</div>
 </div></section>
 <!--SITE:ASK-->
 <!--SITE:TABLE-->
@@ -223,7 +234,7 @@ dialog label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:poin
 
 <footer><div class="in">
 <p id="how"></p>
-<p>Two functions count as copies when they gave the same answer to every question, every part of their own code ran, every check in it said yes as well as no, and nothing they gave back was hidden from view. That is strong evidence, not a proof. Read both before you merge them.</p>
+<p>Two functions count as copies when they gave the same answer to every question, every part of their own code ran, every check in it said yes as well as no, every entry of every table came up, and nothing they gave back was hidden from view. That is strong evidence, not a proof. Read both before you merge them.</p>
 <p><a href="https://github.com/datonefeed/repolly">github.com/datonefeed/repolly</a></p>
 </div></footer>
 
@@ -254,9 +265,11 @@ const icon = (name) => drawing('i-' + name, 'i')
 const button = (className, onclick, ...kids) => el('button', { type: 'button', className, onclick }, ...kids)
 // A function by its number: [name, file, line].
 const at = (i) => { const [file, name, line] = D.fns[i]; return [name, D.files[file], line] }
+// A long path breaks after a slash, if it has to.
+const trail = (path) => path.split(/(?<=\/)/).flatMap((s, i) => (i ? [el('wbr'), s] : [s]))
 const place = ([, file, line]) => {
   const href = D.url && D.sha ? `https://github.com/${D.url}/blob/${D.sha}/${file.split('/').map(encodeURIComponent).join('/')}#L${line}` : `vscode://file/${encodeURI(D.root + '/' + file)}:${line}`
-  return el('a', { href, className: 'mono where', textContent: `${file}:${line}` })
+  return el('a', { href, className: 'mono where' }, ...trail(`${file}:${line}`))
 }
 const named = (names, most) => names.slice(0, most).map(([n, k]) => (k > 1 ? `${n} ×${k}` : n)).join(', ') + (names.length > most ? ' and more' : '')
 
@@ -292,8 +305,10 @@ const unlike = (a, b) => {
   for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i] === y[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1])
   const out = new Set(y.keys())
   for (let i = 0, j = 0; i < x.length && j < y.length; ) if (x[i] === y[j]) { out.delete(j); i++; j++ } else if (t[i + 1][j] >= t[i][j + 1]) i++; else j++
+  for (const j of out) if (/^(\/\/|\/?\*)/.test(y[j])) out.delete(j) // a comment changes no answer
   return out.size > 0.6 * y.length ? null : out
 }
+const bare = (text) => text.replace(/\/\*[^]*?\*\/|(?<![:'"`\\])\/\/.*/g, '').replace(/\s+/g, '')
 
 // ---------- the sky ----------
 const still = matchMedia('(prefers-reduced-motion: reduce)'), gloom = matchMedia('(prefers-color-scheme: dark)')
@@ -582,7 +597,7 @@ const quarrel = (r) => {
     el('h2', { className: 'mono', textContent: ask }),
     el('ul', { className: 'qa mono' }, ...places.map(([a, n]) => el('li', {}, el('b', { textContent: a }), el('span', { textContent: `in ${many(n, 'place')}` })))),
     el('p', { textContent: `They agree on ${num(q.same)} of ${num(q.of)} questions.` }),
-    el('div', { className: 'do' }, button('btn', () => { drift(Infinity); const c = $('cards').children[r.d]; c.open = true; go(c) }, icon('code'), 'Read the code')))
+    el('div', { className: 'do' }, button('btn', () => { lay('likely', Infinity); const c = $('likely').querySelector('.cards').children[r.d]; c.open = true; go(c) }, icon('code'), 'Read the code')))
 }
 
 const raise = () => {
@@ -590,7 +605,7 @@ const raise = () => {
   $('tags').replaceChildren()
   // Two versions that do not agree: the first one, and the first that says something else.
   const home = new Map(D.flocks.flatMap((g, k) => g.who.map((i) => [i, k])))
-  const rifts = D.drift.map((q, d) => {
+  const rifts = lot('likely').map((q, d) => {
     const v = q.show[0][1].findIndex((a) => a !== q.show[0][1][0])
     const [a, b] = [q.versions[0], q.versions[v]].map(({ who }) => home.get(who.find((i) => home.has(i))) ?? ~who[0])
     return { a, b, d, v, n: q.versions.reduce((n, x) => n + x.n, 0) }
@@ -691,7 +706,7 @@ const point = () => {
     $('hits').hidden = !q
     $('hits').replaceChildren(...found.sort((a, b) => a[0] - b[0]).slice(0, 8).map(([, i]) => {
       const [name, file, line] = at(i)
-      return el('li', {}, button('', () => { $('hits').hidden = true; visit(i) }, name, el('small', { textContent: `${file}:${line}` })))
+      return el('li', {}, button('', () => { $('hits').hidden = true; visit(i) }, name, el('small', {}, ...trail(`${file}:${line}`))))
     }))
     if (q && !found.length) $('hits').append(el('li', { textContent: 'None of the functions that were run has this name.' }))
   }
@@ -726,6 +741,7 @@ const pick = (i) => {
     el('h2', { textContent: `${many(g.n, 'function')}, one answer` }),
     el('p', {}, `${g.names.length > 1 ? `They go by ${g.names.length} names: ${named(g.names, 8)}. ` : ''}Asked ${num(g.asked)} questions, all ${num(g.n)} said the same every time.`),
     said(g.qa),
+    g.quiet ? el('p', { textContent: 'Nothing we asked made them say much. But they are written the same, letter for letter, and use the same helpers.' }) : null,
     el('h3', { textContent: ways === 1 ? 'Written the same way every time' : `Written ${ways} ways${ways > g.code.length ? `. These are the ${g.code.length} most common` : ''}` }),
     g.code.every((c) => c.text === null) ? el('p', { textContent: AWAY.replace('link', 'links') }) : el('div', { className: 'codes' + (ways > 1 ? ' pair' : '') }, ...g.code.map((c) => pane([el('b', { textContent: c.n > 1 ? `${c.n} times, for example ` : '' }), place(c.at)], c.text))),
     el('div', { className: 'top' }, el('h3', { textContent: 'Where they are' }), sky && button('btn quiet', () => { go(stage); fly(i) }, icon('sky'), 'Show them in the sky')),
@@ -738,6 +754,17 @@ const pick = (i) => {
 
 // ---------- copies that drifted apart ----------
 const LETTERS = 'ABCDEFGH'
+// What they use, as far as it is not the same: the ones with the same name side by side, then the rest.
+const tools = (q) => {
+  const all = q.versions.flatMap((v, k) => (v.uses ?? []).map((u) => ({ ...u, k })))
+  if (!all.length) return []
+  const rows = [...Map.groupBy(all, (u) => u.at[0]).values()].sort((a, b) => b.length - a.length)
+  const same = q.versions.every((v) => v.text !== null && bare(v.text) === bare(q.versions[0].text))
+  return [
+    el('p', { textContent: same ? 'They are written the same. What they use is not:' : 'What they use differs as well:' }),
+    el('div', { className: 'codes pair' }, ...rows.flat().map((u) => { const twin = all.find((x) => x.k !== u.k && x.at[0] === u.at[0]); return pane([el('b', { textContent: `${LETTERS[u.k]}  ${u.at[0]} ` }), place(u.at)], u.text, twin && unlike(twin.text, u.text)) })),
+  ]
+}
 const card = (q) => {
   const best = q.show[0]
   const groups = Map.groupBy(q.versions.keys(), (k) => best[1][k])
@@ -749,11 +776,21 @@ const card = (q) => {
       el('p', { textContent: `They agree on ${num(q.same)} of ${num(q.of)} questions.${q.show.length > 1 ? ' More that set them apart:' : ''}` }),
       q.show.length > 1 ? el('ul', { className: 'qa mono' }, ...q.show.filter((s) => s !== best).map(([ask, says]) => el('li', {}, el('span', { textContent: ask }), ...says.map((s, k) => el('b', { textContent: `${LETTERS[k]} ${s}` }))))) : null,
       el('div', { className: 'codes pair' }, ...q.versions.map((v, k) => pane([el('b', { textContent: `${LETTERS[k]}  ${at(v.who[0])[0]} ` }), place(at(v.who[0])), v.n > 1 ? ` and ${v.n - 1} more` : ''], v.text, k ? unlike(a, v.text) : unlike(q.versions[1].text, a)))),
+      ...tools(q),
     ))
   }
   return box
 }
-const drift = (n) => { $('cards').replaceChildren(...D.drift.slice(0, n).map(card)); $('rest').hidden = n >= D.drift.length; $('rest').textContent = `Show all ${D.drift.length}` }
+// The likely mistakes, and after them the ones that are rarely one. D.drift has them in this order.
+const lot = (id) => D.drift.filter((q) => !q.aside === (id === 'likely'))
+const lay = (id, n) => {
+  const all = lot(id), box = $(id), more = box.querySelector('button')
+  box.hidden = !all.length
+  box.querySelector('.cards').replaceChildren(...all.slice(0, n).map(card))
+  more.hidden = n >= all.length
+  more.textContent = n ? `Show all ${all.length}` : 'Show them'
+  more.onclick = () => lay(id, Infinity)
+}
 
 // ---------- a picture to take along ----------
 const photo = () => {
@@ -803,7 +840,7 @@ $('down').onclick = () => $('photo').querySelector('canvas').toBlob((b) => { con
 const count = el('span')
 const start = (data) => {
   D = { hello: [], ...data }
-  document.title = `${D.name}: ${D.copies ? many(D.copies, 'copy', 'copies') : many(D.drift.length, 'function') + ' that disagree'} · repolly`
+  document.title = `${D.name}: ${D.copies ? many(D.copies, 'copy', 'copies') : many(lot('likely').length, 'function') + ' that disagree'} · repolly`
   $('repo').textContent = D.brand ?? D.name
   const [copies, title] = [many(D.copies, 'function'), D.copies ? `${D.place ?? 'here'} already existed` : 'Nothing here was written twice']
   count.textContent = copies
@@ -814,19 +851,20 @@ const start = (data) => {
     el('span', { textContent: `Every bird is a function of yours that was run. ${D.copies ? 'The ones in colour always gave the same answer as another one.' : 'Every one of them is one of a kind.'}` }),
   )
   cv.setAttribute('aria-label', `${many(D.flocks.length, 'flock')} of functions that do the same`)
-  $('dhead').textContent = `${many(D.drift.length, 'function comes', 'functions come')} in versions that no longer agree`
-  $('how').textContent = `${num(D.ran)} functions answered ${num(D.asked)} questions in ${D.secs < 100 ? many(D.secs, 'second') : (D.secs / 60).toFixed(1).replace('.0', '') + ' minutes'}.${D.root ? ' They ran in a locked process on this computer, and nothing was sent anywhere.' : ''}${D.maybe ? ` Another ${many(D.maybe, 'group')} looked alike too, but not everything about them could be checked, so they are not counted.` : ''}`
+  $('likely').querySelector('h2').textContent = `${many(lot('likely').length, 'function comes', 'functions come')} in versions that no longer agree`
+  $('aside').querySelector('h3').textContent = `${many(lot('aside').length, 'more differs', 'more differ')}, but that is rarely a mistake`
+  $('how').textContent = `${num(D.ran)} functions answered ${num(D.asked)} questions in ${D.secs < 100 ? many(D.secs, 'second') : (D.secs / 60).toFixed(1).replace('.0', '') + ' minutes'}.${D.root ? ' They ran in a locked process on this computer, and nothing was sent anywhere.' : ''}${D.maybe ? ` Another ${many(D.maybe, 'group')} looked alike too, but not everything about them could be checked, so they are not counted.` : ''}${D.left ? ' ' + D.left : ''}`
   $('snap').hidden = !D.copies
   $('flocks').hidden = !D.flocks.length
   $('drift').hidden = !D.drift.length
   $('pick').replaceChildren(...D.flocks.map((g, i) => button('', () => pick(i), drawing('tiny', 'tiny', coat(i)), el('span', { textContent: g.names[0][0] }), el('b', { textContent: g.n }))))
-  if (D.drift.length) drift(12)
+  lay('likely', 12)
+  lay('aside', 0)
   sharp = Math.min(1.5, devicePixelRatio || 1)
   fit()
   raise()
   if (D.flocks.length) pick(0)
 }
-$('rest').onclick = () => drift(Infinity)
 new ResizeObserver(() => { if (D && (cv.clientWidth !== W || cv.clientHeight !== H)) size() }).observe(cv)
 new IntersectionObserver((e) => { seen = e.at(-1).isIntersecting; if (seen) { last = performance.now(); kick() } }).observe(cv)
 document.fonts?.ready.then(() => { for (const f of flags) f.w = f.e.offsetWidth })

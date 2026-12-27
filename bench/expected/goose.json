@@ -52,10 +52,6 @@
  ],
  "drifted": [
   [
-   "appendErrorTail ui/desktop/src/gooseServe.ts:125",
-   "appendTail ui/desktop/src/startupDiagnostics.ts:39"
-  ],
-  [
    "clamp ui/desktop/src/components/ImagePreview.tsx:33",
    "clamp ui/desktop/src/components/McpApps/PipWindow.tsx:123"
   ],

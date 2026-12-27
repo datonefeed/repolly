@@ -231,6 +231,12 @@
    "fsErrorCode src/vs/platform/agentHost/node/copilot/localModelBridge/shim/downloader.ts:256"
   ],
   [
+   "getChangedFileUri src/vs/workbench/contrib/sessions/browser/worktreeSuggestion/worktreeSuggestionPresentation.ts:87",
+   "getChangesEditorFileResource src/vs/workbench/contrib/sessionChanges/browser/changesEditorLabels.ts:27",
+   "getChangesFileUri src/vs/workbench/contrib/sessionChanges/browser/changesViewRenderer.ts:38",
+   "sessionFileChangeUri src/vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostSessionChangesets.ts:109"
+  ],
+  [
    "getIndentLength extensions/copilot/src/extension/prompts/node/codeMapper/patchEditGeneration.tsx:244",
    "getIndentation src/vs/editor/common/diff/defaultLinesDiffComputer/lineSequence.ts:39",
    "getIndentationLength src/vs/base/common/strings.ts:353",
@@ -703,16 +709,16 @@
    "count src/vs/platform/agentHost/common/meta/vscode/localModelStatus.ts:73"
   ],
   [
-   "createEditReason extensions/copilot/src/platform/inlineEdits/common/editReason.ts:72",
-   "createEditSource src/vs/editor/common/textModelEditSource.ts:70"
-  ],
-  [
    "createSettingMatchRegExp src/vs/workbench/contrib/preferences/browser/settingsTree.ts:685",
    "createSettingMatchRegExp src/vs/workbench/contrib/preferences/browser/settingsTreeModels.ts:621"
   ],
   [
    "decodeURIComponentGraceful extensions/copilot/src/extension/completions-core/vscode-node/lib/src/util/uri.ts:14",
    "decodeURIComponentGraceful src/vs/base/common/uri.ts:746"
+  ],
+  [
+   "decorate extensions/git/src/decorators.ts:8",
+   "decorate extensions/github/src/util.ts:35"
   ],
   [
    "dedupeLinks src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts:133",
@@ -783,6 +789,10 @@
    "filterMessages extensions/terminal-suggest/src/completions/pnpm.ts:11"
   ],
   [
+   "filterWorktreeSymlinkFolders extensions/git/src/worktreeSymlink.ts:39",
+   "filterWorktreeSymlinkFolders src/vs/platform/agentHost/node/agentHostGitService.ts:2163"
+  ],
+  [
    "findContainingDirectory extensions/git/src/worktreeInclude.ts:114",
    "findContainingDirectory src/vs/platform/agentHost/node/agentHostGitService.ts:2278"
   ],
@@ -837,6 +847,10 @@
   [
    "getExtensionGalleryManifestResourceUri src/vs/platform/extensionManagement/common/extensionGalleryManifest.ts:86",
    "getMcpGalleryManifestResourceUri src/vs/platform/mcp/common/mcpGalleryManifest.ts:51"
+  ],
+  [
+   "getLanguageModelCache extensions/css-language-features/server/src/languageModelCache.ts:14",
+   "getLanguageModelCache extensions/html-language-features/server/src/languageModelCache.ts:14"
   ],
   [
    "getLineStarts src/vs/platform/agentHost/node/agentHostFileEditRevert.ts:418",
@@ -963,6 +977,14 @@
    "isSizeDefaults src/vs/platform/theme/common/sizeUtils.ts:73"
   ],
   [
+   "isConfigurationObject src/vs/platform/agentHost/node/codex/codexProviderConfiguration.ts:82",
+   "isResponseObject src/vs/platform/agentHost/node/codex/codexProxyService.ts:472"
+  ],
+  [
+   "isCredentialRefusal src/vs/platform/github/common/pullRequestResourceService.ts:1046",
+   "isGitHubAuthenticationError src/vs/workbench/contrib/chat/browser/pluginGitCommandService.ts:365"
+  ],
+  [
    "isDefined extensions/git/src/util.ts:399",
    "isDefined src/vs/base/common/types.ts:94"
   ],
@@ -1023,6 +1045,10 @@
    "isRef src/vs/platform/agentHost/common/meta/vscode/agentBaseBranchOperationMeta.ts:89"
   ],
   [
+   "isNonRecommendedAttribute src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptFileAttributes.ts:439",
+   "isNonRecommendedAttribute src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator.ts:1693"
+  ],
+  [
    "isNotFound src/vs/platform/agentHost/node/codex/codexSavedHistoryStore.ts:404",
    "isNotFound src/vs/platform/agentHost/node/localAgentHostMetadata.ts:549"
   ],
@@ -1059,8 +1085,16 @@
    "isTransientStatus src/vs/platform/agentHost/node/copilot/localModelBridge/shim/downloader.ts:432"
   ],
   [
+   "isRunning src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNextActionPrediction.ts:144",
+   "isSessionStatusActive src/vs/platform/agentHost/node/agentHostSessionLifecycle.ts:281"
+  ],
+  [
    "isSameDay src/vs/workbench/contrib/browserView/electron-browser/features/browserHistoryFeature.ts:337",
    "isSameLocalDate src/vs/sessions/contrib/sessions/browser/views/automationsView.ts:1602"
+  ],
+  [
+   "isSearchHeader src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.ts:342",
+   "isTextSearchHeading src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.ts:290"
   ],
   [
    "isSelectedValue src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts:233",
@@ -1123,6 +1157,10 @@
    "isValidVersionStr src/vs/platform/extensions/common/extensionValidator.ts:39"
   ],
   [
+   "isWindowsPowerShell src/vs/platform/agentHost/node/copilot/copilotShellTools.ts:673",
+   "isWindowsPowerShell src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/runInTerminalHelpers.ts:25"
+  ],
+  [
    "joinUriWithRelativePath extensions/copilot/src/extension/inlineEdits/common/observableWorkspaceRecordingReplayer.ts:186",
    "joinUriWithRelativePath extensions/copilot/src/platform/workspaceRecorder/common/resolvedRecording/resolvedRecording.ts:138"
   ],
@@ -1183,14 +1221,6 @@
    "oneOf src/vs/platform/agentHost/common/meta/vscode/localModelStatus.ts:61"
   ],
   [
-   "optionalBoolean src/vs/sessions/contrib/sessions/browser/sessionsListTools.ts:575",
-   "readOptionalBoolean src/vs/workbench/contrib/sessions/browser/automations/automationTools.ts:1864"
-  ],
-  [
-   "optionalEnum src/vs/sessions/contrib/sessions/browser/sessionsListTools.ts:583",
-   "readOptionalEnum src/vs/workbench/contrib/sessions/browser/automations/automationTools.ts:1926"
-  ],
-  [
    "overlaps src/vs/base/browser/ui/contextview/windowControlsOverlay.ts:118",
    "rangesIntersect extensions/markdown-language-features/preview-src/scroll-sync.ts:112"
   ],
@@ -1213,6 +1243,10 @@
   [
    "parseCssOpacity src/vs/editor/browser/gpu/renderStrategy/fullFileRenderStrategy.ts:580",
    "parseCssOpacity src/vs/editor/browser/gpu/renderStrategy/viewportRenderStrategy.ts:479"
+  ],
+  [
+   "parseFenceMarker extensions/copilot/src/extension/prompt/node/telemetry.ts:206",
+   "parseFenceMarker src/vs/platform/agentHost/node/agentHostTelemetryReporter.ts:1789"
   ],
   [
    "parseGitConfigValue src/vs/platform/git/common/gitRepositoryRemotes.ts:341",
@@ -1448,26 +1482,22 @@
    "truncate extensions/copilot/src/extension/chat/vscode-node/chatDebugFileLoggerService.ts:1569",
    "truncate extensions/copilot/src/extension/trajectory/vscode-node/otelSpanToChatDebugEvent.ts:36",
    "truncate extensions/git/src/util.ts:299",
+   "truncate src/vs/base/common/strings.ts:106",
    "truncate src/vs/platform/agentHost/node/copilot/copilotToolDisplay.ts:679",
-   "truncate src/vs/workbench/contrib/chat/browser/aiCustomization/copilotConnectorTools.ts:141"
+   "truncate src/vs/workbench/contrib/chat/browser/aiCustomization/copilotConnectorTools.ts:141",
+   "truncate src/vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider.ts:1660"
   ],
   [
-   "errorMessage src/vs/platform/agentHost/node/agentHostWorktreeCleanupService.ts:853",
-   "getErrorMessage extensions/mermaid-markdown-features/preview-src/shared/index.ts:32",
-   "getErrorMessage src/vs/base/common/errors.ts:278",
-   "getErrorMessage src/vs/platform/agentHost/node/copilot/copilotSessionLauncher.ts:696"
-  ],
-  [
-   "escape src/vs/base/common/strings.ts:75",
    "escapeHtml extensions/copilot/src/extension/completions-core/vscode-node/extension/src/panelShared/highlighter.ts:60",
    "escapeHtml extensions/markdown-language-features/src/util/dom.ts:14",
-   "escapeHtml extensions/pdf-preview/src/extension.ts:344"
+   "escapeHtml extensions/pdf-preview/src/extension.ts:344",
+   "escapeHtml src/vs/sessions/browser/parts/mobile/contributions/mobileDiffHelpers.ts:145"
   ],
   [
-   "getOptionalString src/vs/platform/agentHost/node/shared/sessionServerTools.ts:710",
-   "getRequiredString src/vs/platform/agentHost/node/shared/agentFeedbackServerTools.ts:206",
-   "requireString src/vs/platform/agentHost/common/sessionArtifactCollection.ts:47",
-   "requiredString src/vs/platform/agentHost/node/shared/agentMergeServerTools.ts:365"
+   "getErrorMessage extensions/mermaid-markdown-features/preview-src/shared/index.ts:32",
+   "getErrorMessage src/vs/base/common/errors.ts:278",
+   "getErrorMessage src/vs/platform/agentHost/node/copilot/copilotSessionLauncher.ts:696",
+   "getErrorMessage src/vs/sessions/contrib/automations/browser/automationCommands.ts:259"
   ],
   [
    "arrayHash extensions/json-language-features/client/src/utils/hash.ts:47",
@@ -1475,14 +1505,9 @@
    "arrayHash src/vs/base/common/hash.ts:96"
   ],
   [
-   "isLocalModelContextTokens src/vs/platform/agentHost/common/localModel.ts:378",
-   "isPositiveInteger src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter.ts:3329",
-   "isTokenCount src/vs/platform/agentHost/common/byokModelSource.ts:327"
-  ],
-  [
-   "isObject extensions/copilot/src/extension/mcp/vscode-node/mcpConfigurationGeneration.ts:60",
-   "isObject extensions/copilot/src/platform/github/common/githubAPI.ts:10",
-   "isRecord src/vs/platform/agentHost/common/agentHostCredentials.ts:72"
+   "getErrorCode extensions/copilot/src/extension/chatSessions/vscode-node/legacySessionMetadataBackfill.ts:390",
+   "getErrorCode extensions/copilot/src/platform/github/common/githubAPI.ts:26",
+   "getErrorCode src/vs/base/common/errors.ts:131"
   ],
   [
    "isObject extensions/copilot/src/extension/mcp/vscode-node/mcpConfigurationGeneration.ts:60",
@@ -1490,9 +1515,9 @@
    "isObject extensions/terminal-suggest/src/shell/pwsh.ts:164"
   ],
   [
-   "isOnboardingTargetScope src/vs/workbench/contrib/onboarding/common/onboardingTryout.ts:148",
-   "isRef src/vs/platform/agentHost/common/meta/vscode/agentBaseBranchOperationMeta.ts:89",
-   "isString src/vs/platform/agentHost/common/byokModelSource.ts:319"
+   "isRecord src/vs/platform/agentHost/common/agentHostCredentials.ts:72",
+   "isRecord src/vs/platform/agentHost/common/agentMerge.ts:1029",
+   "isRecord src/vs/platform/agentHost/common/ahpJsonlLogger.ts:85"
   ],
   [
    "isTokenCount src/vs/platform/agentHost/common/byokModelSource.ts:327",
@@ -1505,38 +1530,13 @@
    "safeStringify src/vs/platform/agentHost/node/claude/claudeReplayMapper.ts:629"
   ],
   [
-   "safeStringify src/vs/platform/agentHost/common/agentHostSchema.ts:268",
    "stableStringify src/vs/base/common/objects.ts:207",
+   "stableStringify src/vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheDiff.ts:267",
    "stableStringify src/vs/workbench/contrib/chat/browser/voiceClient/voiceClientService.ts:1922"
   ],
   [
-   "truncate extensions/git/src/util.ts:299",
-   "truncate src/vs/base/common/strings.ts:106",
-   "truncate src/vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider.ts:1660"
-  ],
-  [
-   "artifactDetailsKey src/vs/platform/agentHost/node/shared/artifactIntegrationStatus.ts:24",
-   "getRemoteAgentHostPickerKey src/vs/workbench/contrib/sessions/providers/remoteAgentHost/browser/remoteAgentHostPickerVisibility.ts:15"
-  ],
-  [
-   "asBoolean src/vs/workbench/contrib/chat/common/promptSyntax/config/config.ts:288",
-   "bool src/vs/platform/agentHost/common/meta/vscode/localModelStatus.ts:81"
-  ],
-  [
-   "asNumber extensions/copilot/src/extension/chat/vscode-node/chatDebugFileLoggerService.ts:1565",
-   "number src/vs/platform/agentHost/common/meta/copilotd/copilotdMetadataReader.ts:28"
-  ],
-  [
-   "asObject src/vs/platform/agentHost/common/agentHostProcessExit.ts:361",
-   "asRecord extensions/copilot/src/platform/image/common/imageTelemetry.ts:223"
-  ],
-  [
-   "asTranscriptionRevision src/vs/workbench/contrib/chat/browser/voiceClient/voiceClientService.ts:188",
-   "count src/vs/platform/agentHost/common/meta/vscode/computerUse.ts:61"
-  ],
-  [
-   "autoCloseBeforeWhitespace src/vs/editor/common/cursorCommon.ts:49",
-   "isWhitespace src/vs/workbench/contrib/chat/browser/widget/input/editor/chatInlineAttachments.ts:2000"
+   "asRecord extensions/copilot/src/platform/image/common/imageTelemetry.ts:223",
+   "asRecord src/vs/platform/agentHost/node/copilot/localModelBridge/shim/modelCatalog.ts:357"
   ],
   [
    "base64Encode extensions/github-authentication/src/browser/buffer.ts:6",
@@ -1547,24 +1547,8 @@
    "canonicalJson src/vs/platform/github/common/githubTransport.ts:1325"
   ],
   [
-   "checkCancellation extensions/copilot/src/extension/tools/node/toolUtils.ts:33",
-   "throwIfCancelled src/vs/platform/files/common/io.ts:112"
-  ],
-  [
    "clamp src/vs/base/browser/ui/contextview/windowControlsOverlay.ts:114",
    "clamp src/vs/sessions/contrib/aquarium/browser/aquariumOverlay.ts:974"
-  ],
-  [
-   "cleanClassName src/vs/editor/common/languages/supports/tokenization.ts:467",
-   "cleanClassName src/vs/editor/common/model/textModel.ts:2355"
-  ],
-  [
-   "commentPath src/vs/platform/github/common/core/issuesClient.ts:320",
-   "commentPath src/vs/platform/github/common/core/reviewsClient.ts:334"
-  ],
-  [
-   "compareVersions src/vs/workbench/contrib/chat/browser/languageModels/modelPickerLineage.ts:50",
-   "compareVersions src/vs/workbench/contrib/chat/common/planAwareness/chatPlanAwareness.ts:234"
   ],
   [
    "computeIndentLevel extensions/copilot/src/extension/prompt/node/indentationGuesser.ts:258",
@@ -1579,60 +1563,32 @@
    "convertSimple2RegExpPattern src/vs/base/common/strings.ts:229"
   ],
   [
-   "debugstr extensions/copilot/src/extension/prompts/node/inline/adjustSelection.ts:228",
-   "escapeNewLine src/vs/editor/common/core/textChange.ts:9"
-  ],
-  [
-   "decodeText src/vs/platform/agentHost/node/agentHostFileEditRevert.ts:273",
-   "decodeText src/vs/platform/agentHost/node/workingSetFileContents.ts:162"
-  ],
-  [
-   "errorMessage src/vs/platform/agentHost/node/agentHostWorktreeCleanupService.ts:853",
-   "stringifyError src/vs/workbench/api/common/extHostMcp.ts:272"
+   "decodeXmlText src/vs/platform/agentHost/node/codex/codexDelegation.ts:41",
+   "decodeXmlText src/vs/platform/agentHost/node/copilot/localModelBridge/shim/modelCatalog.ts:460"
   ],
   [
    "errorMessage src/vs/platform/agentHost/node/agentHostWorktreeCleanupService.ts:853",
    "errorMessage src/vs/platform/agentHost/node/networkDiagnosticsService.ts:186"
   ],
   [
-   "escapeAttribute extensions/markdown-language-features/src/util/dom.ts:7",
-   "escapeAttribute extensions/simple-browser/src/simpleBrowserView.ts:182"
-  ],
-  [
    "escapeRegExp extensions/copilot/script/cleanLog.ts:66",
    "escapeRegExp extensions/typescript-language-features/src/utils/regexp.ts:6"
   ],
   [
-   "extractToolResultContent src/vs/platform/agentHost/node/claude/claudeMapSessionEvents.ts:450",
-   "extractToolResultContent src/vs/platform/agentHost/node/claude/claudeReplayMapper.ts:609"
-  ],
-  [
-   "filterMap extensions/copilot/src/util/common/arrays.ts:57",
-   "mapFilter src/vs/base/common/arrays.ts:582"
+   "extractCdPrefix extensions/copilot/src/extension/chatSessions/common/copilotCLIToolInvocations.ts:873",
+   "extractCdPrefix src/vs/platform/agentHost/common/commandLineHelpers.ts:38"
   ],
   [
    "firstLine src/vs/workbench/contrib/sessions/browser/views/sessionScheduledRequestsCard.ts:140",
-   "subject extensions/git/src/util.ts:303"
+   "firstLine src/vs/workbench/contrib/testing/browser/testResultsView/testResultsTree.ts:1045"
   ],
   [
-   "fixReferences src/vs/workbench/contrib/tasks/common/jsonSchema_v1.ts:77",
-   "fixReferences src/vs/workbench/contrib/tasks/common/jsonSchema_v2.ts:18"
-  ],
-  [
-   "formatClock src/vs/sessions/contrib/automations/browser/automationsModalPresentation.ts:56",
-   "formatHourMinute src/vs/sessions/contrib/sessions/browser/views/automationCataloguePresentation.ts:61"
-  ],
-  [
-   "formatElapsedTime src/vs/workbench/contrib/chat/common/chatProgressFormatting.ts:43",
-   "formatElapsedTime src/vs/workbench/contrib/sessions/browser/chat/sessionComparisonResult.ts:857"
+   "formatDuration src/vs/workbench/contrib/chat/browser/chatDebug/chatDebugFlowGraph.ts:732",
+   "formatDuration src/vs/workbench/contrib/testing/browser/testingExplorerView.ts:1642"
   ],
   [
    "formatSchedule src/vs/sessions/contrib/sessions/browser/views/automationCataloguePresentation.ts:41",
    "formatSchedule src/vs/sessions/contrib/sessions/browser/views/automationsAccessibility.ts:245"
-  ],
-  [
-   "formatTime src/vs/workbench/contrib/agentsVoice/browser/transcriptsView/voiceTranscriptsView.ts:306",
-   "formatTime src/vs/workbench/contrib/sessions/browser/scheduledChatsService.ts:988"
   ],
   [
    "getMetricThreshold scripts/chat-simulation/merge-ci-summary.js:223",
@@ -1643,60 +1599,52 @@
    "getRequestHeaders src/vs/platform/agentHost/node/agentHostRequestService.ts:180"
   ],
   [
-   "getSizeBucket extensions/markdown-language-features/src/preview/markdownEditorTelemetry.ts:237",
-   "getSizeBucket src/vs/workbench/contrib/files/browser/untitledDocumentTelemetry.ts:102"
-  ],
-  [
    "getValidAttributeNames src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptFileAttributes.ts:425",
    "getValidAttributeNames src/vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator.ts:1679"
+  ],
+  [
+   "hasExplicitApiPath extensions/copilot/src/extension/byok/vscode-node/customOAIProvider.ts:44",
+   "hasExplicitApiPath src/vs/platform/agentHost/common/customEndpointUrl.ts:25"
   ],
   [
    "hash extensions/json-language-features/client/src/utils/hash.ts:9",
    "hash extensions/typescript-language-features/src/utils/hash.ts:9"
   ],
   [
+   "hashString extensions/mermaid-markdown-features/preview-src/shared/index.ts:223",
+   "hashString extensions/mermaid-markdown-features/src/markdownEditor/mermaidCodeBlockEditorProvider.ts:67"
+  ],
+  [
    "isAbortError extensions/copilot/src/extension/completions-core/vscode-node/lib/src/networkingTypes.ts:13",
    "isAbortError extensions/copilot/src/platform/networking/common/fetcherService.ts:327"
   ],
   [
-   "isArtifactActionAvailability src/vs/platform/artifactIntegrations/common/artifactPresentationValidation.ts:49",
-   "isAuthenticationAvailability src/vs/platform/artifactIntegrations/common/artifactIntegrationValidation.ts:170"
-  ],
-  [
    "isAutoModeTier extensions/copilot/src/platform/endpoint/common/autoModeTiers.ts:14",
-   "isSelectableAutoModeTier extensions/copilot/src/platform/endpoint/common/autoModeTiers.ts:60"
+   "isAutoModeTier src/vs/platform/agentHost/common/autoModeTiers.ts:62"
   ],
   [
-   "isConfigurationOverrides src/vs/editor/standalone/browser/standaloneServices.ts:549",
-   "isConfigurationOverrides src/vs/platform/configuration/common/configuration.ts:17"
-  ],
-  [
-   "isDebugSession src/vs/workbench/contrib/debug/browser/callStackView.ts:983",
-   "isDebugSession src/vs/workbench/contrib/debug/browser/replViewer.ts:393"
+   "isCopilotReviewAuthor src/vs/platform/github/common/pullRequestFeedback.ts:11",
+   "isCopilotReviewAuthor src/vs/workbench/contrib/sessions/browser/agentFeedback/agentFeedbackEditorWidget.ts:77"
   ],
   [
    "isLocalhostAuthority extensions/json-language-features/client/src/utils/urlMatch.ts:128",
    "isLocalhostAuthority src/vs/platform/url/common/trustedDomains.ts:110"
   ],
   [
-   "isMetadataRecord src/vs/platform/agentHost/common/meta/vscode/agentHostSessionUrisMeta.ts:29",
-   "isObject extensions/copilot/src/extension/mcp/vscode-node/mcpConfigurationGeneration.ts:60"
+   "isLoopbackHost src/vs/platform/remote/common/remoteHosts.ts:107",
+   "isLoopbackHost src/vs/workbench/contrib/chat/browser/voiceClient/voiceEndpoint.ts:56"
   ],
   [
-   "isNonEmptyString src/vs/platform/agentHost/node/shared/handoffServerTools.ts:248",
-   "isRef src/vs/platform/agentHost/common/meta/vscode/agentBaseBranchOperationMeta.ts:89"
+   "isMetadataRecord src/vs/platform/agentHost/common/meta/vscode/agentHostChatInputState.ts:13",
+   "isMetadataRecord src/vs/platform/agentHost/common/meta/vscode/agentHostSessionUrisMeta.ts:29"
   ],
   [
-   "isNumber extensions/emmet/src/util.ts:717",
-   "isNumber src/vs/base/common/types.ts:57"
+   "isNotFound src/vs/platform/agentHost/node/codex/codexSavedHistoryStore.ts:404",
+   "isNotFound src/vs/platform/agentHost/node/copilot/copilotLegacyMarkerFallback.ts:165"
   ],
   [
    "isPublicHttpsUrl src/vs/platform/agentHost/node/copilot/localModelBridge/shim/modelCatalog.ts:108",
    "isPublicHttpsUrl src/vs/workbench/contrib/chat/common/modelGateway.ts:97"
-  ],
-  [
-   "isSendableCloseCode src/vs/platform/agentHost/node/cloudSandboxPortRelayService.ts:365",
-   "isValidCloseCode src/vs/platform/agentHost/common/webSocketOverDuplex.ts:496"
   ],
   [
    "isString src/vs/base/common/types.ts:11",
@@ -1707,16 +1655,8 @@
    "isSuccess src/vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxApiService.ts:1279"
   ],
   [
-   "isTestTask extensions/grunt/src/main.ts:43",
-   "isTestTask extensions/npm/src/tasks.ts:105"
-  ],
-  [
-   "isTextContentType src/vs/platform/agentHost/node/copilot/copilotModelResponses.ts:22",
-   "isTextualContentType src/vs/platform/agentHost/node/codex/codexPromptResolver.ts:183"
-  ],
-  [
-   "isThenable extensions/json-language-features/client/src/jsonClient.ts:1036",
-   "isThenable src/vs/editor/standalone/browser/standaloneLanguages.ts:366"
+   "isTaskProgressMessage extensions/markdown-language-features/markdown-editor-src/taskProgress/taskProgressProtocol.ts:15",
+   "isTaskProgressMessage extensions/markdown-language-features/test-workspace/checkbox-count-extension/editor/main.ts:74"
   ],
   [
    "isUriComponents src/vs/base/common/uri.ts:434",
@@ -1727,20 +1667,12 @@
    "isUserDataProfileTemplate src/vs/workbench/services/userDataProfile/common/userDataProfile.ts:69"
   ],
   [
-   "isWhitespace src/vs/base/common/filters.ts:150",
-   "isWhitespace src/vs/base/common/json.ts:561"
+   "normalizeMimeType extensions/copilot/src/util/common/imageUtils.ts:135",
+   "normalizeMimeType src/vs/base/common/dataTransfer.ts:151"
   ],
   [
-   "isWinPath extensions/copilot/src/extension/completions-core/vscode-node/lib/src/util/uri.ts:160",
-   "looksLikeAbsoluteWindowsPath extensions/typescript-language-features/src/utils/fs.ts:18"
-  ],
-  [
-   "normalizeConnectorName src/vs/workbench/contrib/chat/browser/aiCustomization/copilotConnectorTools.ts:216",
-   "normalizeEncoding src/vs/workbench/services/textfile/common/encoding.ts:412"
-  ],
-  [
-   "normalizeLineEndings extensions/copilot/src/extension/completions-core/vscode-node/lib/src/prompt/components/completionsPromptRenderer.tsx:294",
-   "toTerminalText src/vs/workbench/contrib/chat/browser/sessionBackgroundShellOutputView.ts:49"
+   "normalizePath extensions/git/src/util.ts:308",
+   "normalizePath src/vs/workbench/contrib/chat/common/agentHostSessionCustomizations.ts:214"
   ],
   [
    "normalizeVersion extensions/extension-editing/src/extensionEngineValidation.ts:77",
@@ -1751,48 +1683,16 @@
    "objectHash src/vs/base/common/hash.ts:101"
   ],
   [
-   "optionalNonEmptyString src/vs/workbench/contrib/chat/browser/speechToText/voiceCodeTranscriptionClient.ts:402",
-   "readLocalTurnId src/vs/platform/agentHost/common/meta/vscode/agentUsageMeta.ts:69"
-  ],
-  [
    "parse src/vs/base/common/jsonc.ts:55",
    "parse src/vs/base/common/marshalling.ts:14"
-  ],
-  [
-   "parseRemoteUrl extensions/copilot/src/platform/git/common/gitService.ts:170",
-   "parseRemoteUrl src/vs/workbench/contrib/git/common/utils.ts:35"
   ],
   [
    "pathEquals extensions/git/src/util.ts:344",
    "pathEquals extensions/vscode-api-tests/src/utils.ts:40"
   ],
   [
-   "quoteYamlString src/vs/workbench/contrib/chat/browser/aiCustomization/customizationMigration.ts:206",
-   "quoteYamlString src/vs/workbench/contrib/chat/common/automations/automationBlueprint.ts:354"
-  ],
-  [
-   "readError src/vs/platform/agentHost/common/meta/vscode/computerUse.ts:78",
-   "readError src/vs/platform/agentHost/common/meta/vscode/localModelStatus.ts:97"
-  ],
-  [
-   "readStringField src/vs/platform/agentHost/node/claude/claudeToolDisplay.ts:332",
-   "readStringProperty src/vs/platform/agentHost/node/copilot/mapSessionEvents.ts:431"
-  ],
-  [
-   "readUsageInfoMeta src/vs/platform/agentHost/common/meta/agentUsageMeta.ts:48",
-   "readUsageInfoMeta src/vs/platform/agentHost/common/meta/vscode/agentUsageMeta.ts:213"
-  ],
-  [
-   "removeAnsiEscapeCodes extensions/debug-server-ready/src/extension.ts:39",
-   "removeAnsiEscapeCodesFromPrompt src/vs/base/common/strings.ts:940"
-  ],
-  [
    "renderTokenText src/vs/editor/standalone/browser/inspectTokens/inspectTokens.ts:108",
    "renderTokenText src/vs/workbench/contrib/codeEditor/browser/inspectEditorTokens/inspectEditorTokens.ts:157"
-  ],
-  [
-   "repeat extensions/html-language-features/server/src/utils/strings.ts:54",
-   "repeat src/vs/base/common/jsonFormatter.ts:218"
   ],
   [
    "sanitizeProcessEnvironment extensions/terminal-suggest/src/terminalSuggestMain.ts:609",
@@ -1811,16 +1711,12 @@
    "stringify src/vs/base/common/marshalling.ts:10"
   ],
   [
-   "strings src/vs/workbench/contrib/chat/browser/aiCustomization/copilotConnectorsService.ts:1208",
-   "toStrings src/vs/workbench/contrib/chat/common/planAwareness/chatPlanAwareness.ts:667"
+   "stringifyError src/vs/platform/agentHost/node/claude/claudeProxyService.ts:705",
+   "stringifyError src/vs/workbench/api/common/extHostMcp.ts:272"
   ],
   [
    "toIconvLiteEncoding src/vs/base/node/terminalEncoding.ts:28",
    "toIconvLiteEncoding src/vs/workbench/services/textfile/common/encoding.ts:416"
-  ],
-  [
-   "trimVersionSuffix extensions/copilot/src/platform/telemetry/vscode-node/microsoftExperimentationService.ts:35",
-   "trimVersionSuffix src/vs/platform/assignment/common/assignment.ts:178"
   ],
   [
    "truncate extensions/git/src/util.ts:299",
@@ -1829,14 +1725,6 @@
   [
    "truncateMiddle src/vs/base/common/strings.ts:118",
    "truncateMiddle src/vs/platform/agentHost/common/agentHostConversationContext.ts:86"
-  ],
-  [
-   "unavailableMessage src/vs/platform/agentHost/node/copilot/localModelBridge/shim/copilotRequestHandler.ts:332",
-   "unavailableMessage src/vs/platform/agentHost/node/copilot/localModelBridge/shim/serverSupervisor.ts:1877"
-  ],
-  [
-   "unquote extensions/mermaid-markdown-features/preview-src/markdownEditor/flowchartAst.ts:948",
-   "unquote src/vs/platform/agentHost/common/agentMergePrompt.ts:35"
   ],
   [
    "withMessageRequestHiddenFromTranscript src/vs/platform/agentHost/common/meta/agentMessageMeta.ts:38",

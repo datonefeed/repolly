@@ -43,12 +43,20 @@
    "toZipEntryPath scripts/upload-adapter-test-results.mjs:99"
   ],
   [
+   "LocalComponent packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/no-transform-local-call.input.js:1",
+   "LocalComponent packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/no-transform-local-call.output.js:1"
+  ],
+  [
    "callback packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/async-api-01.input.tsx:8",
    "callback packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/async-api-01.output.tsx:8"
   ],
   [
    "collectFailureMessages scripts/pr-ci-comment.mjs:673",
    "collectFailureMessages scripts/pr-status.js:146"
+  ],
+  [
+   "createOnHeadersCallback packages/next/src/server/app-render/stream-ops.node.ts:1150",
+   "createOnHeadersCallback packages/next/src/server/app-render/stream-ops.web.ts:225"
   ],
   [
    "createRefundPrompt evals/evals/agent-059-bundle-audit-server-leaks/lib/chat/refunds.ts:3",
@@ -85,6 +93,10 @@
   [
    "formatStackFrameToObject packages/next/src/server/dev/runtime-error-state.ts:26",
    "formatStackFrameToObject packages/next/src/server/mcp/tools/utils/format-errors.ts:69"
+  ],
+  [
+   "formatStringOrUrl packages/next/src/client/app-dir/link.tsx:320",
+   "formatStringOrUrl packages/next/src/client/link.tsx:293"
   ],
   [
    "generateMetadata packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-props/access-props-27.input.tsx:7",
@@ -197,8 +209,12 @@
    "formatDuration scripts/pr-status.js:64"
   ],
   [
-   "isPlainObject packages/next-mcp/src/tool-adapter.ts:63",
-   "isPlainObject packages/next/src/shared/lib/is-plain-object.ts:5"
+   "getInt packages/next/src/client/legacy/image.tsx:485",
+   "getInt packages/next/src/shared/lib/get-img-props.ts:147"
+  ],
+  [
+   "isBot packages/next/src/server/web/spec-extension/user-agent.ts:29",
+   "isBot packages/next/src/shared/lib/router/utils/is-bot.ts:49"
   ],
   [
    "isRedirectStatus packages/next-routing/src/destination.ts:97",
@@ -209,12 +225,12 @@
    "isValidFastHeaderValue packages/next/src/server/send-response.ts:62"
   ],
   [
-   "median bench/render-pipeline/client-trace.ts:295",
-   "median packages/next/src/export/adaptive/route-queue.ts:43"
-  ],
-  [
    "truncateMiddle apps/bundle-analyzer/components/route-typeahead.tsx:277",
    "truncateMiddle packages/next/src/next-devtools/dev-overlay/components/request-insights/fetch-label.ts:76"
+  ],
+  [
+   "unstable_rethrow packages/next/src/client/components/unstable-rethrow.browser.ts:4",
+   "unstable_rethrow packages/next/src/client/components/unstable-rethrow.ts:19"
   ]
  ]
 }

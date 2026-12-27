@@ -1,0 +1,1009 @@
+[
+ {
+  "id": "ai",
+  "repo": "vercel/ai",
+  "on": "5046699a09915f63db8b0cbd9d913d15fbfa00b7",
+  "commits": [
+   {
+    "sha": "39a776bba0a3f7b7c2ee9d78d422320dcdd495a8",
+    "day": "2026-10-20",
+    "title": "fix: share URL path segment encoding (#23679)",
+    "merged": [
+     {
+      "name": "encodePathSegment",
+      "files": [
+       "packages/anthropic/src/skills/anthropic-skills.ts",
+       "packages/google/src/google-files.ts",
+       "packages/openai/src/files/openai-files.ts",
+       "packages/xai/src/files/xai-files.ts",
+       "packages/xai/src/xai-video-model.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "repo": "vercel/ai",
+  "on": "8d9993ad95940d362a38dff32f9051f6d17767f7",
+  "commits": [
+   {
+    "sha": "93b2acd2c0d8b55f4a23f31f3829d8e8ed9d90c4",
+    "day": "2026-07-31",
+    "title": "chore: centralize response metadata conversion (#18212)",
+    "merged": [
+     {
+      "name": "getResponseMetadata",
+      "files": [
+       "packages/deepseek/src/chat/get-response-metadata.ts",
+       "packages/groq/src/get-response-metadata.ts",
+       "packages/mistral/src/get-response-metadata.ts",
+       "packages/openai-compatible/src/chat/get-response-metadata.ts",
+       "packages/openai-compatible/src/completion/get-response-metadata.ts",
+       "packages/openai/src/completion/get-response-metadata.ts",
+       "packages/perplexity/src/perplexity-language-model.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "repo": "vercel/ai",
+  "on": "84d788027f44a87a489d14bb2aea194b284ac1d0",
+  "commits": [
+   {
+    "sha": "a9837eb7d40b08b7335e39ad28d79ad49143121b",
+    "day": "2026-10-23",
+    "title": "feat(harness): provide shared utils for bridge-backed adapters to manage web socket connection and bridge handshake (#23931)",
+    "merged": [
+     {
+      "name": "resolveBridgeEndpoint",
+      "files": [
+       "packages/harness-acp/src/v1/acp-v1-harness.ts",
+       "packages/harness-claude-code/src/claude-code-harness.ts",
+       "packages/harness-codex/src/codex-harness.ts",
+       "packages/harness-deepagents/src/deepagents-harness.ts",
+       "packages/harness-opencode/src/opencode-harness.ts"
+      ],
+      "async": true
+     },
+     {
+      "name": "resolveBridgePort",
+      "files": [
+       "packages/harness-acp/src/v1/acp-v1-harness.ts",
+       "packages/harness-claude-code/src/claude-code-harness.ts",
+       "packages/harness-codex/src/codex-harness.ts",
+       "packages/harness-deepagents/src/deepagents-harness.ts",
+       "packages/harness-opencode/src/opencode-harness.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "repo": "vercel/ai",
+  "on": "850d8632149a957c819682ab928a907dbbf2fcfa",
+  "commits": [
+   {
+    "sha": "c0c7fac14ca6897ee76b1307ad3236e4806d99d2",
+    "day": "2026-08-31",
+    "title": "feat(harness): add reusable `createReadBridgeAsset()` helper function (#20046)",
+    "merged": [
+     {
+      "name": "readBridgeAsset",
+      "files": [
+       "packages/harness-acp/src/v1/acp-v1-bootstrap.ts",
+       "packages/harness-claude-code/src/claude-code-bootstrap.ts",
+       "packages/harness-codex/src/codex-bootstrap.ts",
+       "packages/harness-deepagents/src/deepagents-bootstrap.ts",
+       "packages/harness-opencode/src/opencode-bootstrap.ts"
+      ],
+      "async": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "repo": "vercel/ai",
+  "on": "dc1eb8da90387ffdec30d473d712f3aa292731c4",
+  "commits": [
+   {
+    "sha": "c8573465c17ce4b13d8571ca77f4262c6b406762",
+    "day": "2026-07-01",
+    "title": "feat(harness): add utility functions for certain duplicated layers in harnesses (#16531)",
+    "merged": [
+     {
+      "name": "resolveSandboxHomeDir",
+      "files": [
+       "packages/harness-claude-code/src/claude-code-harness.ts",
+       "packages/harness-codex/src/codex-harness.ts",
+       "packages/harness-deepagents/src/deepagents-harness.ts",
+       "packages/harness-opencode/src/opencode-harness.ts",
+       "packages/harness-pi/src/pi-session.ts"
+      ],
+      "async": true
+     },
+     {
+      "name": "shellQuote",
+      "files": [
+       "packages/harness-claude-code/src/claude-code-harness.ts",
+       "packages/harness-codex/src/codex-harness.ts",
+       "packages/harness-deepagents/src/deepagents-harness.ts",
+       "packages/harness-opencode/src/opencode-harness.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "repo": "vercel/ai",
+  "on": "ebd31b80879a556e42469b3537ac122e40c869d0",
+  "commits": [
+   {
+    "sha": "d8210b6451199eb2aed5b23d1e4d64618f7361fd",
+    "day": "2026-07-30",
+    "title": "chore: centralize record type guards in provider-utils (#18167)",
+    "merged": [
+     {
+      "name": "isRecord",
+      "files": [
+       "packages/google/src/realtime/google-realtime-event-mapper.ts",
+       "packages/harness-opencode/src/bridge/create-emit-stream-event.ts",
+       "packages/harness-opencode/src/bridge/opencode-events.ts",
+       "packages/harness-opencode/src/bridge/opencode-finish-step.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "backstage",
+  "repo": "backstage/backstage",
+  "on": "5f1d32b4159e5ce6212453b85e1b10cef2af15d8",
+  "commits": [
+   {
+    "sha": "2e895eab59f948fdb825ec175c36bee23ba4bac1",
+    "day": "2026-04-15",
+    "title": "Deduplicate isPromise and unwrapFeature helpers",
+    "merged": [
+     {
+      "name": "isPromise",
+      "files": [
+       "packages/backend-app-api/src/wiring/BackstageBackend.ts",
+       "packages/backend-test-utils/src/wiring/TestBackend.ts"
+      ]
+     },
+     {
+      "name": "unwrapFeature",
+      "files": [
+       "packages/backend-app-api/src/wiring/helpers.ts",
+       "packages/backend-test-utils/src/wiring/TestBackend.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "e8bc1d99d9df55cecdefc8399346cf11ec2433b9",
+    "day": "2026-04-16",
+    "title": "frontend-app-api: deduplicate joinPaths utility in routing",
+    "merged": [
+     {
+      "name": "joinPaths",
+      "files": [
+       "packages/frontend-app-api/src/routing/RouteResolver.ts",
+       "packages/frontend-app-api/src/routing/extractRouteInfoFromAppNode.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cline",
+  "repo": "cline/cline",
+  "on": "f604679eee2a45633a28ed1cf3850f4267643878",
+  "commits": [
+   {
+    "sha": "4738e82948e7385e85bc366b8a9e1edfa96fe706",
+    "day": "2026-03-04",
+    "title": "chore: clean up scripts and shared",
+    "merged": [
+     {
+      "name": "asBool",
+      "files": [
+       "sdk/packages/core/src/storage/sqlite-session-store.ts",
+       "sdk/packages/rpc/src/session-store.ts"
+      ]
+     },
+     {
+      "name": "asOptionalString",
+      "files": [
+       "sdk/packages/core/src/storage/sqlite-session-store.ts",
+       "sdk/packages/rpc/src/session-store.ts"
+      ]
+     },
+     {
+      "name": "asString",
+      "files": [
+       "sdk/packages/core/src/storage/sqlite-session-store.ts",
+       "sdk/packages/rpc/src/session-store.ts"
+      ]
+     },
+     {
+      "name": "getRootSessionIdFromEnv",
+      "files": [
+       "sdk/packages/core/src/session/rpc-session-service.ts",
+       "sdk/packages/core/src/session/session-service.ts"
+      ]
+     },
+     {
+      "name": "nowIso",
+      "files": [
+       "sdk/packages/core/src/session/rpc-session-service.ts",
+       "sdk/packages/core/src/session/session-service.ts",
+       "sdk/packages/core/src/storage/sqlite-session-store.ts",
+       "sdk/packages/rpc/src/session-store.ts"
+      ]
+     },
+     {
+      "name": "resolveSessionDataDir",
+      "files": [
+       "sdk/packages/core/src/storage/paths.ts",
+       "sdk/packages/rpc/src/session-store.ts"
+      ]
+     },
+     {
+      "name": "unlinkIfExists",
+      "files": [
+       "sdk/packages/core/src/session/rpc-session-service.ts",
+       "sdk/packages/core/src/session/session-service.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "formbricks",
+  "repo": "formbricks/formbricks",
+  "on": "51c47cb6694147ea1664579a2993b2aaa9e1e73f",
+  "commits": [
+   {
+    "sha": "40989beea5af8a8b709b1dfa1b5e0d832660ca82",
+    "day": "2026-12-08",
+    "title": "refactor(survey-ui): share the media URL-safety helpers with surveys [ENG-2125] (#10369)",
+    "merged": [
+     {
+      "name": "asSafeMediaUrl",
+      "files": [
+       "packages/survey-ui/src/components/general/element-media.tsx",
+       "packages/surveys/src/components/general/element-media.tsx"
+      ]
+     },
+     {
+      "name": "getVideoUrlWithParams",
+      "files": [
+       "packages/survey-ui/src/components/general/element-media.tsx",
+       "packages/surveys/src/components/general/element-media.tsx"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "inbox-zero",
+  "repo": "elie222/inbox-zero",
+  "on": "cf5626c81d723c20a62431f190c47485f24911fb",
+  "commits": [
+   {
+    "sha": "38bed4bd240c73f96b9d14647e9e17d8ba67ed4b",
+    "day": "2026-07-30",
+    "title": "Simplify meeting recorder lifecycle and consolidate related changes (#3083)",
+    "merged": [
+     {
+      "name": "getAccountScopedKey",
+      "files": [
+       "apps/web/hooks/useAutomationJob.ts",
+       "apps/web/hooks/useMeetingRecorder.ts",
+       "apps/web/hooks/useMessagingChannels.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "inbox-zero",
+  "repo": "elie222/inbox-zero",
+  "on": "966bf494b654e2e6ea05a317b335b92c077e30f0",
+  "commits": [
+   {
+    "sha": "d4ee40b0fc70d7f684e19740f97f4aa0f5966316",
+    "day": "2026-04-29",
+    "title": "Extract isPublicEmailDomain helper (#2422)",
+    "merged": [
+     {
+      "name": "isPublicEmailDomain",
+      "files": [
+       "apps/web/utils/ai/reply/extract-reply-memories.ts",
+       "apps/web/utils/ai/reply/reply-memory.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "inbox-zero",
+  "repo": "elie222/inbox-zero",
+  "on": "a5dbe6e26c669c9005fb7f143cec1242f8c3ef59",
+  "commits": [
+   {
+    "sha": "fb5edb120ede432a418238e14f39e5a2660f1e09",
+    "day": "2026-05-08",
+    "title": "calendar: Share token save handling (#2576)",
+    "merged": [
+     {
+      "name": "saveCalendarTokens",
+      "files": [
+       "apps/web/utils/calendar/client.ts",
+       "apps/web/utils/outlook/calendar-client.ts"
+      ],
+      "async": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "langfuse",
+  "repo": "langfuse/langfuse",
+  "on": "00ea2f41768a22c9ae423b078c5b40269bfd3980",
+  "commits": [
+   {
+    "sha": "5764f98a2823d9b23becb9ad565cd1e8f449ab1c",
+    "day": "2026-03-11",
+    "title": "chore: extract shared media deletion utilities from duplicated worker code. (#12530)",
+    "merged": [
+     {
+      "name": "getS3MediaStorageClient",
+      "files": [
+       "worker/src/features/traces/processClickhouseTraceDelete.ts",
+       "worker/src/queues/projectDelete.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n8n",
+  "repo": "n8n-io/n8n",
+  "on": "10ea0c8b64245a87e39fcd3d4b81b8136a62f4da",
+  "commits": [
+   {
+    "sha": "3e9a6336bac224442fd900b566906dff87aa7729",
+    "day": "2026-09-02",
+    "title": "chore: Use the shared `isRecord` helper in `packages/cli/src/modules/agents` instead of local copies (#37563)",
+    "merged": [
+     {
+      "name": "isRecord",
+      "files": [
+       "packages/cli/src/modules/agents/agent-config.service.ts",
+       "packages/cli/src/modules/agents/json-config/sanitize-unknown-agent-credentials.ts",
+       "packages/cli/src/modules/agents/tools/knowledge/search-knowledge.tool.ts",
+       "packages/cli/src/modules/agents/utils/extract-agent-credential-ids.ts",
+       "packages/cli/src/modules/agents/workflow-agent-stream.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "60de10030b8cd4a92916a246a3153b2ec90e4057",
+    "day": "2026-09-03",
+    "title": "chore: Extract the duplicated `getErrorMessage` helper in the instance-ai module into `@n8n/utils` (#37724)",
+    "merged": [
+     {
+      "name": "getErrorMessage",
+      "files": [
+       "packages/cli/src/modules/instance-ai/instance-ai-credit.service.ts",
+       "packages/cli/src/modules/instance-ai/instance-ai-temporary-workflow.service.ts",
+       "packages/cli/src/modules/instance-ai/instance-ai-terminal-outcome.service.ts",
+       "packages/cli/src/modules/instance-ai/instance-ai.service.ts",
+       "packages/cli/src/modules/instance-ai/liveness/instance-ai-liveness.service.ts",
+       "packages/cli/src/modules/instance-ai/suspended-run-restorer.service.ts",
+       "packages/cli/src/modules/instance-ai/suspended-thread-persistence.service.ts",
+       "packages/cli/src/modules/instance-ai/tracing/instance-ai-tracing.service.ts",
+       "packages/cli/src/modules/instance-ai/workflow-verification-task-projector.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "56ed714e0c37c919af16275b71aa0c58b403285f",
+    "day": "2026-09-04",
+    "title": "chore: Use the shared `truncate` util instead of per-file copies in instance-ai and ai-workflow-builder (#37807)",
+    "merged": [
+     {
+      "name": "truncate",
+      "files": [
+       "packages/@n8n/ai-workflow-builder.ee/evaluations/harness/lifecycle.ts",
+       "packages/@n8n/instance-ai/evaluations/harness/build-workflow.ts",
+       "packages/@n8n/instance-ai/evaluations/subagent/cli.ts",
+       "packages/@n8n/instance-ai/src/error-formatting.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "2e78aacef32d59fb6485cf5946dc32d23ec14e19",
+    "day": "2026-09-07",
+    "title": "refactor(core): Use the shared getErrorMessage util across the Instance AI code (no-changelog) (#37566)",
+    "merged": [
+     {
+      "name": "getErrorMessage",
+      "files": [
+       "packages/@n8n/instance-ai/src/knowledge-base/extract-builder-templates-archive.ts",
+       "packages/@n8n/instance-ai/src/workspace/sandbox-setup.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "9a41c66852e6f55987c9fcef37732656e0ab205e",
+    "day": "2026-09-07",
+    "title": "chore: Extract the duplicated stringifyQuery helper in the public API data-table handlers (#38001)",
+    "merged": [
+     {
+      "name": "stringifyQuery",
+      "files": [
+       "packages/cli/src/public-api/v1/handlers/data-tables/data-tables.handler.ts",
+       "packages/cli/src/public-api/v1/handlers/data-tables/data-tables.rows.handler.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "cf999248f9c55311a1c34c9ef420e0ff4b6478bd",
+    "day": "2026-09-08",
+    "title": "refactor(core): Replace local isRecord and model-id helper copies with shared ones (no-changelog) (#38052)",
+    "merged": [
+     {
+      "name": "isRecord",
+      "files": [
+       "packages/@n8n/agents/src/runtime/tools/tool-result-guard.ts",
+       "packages/@n8n/ai-utilities/src/agent-config/from-ai-node-parameters.ts",
+       "packages/@n8n/instance-ai/evaluations/comparison/fetch-baseline.ts",
+       "packages/@n8n/instance-ai/src/tools/workflows/detect-wrong-kind-locator.ts",
+       "packages/cli/src/modules/instance-ai/eval/structured-output-conformance.ts",
+       "packages/cli/src/modules/instance-ai/eval/thread-restore.service.ts",
+       "packages/cli/src/modules/instance-ai/workflow-templates.service.ts",
+       "packages/frontend/editor-ui/src/features/agents/composables/useAgentSkillImport.ts",
+       "packages/frontend/editor-ui/src/features/ai/instanceAi/utils/workflow-code-match.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "f60cb87e0e7d39564e6e29e25afbdd6e6c5a35ed",
+    "day": "2026-09-09",
+    "title": "chore: Extract the sixfold-duplicated isUnknownArray type guard into @n8n/utils (#38187)",
+    "merged": [
+     {
+      "name": "isUnknownArray",
+      "files": [
+       "packages/@n8n/ai-utilities/src/utils/text-editor.ts",
+       "packages/@n8n/ai-workflow-builder.ee/evaluations/harness/runner.ts",
+       "packages/@n8n/ai-workflow-builder.ee/src/utils/stream-processor.ts",
+       "packages/cli/src/modules/instance-ai/eval/llm-completion-mock.ts",
+       "packages/frontend/editor-ui/src/features/agents/utils/agent-eval-tool-calls.ts",
+       "packages/workflow/src/common/find-ai-root-node-names.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "ac3e312fa01b3875a88aae768c67125654344284",
+    "day": "2026-09-14",
+    "title": "refactor(core): Extract shared host functions from the expression bridges (no-changelog) (#37158)",
+    "merged": [
+     {
+      "name": "isErrorSentinel",
+      "files": [
+       "packages/@n8n/expression-runtime/src/bridge/isolated-vm-bridge.ts",
+       "packages/@n8n/expression-runtime/src/bridge/quickjs-bridge.ts"
+      ]
+     },
+     {
+      "name": "serializeError",
+      "files": [
+       "packages/@n8n/expression-runtime/src/bridge/isolated-vm-bridge.ts",
+       "packages/@n8n/expression-runtime/src/bridge/quickjs-bridge.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n8n",
+  "repo": "n8n-io/n8n",
+  "on": "0fd0904103e10cb2f4438eebb3e8ebdd127cc96a",
+  "commits": [
+   {
+    "sha": "661dada57279ca0e808cf58664109304aa0dde7c",
+    "day": "2025-12-05",
+    "title": "refactor(ai-builder): Centralize prompts into dedicated directory (no-changelog) (#22751)",
+    "merged": [
+     {
+      "name": "formatTechniqueList",
+      "files": [
+       "packages/@n8n/ai-workflow-builder.ee/src/chains/prompt-categorization.ts",
+       "packages/@n8n/ai-workflow-builder.ee/src/subgraphs/discovery.subgraph.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n8n",
+  "repo": "n8n-io/n8n",
+  "on": "ce23494bfddef5338a6b104945874ec73149f91b",
+  "commits": [
+   {
+    "sha": "8d251a6ad946e3ed695e7aec1357cf8807c136b3",
+    "day": "2026-11-09",
+    "title": "refactor(core): Share the approval callback layout between the engine and core (no-changelog) (#43238)",
+    "merged": [
+     {
+      "name": "decodeStepId",
+      "files": [
+       "packages/@n8n/engine/src/auth/resume-token.ts",
+       "packages/core/src/utils/hitl-callback-reference.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n8n",
+  "repo": "n8n-io/n8n",
+  "on": "632ef22c0cc605079b0160fe15f1c124bbeea61b",
+  "commits": [
+   {
+    "sha": "b964ed6f4b572a9743bf46d97008528d861d0cdf",
+    "day": "2026-07-28",
+    "title": "refactor(core): Move sleep into @n8n/utils and unify sleep/sleepWithAbort (#35057)",
+    "merged": [
+     {
+      "name": "sleep",
+      "files": [
+       "packages/@n8n/instance-ai/evaluations/checklist/verifier.ts",
+       "packages/@n8n/instance-ai/src/workspace/builder-templates-service.ts",
+       "packages/@n8n/instance-ai/src/workspace/snapshot-manager.ts",
+       "packages/cli/src/modules/agents/integrations/platforms/slack-bridge-behavior.ts",
+       "packages/cli/src/utils/ai-service-retry.ts",
+       "packages/workflow/src/utils.ts"
+      ],
+      "async": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n8n",
+  "repo": "n8n-io/n8n",
+  "on": "013c34ccae502176275d55986fc92b405e2861e8",
+  "commits": [
+   {
+    "sha": "d33c282b951e5b8a1ae8017562945654449209cb",
+    "day": "2026-07-14",
+    "title": "feat(core): Unify output schema mock generation and verify AI Assistant  workflows with any trigger type (#33896)",
+    "merged": [
+     {
+      "name": "parsePinDataResponse",
+      "files": [
+       "packages/@n8n/ai-workflow-builder.ee/evaluations/support/pin-data-generator.ts",
+       "packages/cli/src/modules/instance-ai/eval/pin-data-generator.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "n8n",
+  "repo": "n8n-io/n8n",
+  "on": "0369d407191f606dcb4e5daa64ecc868a8f24139",
+  "commits": [
+   {
+    "sha": "d5018544093e0875e35a37aa601ae6930a99470b",
+    "day": "2026-06-22",
+    "title": "fix(core): Deduplicate isRecord (no-changelog) (#32469)",
+    "merged": [
+     {
+      "name": "hasUpdateIssueField",
+      "files": [
+       "packages/cli/src/modules/agents/integrations/integration-tools.ts",
+       "packages/cli/src/modules/agents/integrations/platforms/linear-operations.ts"
+      ]
+     },
+     {
+      "name": "isRecord",
+      "files": [
+       "packages/@n8n/agents/src/runtime/memory/observation-log-reflector.ts",
+       "packages/@n8n/agents/src/runtime/model/messages.ts",
+       "packages/@n8n/agents/src/runtime/tools/deferred-tool-manager.ts",
+       "packages/@n8n/agents/src/skills/registry.ts",
+       "packages/@n8n/agents/src/skills/validator.ts",
+       "packages/@n8n/ai-workflow-builder.ee/evaluations/evaluators/binary-checks/checks/no-empty-set-nodes.ts",
+       "packages/@n8n/ai-workflow-builder.ee/evaluations/langsmith/trace-filters.ts",
+       "packages/@n8n/ai-workflow-builder.ee/src/tools/get-node-context.tool.ts",
+       "packages/@n8n/ai-workflow-builder.ee/src/utils/stream-processor.ts",
+       "packages/@n8n/ai-workflow-builder.ee/src/utils/token-usage-tracking-handler.ts",
+       "packages/@n8n/instance-ai/evaluations/binaryChecks/checks/item-flow-independent-source-execute-once.ts",
+       "packages/@n8n/instance-ai/evaluations/binaryChecks/checks/item-flow-paired-item-references.ts",
+       "packages/@n8n/instance-ai/evaluations/cli/pairwise.ts",
+       "packages/@n8n/instance-ai/evaluations/harness/stub-services.ts",
+       "packages/@n8n/instance-ai/evaluations/outcome/workflow-discovery.ts",
+       "packages/@n8n/instance-ai/evaluations/utils/safe-extract.ts",
+       "packages/@n8n/instance-ai/src/agent/sanitize-mcp-schemas.ts",
+       "packages/@n8n/instance-ai/src/error-formatting.ts",
+       "packages/@n8n/instance-ai/src/runtime/resumable-stream-executor.ts",
+       "packages/@n8n/instance-ai/src/stream/map-chunk.ts",
+       "packages/@n8n/instance-ai/src/tools/filesystem/create-tools-from-mcp-server.ts",
+       "packages/@n8n/instance-ai/src/tools/orchestration/complete-checkpoint.tool.ts",
+       "packages/@n8n/instance-ai/src/tools/orchestration/verify-built-workflow.tool.ts",
+       "packages/@n8n/instance-ai/src/tools/workflows.tool.ts",
+       "packages/@n8n/instance-ai/src/tools/workflows/classify-node-destructiveness.service.ts",
+       "packages/@n8n/instance-ai/src/tools/workflows/generate-simulation-fixtures.service.ts",
+       "packages/@n8n/instance-ai/src/tools/workflows/workflow-json-utils.ts",
+       "packages/@n8n/instance-ai/src/tools/workflows/workflow-source-compiler.ts",
+       "packages/@n8n/instance-ai/src/utils/stream-helpers.ts",
+       "packages/@n8n/instance-ai/src/workspace/template-telemetry.ts",
+       "packages/@n8n/mcp-apps/src/server/register-mcp-app-tool.ts",
+       "packages/@n8n/mcp-apps/src/telemetry/sanitize.ts",
+       "packages/@n8n/workflow-sdk/src/validation/index.ts",
+       "packages/@n8n/workflow-sdk/src/workflow-builder/plugins/validators/memory-session-key-validator.ts",
+       "packages/@n8n/workflow-sdk/src/workflow-builder/plugins/validators/set-node-validator.ts",
+       "packages/cli/src/modules/agents/agents.service.ts",
+       "packages/cli/src/modules/agents/builder/agents-builder-tools.service.ts",
+       "packages/cli/src/modules/agents/execution-recorder.ts",
+       "packages/cli/src/modules/agents/integrations/agent-chat-bridge.ts",
+       "packages/cli/src/modules/agents/integrations/integration-helpers.ts",
+       "packages/cli/src/modules/agents/integrations/integration-message-context.service.ts",
+       "packages/cli/src/modules/agents/integrations/slack-app-setup.service.ts",
+       "packages/cli/src/modules/agents/tools/workflow-tool-factory.ts",
+       "packages/cli/src/modules/agents/utils/execution-to-message-mapper.ts",
+       "packages/cli/src/modules/instance-ai/storage/typeorm-agent-memory.ts",
+       "packages/cli/src/modules/mcp/mcp.typeguards.ts",
+       "packages/cli/src/public-api/v1/handlers/discover/discover.service.ts",
+       "packages/frontend/editor-ui/src/features/agents/composables/agentChatMessages.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "payload",
+  "repo": "payloadcms/payload",
+  "on": "7e20b5ce7ef3d3b0a8b1a5dbf2bb607755f9527f",
+  "commits": [
+   {
+    "sha": "039e6c9be8c769f98fbdddfe6d588d046c9df4da",
+    "day": "2026-02-20",
+    "title": "refactor(plugin-mcp): reduced code and de-duplication (#15705)",
+    "merged": [
+     {
+      "name": "toCamelCase",
+      "files": [
+       "packages/plugin-mcp/src/mcp/tools/job/create.ts",
+       "packages/plugin-mcp/src/mcp/tools/job/update.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storybook",
+  "repo": "storybookjs/storybook",
+  "on": "0e4d61be81e82879bf003f0eef7ff9f8813f3ec8",
+  "commits": [
+   {
+    "sha": "42bf0bbd7a6b080ae6cb1109520c72f439e72874",
+    "day": "2026-12-03",
+    "title": "Ecosystem QA: Every entry script refuses through one shared fail helper",
+    "merged": [
+     {
+      "name": "fail",
+      "files": [
+       "ecosystem-qa/manual-discussion.ts",
+       "ecosystem-qa/plan.ts",
+       "ecosystem-qa/run.ts",
+       "ecosystem-qa/track.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storybook",
+  "repo": "storybookjs/storybook",
+  "on": "c6b891477f8a80f3fcaef5e1c911315f0d50d46c",
+  "commits": [
+   {
+    "sha": "53f11373f0de87c4c96e6cdb9017a0ebcfd84a60",
+    "day": "2026-08-04",
+    "title": "Angular: Extract Compodoc parsing into its own package",
+    "merged": [
+     {
+      "name": "checkValidCompodocJson",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "checkValidComponentOrDirective",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "extractArgTypes",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "extractArgTypesFromData",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "extractComponentDescription",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "extractType",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "findComponentByName",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "getCompodocJson",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "isMethod",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     },
+     {
+      "name": "setCompodocJson",
+      "files": [
+       "code/frameworks/angular-vite/src/client/compodoc.ts",
+       "code/frameworks/angular/src/client/compodoc.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "sha": "844d95e0b8d27965805e267ec7a16d26b594ea3a",
+    "day": "2026-08-10",
+    "title": "Angular: Deduplicate the story-docs snippet path and gate story shapes",
+    "merged": [
+     {
+      "name": "buildTemplate",
+      "files": [
+       "code/frameworks/angular-vite/src/client/renderer/ComputesTemplateFromComponent.ts",
+       "code/frameworks/angular-vite/src/docgen/story-docs-snippet.ts"
+      ]
+     },
+     {
+      "name": "formatPropInTemplate",
+      "files": [
+       "code/frameworks/angular-vite/src/client/renderer/ComputesTemplateFromComponent.ts",
+       "code/frameworks/angular-vite/src/docgen/story-docs-snippet.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storybook",
+  "repo": "storybookjs/storybook",
+  "on": "3539911571edd59504822248b073516152bb6b03",
+  "commits": [
+   {
+    "sha": "662191e52a4498ebe26ebe7f812f1e368ab3a3b6",
+    "day": "2026-10-08",
+    "title": "refactor(core): share the worker-gated story-docs provider",
+    "merged": [
+     {
+      "name": "experimental_storyDocsProvider",
+      "files": [
+       "code/renderers/svelte/src/docgen/story-docs-provider.ts",
+       "code/renderers/vue3/src/docgen/story-docs-provider.ts",
+       "code/renderers/web-components/src/docgen/story-docs-preset.ts"
+      ],
+      "async": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storybook",
+  "repo": "storybookjs/storybook",
+  "on": "97b9c816d389210c03ce4d0eff101d43dab36488",
+  "commits": [
+   {
+    "sha": "b4cfff882067c9218edea1646abdde4c401c1b9d",
+    "day": "2026-08-18",
+    "title": "Docgen server: Share the story-args pass and honor write order in static resolution",
+    "merged": [
+     {
+      "name": "unresolvedWarning",
+      "files": [
+       "code/frameworks/angular-vite/src/docgen/story-docs-build.ts",
+       "code/renderers/react/src/componentManifest/resolveComponents.ts",
+       "code/renderers/vue3/src/story-docs/build-story-docs.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storybook",
+  "repo": "storybookjs/storybook",
+  "on": "b314dad3b7dd3227278a172da19ed15059f8fc6c",
+  "commits": [
+   {
+    "sha": "d64468e61efd92fb8fb609e9a18299640e18f5f8",
+    "day": "2026-08-13",
+    "title": "Nextjs-Vite: Share URL-safe base64 helpers across font and image plugins",
+    "merged": [
+     {
+      "name": "encodeBase64Url",
+      "files": [
+       "code/lib/vite-plugin-storybook-nextjs/src/plugins/next-font/plugin.ts",
+       "code/lib/vite-plugin-storybook-nextjs/src/plugins/next-image/plugin.ts"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storybook",
+  "repo": "storybookjs/storybook",
+  "on": "bf5855b5a707c02c9158f67f479f8c941002b114",
+  "commits": [
+   {
+    "sha": "da1f96e3806a300274c3d5ccad4176397660f91e",
+    "day": "2026-03-29",
+    "title": "Refactor eval system: Zod schemas, unified CLI, shared utilities",
+    "merged": [
+     {
+      "name": "installDeps",
+      "files": [
+       "scripts/eval/lib/prepare-trial.ts",
+       "scripts/eval/prepare-repos.ts"
+      ],
+      "async": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "storybook",
+  "repo": "storybookjs/storybook",
+  "on": "c3d0be02e4fc310becbce316a23a225c087d849f",
+  "commits": [
+   {
+    "sha": "e9f53d647ed82a6b1b6f2976d422b9c8f695fe28",
+    "day": "2026-06-11",
+    "title": "refactor(cli): resolve review findings — no cross-package source import, shared story-paths helper",
+    "merged": [
+     {
+      "name": "getStoriesPathsFromConfig",
+      "files": [
+       "code/core/src/cli/ai/storybook-data.ts",
+       "code/lib/cli-storybook/src/util.ts"
+      ],
+      "async": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trigger.dev",
+  "repo": "triggerdotdev/trigger.dev",
+  "on": "3cbe9f2307022bcdcfe2cc6ae909f3a5dee8c610",
+  "commits": [
+   {
+    "sha": "e4981d1b1116510b3d4563488697abe6b01b5b65",
+    "day": "2026-05-12",
+    "title": "feat(webapp): consolidate auth path + add comprehensive auth tests (#3499)",
+    "merged": [
+     {
+      "name": "action",
+      "files": [
+       "apps/webapp/app/routes/_app.orgs.$organizationSlug.settings.team/route.tsx",
+       "apps/webapp/app/routes/admin.back-office.orgs.$orgId.tsx",
+       "apps/webapp/app/routes/admin.feature-flags.tsx",
+       "apps/webapp/app/routes/admin.llm-models.$modelId.tsx",
+       "apps/webapp/app/routes/admin.llm-models._index.tsx",
+       "apps/webapp/app/routes/admin.llm-models.new.tsx",
+       "apps/webapp/app/routes/admin.notifications.tsx"
+      ],
+      "async": true
+     },
+     {
+      "name": "loader",
+      "files": [
+       "apps/webapp/app/routes/_app.orgs.$organizationSlug.settings.team/route.tsx",
+       "apps/webapp/app/routes/admin._index.tsx",
+       "apps/webapp/app/routes/admin.back-office._index.tsx",
+       "apps/webapp/app/routes/admin.back-office.orgs.$orgId.tsx",
+       "apps/webapp/app/routes/admin.back-office.tsx",
+       "apps/webapp/app/routes/admin.concurrency.tsx",
+       "apps/webapp/app/routes/admin.feature-flags.tsx",
+       "apps/webapp/app/routes/admin.llm-models.$modelId.tsx",
+       "apps/webapp/app/routes/admin.llm-models._index.tsx",
+       "apps/webapp/app/routes/admin.llm-models.missing.$model.tsx",
+       "apps/webapp/app/routes/admin.llm-models.missing._index.tsx",
+       "apps/webapp/app/routes/admin.llm-models.new.tsx",
+       "apps/webapp/app/routes/admin.notifications.tsx",
+       "apps/webapp/app/routes/admin.orgs.tsx",
+       "apps/webapp/app/routes/admin.tsx"
+      ],
+      "async": true
+     }
+    ]
+   }
+  ]
+ }
+]

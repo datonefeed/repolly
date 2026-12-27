@@ -12,6 +12,7 @@ process.env.REPOLLY_CACHE = cache
 process.on('exit', () => rmSync(cache, { recursive: true, force: true }))
 
 const { build } = await import('../lib/index.mjs')
+const { drifted: inOrder, plainest, told } = await import('../lib/print.mjs')
 const { question } = await import('../lib/survey.mjs')
 const started = performance.now()
 const ix = await build(REPO)
@@ -27,7 +28,8 @@ const verdict = (...all) => {
   const together = (g) => all.every((n) => names(g.fns).includes(n))
   return ix.flocks.some(together) ? 'certain' : ix.maybe.some(together) ? 'maybe' : 'no'
 }
-const drifted = (name) => ix.apart.find((q) => q.versions.flat().every((i) => by.get(i).name === name))
+const apart = inOrder(ix.apart, by)
+const drifted = (name) => apart.find((q) => q.names.every((n) => n === name))
 
 test('puts functions together that do the same, however they are written', () => {
   assert.equal(verdict('isRecord', 'isPlainObject', 'isDict', 'isPayload'), 'certain')
@@ -54,8 +56,32 @@ test('sees that cut(text, max = 50) and cut(text, max) are the same', () => {
   assert.equal(verdict('openWith', 'openAs'), 'no')
   assert.equal(verdict('replyLoose', 'replyTight'), 'no', 'not the same when the option is left out')
 })
+test('asks what happens when hardly anything is given', () => {
+  assert.equal(verdict('changesIssue', 'touchesIssue'), 'certain', 'no, but only for nothing at all')
+  assert.equal(verdict('changesIssue', 'changesIssueNearly'), 'no', 'only when the parent is all there is')
+})
+test('asks one thing about what is inside the other', () => {
+  assert.equal(verdict('hasCode', 'isErrorWithCode'), 'certain')
+  assert.equal(verdict('hasCode', 'saysCode'), 'no', 'only for the number 404 and the text')
+})
+test('looks into a table to see what a function hopes for', () => {
+  assert.equal(verdict('isShaky', 'mayPass'), 'certain')
+  assert.equal(verdict('isShaky', 'mayPassToo'), 'no', 'the other table has one more')
+})
+test('asks about an option again without the crowd that has none', () => {
+  assert.equal(verdict('keyFor', 'ownedKey'), 'certain')
+  assert.equal(verdict('keyFor', 'listedKey'), 'no', 'only for an empty text')
+})
+test('runs functions in files that hand out something with export =', () => {
+  assert.equal(verdict('queryTexts', 'givenTexts'), 'certain')
+})
 test('loads files that need a missing package, and finds a copy in another package', () => {
   assert.equal(verdict('formatVnd', 'toMoney'), 'certain')
+})
+test('follows names with # to where the package.json says', () => {
+  assert.equal(verdict('labelOf', 'tagOf'), 'certain', 'a helper')
+  assert.equal(verdict('boxArea', 'areaOfBox'), 'certain', 'a type')
+  assert.ok(ran.has('isFlat'))
 })
 test('works out what untyped code takes', () => {
   assert.equal(verdict('clientAddress', 'whoIsThere'), 'certain')
@@ -251,6 +277,56 @@ test('does not judge functions that only ever throw', () => {
   assert.equal(verdict('openToken', 'peekToken'), 'no')
   assert.equal(verdict('leftOf', 'rightOf'), 'no', 'nothing or a crash')
 })
+test('counts what is written the same, letter for letter, even when it never says a word', () => {
+  const g = flockOf('checkListing', ix.flocks)
+  assert.deepEqual(names(g.fns), ['checkListing', 'checkListing'], 'not checkListingToo: nobody can know')
+  assert.ok(g.quiet)
+  const crowd = flockOf('isIntact', ix.flocks)
+  assert.deepEqual(names(crowd?.fns), ['isIntact', 'isIntact'], 'also in a crowd of functions that say no')
+})
+test('does not take two functions for the same because each calls something by its own name', () => {
+  assert.equal(verdict('clearPanel', 'closePanel'), 'no')
+})
+test('asks for every entry of a table, wherever it is written down', () => {
+  assert.equal(verdict('hasHelp', 'canHelp'), 'no', 'one code is only in one of them')
+  assert.equal(verdict('hasHelp', 'getsHelp'), 'certain')
+  assert.equal(verdict('arrowTo', 'arrowFor'), 'certain', 'not for entries that the types leave out')
+  assert.equal(verdict('languageOf', 'languageIn'), 'certain')
+  assert.equal(verdict('languageOf', 'languageAt'), 'no', 'Kotlin')
+})
+test('cuts a text in the middle of everything', () => {
+  assert.equal(verdict('pageName', 'pageNameFor'), 'no', 'a dash in front of a long name')
+  assert.equal(verdict('pageName', 'pageNameOf'), 'no', 'a key with a number on it')
+})
+test('knows which callback was called, and not only with what', () => {
+  assert.equal(verdict('showPane', 'hidePane'), 'no')
+  assert.equal(verdict('showPane', 'revealPane'), 'certain')
+})
+test('what is called while somebody looks into the question does not count', () => {
+  assert.equal(verdict('isParked', 'staysHere'), 'certain')
+})
+test('asks about more than a terabyte when somebody divides by 1024', () => {
+  assert.equal(verdict('sizeOf', 'sizeIn'), 'certain')
+  assert.equal(verdict('sizeOf', 'sizeUpTo'), 'no')
+})
+test('looks at every side of what comes back', () => {
+  assert.equal(verdict('markSeen', 'markDone'), 'no', 'a symbol that Object.keys does not show')
+  assert.equal(verdict('markSeen', 'asSnippet'), 'no')
+  assert.equal(verdict('needName', 'needLabel'), 'certain')
+  assert.equal(verdict('needName', 'needTitle'), 'no', 'another status')
+  assert.equal(verdict('needName', 'needWord'), 'no', 'an error of another class')
+  assert.equal(verdict('portOf', 'portIn'), 'certain', 'the engine words its errors in two ways')
+  assert.equal(verdict('portOf', 'portFrom'), 'no', 'no cause')
+  assert.equal(verdict('spanOf', 'spanBetween'), 'certain')
+  assert.equal(verdict('spanOf', 'spanLike'), 'no', 'one of them has a size')
+})
+test('what somebody else says is a check as well', () => {
+  assert.equal(verdict('cameTooLate', 'ranOutOfTime'), 'no', 'the cause of the error')
+  assert.equal(verdict('evenOnly', 'evenOrRare'), 'maybe', 'nobody found a number that is rare')
+})
+test('puts no mark where none is allowed', () => {
+  assert.equal(verdict('dearer', 'withRise'), 'certain')
+})
 test('does not report functions that hand back their input', () => {
   assert.equal(verdict('same', 'keep'), 'no')
 })
@@ -258,6 +334,11 @@ test('does not count a function that only calls another one as a copy', () => {
   const g = flockOf('clip', ix.flocks)
   assert.deepEqual(names(g.wraps), ['clipTitle'])
   assert.equal(g.copies, g.fns.length - 1)
+})
+test('counts a function that only calls another one when somebody wrote it twice', () => {
+  const g = flockOf('waitingTime', ix.flocks)
+  assert.deepEqual(names(g.fns), ['waitingTime', 'waitingTime'])
+  assert.equal(g.copies, 1)
 })
 test('finds functions with the same name that no longer agree', () => {
   for (const name of ['isInside', 'isBlank', 'formatCount']) assert.ok(drifted(name), name)
@@ -338,8 +419,8 @@ test('notices when one small thing is changed', () => {
 test('knows a copy from the thing itself, but does not call them drifted', () => {
   assert.equal(verdict('listOf', 'freshListOf'), 'no')
   assert.equal(verdict('sameInside', 'newInside'), 'no')
-  const apart = ix.apart.flatMap((q) => q.versions.flat().map((i) => by.get(i).name))
-  for (const n of ['listOf', 'freshListOf', 'sameInside', 'newInside']) assert.ok(!apart.includes(n), n)
+  const names = ix.apart.flatMap((q) => q.versions.flat().map((i) => by.get(i).name))
+  for (const n of ['listOf', 'freshListOf', 'sameInside', 'newInside']) assert.ok(!names.includes(n), n)
 })
 test('is not fooled by files that fail to load', () => {
   assert.equal(verdict('packagePath', 'rootPath'), 'no', 'both know which folder they are in')
@@ -396,4 +477,74 @@ test('makes a page that needs nothing from the internet', async () => {
   assert.match(html, /isRecord/)
   assert.doesNotMatch(html, /(src|href)="https?:\/\/(?!github\.com)/)
   assert.doesNotMatch(html, /@import|url\((?!data:)/)
+})
+test('shows what a function is for, and not only what it lets through', () => {
+  const { show } = flockOf('isoOf', ix.flocks)
+  assert.equal(show.length, 4)
+  assert.ok(show.some(([q, a]) => /^"\d{4}-\d\d-\d\dT/.test(a.v) && q[0].$date !== undefined))
+})
+test('shows every way in which two versions differ, a missing letter before a blank', () => {
+  const { show } = drifted('searchKey')
+  const blanks = ([, answers]) => new Set(told(answers).map((s) => s.replace(/\s/g, ''))).size === 1
+  assert.ok(!blanks(plainest(show)))
+  assert.ok(!blanks(show[0]))
+  assert.ok(show.some(blanks))
+})
+test('tells versions of one thing from functions that only share a name', () => {
+  assert.ok(ran.has('badgeTone'))
+  assert.equal(
+    drifted('badgeTone'),
+    undefined,
+    'two tables with nothing in common but the answer for the rest',
+  )
+})
+test('puts what is rarely a mistake aside', () => {
+  for (const [name, why] of [
+    ['toAmount', undefined],
+    ['countChanges', undefined], // only differs for an empty text, but it was copied
+    ['firstLetters', 'edge'],
+    ['isBlank', 'edge'],
+    ['cutTo', 'edge'],
+    ['dayOf', 'own'],
+  ])
+    assert.equal(drifted(name)?.aside, why, name)
+  const pair = apart.find((q) => q.names.includes('bareHost'))
+  assert.equal(pair.aside, 'name')
+  const order = apart.map((q) => Boolean(q.aside))
+  assert.deepEqual(order, order.toSorted(), 'and at the end')
+})
+test('shows a difference that people run into, if there is one', () => {
+  const [[text], answers] = plainest(drifted('toAmount').show)
+  assert.match(text, /^\d+,\d+$/, 'and not ",11,"')
+  assert.ok(
+    answers.every((a) => Number(a.v) > 0),
+    'and both of them have an answer to it',
+  )
+})
+test('finds namesakes that differ, even when they are in a group with others at first', () => {
+  const { show } = drifted('fileHost')
+  assert.ok(show.every(([[host]]) => host.startsWith('sftp.')))
+})
+test('finds the table that makes the difference when two are written the same', () => {
+  const { uses, show } = drifted('sizeName')
+  assert.deepEqual(
+    uses.map((l) => l.map((u) => [u.name, u.file, u.end - u.line])),
+    [[['SIZES', 'src/client/orders.ts', 5]], [['SIZES', 'src/server/orders.ts', 4]]],
+  )
+  assert.equal(plainest(show)[0][0].toLowerCase(), 'xl')
+  assert.equal(drifted('toAmount').uses, undefined, 'nothing but their own code')
+})
+test('gives everybody the same dice before it shows what they say', () => {
+  const { show } = drifted('isLucky')
+  assert.ok(show.every(([, answers]) => new Set(answers.map((a) => a.v)).size === 2))
+  assert.ok(show.every(([, answers]) => answers.every((a) => !a.tr && !a.win)))
+})
+test('knows why the others were not asked', () => {
+  const { named, ran: n, left } = ix.count
+  assert.equal(
+    Object.values(left).reduce((a, b) => a + b, n),
+    named,
+  )
+  assert.ok(left.async > 0 && left.outside > 0 && left.nothing > 0)
+  assert.ok(left.other >= 0)
 })

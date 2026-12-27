@@ -235,6 +235,8 @@ export const COMPOSED = [
   '\u00bd',
   'D\u0323a\u0300 Na\u0306\u0303ng',
   '\uff76\uff9e',
+  // 1 and 2 as keys, which are marks of another kind around a digit.
+  '1\ufe0f\u20e32\ufe0f\u20e3',
 ]
 // Texts that Number, parseInt and parseFloat do not agree about, and numbers at the edges.
 export const ODD_NUMSTR = [
@@ -394,3 +396,5 @@ export const DATE_OBJ = [
   3650 * D,
 ].map((x) => NOW - x)
 export const DATE_FUT = [1 * S, 2 * S, 30 * S, 5 * M, H, D, 2 * D, 30 * D].map((x) => NOW + x)
+// //./COM1 and //?/C:/ are devices on Windows. Hardly any function gets those right, and nobody means one.
+export const isDevice = (s) => /^[\\/]{2}[.?]([\\/]|$)/.test(s)

@@ -62,6 +62,12 @@
    "isRecord packages/core/upload/admin/src/utils/getUploadTooLargeError.ts:22"
   ],
   [
+   "prefixFileUrlWithBackendUrl packages/core/admin/admin/src/utils/urls.ts:1",
+   "prefixFileUrlWithBackendUrl packages/core/content-manager/admin/src/utils/urls.ts:1",
+   "prefixFileUrlWithBackendUrl packages/core/upload/admin/src/legacy/utils/prefixFileUrlWithBackendUrl.ts:1",
+   "prefixFileUrlWithBackendUrl packages/core/upload/admin/src/utils/files.ts:91"
+  ],
+  [
    "startOfDay packages/core/content-releases/admin/src/utils/scheduleFilters.ts:26",
    "startOfDay packages/core/upload/admin/src/pages/Assets/utils/buildAssetFilters.ts:73",
    "toLocalDay packages/core/admin/admin/src/components/DateTimeFilterInput.tsx:16",
@@ -114,6 +120,10 @@
   [
    "deletePathValue packages/core/admin/admin/src/utils/objects.ts:36",
    "deletePathValue packages/core/content-manager/admin/src/utils/objects.ts:36"
+  ],
+  [
+   "enableFeatureMiddleware packages/core/admin/ee/server/src/routes/utils.ts:3",
+   "enableFeatureMiddleware packages/core/review-workflows/server/src/routes/utils.ts:1"
   ],
   [
    "erroredReport packages/utils/upgrade/src/modules/codemod-runner/codemod-runner.ts:153",
@@ -270,19 +280,13 @@
  ],
  "drifted": [
   [
-   "registerAuditEvents packages/core/content-manager/server/src/audit-logs.ts:48",
-   "registerAuditEvents packages/core/content-releases/server/src/audit-logs.ts:187",
-   "registerAuditEvents packages/core/upload/server/src/audit-logs.ts:325",
-   "registerAuditEvents packages/plugins/i18n/server/src/audit-logs.ts:48"
-  ],
-  [
    "isPlainObject packages/core/admin/server/src/utils/debug-dump/redact.ts:79",
-   "isPlainObject packages/core/core/src/services/cron.ts:31",
-   "isRecord packages/core/admin/admin/src/components/PluginFormFields.tsx:30"
+   "isPlainObject packages/core/content-manager/server/src/mcp/component-ids.ts:8",
+   "isPlainObject packages/core/core/src/services/cron.ts:31"
   ],
   [
-   "chunk packages/core/content-manager/server/src/services/utils/read-entries.ts:23",
-   "chunkArray packages/core/core/src/migrations/database/5.0.0-discard-drafts.ts:566"
+   "addColumnToTableHook packages/core/content-releases/admin/src/components/ReleaseListCell.tsx:66",
+   "addColumnToTableHook packages/core/review-workflows/admin/src/utils/cm-hooks.ts:20"
   ],
   [
    "computeRetentionDays packages/core/admin/ee/server/src/audit-logs/services/lifecycles.ts:108",
@@ -293,6 +297,10 @@
    "extractComments packages/providers/email-nodemailer/src/utils/email-address.ts:160"
   ],
   [
+   "formatAttribute packages/core/content-type-builder/server/src/services/schema.ts:526",
+   "formatAttribute packages/core/content-type-builder/server/src/utils/attributes.ts:29"
+  ],
+  [
    "formatEmailAddress packages/core/email/shared/email-address-parser.ts:294",
    "formatEmailAddress packages/providers/email-nodemailer/src/utils/email-address.ts:338"
   ],
@@ -301,28 +309,28 @@
    "getDisplayName packages/core/admin/ee/server/src/audit-logs/utils.ts:11"
   ],
   [
-   "isEmptySort packages/core/content-manager/server/src/services/utils/related-permissions.ts:99",
-   "isEmptyValue packages/core/content-manager/server/src/controllers/relations.ts:31"
+   "getErrorMessage packages/cli/create-strapi-app/src/utils/install-dependencies.ts:97",
+   "getErrorMessage packages/utils/typescript/src/generators/utils.ts:76"
+  ],
+  [
+   "isAuthPath packages/core/admin/admin/src/utils/baseQuery.ts:29",
+   "isAuthPath packages/core/admin/admin/src/utils/getFetchClient.ts:221"
   ],
   [
    "isEmptyValue packages/core/content-manager/server/src/controllers/relations.ts:31",
    "isEmptyValue packages/core/content-manager/server/src/services/utils/related-permissions.ts:89"
   ],
   [
-   "isInteger packages/core/admin/admin/src/utils/objects.ts:69",
-   "isInteger packages/core/core/src/services/entity-validator/index.ts:63"
-  ],
-  [
    "isMessageDescriptor packages/core/admin/admin/src/pages/Auth/components/Register.tsx:260",
    "isMessageDescriptor packages/core/upload/admin/src/legacy/components/UploadAssetDialog/AddAssetStep/FromUrlForm.tsx:16"
   ],
   [
-   "isRecord packages/core/admin/admin/src/components/PluginFormFields.tsx:30",
-   "isRecord packages/core/content-manager/admin/src/layout.tsx:212"
+   "isObject packages/core/admin/admin/src/utils/objects.ts:65",
+   "isObject packages/core/core/src/services/content-source-maps.ts:55"
   ],
   [
-   "isValidEmail packages/core/email/shared/email-address-parser.ts:319",
-   "isValidEmail packages/providers/email-nodemailer/src/utils/email-address.ts:381"
+   "isRecord packages/core/admin/admin/src/components/PluginFormFields.tsx:30",
+   "isRecord packages/core/content-manager/admin/src/layout.tsx:212"
   ],
   [
    "pad packages/core/admin/admin/src/utils/dateTimeFilters.ts:27",

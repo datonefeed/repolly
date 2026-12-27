@@ -143,6 +143,10 @@
    "clamp public/app/features/dashboard-scene/panel-edit/PanelEditNext/QueryEditor/coauthoring/queryCoauthoringGroupLayout.ts:45"
   ],
   [
+   "clampWidth public/app/core/components/AppChrome/ExtensionSidebar/FloatingHeightHandle.tsx:29",
+   "clampWidth public/app/core/components/AppChrome/ExtensionSidebar/FloatingWidthHandle.tsx:18"
+  ],
+  [
    "cleanNeedle packages/grafana-data/src/text/text.ts:28",
    "cleanNeedle public/app/features/logs/components/panel/grammar.ts:88"
   ],
@@ -267,6 +271,10 @@
    "getSparklineDimensions public/app/plugins/panel/gauge/RadialGauge/RadialSparkline.tsx:26"
   ],
   [
+   "getStyles public/app/features/canvas/elements/metricValue.tsx:123",
+   "getStyles public/app/features/canvas/elements/text.tsx:105"
+  ],
+  [
    "graphBounds public/app/plugins/panel/nodeGraph/forceLayout.js:140",
    "graphBounds public/app/plugins/panel/nodeGraph/layeredLayout.js:193"
   ],
@@ -337,6 +345,10 @@
   [
    "isStringArray public/app/features/dashboard-scene/panel-edit/PanelEditNext/QueryEditor/coauthoring/queryCoauthoringMentions.ts:28",
    "isStringArray scripts/cli/bundleMetrics/chunks.mts:185"
+  ],
+  [
+   "isVisibleBarField packages/grafana-ui/src/graveyard/GraphNG/utils.ts:16",
+   "isVisibleBarField public/app/core/components/GraphNG/utils.ts:15"
   ],
   [
    "labelsObjectToSortedEntries public/app/features/logs/components/panel/export.ts:15",
@@ -433,8 +445,8 @@
  ],
  "drifted": [
   [
-   "clamp packages/grafana-ui/src/utils/clamp.ts:1",
-   "clamp public/app/features/dashboard-scene/composer/regionCapture.ts:153"
+   "clamp public/app/features/dashboard-scene/composer/regionCapture.ts:153",
+   "clamp public/app/features/dashboard-scene/scene/planningSampleData.ts:477"
   ],
   [
    "daysFromCivil packages/grafana-data/src/datetime/easytz.js:265",
@@ -461,24 +473,16 @@
    "isAllowedRefresh public/app/features/org/dashboard-preferences/model.ts:140"
   ],
   [
-   "isDateTimeInput packages/grafana-data/src/datetime/moment_wrapper.ts:75",
-   "isDateTimeInput public/app/plugins/panel/text/v2/handlebars.ts:281"
-  ],
-  [
    "isObject packages/grafana-data/src/types/data.ts:234",
    "isObject packages/grafana-runtime/src/utils/chunkedQueryResponse.ts:46"
   ],
   [
+   "isRecord packages/grafana-test-utils/src/handlers/apis/dashboard.grafana.app/v2beta1/handlers.ts:87",
+   "isRecord packages/rolldown.config.parts.ts:9"
+  ],
+  [
    "isShallowEqual packages/grafana-ui/src/components/CodeMirror/useStableProps.ts:7",
    "isShallowEqual public/app/core/utils/isShallowEqual.ts:4"
-  ],
-  [
-   "isUUID packages/grafana-data/src/utils/uuid.ts:3",
-   "looksLikeRandomToken public/app/features/alerting/unified/components/import-to-gma/preview/redactPreviewSecrets.ts:223"
-  ],
-  [
-   "knownOtelLanguage public/app/features/logs/components/panel/LogLineDetailsError.tsx:107",
-   "readImmediateParent public/app/features/provisioning/utils/resourceKinds.ts:184"
   ],
   [
    "migrateTableDisplayModeToCellOptions packages/grafana-ui/src/components/Table/TableNG/utils.ts:1060",
@@ -487,14 +491,6 @@
   [
    "modulo packages/grafana-ui/src/components/DateTimePickers/TimeRangePicker/hooks.ts:5",
    "modulo packages/grafana-ui/src/components/Typeahead/Typeahead.tsx:18"
-  ],
-  [
-   "normalizePath public/app/features/scopes/dashboards/scopeNavgiationUtils.ts:35",
-   "normalizePath scripts/meticulous-coverage-by-codeowner.mjs:53"
-  ],
-  [
-   "round packages/grafana-data/src/themes/createTypography.ts:187",
-   "round public/app/features/dashboard-scene/scene/planningSampleData.ts:482"
   ],
   [
    "sameValues public/app/core/components/AppChrome/PageCanvas/navigation.ts:6",

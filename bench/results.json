@@ -4,359 +4,599 @@
     "named": 2466,
     "askable": 1517,
     "ran": 1027,
-    "asked": 265146,
+    "left": {
+      "async": 71,
+      "outside": 404,
+      "react": 184,
+      "nothing": 216,
+      "other": 564
+    },
+    "asked": 161757,
     "copies": 31,
     "flocks": 27,
     "reworded": 6,
-    "drifted": 8,
-    "seconds": 175
+    "drifted": 4,
+    "variants": 1,
+    "seconds": 177
   },
   "strapi": {
     "files": 3435,
     "named": 6308,
     "askable": 3424,
     "ran": 2029,
-    "asked": 681421,
-    "copies": 102,
-    "flocks": 55,
+    "left": {
+      "async": 330,
+      "outside": 1065,
+      "react": 1271,
+      "nothing": 423,
+      "other": 1190
+    },
+    "asked": 408592,
+    "copies": 106,
+    "flocks": 57,
     "reworded": 31,
     "drifted": 17,
-    "seconds": 107
+    "variants": 4,
+    "seconds": 56
   },
   "ai": {
     "files": 3062,
     "named": 5203,
     "askable": 3995,
     "ran": 3087,
-    "asked": 1021616,
-    "copies": 157,
-    "flocks": 87,
+    "left": {
+      "async": 310,
+      "outside": 590,
+      "react": 73,
+      "nothing": 523,
+      "other": 620
+    },
+    "asked": 638992,
+    "copies": 160,
+    "flocks": 90,
     "reworded": 28,
-    "drifted": 28,
-    "seconds": 117
+    "drifted": 15,
+    "variants": 22,
+    "seconds": 114
   },
   "assistant-ui": {
     "files": 2916,
     "named": 8542,
     "askable": 4690,
     "ran": 3811,
-    "asked": 1324621,
-    "copies": 216,
-    "flocks": 96,
-    "reworded": 53,
-    "drifted": 28,
-    "seconds": 97
+    "left": {
+      "async": 93,
+      "outside": 783,
+      "react": 2493,
+      "nothing": 354,
+      "other": 1008
+    },
+    "asked": 874592,
+    "copies": 219,
+    "flocks": 99,
+    "reworded": 54,
+    "drifted": 20,
+    "variants": 11,
+    "seconds": 85
   },
   "mermaid": {
     "files": 3537,
     "named": 14148,
     "askable": 10070,
     "ran": 8410,
-    "asked": 2729535,
-    "copies": 345,
-    "flocks": 186,
-    "reworded": 131,
-    "drifted": 99,
-    "seconds": 362
+    "left": {
+      "async": 157,
+      "outside": 1495,
+      "react": 5,
+      "nothing": 476,
+      "other": 3605
+    },
+    "asked": 2046100,
+    "copies": 349,
+    "flocks": 190,
+    "reworded": 132,
+    "drifted": 73,
+    "variants": 43,
+    "seconds": 370
   },
   "vscode": {
     "files": 10200,
     "named": 23218,
     "askable": 15129,
     "ran": 13085,
-    "asked": 5453307,
-    "copies": 530,
-    "flocks": 304,
-    "reworded": 156,
-    "drifted": 95,
-    "seconds": 391
+    "left": {
+      "async": 492,
+      "outside": 1512,
+      "react": 24,
+      "nothing": 973,
+      "other": 7132
+    },
+    "asked": 3460908,
+    "copies": 540,
+    "flocks": 312,
+    "reworded": 153,
+    "drifted": 59,
+    "variants": 42,
+    "seconds": 384
   },
   "trigger.dev": {
     "files": 4335,
     "named": 14625,
     "askable": 8503,
     "ran": 5898,
-    "asked": 1579020,
-    "copies": 202,
-    "flocks": 131,
+    "left": {
+      "async": 643,
+      "outside": 1960,
+      "react": 2702,
+      "nothing": 736,
+      "other": 2686
+    },
+    "asked": 1100059,
+    "copies": 205,
+    "flocks": 132,
     "reworded": 57,
-    "drifted": 39,
-    "seconds": 120
+    "drifted": 21,
+    "variants": 34,
+    "seconds": 121
   },
   "n8n": {
     "files": 15401,
     "named": 29756,
     "askable": 19676,
     "ran": 14901,
-    "asked": 5512644,
-    "copies": 760,
-    "flocks": 425,
-    "reworded": 251,
-    "drifted": 120,
-    "seconds": 1110
+    "left": {
+      "async": 755,
+      "outside": 4008,
+      "react": 785,
+      "nothing": 1416,
+      "other": 7891
+    },
+    "asked": 3621724,
+    "copies": 766,
+    "flocks": 429,
+    "reworded": 248,
+    "drifted": 84,
+    "variants": 67,
+    "seconds": 448
   },
   "lobe-chat": {
     "files": 17400,
     "named": 33177,
     "askable": 23322,
     "ran": 16429,
-    "asked": 5626719,
-    "copies": 999,
-    "flocks": 509,
+    "left": {
+      "async": 1693,
+      "outside": 5187,
+      "react": 3612,
+      "nothing": 1834,
+      "other": 4422
+    },
+    "asked": 3622212,
+    "copies": 1018,
+    "flocks": 523,
     "reworded": 287,
-    "drifted": 187,
-    "seconds": 605
+    "drifted": 133,
+    "variants": 88,
+    "seconds": 484
   },
   "formbricks": {
     "files": 5832,
     "named": 18317,
     "askable": 12473,
     "ran": 7622,
-    "asked": 4116347,
-    "copies": 374,
-    "flocks": 209,
-    "reworded": 118,
-    "drifted": 44,
-    "seconds": 257
+    "left": {
+      "async": 893,
+      "outside": 3951,
+      "react": 2237,
+      "nothing": 766,
+      "other": 2848
+    },
+    "asked": 2677766,
+    "copies": 383,
+    "flocks": 218,
+    "reworded": 115,
+    "drifted": 25,
+    "variants": 25,
+    "seconds": 197
   },
   "opencode": {
     "files": 3770,
     "named": 12532,
     "askable": 8114,
-    "ran": 5854,
-    "asked": 1665617,
-    "copies": 255,
-    "flocks": 160,
-    "reworded": 101,
-    "drifted": 65,
-    "seconds": 318
+    "ran": 5855,
+    "left": {
+      "async": 147,
+      "outside": 2101,
+      "react": 1110,
+      "nothing": 673,
+      "other": 2646
+    },
+    "asked": 1100735,
+    "copies": 257,
+    "flocks": 162,
+    "reworded": 100,
+    "drifted": 53,
+    "variants": 31,
+    "seconds": 188
   },
   "cline": {
     "files": 2004,
     "named": 8031,
     "askable": 5346,
     "ran": 3832,
-    "asked": 1520823,
-    "copies": 283,
-    "flocks": 138,
-    "reworded": 80,
-    "drifted": 50,
-    "seconds": 170
+    "left": {
+      "async": 343,
+      "outside": 1169,
+      "react": 1107,
+      "nothing": 585,
+      "other": 995
+    },
+    "asked": 958108,
+    "copies": 291,
+    "flocks": 142,
+    "reworded": 79,
+    "drifted": 36,
+    "variants": 21,
+    "seconds": 89
   },
   "storybook": {
     "files": 3246,
     "named": 8102,
     "askable": 5297,
     "ran": 3105,
-    "asked": 792199,
-    "copies": 109,
-    "flocks": 80,
-    "reworded": 41,
-    "drifted": 28,
-    "seconds": 118
+    "left": {
+      "async": 357,
+      "outside": 1833,
+      "react": 465,
+      "nothing": 538,
+      "other": 1804
+    },
+    "asked": 469489,
+    "copies": 112,
+    "flocks": 83,
+    "reworded": 42,
+    "drifted": 16,
+    "variants": 11,
+    "seconds": 79
   },
   "grafana": {
     "files": 6650,
     "named": 17503,
     "askable": 7341,
-    "ran": 5225,
-    "asked": 1632736,
-    "copies": 145,
-    "flocks": 95,
+    "ran": 5226,
+    "left": {
+      "async": 270,
+      "outside": 1843,
+      "react": 4894,
+      "nothing": 1377,
+      "other": 3893
+    },
+    "asked": 1062509,
+    "copies": 148,
+    "flocks": 98,
     "reworded": 50,
-    "drifted": 18,
-    "seconds": 260
+    "drifted": 14,
+    "variants": 4,
+    "seconds": 146
   },
   "langfuse": {
     "files": 6609,
     "named": 16704,
     "askable": 9991,
     "ran": 6276,
-    "asked": 1062304,
-    "copies": 168,
-    "flocks": 112,
+    "left": {
+      "async": 495,
+      "outside": 3217,
+      "react": 3880,
+      "nothing": 587,
+      "other": 2249
+    },
+    "asked": 709309,
+    "copies": 172,
+    "flocks": 116,
     "reworded": 72,
-    "drifted": 26,
-    "seconds": 227
+    "drifted": 17,
+    "variants": 13,
+    "seconds": 118
   },
   "inbox-zero": {
     "files": 2751,
     "named": 8900,
     "askable": 5694,
     "ran": 2789,
-    "asked": 609707,
+    "left": {
+      "async": 540,
+      "outside": 2365,
+      "react": 1554,
+      "nothing": 635,
+      "other": 1017
+    },
+    "asked": 362755,
     "copies": 85,
     "flocks": 59,
     "reworded": 37,
-    "drifted": 22,
-    "seconds": 117
+    "drifted": 11,
+    "variants": 11,
+    "seconds": 58
   },
   "better-auth": {
     "files": 748,
     "named": 2486,
     "askable": 1769,
     "ran": 999,
-    "asked": 249826,
+    "left": {
+      "async": 198,
+      "outside": 572,
+      "react": 5,
+      "nothing": 169,
+      "other": 543
+    },
+    "asked": 187572,
     "copies": 30,
     "flocks": 15,
     "reworded": 7,
-    "drifted": 7,
-    "seconds": 46
+    "drifted": 5,
+    "variants": 2,
+    "seconds": 25
   },
   "typescript-sdk": {
     "files": 315,
     "named": 955,
     "askable": 669,
     "ran": 511,
-    "asked": 137106,
+    "left": {
+      "async": 48,
+      "outside": 110,
+      "react": 1,
+      "nothing": 77,
+      "other": 208
+    },
+    "asked": 80698,
     "copies": 24,
     "flocks": 11,
     "reworded": 6,
     "drifted": 1,
-    "seconds": 25
+    "variants": 0,
+    "seconds": 12
   },
   "goose": {
     "files": 520,
     "named": 1421,
     "askable": 773,
     "ran": 489,
-    "asked": 91947,
+    "left": {
+      "async": 153,
+      "outside": 131,
+      "react": 439,
+      "nothing": 121,
+      "other": 88
+    },
+    "asked": 64254,
     "copies": 16,
     "flocks": 11,
     "reworded": 6,
-    "drifted": 6,
-    "seconds": 21
+    "drifted": 5,
+    "variants": 1,
+    "seconds": 10
   },
   "documenso": {
     "files": 2183,
     "named": 2662,
     "askable": 1185,
     "ran": 380,
-    "asked": 21784,
+    "left": {
+      "async": 78,
+      "outside": 727,
+      "react": 922,
+      "nothing": 209,
+      "other": 346
+    },
+    "asked": 10737,
     "copies": 3,
     "flocks": 3,
     "reworded": 2,
     "drifted": 0,
-    "seconds": 18
+    "variants": 0,
+    "seconds": 9
   },
   "backstage": {
     "files": 6008,
     "named": 5520,
     "askable": 2843,
     "ran": 1705,
-    "asked": 596686,
-    "copies": 107,
-    "flocks": 55,
+    "left": {
+      "async": 193,
+      "outside": 940,
+      "react": 1650,
+      "nothing": 179,
+      "other": 853
+    },
+    "asked": 362644,
+    "copies": 111,
+    "flocks": 59,
     "reworded": 20,
-    "drifted": 6,
-    "seconds": 96
+    "drifted": 4,
+    "variants": 5,
+    "seconds": 50
   },
   "webpack": {
     "files": 1099,
     "named": 3420,
     "askable": 1444,
-    "ran": 1243,
-    "asked": 758550,
-    "copies": 17,
-    "flocks": 13,
+    "ran": 1242,
+    "left": {
+      "async": 10,
+      "outside": 189,
+      "react": 1,
+      "nothing": 210,
+      "other": 1768
+    },
+    "asked": 512949,
+    "copies": 18,
+    "flocks": 14,
     "reworded": 8,
-    "drifted": 10,
-    "seconds": 172
+    "drifted": 5,
+    "variants": 4,
+    "seconds": 89
   },
   "prettier": {
     "files": 675,
     "named": 1625,
     "askable": 1322,
-    "ran": 1112,
-    "asked": 203861,
+    "ran": 1113,
+    "left": {
+      "async": 58,
+      "outside": 151,
+      "react": 14,
+      "nothing": 59,
+      "other": 230
+    },
+    "asked": 116149,
     "copies": 8,
     "flocks": 7,
     "reworded": 2,
-    "drifted": 4,
-    "seconds": 28
+    "drifted": 1,
+    "variants": 2,
+    "seconds": 16
   },
   "excalidraw": {
     "files": 625,
     "named": 2245,
     "askable": 1113,
     "ran": 898,
-    "asked": 161898,
+    "left": {
+      "async": 20,
+      "outside": 195,
+      "react": 335,
+      "nothing": 87,
+      "other": 710
+    },
+    "asked": 110209,
     "copies": 18,
     "flocks": 16,
-    "reworded": 14,
-    "drifted": 3,
-    "seconds": 37
+    "reworded": 13,
+    "drifted": 1,
+    "variants": 1,
+    "seconds": 20
   },
   "next.js": {
     "files": 2891,
     "named": 6724,
     "askable": 3819,
-    "ran": 2222,
-    "asked": 541560,
-    "copies": 57,
-    "flocks": 43,
+    "ran": 2223,
+    "left": {
+      "async": 456,
+      "outside": 1135,
+      "react": 877,
+      "nothing": 856,
+      "other": 1177
+    },
+    "asked": 321575,
+    "copies": 60,
+    "flocks": 46,
     "reworded": 18,
-    "drifted": 7,
-    "seconds": 120
+    "drifted": 8,
+    "variants": 4,
+    "seconds": 80
   },
   "astro": {
     "files": 1031,
     "named": 2320,
     "askable": 1607,
-    "ran": 1079,
-    "asked": 333308,
-    "copies": 39,
-    "flocks": 28,
+    "ran": 1081,
+    "left": {
+      "async": 133,
+      "outside": 393,
+      "react": 3,
+      "nothing": 199,
+      "other": 511
+    },
+    "asked": 225111,
+    "copies": 40,
+    "flocks": 29,
     "reworded": 13,
-    "drifted": 5,
-    "seconds": 61
+    "drifted": 2,
+    "variants": 2,
+    "seconds": 34
   },
   "supabase": {
     "files": 6381,
     "named": 11506,
     "askable": 4655,
     "ran": 3002,
-    "asked": 509858,
-    "copies": 94,
-    "flocks": 65,
+    "left": {
+      "async": 485,
+      "outside": 1167,
+      "react": 5830,
+      "nothing": 387,
+      "other": 635
+    },
+    "asked": 343211,
+    "copies": 95,
+    "flocks": 66,
     "reworded": 32,
-    "drifted": 12,
-    "seconds": 99
+    "drifted": 6,
+    "variants": 5,
+    "seconds": 63
   },
   "tldraw": {
     "files": 1935,
     "named": 5126,
     "askable": 2380,
     "ran": 1705,
-    "asked": 385485,
-    "copies": 36,
-    "flocks": 29,
+    "left": {
+      "async": 124,
+      "outside": 547,
+      "react": 1200,
+      "nothing": 351,
+      "other": 1199
+    },
+    "asked": 226399,
+    "copies": 39,
+    "flocks": 32,
     "reworded": 11,
-    "drifted": 6,
-    "seconds": 77
+    "drifted": 7,
+    "variants": 0,
+    "seconds": 43
   },
   "payload": {
     "files": 4812,
     "named": 5886,
     "askable": 2960,
-    "ran": 1615,
-    "asked": 424113,
-    "copies": 61,
-    "flocks": 37,
+    "ran": 1617,
+    "left": {
+      "async": 433,
+      "outside": 908,
+      "react": 1524,
+      "nothing": 230,
+      "other": 1174
+    },
+    "asked": 249050,
+    "copies": 64,
+    "flocks": 40,
     "reworded": 12,
-    "drifted": 12,
-    "seconds": 92
+    "drifted": 9,
+    "variants": 6,
+    "seconds": 54
   },
   "twenty": {
     "files": 35484,
     "named": 25073,
     "askable": 14986,
-    "ran": 5762,
-    "asked": 1874854,
-    "copies": 247,
-    "flocks": 140,
-    "reworded": 56,
-    "drifted": 24,
-    "seconds": 296
+    "ran": 5742,
+    "left": {
+      "async": 501,
+      "outside": 8739,
+      "react": 7223,
+      "nothing": 712,
+      "other": 2156
+    },
+    "asked": 1211838,
+    "copies": 251,
+    "flocks": 144,
+    "reworded": 55,
+    "drifted": 11,
+    "variants": 21,
+    "seconds": 154
   }
 }

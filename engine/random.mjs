@@ -242,7 +242,10 @@ export function dreamer(
     long = true
     const n = pick(lengths) + pick([-1, 0, 1, 7])
     const part = pick(['x', 'ab ', 'one two. ', 'a-b', 'é', 'x\n'])
-    return part.repeat(Math.ceil(n / part.length)).slice(0, n)
+    // What is in front may be taken away before the text is cut, or after.
+    return (
+      (chance(25) ? pick([' ', '-', '"', '\n']) : '') + part.repeat(Math.ceil(n / part.length)).slice(0, n)
+    )
   }
   // One\ntwo\none: several pieces in one text, some of them more than once.
   const joined = () => {
@@ -283,6 +286,13 @@ export function dreamer(
       keys.push(pick(all))
     }
     return keys
+  }
+  // The texts and numbers inside a value, with those of an error.
+  const inside = (v, out = [], depth = 0) => {
+    if (typeof v === 'string' || typeof v === 'number') out.push(v)
+    else if (v && typeof v === 'object' && depth < 5 && (v.$err || !Object.keys(v)[0]?.startsWith('$')))
+      for (const x of Object.values(v)) if (out.length < 40) inside(x, out, depth + 1)
+    return out
   }
   const asText = (keys) => keys.join(pick(seps.length ? seps : ['.', '.', '/']))
   // trim() takes away more kinds of space than new URL() does.
@@ -502,8 +512,18 @@ export function dreamer(
     if (!depth) last = made
     return made
   }
+  // Nobody passes NaN on purpose where a number belongs. Code that knows about it says so, and where anything goes, it
+  // may come up as well.
+  const open = new WeakMap()
+  const isOpen = (s) => {
+    if (!open.has(s)) open.set(s, /"t":"(unknown|record|hole|none)"/.test(JSON.stringify(s)))
+    return open.get(s)
+  }
+  const suits = (s, v) =>
+    fits(s, v) && (Boolean(mentions.NaN) || isOpen(s) || !/"\$(nan|inf)"/.test(JSON.stringify(v) ?? ''))
   // How much may still go into this question. Lists in lists in lists would never end.
   let room = 0
+  let thin = false // hardly anything that may be left out is there
   const list = (n, make) => {
     if (room < 0) n = Math.min(n, 1)
     const out = []
@@ -518,7 +538,8 @@ export function dreamer(
 
   const make = (s, name, top) => {
     room--
-    if (s.o && chance(room < 0 ? 80 : 22)) return name === undefined || top ? { $u: 1 } : { $omit: 1 }
+    if (s.o && chance(room < 0 ? 80 : thin ? 85 : 22))
+      return name === undefined || top ? { $u: 1 } : { $omit: 1 }
     if (s.z && chance(18)) return null
     switch (s.t) {
       case 'string':
@@ -576,7 +597,7 @@ export function dreamer(
         // What the code hopes to get, if that is of this type.
         if (fulls.length && chance(20)) {
           const v = almost(pick(fulls), name)
-          if (v && typeof v === 'object' && !Array.isArray(v) && fits(s, v)) return v
+          if (v && typeof v === 'object' && !Array.isArray(v) && suits(s, v)) return v
         }
         const o = {}
         for (const [k, v] of Object.entries(s.p)) {
@@ -611,6 +632,7 @@ export function dreamer(
     half = false
     long = false
     room = chance(10) ? 600 : 120
+    thin = chance(12)
     scale = chance(55) ? pick([10, 10, 100, 1, 0.1, 0.1, 0.2]) : 0
     letters = chance(20) ? pick(['ab', 'abc', 'aB ', 'a-b', 'a/.', 'x1,']) : ''
     const name = (i) => (names[i]?.length ? pick(names[i]) : undefined)
@@ -619,7 +641,15 @@ export function dreamer(
     if (alike.length && chance(18)) {
       const [a, b] = pick(alike)
       const twin = chance(50) ? structuredClone(out[a]) : almost(out[a])
-      if (fits(need[b], twin)) out[b] = twin
+      if (suits(need[b], twin)) out[b] = twin
+    }
+    // hasCode(error, 'ENOENT'): exactly what is in there.
+    if (roots.length && need.length > 1 && chance(15)) {
+      const [i, j] = [pick(roots), pick([...need.keys()])]
+      // An id is a number here and a text there.
+      const all = i !== j ? inside(out[i]).flatMap((v) => (typeof v === 'number' ? [v, String(v)] : [v])) : []
+      const known = all.filter((v) => fits(need[j], v))
+      if (known.length) out[j] = pick(known)
     }
     // get(settings, ['editor', 'font']), get(list, [0, 'id']): the way into one of the values.
     if (roots.length && ways.length && chance(12)) {

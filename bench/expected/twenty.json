@@ -392,6 +392,10 @@
    "utf8ByteLengthOf packages/twenty-server/src/utils/truncate-string-to-utf8-byte-budget.util.ts:9"
   ],
   [
+   "createApplicationVariableSaveQueue packages/twenty-apps/public/call-recorder/src/front-components/utils/create-application-variable-save-queue.util.ts:10",
+   "createSaveQueue packages/twenty-apps/public/granola/src/front-components/utils/create-save-queue.util.ts:7"
+  ],
+  [
    "createHalftoneInteractionState packages/twenty-website/src/platform/visuals/halftone-studio/engine/interaction-state.ts:33",
    "createState packages/twenty-website/src/platform/visuals/halftone/halftone-interaction-state.ts:40"
   ],
@@ -508,6 +512,10 @@
    "getTokenFromAuthorizationHeader packages/twenty-client-sdk/src/metadata/generated/index.ts:124"
   ],
   [
+   "getTranslationCatalogKey packages/twenty-cli/src/app/translations/message/get-translation-catalog-key.ts:3",
+   "getTranslationCatalogKey packages/twenty-sdk/src/sdk/front-component/translations/message/get-translation-catalog-key.ts:3"
+  ],
+  [
    "getUniversalIdentifiers packages/twenty-server/src/database/commands/upgrade-version-command/2-10/2-10-workspace-command-1799000055000-sync-call-recording-standard-objects.command.ts:40",
    "getUniversalIdentifiers packages/twenty-server/src/database/commands/upgrade-version-command/2-15/2-15-workspace-command-1800000002000-sync-calendar-event-record-page.command.ts:26"
   ],
@@ -518,6 +526,10 @@
   [
    "getUseGuardsArgumentLists packages/twenty-oxlint-rules/rules/application-target-guards.ts:35",
    "getUseGuardsArgumentLists packages/twenty-oxlint-rules/utils/typedTokenHelpers.ts:28"
+  ],
+  [
+   "getWorkspaceAgentHistoryTable packages/twenty-server/src/database/commands/agent-history/agent-history-upgrade-storage.service.ts:17",
+   "getWorkspaceAgentHistoryTable packages/twenty-server/src/engine/metadata-modules/ai/ai-history/utils/get-workspace-agent-history-table.util.ts:4"
   ],
   [
    "getWorkspaceSchemaName packages/twenty-front/src/modules/settings/admin-panel/utils/getWorkspaceSchemaName.ts:3",
@@ -636,6 +648,10 @@
    "resetState packages/twenty-website/src/platform/visuals/halftone/halftone-interaction-state.ts:89"
   ],
   [
+   "resolveRecallApiRetryDelayMs packages/twenty-apps/public/call-recorder/src/logic-functions/recall-api/recall-api-retry-policy.util.ts:23",
+   "resolveRecallApiRetryDelayMs packages/twenty-apps/public/companion/src/logic-functions/recall-api/utils/resolveRecallApiRetryDelayMs.ts:6"
+  ],
+  [
    "selectRecallTranscriptArtifact packages/twenty-apps/public/call-recorder/src/logic-functions/flows/import-call-recording-transcript.util.ts:270",
    "selectRecallTranscriptArtifact packages/twenty-apps/public/companion/src/logic-functions/flows/utils/importCallRecordingTranscript.ts:163"
   ],
@@ -670,29 +686,8 @@
  ],
  "drifted": [
   [
-   "formatCallRecordingTranscriptTimestamp packages/twenty-front/src/modules/page-layout/widgets/call-recording-transcript/utils/formatCallRecordingTranscriptTimestamp.ts:1",
-   "formatSecondsAsClockTimestamp packages/twenty-apps/public/call-recorder/src/logic-functions/utils/format-seconds-as-clock-timestamp.util.ts:4",
-   "formatSecondsAsClockTimestamp packages/twenty-apps/public/meet/src/logic-functions/utils/format-seconds-as-clock-timestamp.util.ts:4"
-  ],
-  [
-   "assert packages/twenty-website/scripts/mockup-old-parity.mjs:17",
-   "assert packages/twenty-website/scripts/visual-battery.mjs:270"
-  ],
-  [
    "buildCallRecordingStatusUpdate packages/twenty-apps/public/call-recorder/src/logic-functions/flows/handle-recall-webhook.util.ts:323",
    "buildCallRecordingStatusUpdate packages/twenty-apps/public/companion/src/logic-functions/flows/utils/handleRecallWebhook.ts:346"
-  ],
-  [
-   "chunkIntoBatches packages/twenty-apps/public/fathom/src/utils/chunk-into-batches.util.ts:1",
-   "chunkIntoBatches packages/twenty-apps/public/teams/src/features/transcripts/logic-functions/utils/chunk-into-batches.ts:1"
-  ],
-  [
-   "escapeMarkdownText packages/twenty-apps/public/meet/src/logic-functions/utils/escape-markdown-text.util.ts:3",
-   "escapeMarkdownText packages/twenty-shared/src/utils/tiptap/tiptap-document-to-markdown.ts:15"
-  ],
-  [
-   "getCurrentStepId packages/twenty-website/src/client-brief/get-current-step-id.ts:7",
-   "getCurrentStepId packages/twenty-website/src/partner-application/get-current-step-id.ts:7"
   ],
   [
    "getLogoUrlFromDomainName packages/twenty-shared/src/utils/image/getLogoUrlFromDomainName.ts:10",
@@ -711,20 +706,8 @@
    "getUniversalIdentifiers packages/twenty-server/src/database/commands/upgrade-version-command/2-37/2-37-workspace-command-1787832412051-sync-message-calendar-target-metadata.command.ts:21"
   ],
   [
-   "indent packages/twenty-docs/scripts/ui/render-component-reference.ts:33",
-   "indent packages/twenty-server/src/engine/core-modules/upgrade/utils/format-upgrade-error-for-storage.util.ts:24"
-  ],
-  [
-   "isEmpty packages/twenty-client-sdk/src/generate/genql/render/typeMap/support.ts:2",
-   "isEmpty packages/twenty-website/src/partner-application/validate-partner-application-step.ts:26"
-  ],
-  [
-   "isFieldMorphRelationOneToMany packages/twenty-front/src/modules/object-record/record-field/ui/types/guards/isFieldMorphRelationOneToMany.ts:9",
-   "isFieldRelationOneToMany packages/twenty-front/src/modules/object-record/record-field/ui/types/guards/isFieldRelationOneToMany.ts:10"
-  ],
-  [
-   "isRecallBotJoinWithinCreditCheckLead packages/twenty-apps/public/call-recorder/src/logic-functions/domain/is-recall-bot-join-within-credit-check-lead.util.ts:4",
-   "isRecallBotJoinWithinSettingsUpdateCutoff packages/twenty-apps/public/call-recorder/src/logic-functions/domain/is-recall-bot-join-within-settings-update-cutoff.util.ts:4"
+   "isAbsoluteUrl packages/twenty-cli/src/app/bundles/cover/apply-generated-cover.ts:11",
+   "isAbsoluteUrl packages/twenty-shared/src/utils/url/isAbsoluteUrl.ts:1"
   ],
   [
    "isRecallRecordingDoneSignal packages/twenty-apps/public/call-recorder/src/logic-functions/domain/is-recall-recording-done-signal.util.ts:1",
@@ -743,28 +726,8 @@
    "normalizeModelName packages/twenty-server/src/engine/metadata-modules/ai/ai-models/utils/merge-custom-providers-into-catalog.util.ts:20"
   ],
   [
-   "parseHttpJsonBodyWithoutVariablesOrThrow packages/twenty-front/src/modules/workflow/workflow-steps/workflow-actions/http-request-action/utils/parseHttpJsonBodyWithoutVariablesOrThrow.ts:3",
-   "parseProfilingReportString packages/twenty-front/src/testing/profiling/utils/parseProfilingReportString.ts:3"
-  ],
-  [
-   "parseJson packages/twenty-server/src/database/commands/upgrade-version-command/2-50/utils/wrap-bare-select-filter-values.util.ts:20",
-   "parseJsonOrUndefined packages/twenty-apps/public/allo/src/logic-functions/utils/parse-allo-webhook-event.util.ts:19"
-  ],
-  [
-   "readSnapshotBorderWidths packages/twenty-front-component-renderer/src/polyfills/geometry/utils/readSnapshotBorderWidths.ts:4",
-   "readSnapshotPadding packages/twenty-front-component-renderer/src/polyfills/geometry/utils/readSnapshotPadding.ts:4"
-  ],
-  [
-   "sanitizeURL packages/twenty-shared/src/utils/image/getLogoUrlFromDomainName.ts:1",
-   "sanitizeUrl packages/twenty-website/src/app-preview/primitives/FaviconLogo.tsx:41"
-  ],
-  [
    "toOrigin packages/twenty-apps/public/google-chat/src/logic-functions/utils/parse-twenty-record-link.ts:9",
    "toOrigin packages/twenty-server/src/engine/core-modules/user-session/utils/resolve-allowed-credentialed-origins.util.ts:8"
-  ],
-  [
-   "userCanServerImpersonateTarget packages/twenty-server/src/engine/core-modules/impersonation/utils/user-can-server-impersonate-target.util.ts:4",
-   "userCanWorkspaceImpersonateTarget packages/twenty-server/src/engine/core-modules/impersonation/utils/user-can-workspace-impersonate-target.util.ts:5"
   ]
  ]
 }

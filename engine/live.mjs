@@ -12,6 +12,26 @@ const give = (x) => {
 }
 // Every call a function makes to a callback we gave it, in order.
 export const calls = []
+// And which callback that was. view.open() and view.close() get the same and hand back the same. They go by their number
+// in the question. Of a plain () => 1 it only counts whether it was called, and not how often.
+let made = 0
+let names = []
+let rung = []
+const plain = new Set()
+export function hush() {
+  made = 0
+  names = []
+  rung = []
+  calls.length = 0
+  plain.clear()
+}
+// How many callbacks there are in a question, to be asked right after it was made.
+export const bells = () => made
+export const whoRang = (bells) => {
+  const text = [bells > 1 ? rung.slice(0, 50).join() : '', [...plain].sort((a, b) => a - b).join()].join('|')
+  if (text === '|') return null
+  return { text, names: [...new Set([...rung, ...plain])].flatMap((n) => names[n] ?? []).slice(0, 3) }
+}
 
 export function makeLive(FakeDate, hole, reply) {
   const live = (x) => {
@@ -19,7 +39,10 @@ export function makeLive(FakeDate, hole, reply) {
     if (Array.isArray(x)) return x.map(live)
     if (x.$u || x.$omit) return undefined
     if (x.$nan) return NaN
-    if (x.$rep) return x.$rep[0].repeat(Math.ceil(x.$rep[1] / x.$rep[0].length)).slice(0, x.$rep[1])
+    if (x.$rep) {
+      const [part, n, before = '', after = ''] = x.$rep
+      return before + part.repeat(Math.ceil(n / part.length)).slice(0, n) + after
+    }
     if (x.$inf) return x.$inf * Infinity
     if (x.$date !== undefined) return new FakeDate(x.$date ?? NaN)
     if (x.$err) {
@@ -39,13 +62,21 @@ export function makeLive(FakeDate, hole, reply) {
     if (x.$set) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
     if (x.$re) return /x/
     if (x.$url) return new URL(x.$url, 'https://example.com/')
-    if (x.$fn) return give(() => 1)
-    if (x.$cb)
+    if (x.$fn) {
+      const n = made++
+      return give(() => (plain.add(n), 1))
+    }
+    if (x.$cb) {
+      const n = made++
       return give((...args) => {
-        if (calls.length < 200) calls.push(args)
+        if (calls.length < 200) {
+          calls.push(args)
+          rung.push(n)
+        }
         if (x.$cb.k === 'throw') throw new Error('callback failed')
         return live(reply(x.$cb, args))
       })
+    }
     if (x.$hole) return give(hole())
     if (x.$sym) return Symbol.for('s')
     if (x.$big) return 10n
@@ -73,7 +104,14 @@ export function makeLive(FakeDate, hole, reply) {
       return a
     }
     if (x.$str) return { toString: give(() => x.$str) }
-    return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, live(v)]))
+    return Object.fromEntries(
+      Object.entries(x).map(([k, v]) => {
+        const n = made
+        const y = live(v)
+        if (typeof y === 'function' && made === n + 1) names[n] = k
+        return [k, y]
+      }),
+    )
   }
   return live
 }

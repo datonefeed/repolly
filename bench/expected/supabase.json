@@ -102,6 +102,10 @@
    "featureToCamelCase packages/common/enabled-features/index.ts:42"
   ],
   [
+   "createRemarkCollectToc apps/www/lib/mdx/extractToc.ts:6",
+   "createRemarkCollectToc apps/www/lib/mdx/mdxSerialize.ts:101"
+  ],
+  [
    "decodeRouteParam apps/www/lib/helpers.tsx:244",
    "safeDecodeURIComponent apps/studio/components/interfaces/Reports/Reports.utils.tsx:34"
   ],
@@ -296,10 +300,6 @@
    "formatCellValue apps/www/app/(products)/database/_components/VisualDemo.tsx:254"
   ],
   [
-   "formatClipboardValue apps/studio/components/grid/utils/common.ts:1",
-   "formatClipboardValue apps/studio/components/ui/DataGridResults/DataGridResults.utils.ts:19"
-  ],
-  [
    "formatNumber apps/studio/components/interfaces/DiskManagement/DiskManagement.utils.ts:406",
    "formatNumber apps/studio/components/interfaces/Organization/BillingSettings/BillingBreakdown/UpcomingInvoice/utils.ts:27"
   ],
@@ -308,36 +308,16 @@
    "getConnectionStrings apps/studio/components/interfaces/ConnectSheet/DatabaseSettings.utils.ts:124"
   ],
   [
-   "getFilter apps/studio/components/ui/DataTable/DataTableFilters/DataTableFilterInput.tsx:10",
-   "getFilter apps/studio/components/ui/DataTable/DataTableFilters/DataTableFilterSlider.tsx:11"
-  ],
-  [
-   "getIdentifierWhereClause packages/pg-meta/src/pg-meta-policies.ts:40",
-   "getIdentifierWhereClause packages/pg-meta/src/pg-meta-triggers.ts:17"
-  ],
-  [
    "getMaxTokenCount packages/ai-commands/src/tokenizer.ts:84",
    "getMaxTokenCount supabase/functions/common/tokenizer.ts:73"
   ],
   [
-   "getPartnerManagedResourceCta apps/studio/components/interfaces/Organization/BillingSettings/Subscription/PlanUpdateSidePanel.tsx:32",
-   "getPartnerManagedResourceCta apps/studio/components/interfaces/Organization/InvoicesSettings/InvoicesSettings.tsx:40"
+   "isAbsoluteUrl apps/studio/lib/internal-url.ts:68",
+   "isAbsoluteUrl apps/www/lib/blog-images.ts:17"
   ],
   [
-   "hasHttpUrlProtocol apps/studio/lib/validation/http-url.ts:8",
-   "isAbsoluteUrl apps/studio/lib/internal-url.ts:68"
-  ],
-  [
-   "isConditionalObject apps/studio/components/interfaces/ConnectSheet/connect.resolver.ts:32",
-   "isObject packages/ui/src/lib/utils/mergeDeep.ts:4"
-  ],
-  [
-   "isConditionalObject apps/studio/components/interfaces/ConnectSheet/connect.resolver.ts:32",
-   "isOptionRecord apps/studio/components/grid/components/header/filter/FilterPopoverNew.tsx:93"
-  ],
-  [
-   "toKebabCase packages/build-icons/src/utils/helpers.mjs:33",
-   "toKebabCase packages/icons/src/createSupabaseIcon.ts:31"
+   "isRecord apps/studio/data/database/db-integrity.schema.ts:102",
+   "isRecord apps/studio/lib/ai/braintrust-logger.ts:47"
   ]
  ]
 }

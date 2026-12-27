@@ -32,21 +32,8 @@
  ],
  "drifted": [
   [
-   "isClassNames src/language-html/embed/class-names.js:8",
-   "isEventHandler src/language-html/embed/event-handler.js:12",
-   "isStyle src/language-html/embed/style.js:9"
-  ],
-  [
    "createParseError src/language-js/parse/acorn.js:36",
    "createParseError src/language-js/parse/flow.js:25"
-  ],
-  [
-   "hasIgnorePragma src/language-graphql/pragma.js:8",
-   "hasIgnorePragma src/language-html/pragma.js:8"
-  ],
-  [
-   "hasPragma src/language-graphql/pragma.js:7",
-   "hasPragma src/language-html/pragma.js:7"
   ]
  ]
 }

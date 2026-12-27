@@ -69,16 +69,8 @@
  ],
  "drifted": [
   [
-   "areRoughlyEqual packages/excalidraw/snapping.ts:194",
-   "isCloseTo packages/math/src/utils.ts:32"
-  ],
-  [
    "clamp packages/laser-pointer/src/math.ts:81",
    "clamp packages/math/src/utils.ts:3"
-  ],
-  [
-   "round packages/excalidraw/components/Stats/Arc.tsx:44",
-   "round packages/excalidraw/snapping.ts:809"
   ]
  ]
 }

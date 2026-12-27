@@ -292,6 +292,10 @@
    "getFilename packages/util/src/path.ts:1"
   ],
   [
+   "buildLineIndex packages/desktop/scripts/guardrails/motion-check.mjs:31",
+   "buildLineIndex packages/desktop/scripts/guardrails/text-clip.mjs:34"
+  ],
+  [
    "bump services/site/src/component/site/voice/dot-scope.ts:56",
    "bump services/site/src/component/site/voice/wisp-orb.ts:43"
   ],
@@ -628,6 +632,10 @@
    "oklchToRgb packages/ui/src/theme/color.ts:87"
   ],
   [
+   "owned packages/core/src/codemode/bun.ts:269",
+   "toSendable packages/core/src/machine/worker-client.ts:148"
+  ],
+  [
    "pack packages/cli-rs/parity/oracle/U.1-themes.ts:19",
    "pack packages/cli-rs/parity/oracle/U.4a-syntax.ts:17"
   ],
@@ -738,6 +746,13 @@
  ],
  "drifted": [
   [
+   "errorMessage packages/cli/src/util/error.ts:1",
+   "errorMessage packages/client/src/solid/connection.ts:263",
+   "errorMessage packages/core/src/command.ts:114",
+   "errorMessage packages/core/src/repository-cache.ts:241",
+   "errorMessage packages/tui/src/util/error.ts:121"
+  ],
+  [
    "truncate packages/cli/src/commands/handlers/stats.ts:288",
    "truncate packages/core/src/plugin/goal.ts:565",
    "truncate packages/core/src/session/subagent-completion.ts:45",
@@ -745,10 +760,10 @@
    "truncate packages/tui/src/routes/session/form.tsx:42"
   ],
   [
-   "escape packages/cli-rs/script/gen/accents.ts:11",
-   "escapeAttribute packages/util/src/qr.ts:321",
-   "escapeHtml packages/core/src/oauth/page.ts:154",
-   "escapeSystemUpdateText packages/ai/src/protocols/shared.ts:264"
+   "clamp packages/cli-rs/crates/plugin/src/pipe/compat/render.ts:880",
+   "clamp packages/plugin-browser/src/stream-mux.ts:1250",
+   "clamp services/site/src/component/font/plate.tsx:116",
+   "clamp services/site/src/component/site/device-preview-panel.tsx:631"
   ],
   [
    "matches packages/tui/src/plugin/context.tsx:666",
@@ -757,24 +772,24 @@
    "matches services/site/src/static/routes.ts:36"
   ],
   [
-   "asString packages/ai/script/recording-cost-report.ts:39",
-   "stringValue packages/data/app/src/routes/model-catalog.ts:500",
-   "stringValue packages/data/core/src/domain/home.ts:458"
+   "accepts packages/desktop/scripts/guardrails/cursor-allow.mjs:23",
+   "accepts packages/desktop/scripts/guardrails/net-trust.mjs:22",
+   "accepts packages/desktop/scripts/guardrails/text-clip.mjs:28"
   ],
   [
-   "clean packages/cli-rs/script/notices.ts:149",
-   "clean packages/core/src/session/subagent-completion.ts:42",
-   "clean services/site/script/legal-history.ts:205"
+   "addressInUse packages/cli/src/server-process.ts:256",
+   "addressInUse packages/core/src/oauth/loopback.ts:205",
+   "addressInUse packages/server/src/process.ts:276"
+  ],
+  [
+   "escape packages/core/src/plugin/goal.ts:570",
+   "escape services/site/src/lib/sitemap.ts:132",
+   "escape services/update/src/index.ts:702"
   ],
   [
    "formatCatalogUnitPrice packages/data/app/src/component/model-compare-detail.tsx:1149",
    "formatCatalogUnitPrice packages/data/app/src/routes/[lab]/[model].tsx:1477",
    "formatCatalogUnitPrice packages/data/app/src/routes/compare/index.tsx:557"
-  ],
-  [
-   "matchesIfNoneMatch packages/cli/src/services/web-ui.ts:154",
-   "matchesIfNoneMatch packages/server/src/handlers/media.ts:40",
-   "matchesIfNoneMatch packages/server/src/middleware/etag.ts:37"
   ],
   [
    "median packages/cli-rs/script/perf.ts:208",
@@ -787,32 +802,28 @@
    "plain services/site/src/routes/changelog.xml.ts:96"
   ],
   [
+   "acceptsBrotli packages/cli/src/services/web-ui.ts:165",
+   "acceptsBrotli packages/desktop/scripts/web-serve.ts:44"
+  ],
+  [
    "basenameOf packages/cli-rs/crates/plugin/src/pipe/compat/core.ts:165",
    "basenameOf packages/ui/src/components/file-icons/choose-icon-name.ts:528"
   ],
   [
-   "capitalizeLabel packages/data/app/src/routes/[lab]/[model].tsx:1388",
-   "modality packages/tui/src/component/model-options.tsx:112"
+   "clip packages/core/src/session/compaction.ts:1162",
+   "clip packages/core/src/tool/plugin/automation.ts:274"
   ],
   [
-   "cellWidth packages/latex/src/layout.ts:703",
-   "cellWidth services/site/src/component/site/hero-title.ts:21"
+   "compact packages/core/src/session/context-usage-classify.ts:15",
+   "compact packages/data/app/script/openmono.ts:27"
   ],
   [
-   "contains packages/tui/src/component/dialog-workspaces.tsx:409",
-   "contains packages/tui/src/plugin/structure.ts:53"
-  ],
-  [
-   "countLines packages/desktop/plugins/context/raw_modal_views.js:213",
-   "lines packages/core/src/codemode/diffs.ts:99"
+   "countLines packages/core/src/tool-output.ts:203",
+   "countLines packages/desktop/plugins/context/raw_modal_views.js:213"
   ],
   [
    "decode packages/server/src/location.ts:88",
    "decode packages/tui/src/component/media/model.ts:229"
-  ],
-  [
-   "defined packages/ai/script/catalog.ts:265",
-   "defined packages/ai/src/api.ts:415"
   ],
   [
    "dict packages/tui/src/mini/tool.ts:143",
@@ -820,23 +831,15 @@
   ],
   [
    "displayDateTime packages/data/app/src/lib/comparison-pages.ts:280",
-   "released packages/core/src/models-dev.ts:529"
+   "displayDateTime packages/data/app/src/routes/model-catalog.ts:476"
   ],
   [
-   "fingerprint packages/core/src/plugin/provider/gateway.ts:29",
-   "fingerprint packages/core/src/shared-cache.ts:42"
+   "escapeHtml packages/core/src/oauth/page.ts:154",
+   "escapeHtml services/site/script/ai-hero-stills.ts:20"
   ],
   [
-   "formatCatalogDate packages/data/app/src/routes/[lab]/index.tsx:896",
-   "formatCatalogMonth packages/data/app/src/routes/[lab]/[model].tsx:1439"
-  ],
-  [
-   "formatCatalogLabName packages/data/app/src/routes/model-catalog.ts:169",
-   "formatProvider packages/data/core/src/domain/home.ts:1397"
-  ],
-  [
-   "formatCatalogLimit packages/data/app/src/component/model-compare-detail.tsx:1145",
-   "formatLimit packages/data/app/src/lib/agent-formats.ts:660"
+   "field packages/tui/src/util/error.ts:89",
+   "field services/site/src/component/site/settings.ts:1625"
   ],
   [
    "formatGeoTokens packages/data/app/src/routes/[lab]/[model].tsx:1193",
@@ -855,84 +858,48 @@
    "formatUsers packages/data/app/src/share/sections.ts:602"
   ],
   [
-   "hasOwn packages/desktop/plugins/ssh/app.js:17",
-   "hasOwn packages/desktop/plugins/ssh/command.js:55"
+   "hasProviderIcon packages/data/app/src/lib/provider-icon.ts:10",
+   "hasProviderIcon packages/ui/src/components/provider-icon.tsx:11"
   ],
   [
    "hueDistance packages/theme/src/tui/v1-migrate.ts:343",
    "hueDistance packages/ui/src/theme/color.ts:182"
   ],
   [
+   "isIdentStart packages/desktop/scripts/web-icons.mjs:55",
+   "isIdentStart packages/desktop/scripts/web-minify.mjs:37"
+  ],
+  [
    "isJsonContentType packages/desktop/apps/web/boot.js:636",
-   "isJsonMediaType packages/codemode/src/codemode/openapi/spec.ts:282"
+   "isJsonContentType packages/server/src/middleware/etag.ts:25"
   ],
   [
    "isMissing packages/core/src/environment/local.ts:221",
    "isMissing packages/core/src/util/private-executable.ts:91"
   ],
   [
-   "isSpace packages/desktop/plugins/context/json.js:16",
-   "isSpace packages/desktop/plugins/ssh/command.js:59"
-  ],
-  [
-   "json packages/desktop/perf/mock-server.ts:327",
-   "json services/update/src/index.ts:698"
-  ],
-  [
-   "kind packages/core/src/plugin/vcs/git.ts:183",
-   "kind packages/core/src/plugin/vcs/hg.ts:163"
-  ],
-  [
    "legalText services/site/src/component/site/legal.tsx:437",
    "legalText services/site/src/lib/legal.ts:149"
   ],
   [
-   "lists packages/cli-rs/parity/scenarios/M.3/prequeued.pty.ts:16",
-   "lists packages/cli-rs/parity/scenarios/M.3/reconnect.pty.ts:7"
+   "mapFinishReason packages/ai/src/protocols/anthropic-messages.ts:1020",
+   "mapFinishReason packages/ai/src/protocols/bedrock-converse.ts:625"
   ],
   [
-   "markdownBody packages/tui/src/mini/entry.body.ts:41",
-   "markdownBody packages/tui/src/mini/tool.ts:1260"
-  ],
-  [
-   "mentions packages/tui/src/component/media/model.ts:186",
-   "mentions packages/util/src/media.ts:177"
-  ],
-  [
-   "modality packages/core/src/models-dev.ts:793",
-   "modality packages/tui/src/component/model-options.tsx:112"
-  ],
-  [
-   "modelCost packages/data/app/src/routes/compare-radar.tsx:313",
-   "modelCost packages/data/app/src/routes/compare/index.tsx:533"
-  ],
-  [
-   "nonEmptyString packages/codemode/src/codemode/openapi/spec.ts:22",
-   "nonEmptyString packages/core/src/session/project-fallback.ts:110"
+   "matchesIfNoneMatch packages/cli/src/services/web-ui.ts:154",
+   "matchesIfNoneMatch packages/server/src/middleware/etag.ts:37"
   ],
   [
    "norm packages/core/src/session/context-usage-classify.ts:13",
    "norm packages/desktop/scripts/guardrails/engine-revision.mjs:46"
   ],
   [
-   "normalize packages/util/src/patch.ts:377",
-   "trim services/site/src/component/site/search-reveal.ts:88"
+   "normalizeInput packages/tui/src/mini/tool.ts:191",
+   "normalizeInput packages/tui/src/util/permission.ts:178"
   ],
   [
-   "normalizeSequenceMinParticipantGap packages/merman/src/sequence/options.ts:6",
-   "normalizeStateMinStateGap packages/merman/src/state/options.ts:8"
-  ],
-  [
-   "own packages/codemode/src/codemode/openapi/spec.ts:26",
-   "stringOption packages/core/src/plugin/provider/cloudflare-workers-ai.ts:68"
-  ],
-  [
-   "parse packages/core/src/pdf.ts:145",
-   "parse packages/server/src/range.ts:4"
-  ],
-  [
-   "pathFlavor packages/tui/src/component/media/model.ts:171",
-   "serverPathFlavor packages/tui/src/prompt/reference-completion.ts:19"
+   "number packages/data/core/src/domain/inference.ts:492",
+   "number packages/data/core/src/honeycomb-backfill.ts:658"
   ],
   [
    "prefersMarkdown packages/data/app/src/lib/language.ts:20",
@@ -943,24 +910,32 @@
    "providerSlug packages/data/core/src/domain/home.ts:1455"
   ],
   [
-   "providerSlug packages/data/app/src/routes/[lab]/[model].tsx:1500",
-   "slugify packages/core/src/plugin/provider/opencode-artifacts.ts:183"
+   "quote packages/ai/script/setup-recording-env.ts:347",
+   "quote packages/desktop/plugins/browser/mcp.js:44"
   ],
   [
    "requestPathname packages/server/src/middleware/etag.ts:20",
    "requestPathname packages/server/src/request-site.ts:26"
   ],
   [
-   "round services/site/src/component/video-editor/editor.tsx:1639",
-   "roundRadarCoordinate packages/data/app/src/routes/compare-radar.tsx:378"
+   "round packages/ui/src/components/spinner-radar.ts:143",
+   "round services/site/src/component/video-editor/editor.tsx:1639"
   ],
   [
    "route packages/data/app/src/lib/locale.ts:133",
    "route services/site/src/lib/language.ts:65"
   ],
   [
-   "stem packages/codemode/src/codemode/tool-runtime.ts:257",
-   "stem packages/core/src/tool/plugin/read.ts:346"
+   "slug services/site/src/component/site/on-this-page.tsx:229",
+   "slug services/site/src/lib/legal/cover-pattern.ts:26"
+  ],
+  [
+   "slugify packages/core/src/plugin/provider/opencode-artifacts.ts:183",
+   "slugify packages/tui/src/component/dialog-worktree-name.tsx:33"
+  ],
+  [
+   "split packages/tui/src/mini/demo.ts:248",
+   "split services/site/script/css-variants-plugin.ts:147"
   ],
   [
    "stripComment packages/merman/src/gantt/parser.ts:154",
@@ -971,20 +946,12 @@
    "stripWeak packages/server/src/handlers/fs.ts:190"
   ],
   [
-   "textBody packages/tui/src/mini/entry.body.ts:18",
-   "textBody packages/tui/src/mini/tool.ts:1249"
+   "title packages/core/src/tool/plugin/codemode-agents.ts:848",
+   "title packages/tui/src/mini/splash.ts:70"
   ],
   [
-   "toBytes packages/core/src/codemode/bun.ts:308",
-   "toBytes packages/core/src/machine/worker-client.ts:142"
-  ],
-  [
-   "trim packages/desktop/plugins/ssh/command.js:375",
-   "trim services/site/src/component/site/search-reveal.ts:88"
-  ],
-  [
-   "truncateMiddle packages/tui/src/util/locale.ts:69",
-   "truncateMiddle packages/util/src/path.ts:25"
+   "truncate packages/core/src/session/title.ts:34",
+   "truncate packages/desktop/plugins/browser/mcp.js:24"
   ],
   [
    "truncateReason packages/core/src/machine/mux.ts:252",
@@ -1005,10 +972,6 @@
   [
    "validURL packages/core/src/push/list.ts:83",
    "validURL packages/tui/src/util/form.ts:133"
-  ],
-  [
-   "validVersion packages/desktop/plugins/wsl/runtime.js:184",
-   "validVersion services/update/src/index.ts:686"
   ]
  ]
 }

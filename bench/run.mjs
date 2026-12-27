@@ -2,14 +2,16 @@
 //   npm run bench                    all of them
 //   npm run bench -- cline astro     a few
 //   npm run bench -- --accept cline  save the new result as expected, once you have read the code of what changed
+//   npm run bench -- --last          use the last measurement of this version instead of a new one
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { build } from '../lib/index.mjs'
-import { drifted } from '../lib/print.mjs'
+import { build, load } from '../lib/index.mjs'
+import { drifted, num as n } from '../lib/print.mjs'
 import { chosen, fetchRepo, HERE, label } from './repos.mjs'
 
 const args = process.argv.slice(2)
 const accept = args.includes('--accept')
+const last = args.includes('--last')
 const RESULTS = join(HERE, 'results.json')
 const results = existsSync(RESULTS) ? JSON.parse(readFileSync(RESULTS, 'utf8')) : {}
 const key = (l) => l.join('\n      ')
@@ -17,26 +19,30 @@ let bad = 0
 const sum = { ran: 0, copies: 0, flocks: 0, drifted: 0, asked: 0, seconds: 0 }
 
 for (const r of chosen(args)) {
-  const ix = await build(fetchRepo(r))
+  const dir = fetchRepo(r)
+  const ix = (last && load(dir)) || (await build(dir))
   const by = new Map(ix.fns.map((f) => [f.i, f]))
-  const apart = drifted(ix.apart)
+  const all = drifted(ix.apart, by)
+  const apart = all.filter((q) => !q.aside)
   const names = (list) => list.map((i) => label(by.get(i))).sort()
   const order = (a, b) => b.length - a.length || (a[0] < b[0] ? -1 : 1)
   const now = {
     flocks: ix.flocks.map((g) => names(g.fns)).sort(order),
     drifted: apart.map((q) => q.versions.map((v) => label(by.get(v[0]))).sort()).sort(order),
   }
-  const { files, named, askable, ran, asked } = ix.count
+  const { files, named, askable, ran, asked, left } = ix.count
   const m = {
     files,
     named,
     askable,
     ran,
+    left,
     asked,
     copies: ix.flocks.reduce((n, g) => n + g.copies, 0),
     flocks: ix.flocks.length,
     reworded: ix.flocks.filter((g) => g.ways > 1).length,
     drifted: apart.length,
+    variants: all.length - apart.length,
     seconds: Math.round(ix.ms / 1000),
   }
   for (const k in sum) sum[k] += m[k]
@@ -61,7 +67,6 @@ for (const r of chosen(args)) {
     console.log(changes.join('\n'))
   }
 }
-const n = (x) => x.toLocaleString('en-US')
 console.log(
   `${n(sum.copies)} copies among ${n(sum.ran)} functions, ${n(sum.flocks)} flocks, ${n(sum.drifted)} drifted apart, ${n(sum.asked)} questions, ${n(sum.seconds)} seconds.`,
 )

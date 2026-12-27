@@ -1,6 +1,6 @@
 {
   "name": "repolly",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Runs the functions in your repo and compares their answers. Finds the function you were about to write again, copies that drifted apart, and what a change really changed.",
   "author": { "name": "Phạm Thành Đạt", "url": "https://github.com/datonefeed" },
   "homepage": "https://datonefeed.github.io/repolly/",

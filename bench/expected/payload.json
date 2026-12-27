@@ -97,6 +97,10 @@
    "deepMergeSimple packages/ui/src/utilities/deepMerge.ts:13"
   ],
   [
+   "defineCollectionTool packages/plugin-mcp/src/defineTool.ts:24",
+   "defineGlobalTool packages/plugin-mcp/src/defineTool.ts:32"
+  ],
+  [
    "email packages/db-mongodb/src/models/buildSchema.ts:468",
    "slug packages/db-mongodb/src/models/buildSchema.ts:897"
   ],
@@ -119,6 +123,10 @@
   [
    "generateURL packages/codemod/src/transforms/remove-seo-generate-url/aliased.input.ts:4",
    "generateURL packages/codemod/src/transforms/remove-seo-generate-url/aliased.output.ts:4"
+  ],
+  [
+   "getMediaUrl templates/website/src/utilities/getMediaUrl.ts:11",
+   "getMediaUrl templates/with-vercel-website/src/utilities/getMediaUrl.ts:11"
   ],
   [
    "getRelationshipID packages/plugin-ecommerce/src/endpoints/confirmOrder.ts:570",
@@ -149,6 +157,10 @@
    "isVersionedConfigTypeName packages/codemod/src/transforms/remove-versions-true/index.ts:12"
   ],
   [
+   "relationship packages/db-mongodb/src/models/buildSchema.ts:661",
+   "upload packages/db-mongodb/src/models/buildSchema.ts:931"
+  ],
+  [
    "removeUndefined packages/payload/src/utilities/removeUndefined.ts:1",
    "removeUndefined packages/ui/src/utilities/removeUndefined.ts:1"
   ],
@@ -175,27 +187,23 @@
  ],
  "drifted": [
   [
+   "isObject packages/payload/src/utilities/isValidationErrorPathLocalized.ts:212",
+   "isObject packages/payload/src/utilities/telemetry/featureInfo/getFeatureInfo.ts:388",
    "isObject templates/ecommerce/src/utilities/deepMerge.ts:8",
-   "isObject templates/website/src/utilities/deepMerge.ts:9",
-   "isRecord packages/codemod/src/transforms/migrate-build-script/index.ts:29",
-   "isRecord packages/db-mongodb/src/predefinedMigrations/migrateSizesToVariants.ts:193"
+   "isObject templates/website/src/utilities/deepMerge.ts:9"
   ],
   [
    "isPlainObject packages/payload/src/database/cloneWhere.ts:32",
-   "isPlainObject packages/payload/src/utilities/isPlainObject.ts:3",
-   "isRecord packages/db-mongodb/src/predefinedMigrations/migrateSizesToVariants.ts:193"
+   "isPlainObject packages/payload/src/uploads/registerUploadVariants.ts:251",
+   "isPlainObject packages/payload/src/utilities/isPlainObject.ts:3"
   ],
   [
-   "adminOnly templates/ecommerce/src/access/adminOnly.ts:5",
-   "customerOnlyFieldAccess templates/ecommerce/src/access/customerOnlyFieldAccess.ts:5"
+   "asRecord tools/upgrade/index.ts:968",
+   "asRecord tools/upgrade/toolchain.ts:290"
   ],
   [
-   "asRecord tools/upgrade/toolchain.ts:290",
-   "getObjectValue packages/ui/src/views/Dashboard/Default/ModularDashboard/utils/localeUtils.ts:11"
-  ],
-  [
-   "defaultAccess packages/payload/src/auth/defaultAccess.ts:3",
-   "defaultAccess packages/plugin-mcp/src/defaultAccess.ts:3"
+   "deepMerge templates/ecommerce/src/utilities/deepMerge.ts:17",
+   "deepMerge templates/website/src/utilities/deepMerge.ts:18"
   ],
   [
    "generateCookie packages/payload/src/auth/cookies.ts:28",
@@ -210,20 +218,12 @@
    "getValueByPath packages/ui/src/widgets/CollectionQuery/index.tsx:384"
   ],
   [
-   "isTemporaryFailure packages/storage-azure/src/client/handleAzureUpload.ts:20",
-   "isTransientStatus tools/releaser/src/lib/getPackageRegistryVersions.ts:105"
+   "isRecord packages/codemod/src/transforms/migrate-build-script/index.ts:29",
+   "isRecord packages/db-mongodb/src/predefinedMigrations/migrateSizesToVariants.ts:193"
   ],
   [
    "requireDocumentID packages/plugin-ecommerce/src/endpoints/confirmOrder.ts:576",
    "requireDocumentID packages/plugin-ecommerce/src/payments/adapters/stripe/confirmOrder.ts:185"
-  ],
-  [
-   "revalidatePage templates/ecommerce/src/collections/Pages/hooks/revalidatePage.ts:7",
-   "revalidatePost templates/website/src/collections/Posts/hooks/revalidatePost.ts:7"
-  ],
-  [
-   "sanitizeUrl packages/payload/src/utilities/sanitizeUrl.ts:6",
-   "sanitizeUrl packages/richtext-lexical/src/lexical/utils/url.ts:1"
   ]
  ]
 }

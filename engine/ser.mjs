@@ -16,6 +16,14 @@ export const blindSpots = () => {
   blind = 0
   return n
 }
+// What fn gives back, and how much of it could not be looked into. That does not count yet.
+export const aside = (fn) => {
+  const before = blind
+  const out = fn()
+  const dark = blind - before
+  blind = before
+  return [out, dark]
+}
 // Something from a package that is not installed has got into the answer. Then it is no answer. See stub.cjs.
 export const STAND_IN = Symbol('stand-in')
 let foreign = false
@@ -34,6 +42,31 @@ const builtin = (f) =>
   typeof f.name === 'string' &&
   !f.name.startsWith('bound ') &&
   /\{\s*\[native code\]\s*\}$/.test(Function.prototype.toString.call(f))
+
+// What Object.keys passes over: symbols, whatever was defined as not enumerable, and the cause of an error.
+const hidden = (x, keys) => {
+  const all = Reflect.ownKeys(x)
+  if (all.length === keys.length) return []
+  const open = new Set(keys)
+  const known = x instanceof Error ? ['stack', 'message'] : []
+  return all.filter((k) => !open.has(k) && !known.includes(k)).slice(0, 20)
+}
+// What it is an instance of. The bundler calls the second class of the same name Range2.
+const classOf = (x) => {
+  const proto = Object.getPrototypeOf(x)
+  const name = proto === null || proto === Object.prototype ? '' : proto.constructor?.name
+  return typeof name === 'string' ? name.replace(/\d+$/, '') : ''
+}
+export const nameOfError = (e) => (String(e.name) === 'Error' ? classOf(e) || 'Error' : String(e.name))
+// Errors that the code makes itself, see byHand in jail.mjs. The JavaScript engine words its own ones by how the code was
+// written, so as the cause of another error only their name counts.
+export const made = new WeakSet()
+let asCause = 0
+// What an error has besides its name and its message: { status: 404, cause: … }. Null if there is nothing.
+export function restOfError(e) {
+  const { $e: _, name, ...rest } = ser(e)
+  return Object.keys(rest).length ? rest : null
+}
 
 export function ser(x, above = []) {
   if (!above.length) parts = 0
@@ -59,7 +92,9 @@ export function ser(x, above = []) {
   if (x instanceof RegExp) return { $re: String(x) }
   if (x instanceof String || x instanceof Number || x instanceof Boolean) return { $box: go(x.valueOf()) }
   if (Array.isArray(x))
-    return x.length > MAX * 2 ? { $long: [x.length, ...x.slice(0, MAX * 2).map(go)] } : x.map(go)
+    return x.length > MAX * 2
+      ? { $long: [x.length, ...x.slice(0, MAX * 2).map(go), ...x.slice(-5).map(go)] }
+      : x.map(go)
   if (ArrayBuffer.isView(x) || x instanceof ArrayBuffer) {
     const b = x instanceof ArrayBuffer ? Buffer.from(x) : Buffer.from(x.buffer, x.byteOffset, x.byteLength)
     return { $b: [x.constructor?.name ?? '', b.length, md5(b)] }
@@ -68,11 +103,11 @@ export function ser(x, above = []) {
   if (typeof x[Symbol.iterator] === 'function') {
     const a = []
     for (const v of x) if (a.push(go(v)) > MAX) break
-    return { $it: [x.constructor?.name ?? '', ...a] }
+    return { $it: [x.constructor?.name ?? '', ...a], ...(a.length > MAX && { $more: Number(x.size) || 1 }) }
   }
 
   const o = Object.create(null)
-  if (x instanceof Error) o.$e = [String(x.name), String(x.message)]
+  if (x instanceof Error) o.$e = [nameOfError(x), asCause && !made.has(x) ? '' : String(x.message)]
   const keys = Object.keys(x)
   for (const k of keys.slice(0, MAX))
     try {
@@ -82,7 +117,21 @@ export function ser(x, above = []) {
     }
   if (keys.length > MAX) o.$more = keys.length
   const proto = Object.getPrototypeOf(x)
-  if (!keys.length && !o.$e && proto !== null && proto !== Object.prototype)
-    return cannotSee(x.constructor?.name)
+  if (!o.$e && proto !== null && proto !== Object.prototype) {
+    if (!keys.length) return cannotSee(x.constructor?.name)
+    o.$c = classOf(x)
+  }
+  const more = hidden(x, keys)
+  if (more.length)
+    o.$h = more.map((k) => {
+      if (k === 'cause') asCause++
+      try {
+        return [String(k), go(x[k])]
+      } catch {
+        return [String(k), cannotSee('getter')]
+      } finally {
+        if (k === 'cause') asCause--
+      }
+    })
   return o
 }

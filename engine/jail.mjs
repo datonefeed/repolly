@@ -6,7 +6,7 @@ import { syncBuiltinESMExports } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
 import { calls, makeLive } from './live.mjs'
-import { STAND_IN, written } from './ser.mjs'
+import { made, STAND_IN, written } from './ser.mjs'
 import { fits, values } from './shapes.mjs'
 import { NOW } from './values.mjs'
 
@@ -225,11 +225,92 @@ globalThis.__repollySaw = (f, k, answer, easy) => {
   if (easy & (answer ? 1 : 2) && ++spots[came] > AGAIN && spots[other] === undefined) __repollyHit(f, other)
   return answer
 }
+// What a function of theirs says only counts if it is a yes or a no.
+globalThis.__repollySaid = (f, k, answer) => {
+  if (answer !== false) __repollyHit(f, k)
+  if (answer !== true) __repollyHit(f, k + 1)
+  return answer
+}
 // TABLE[word]: was there ever something in it?
 globalThis.__repollyGot = (f, k, answer) => {
   __repollyHit(f, k + 1)
   if (answer !== undefined) __repollyHit(f, k)
   return answer
+}
+// CODES.has(code): which entries have come up? Only for tables that stand still, see lib/prepare.mjs. Every place in the
+// code where something is looked up has a list of its own.
+const MOST = 600
+const places = [] // number of the file -> number of the spot -> { f, k, table, key, all, at, now }
+let touched = [] // the places where an entry came up during the last question, and those entries in place.now
+const isEntry = (x) => typeof x === 'string' || typeof x === 'number'
+const { values: setValues } = Set.prototype
+const { keys: mapKeys } = Map.prototype
+// { id: 'ts', name: 'TypeScript', … } without anything that is more than a word or a number.
+const partsOf = (x) => {
+  if (isEntry(x) || !x || typeof x !== 'object' || types.isProxy(x)) return isEntry(x) ? x : {}
+  const own = Object.entries(Object.getOwnPropertyDescriptors(x)).filter(
+    ([k, d]) => isEntry(d.value) && !(k === 'length' && Array.isArray(x)),
+  )
+  return Object.fromEntries(own.slice(0, 20).map(([k, d]) => [k, d.value]))
+}
+function entriesOf(table, how) {
+  if (types.isProxy(table)) return []
+  if (how > 2) return Array.isArray(table) ? table.map(partsOf) : []
+  if (how === 0) {
+    if (types.isSet(table)) return [...setValues.call(table)]
+    if (types.isMap(table)) return [...mapKeys.call(table)]
+    return Array.isArray(table) ? [...new Set(table)] : []
+  }
+  if (Array.isArray(table)) return table.map((_, i) => i)
+  const parent = Object.getPrototypeOf(table)
+  return parent === Object.prototype || parent === null ? Object.keys(table) : []
+}
+const placeOf = (f, k) => ((places[f] ??= [])[k] ??= { f, k })
+// Not a table, or an empty one, or one made of things that nobody can ask for? Then there is nothing to wait for.
+function isTable(place, how, table) {
+  __repollyHit(place.f, place.k + 1)
+  if (!S.armed) return false
+  if (!place.all && table !== null && typeof table === 'object') {
+    place.all = entriesOf(table, how).filter((x) => how > 2 || isEntry(x))
+    place.at = how > 2 ? null : new Map(place.all.slice(0, MOST).map((x, i) => [x, i]))
+    place.now = new Set()
+  }
+  if (!place.all?.length) __repollyHit(place.f, place.k)
+  return Boolean(place.all?.length)
+}
+function came(place, n) {
+  if (n === undefined || place.now.has(n)) return
+  if (!place.now.size) touched.push(place)
+  place.now.add(n)
+}
+function lookUp(place, how, table, key) {
+  if (!isTable(place, how, table)) return
+  came(place, place.at.get(how && !Array.isArray(table) && typeof key === 'number' ? String(key) : key))
+}
+// LIST.find((x) => x.id === id): the one it says yes to has come up.
+const watched = (place, test, wanted) =>
+  function (...a) {
+    const r = Reflect.apply(test, this, a)
+    if (Boolean(r) === wanted && S.armed) came(place, a[1])
+    return r
+  }
+globalThis.__repollyTable = (f, k, how, table) => {
+  const place = placeOf(f, k)
+  if (how === 2) lookUp(place, how, table, place.key)
+  else place.table = table
+  return table
+}
+globalThis.__repollyKey = (f, k, how, key) => {
+  const place = placeOf(f, k)
+  if (how > 2) return isTable(place, how, place.table) ? watched(place, key, how === 3) : key
+  if (how === 2) place.key = key
+  else lookUp(place, how, place.table, key)
+  return key
+}
+export const cameUp = () => touched
+const forget = () => {
+  for (const place of touched) place.now.clear()
+  touched = []
 }
 export const takeMarks = () => {
   const all = marks
@@ -348,7 +429,6 @@ const reply = ({ r, k }, args) => {
 export const live = makeLive(FakeDate, hole, reply)
 
 // Errors a function makes itself come through here. Errors V8 makes do not.
-const made = new WeakSet()
 for (const k of [
   'Error',
   'TypeError',
@@ -475,7 +555,10 @@ export function call(fn, args, goOn) {
   S.armed = true
   began = work
   end = work + WORK * patience
-  if (!goOn) news.length = 0
+  if (!goOn) {
+    news.length = 0
+    forget()
+  }
   let o, e
   try {
     o = fn(...args)

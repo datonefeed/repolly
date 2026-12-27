@@ -107,7 +107,8 @@ const PICTURES = {
     pic.append(row)
   },
   disagree: ({ d }) => {
-    const q = d.drift.find((x) => x.versions.some((v) => d.flocks[0].who.includes(v.who[0]))), [ask, says] = q.show[0]
+    const home = (x, k) => x.versions.some((v) => d.flocks[k].who.includes(v.who[0]))
+    const both = d.drift.filter((x) => home(x, 0) && home(x, 1)), q = both.find((x) => x.name === 'isObject') ?? both[0], [ask, says] = q.show[0]
     const places = (a) => q.versions.reduce((n, v, k) => n + (says[k] === a ? v.n : 0), 0)
     const { flag } = sky(d, 1280, 720, { hour: 22, pick: [0, 1], hush: 1, cam: { yaw: 1.56, pitch: 0.2, far: 78, at: 'half', shift: [0.46, 0.2] } })
     title('Same name,\nnot the same answer')

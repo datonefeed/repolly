@@ -270,14 +270,6 @@
    "isRecord apps/web/utils/llms/sensitive-content.ts:200"
   ],
   [
-   "buildDateQuery apps/web/app/(app)/[emailAccountId]/mail/mail-search-query.ts:255",
-   "buildDateQuery apps/web/app/(app)/[emailAccountId]/mail/outlook-search-query.ts:236"
-  ],
-  [
-   "buildSizeQuery apps/web/app/(app)/[emailAccountId]/mail/mail-search-query.ts:247",
-   "buildSizeQuery apps/web/app/(app)/[emailAccountId]/mail/outlook-search-query.ts:229"
-  ],
-  [
    "calculateRetryDelay apps/web/utils/gmail/retry.ts:220",
    "calculateRetryDelay apps/web/utils/outlook/retry.ts:150"
   ],
@@ -286,48 +278,24 @@
    "decodeXmlEntities apps/web/utils/indexnow.ts:105"
   ],
   [
-   "decodedBase64Size apps/web/utils/types/mail.ts:131",
-   "decodedBase64Size packages/email-editor/src/core/email-html.ts:459"
-  ],
-  [
    "escapeHtml apps/web/scripts/playwright-report-dashboard.ts:677",
    "escapeHtml packages/email-editor/src/web/squire/SquireEmailEditor.tsx:1116"
-  ],
-  [
-   "findHtmlTagEnd packages/mail-ui/src/sanitize-html.ts:221",
-   "findTagEnd apps/web/utils/attachments/inline.ts:133"
-  ],
-  [
-   "formatDelta apps/web/scripts/eval-pool-ablations.ts:250",
-   "formatPoints apps/web/scripts/eval-ablate.ts:645"
-  ],
-  [
-   "formatPercent apps/web/scripts/eval-ablate.ts:641",
-   "pct apps/web/scripts/eval-compare-runs.ts:205"
-  ],
-  [
-   "getExternalMessageUrl apps/web/components/assistant-chat/tools.tsx:2558",
-   "getInlineEmailExternalUrl apps/web/components/assistant-chat/inline-email-card.tsx:1015"
   ],
   [
    "getLatestMessagePerThread apps/web/utils/ai/choose-rule/bulk-process-emails.ts:99",
    "getLatestMessagePerThread apps/web/utils/bulk-inbox-action/process-job.ts:624"
   ],
   [
+   "getString apps/web/utils/ai/executed-action-outcome.ts:153",
+   "getString apps/web/utils/log-error-with-dedupe.ts:186"
+  ],
+  [
    "getToolFailureMessage apps/web/components/assistant-chat/message-part.tsx:1207",
    "getToolFailureMessage apps/web/utils/ai/assistant/chat-response-guard.ts:56"
   ],
   [
-   "isContactSourceDenied apps/web/utils/gmail/contact.ts:207",
-   "isContactSourceDenied apps/web/utils/outlook/contact.ts:84"
-  ],
-  [
-   "isNotFoundError apps/web/utils/gmail/draft.ts:107",
-   "isNotFoundError apps/web/utils/outlook/errors.ts:32"
-  ],
-  [
-   "isTransientNetworkError apps/desktop/src/network-errors.ts:35",
-   "isTransientNetworkError apps/web/utils/llms/retry.ts:57"
+   "isExtractableMimeType apps/web/utils/ai/assistant/chat-inbox-tools.ts:2190",
+   "isExtractableMimeType apps/web/utils/drive/document-extraction.ts:84"
   ],
   [
    "joinLogValues apps/web/utils/ai/choose-rule/ai-choose-rule.ts:439",
@@ -338,20 +306,8 @@
    "normalizeHostname packages/network/src/host-policy.ts:46"
   ],
   [
-   "parseOutlookDate apps/web/app/(app)/[emailAccountId]/mail/outlook-search-query.ts:344",
-   "parseOutlookDate apps/web/utils/outlook/thread-search-query.ts:231"
-  ],
-  [
    "slugify apps/web/utils/string.ts:107",
    "slugify scripts/dev-setup.ts:977"
-  ],
-  [
-   "splitOutlookQueryTerms apps/web/utils/outlook/message.ts:436",
-   "tokenizeSearchQuery apps/web/utils/tokenize-search-query.ts:1"
-  ],
-  [
-   "truncate apps/web/utils/ai/executed-action-outcome.ts:169",
-   "truncate apps/web/utils/string.ts:24"
   ]
  ]
 }

@@ -301,6 +301,10 @@
    "cn packages/trajectory/src/react/content.tsx:17"
   ],
   [
+   "columns packages/react-markdown/src/preprocess.ts:48",
+   "columns packages/react-streamdown/src/remend.ts:157"
+  ],
+  [
    "compareVersions scripts/check-changeset-semver.mjs:38",
    "compareVersions scripts/check-unmanaged-pins.mjs:29"
   ],
@@ -347,6 +351,10 @@
   [
    "getPackageName apps/registry/scripts/build-registry.ts:1127",
    "packageSpecifierName packages/x-buildutils/src/declared-imports.ts:22"
+  ],
+  [
+   "getSurfaceId packages/generative-ui/src/a2ui/reducer.ts:60",
+   "surfaceIdOf packages/generative-ui/src/a2ui/snapshot.ts:8"
   ],
   [
    "getToolCallKey packages/react-opencode/src/openCodeMessageProjection.ts:157",
@@ -489,6 +497,10 @@
    "threadStatusError packages/core/src/react/runtimes/RemoteThreadListThreadListRuntimeCore.tsx:77"
   ],
   [
+   "throwOutsideTap packages/tap/src/standalone-shim/compiler-runtime.ts:6",
+   "throwOutsideTap packages/tap/src/standalone-shim/index.ts:25"
+  ],
+  [
    "toBuffer packages/assistant-stream/src/resumable/stores/ioredis.ts:146",
    "toBuffer packages/assistant-stream/src/resumable/stores/redis.ts:162"
   ],
@@ -507,15 +519,10 @@
  ],
  "drifted": [
   [
+   "isPlainObject packages/assistant-stream/src/ai-sdk/frontendTools.ts:48",
    "isPlainObject packages/generative-ui/src/a2ui/convert.ts:56",
    "isPlainObject packages/react-pi/src/runtime/messageProjection.ts:476",
-   "isPlainObject packages/react-streamdown/src/memoization.ts:36",
-   "isRecord apps/setup/lib/checkout/wire-state.ts:5"
-  ],
-  [
-   "asString packages/generative-ui/src/convert/readers.ts:5",
-   "asString packages/react-devtools/src/utils/common.ts:4",
-   "asString packages/react-devtools/src/views/attachments/parseAttachment.ts:5"
+   "isPlainObject packages/react-streamdown/src/memoization.ts:36"
   ],
   [
    "clamp packages/diagrammatic/src/interactive/zoom.tsx:56",
@@ -523,64 +530,51 @@
    "clamp packages/ui/src/components/react/assistant-ui/utils/range.shared.ts:7"
   ],
   [
-   "agentKindLabel apps/checkout-worker/src/stage-counts.ts:43",
-   "trackedAgentKind apps/setup/lib/analytics.ts:42"
-  ],
-  [
-   "cell packages/x-performance/lib/report.mjs:117",
-   "cell scripts/review-tier/comment.mjs:64"
-  ],
-  [
-   "clampText packages/cloud/src/runTelemetry.ts:72",
-   "sliceAtCodePoint packages/generative-ui/src/convert/sliceAtCodePoint.ts:3"
-  ],
-  [
    "deepEqual packages/generative-frame/src/json-schema.ts:97",
-   "deepEqual packages/react-pi/src/runtime/messageProjection.ts:486"
+   "deepEqual packages/react-pi/src/runtime/messageProjection.ts:486",
+   "deepEqual packages/remote-components-protocol/src/codec.ts:340"
   ],
   [
-   "editsOf packages/trajectory/src/tree/file-diff.ts:19",
-   "todosOf packages/trajectory/src/tree/action.ts:212"
+   "isLoopbackHostname packages/cli/src/lib/cloud-url.ts:1",
+   "isLoopbackHostname packages/react-mcp/src/utils/serverUrl.ts:9",
+   "isLoopbackHostname packages/setup-agent/src/protocol.ts:366"
   ],
   [
-   "escapeHtml packages/remote-components-vite/src/index.ts:198",
-   "escapeHtml packages/vscode/src/host/html.ts:68"
+   "truncate packages/generative-frame/src/runtime/diagnostics.ts:15",
+   "truncate packages/generative-frame/src/spec/render-spec.ts:50",
+   "truncate packages/react-devtools/src/utils/common.ts:83"
   ],
   [
-   "formatDuration packages/trajectory/src/format.ts:4",
-   "formatDuration packages/ui/src/components/react/assistant-ui/utils/duration.ts:7"
+   "code packages/x-performance/lib/report.mjs:28",
+   "code scripts/review-tier/comment.mjs:70"
   ],
   [
    "getFileDataKind packages/ui/src/components/react-native/assistant-ui/elements/file.tsx:37",
    "getFileDataKind packages/ui/src/components/react/assistant-ui/elements/file.tsx:65"
   ],
   [
-   "hasVisibleText packages/react-langchain/src/converter.ts:241",
-   "isNonEmptyString packages/acp/src/conversions.ts:370"
-  ],
-  [
    "indentOf packages/cmdfold/src/roles.ts:2794",
    "indentOf packages/trajectory/src/tree/heredoc.ts:89"
-  ],
-  [
-   "isBadgeOrCaption packages/generative-ui/src/slack/toSlackBlocks.ts:175",
-   "isCardNoOp packages/generative-ui/src/slack/cards.ts:89"
-  ],
-  [
-   "isCalendarDate packages/generative-ui/src/temporal.ts:39",
-   "isCalendarDate packages/generative-ui/src/vocabulary/formatValue.ts:39"
   ],
   [
    "isCalendarDate packages/generative-ui/src/vocabulary/formatValue.ts:39",
    "isCalendarDate packages/ui/src/components/react/assistant-ui/elements/data-table.tsx:100"
   ],
   [
+   "isJsonRpcMessage packages/generative-frame/src/rpc.ts:83",
+   "isJsonRpcMessage packages/react/src/mcp-apps/bridge.ts:113"
+  ],
+  [
    "isObject apps/setup/lib/checkout/providers.ts:29",
-   "isRecord apps/setup/lib/checkout/wire-state.ts:5"
+   "isObject packages/assistant-stream/src/core/serialization/data-stream/value-rules.ts:9"
   ],
   [
    "isPart packages/cloud/src/ai-sdk/index.ts:49",
    "isPart packages/react-a2a/src/A2AClient.ts:319"
+  ],
+  [
+   "isRecord apps/setup/lib/checkout/wire-state.ts:5",
+   "isRecord packages/core/src/react/runtimes/cloud/runTelemetry.ts:172"
   ],
   [
    "isSelfContained packages/generative-ui/src/vocabulary/layoutValues.ts:25",
@@ -591,16 +585,8 @@
    "isSpace packages/react-markdown/src/line-scanner.ts:24"
   ],
   [
-   "isStandardSchema packages/assistant-stream/src/core/tool/schema-utils.ts:35",
-   "isStandardSchemaV1 packages/assistant-stream/src/core/tool/toolResultStream.ts:41"
-  ],
-  [
    "isStandardSchemaV1 packages/ai-sdk/src/tools/generativeTools.ts:78",
    "isStandardSchemaV1 packages/assistant-stream/src/core/tool/toolResultStream.ts:41"
-  ],
-  [
-   "mdTable packages/x-performance/lib/report.mjs:123",
-   "mdTable scripts/review-tier/comment.mjs:79"
   ],
   [
    "partsOf packages/trajectory/src/convert/claude-code-fold.ts:76",
@@ -611,16 +597,12 @@
    "safeStringify packages/cloud/src/runTelemetry.ts:140"
   ],
   [
-   "sanitizeTerminalText packages/core/src/utils/sanitizeTerminalText.ts:5",
-   "sanitizeTerminalText packages/setup-agent/src/guide.ts:88"
+   "sliceAtCodePoint packages/generative-ui/src/convert/sliceAtCodePoint.ts:3",
+   "sliceAtCodePoint packages/ui/src/components/react-native/assistant-ui/elements/conversation-map.aui.tsx:19"
   ],
   [
    "toText packages/generative-ui/src/vocabulary/structureValues.ts:4",
    "toText packages/react/src/unstable/webmcp/convertTools.ts:44"
-  ],
-  [
-   "truncate packages/react-devtools/src/utils/common.ts:83",
-   "truncate packages/react-ink/src/primitives/toolCall/ToolFallback.tsx:56"
   ]
  ]
 }

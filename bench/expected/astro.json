@@ -80,6 +80,10 @@
    "getFirstForwardedValue packages/internal-helpers/src/request.ts:6"
   ],
   [
+   "getParts packages/astro/src/core/routing/parts.ts:8",
+   "getParts packages/integrations/vercel/src/lib/redirects.ts:18"
+  ],
+  [
    "getPropagationHint packages/runtime/src/internal/server/render/astro/factory.ts:21",
    "getPropagationHint packages/runtime/src/internal/server/render/head-propagation/runtime.ts:15"
   ],
@@ -135,18 +139,6 @@
   [
    "getParts packages/astro/src/core/routing/create-manifest.ts:53",
    "getParts packages/astro/src/core/routing/parts.ts:8"
-  ],
-  [
-   "isPlainObject packages/astro/src/assets/utils/deterministic-string.ts:12",
-   "isPlainObject packages/astro/src/core/middleware/index.ts:197"
-  ],
-  [
-   "isRenderInstruction packages/runtime/src/internal/server/render/instruction.ts:64",
-   "isVNode packages/runtime/src/jsx-runtime/index.ts:15"
-  ],
-  [
-   "resolveDirAsUrl packages/astro/src/core/config/schemas/relative.ts:9",
-   "resolveDirAsUrl packages/vite-plugin-astro/src/plugin.ts:215"
   ]
  ]
 }
