@@ -9,6 +9,12 @@ Where it used to say nothing:
 - `repolly check` lists the new and changed functions it could not ask, and why: async ones, methods, functions inside objects, a default export without a name. It used to say "No new or changed function to look at". In the data they are `notAsked`.
 - The skill knows that the first run in a large repo takes minutes, and that nothing is kept when it is cut off.
 
+Better advice in repos with many packages:
+
+- The hook and `repolly check` point to a copy that the file can use: one in the same package, or one that another package hands out, if a `package.json` above the file asks for that package. They used to name the best one in the whole repo. In the projects we measure, nearly half of those could not be imported from where the copy was.
+- The hook says what to import it from, such as `"@n8n/utils/is-record"`.
+- When no copy is within reach, the hook says nothing, because there is nothing to import. `repolly check` still lists them and says so. In the data that is `withinReach`.
+
 Fewer wrong ones. Two functions are only called the same when they also agree on these:
 
 - Bytes that start with a byte order mark, like many files from Windows. `TextDecoder` takes it away and `Buffer` keeps it.

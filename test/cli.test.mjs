@@ -185,6 +185,61 @@ test('the hook speaks up once, and only when there is something to say', () => {
   assert.equal(call('package.json').code, 0, 'not code')
   assert.equal(run(['hook'], { input: 'nonsense' }).code, 0, 'never gets in the way')
   assert.equal(run(['hook'], { input: 'nonsense' }).err, '')
+
+  // In a repo of many packages the best copy may be one that this file cannot import.
+  const many = join(temp, 'many')
+  const put = (file, text) => {
+    mkdirSync(join(many, file, '..'), { recursive: true })
+    writeFileSync(join(many, file), typeof text === 'string' ? text : JSON.stringify(text))
+  }
+  const body = {
+    initials:
+      "(name: string): string { return name.split(' ').map((w) => w.charAt(0)).join('').toUpperCase() }\n",
+    words: "(text: string): string[] { return text.trim().split(' ').filter((w) => w.length > 1) }\n",
+    pad: "(n: number): string { return n < 10 ? '0' + n : String(n) }\n",
+    ends: "(text: string): string { return text.length < 3 ? text : text[0] + '..' + text.at(-1) }\n",
+  }
+  put('package.json', { name: 'many', private: true })
+  put('packages/api/package.json', { name: '@many/api' })
+  put('packages/api/src/utils.ts', 'export function initialsOf' + body.initials)
+  const shared = { '.': './dist/index.js', './more/*': { import: './dist/more/*.mjs' }, './more/old': null }
+  put('packages/shared/package.json', { name: '@many/shared', exports: shared })
+  put('packages/shared/src/index.ts', "export * from './utils.js'\n")
+  put('packages/shared/src/utils.ts', 'export function words' + body.words)
+  put('packages/shared/src/more/numbers.ts', 'export function pad' + body.pad)
+  put('packages/shared/src/inner.ts', 'export function ends' + body.ends)
+  put('packages/web/package.json', { name: '@many/web', dependencies: { '@many/shared': 'workspace:*' } })
+  put(
+    'packages/web/src/avatar.ts',
+    'function initials' + body.initials + 'export const face = (n: string) => `(${initials(n)})`\n',
+  )
+  assert.equal(run(['--no-open'], { cwd: many }).code, 0)
+  const wrote = (file, text) => {
+    put(file, text)
+    return run(['hook'], {
+      input: JSON.stringify({ cwd: many, tool_input: { file_path: join(many, file) } }),
+    })
+  }
+  const own = wrote('packages/web/src/badge.ts', 'export function shortName' + body.initials)
+  assert.match(
+    own.err,
+    /same as initials in packages\/web\/src\/avatar\.ts:1 \(not exported\)/,
+    'and not the one in api',
+  )
+  const entry = wrote('packages/web/src/search.ts', 'export function terms' + body.words)
+  assert.match(
+    entry.err,
+    /same as words in packages\/shared\/src\/utils\.ts:1 \(exported from "@many\/shared"\)/,
+  )
+  const star = wrote('packages/web/src/clock.ts', 'export function two' + body.pad)
+  assert.match(star.err, /numbers\.ts:1 \(exported from "@many\/shared\/more\/numbers"\)/)
+  const hidden = wrote('packages/web/src/hint.ts', 'export function hint' + body.ends)
+  assert.deepEqual([hidden.code, hidden.err], [0, ''], 'shared keeps that one to itself')
+  const far = wrote('packages/api/src/search.ts', 'export function terms' + body.words)
+  assert.deepEqual([far.code, far.err], [0, ''], 'api does not ask for shared')
+  const said = run(['check', 'packages/api/src/search.ts'], { cwd: many })
+  assert.equal(said.code, 1)
+  assert.match(said.out, /terms .*does the same as[^]*This file cannot import any of them/)
 })
 test('check says what it could not ask, instead of nothing at all', () => {
   const file = join(repo, 'src', 'out-of-reach.ts')
