@@ -9,6 +9,7 @@ import {
   digest,
   finish,
   HOME,
+  hopedForMore,
   hurry,
   job,
   live,
@@ -121,6 +122,7 @@ function read(r, args, all, question, watchInput) {
   const seen = call(
     () => {
       if (r.later === 'thenable') cannotSee('thenable') // it has more to it than what it resolves to
+      if (r.later && hopedForMore()) cannotSee('promise') // see __repollyWait
       const own = byHand(r.e)
       let text = r.e ? 'E:' + (own ? nameOfError(r.e) + ':' + r.e.message : r.e.name) : write(r.o)
       const out = text

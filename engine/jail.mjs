@@ -19,6 +19,7 @@ const S = (globalThis.__repolly = {
   armed: false,
   touched: false,
   tired: false,
+  hoped: false,
   windows: false,
   moved: [],
   steps: 0,
@@ -353,6 +354,20 @@ export const takePatterns = () => {
   patterns = new Map()
   return all.length > 6 ? [] : all
 }
+// await x, or Promise.all([x]), where x is not a promise. Nothing we hand in comes late, and neither does what a callback
+// of ours answers. Whoever waits for it all the same hopes for something we cannot give. With a real promise, somebody
+// who forgot to wait would say something else, and so would somebody who asks for everything at once.
+globalThis.__repollyWait = (x) => {
+  if (S.armed && typeof x?.then !== 'function') S.hoped = true
+  return x
+}
+for (const k of ['all', 'allSettled', 'any', 'race']) {
+  const real = Promise[k]
+  Promise[k] = function (list) {
+    if (Array.isArray(list)) list.forEach(__repollyWait)
+    return Reflect.apply(real, this, [list])
+  }
+}
 // import(name), where the name is not written down. It could be anything.
 globalThis.__repollyImport = () => {
   trip()
@@ -566,6 +581,7 @@ export function call(fn, args, goOn) {
   end = work + WORK * patience
   if (!goOn) {
     news.length = 0
+    S.hoped = false
     forget()
   }
   let o, e, later
@@ -612,5 +628,6 @@ function heard({ o, e, later }) {
   return null
 }
 export const wasTired = () => S.tired
+export const hopedForMore = () => S.hoped
 export const workedHard = (much) => S.tired || work - began > much
 export const digest = () => createHash('md5')

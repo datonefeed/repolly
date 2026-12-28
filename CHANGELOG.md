@@ -3,6 +3,7 @@
 ## Not released yet
 
 - Async functions are asked as well. A rejection counts like an error that was thrown, and a function that hands back a promise is only ever compared as the same as others that do.
+- Whoever waits for something that is no promise hopes for one, and we have none to give. Such copies are only certain when they are written the same.
 
 Where it used to say nothing:
 

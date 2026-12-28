@@ -56,3 +56,53 @@ export const measuredLogsNow = async (text: string) => {
   return text.length
 }
 export const measuredQuietly = async (text: string) => text.length
+
+// Nothing we hand in is a promise, and our callbacks do not answer with one. So whoever forgot to wait, or asks for
+// everything at once, says the same as the one that got it right, and nobody can be certain.
+interface Shelf {
+  has(key: string): Promise<boolean>
+  put(key: string, text: string): Promise<void>
+}
+export async function reserved(shelf: Shelf, id: string) {
+  if (await shelf.has(id)) return 'taken ' + id
+  await shelf.put(id, 'reserved')
+  return 'fine ' + id
+}
+export async function reservedNearly(shelf: Shelf, id: string) {
+  if (shelf.has(id)) return `taken ${id}`
+  shelf.put(id, 'reserved')
+  return `fine ${id}`
+}
+export async function askedInTurn(names: string[], ask: (name: string) => Promise<number>) {
+  const out: number[] = []
+  for (const name of names) out.push(await ask(name.toLowerCase()))
+  return out
+}
+export const askedAtOnce = async (names: string[], ask: (name: string) => Promise<number>) =>
+  Promise.all(names.map((name) => ask(name.toLowerCase())))
+// Written the same, letter for letter.
+export async function putAway(shelf: Shelf, id: string) {
+  await shelf.put(id, 'gone')
+  return id.length + 1
+}
+export async function putAside(shelf: Shelf, id: string) {
+  await shelf.put(id, 'gone')
+  return id.length + 1
+}
+// From Next.js: the code before and after its params came as a promise.
+export async function logsParams({ params }: any) {
+  console.log(params)
+}
+export async function logsParamsLater(props: any) {
+  const params = await props.params
+  console.log(params)
+}
+// Nobody waits for anything here, so a callback is no reason for doubt.
+export async function shoutedNames(rows: { id: string }[], nameOf: (id: string) => string) {
+  return rows.map((row) => nameOf(row.id) + '!')
+}
+export async function loudNames(rows: { id: string }[], nameOf: (id: string) => string) {
+  const out: string[] = []
+  for (const { id } of rows) out.push(`${nameOf(id)}!`)
+  return out
+}

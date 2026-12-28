@@ -83,6 +83,13 @@ test('waits for async functions, and only puts them with each other', () => {
   assert.equal(verdict('shoutedLater', 'shoutedPromise'), 'certain')
   assert.equal(verdict('shoutedLater', 'shoutedThenable'), 'no', 'a thenable is not a promise')
 })
+test('is not certain about whoever waits for something that is no promise', () => {
+  assert.equal(verdict('reserved', 'reservedNearly'), 'maybe', 'a promise nobody waits for always means yes')
+  assert.equal(verdict('askedInTurn', 'askedAtOnce'), 'maybe', 'one after the other, or all at once')
+  assert.equal(verdict('logsParams', 'logsParamsLater'), 'maybe', 'one logs the promise')
+  assert.equal(verdict('putAway', 'putAside'), 'certain', 'written the same, letter for letter')
+  assert.equal(verdict('shoutedNames', 'loudNames'), 'certain', 'neither of them waits')
+})
 test('drops whoever never gets to an answer, or needs a clock for it', () => {
   for (const n of ['neverOdd', 'alwaysWaiting', 'oddAfterSleep', 'hashedFirst', 'countedUp'])
     assert.ok(!ran.has(n), `${n} should not count as run`)
