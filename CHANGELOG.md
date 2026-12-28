@@ -5,6 +5,7 @@
 Where it used to say nothing:
 
 - The hook says once when it has nothing to compare with: before the first run in a repo, and after an update of repolly or of Node. It used to say nothing, which looked just like "no copy".
+- The hook works in a repo that asks for another package manager (`devEngines` in its `package.json`) or for a registry of its own. There npm refuses to start anything with `npx`, and nobody heard of it. The skill knows what to do about it.
 - `repolly check` lists the new and changed functions it could not ask, and why: async ones, methods, functions inside objects, a default export without a name. It used to say "No new or changed function to look at". In the data they are `notAsked`.
 - The skill knows that the first run in a large repo takes minutes, and that nothing is kept when it is cut off.
 

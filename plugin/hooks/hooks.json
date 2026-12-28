@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx -y repolly@0.1.1 hook",
+            "command": "npx -y --prefix \"${CLAUDE_PLUGIN_ROOT}\" repolly@0.1.1 hook",
             "timeout": 60,
             "async": true,
             "asyncRewake": true

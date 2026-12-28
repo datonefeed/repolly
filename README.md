@@ -30,7 +30,7 @@
 npx repolly
 ```
 
-No config, no account, no AI. Nothing leaves your computer. When it is done it opens your own sky: every bird is one of your functions, and the ones that fly together do the same. Needs Node 22.13 or newer.
+No config, no account, no AI. Nothing leaves your computer. When it is done it opens your own sky: every bird is one of your functions, and the ones that fly together do the same. Needs Node 22.13 or newer. If npm says `EBADDEVENGINES`, your repo asks for another package manager: `npx --prefix ~/ repolly`.
 
 ## What it finds in projects you know
 

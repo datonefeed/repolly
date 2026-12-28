@@ -24,7 +24,7 @@
 npx repolly
 ```
 
-Không cần cấu hình, không cần tài khoản, không gọi AI. Code của bạn không rời khỏi máy. Chạy xong, nó mở ra bầu trời của riêng bạn: mỗi con chim là một hàm, những con bay chung đàn là những hàm làm cùng một việc. Cần Node 22.13 trở lên.
+Không cần cấu hình, không cần tài khoản, không gọi AI. Code của bạn không rời khỏi máy. Chạy xong, nó mở ra bầu trời của riêng bạn: mỗi con chim là một hàm, những con bay chung đàn là những hàm làm cùng một việc. Cần Node 22.13 trở lên. Nếu npm báo `EBADDEVENGINES` thì repo của bạn đòi một trình quản lý gói khác: `npx --prefix ~/ repolly`.
 
 ## Nó tìm thấy gì trong những dự án bạn biết
 

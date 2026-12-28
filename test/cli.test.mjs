@@ -55,9 +55,12 @@ test('the plugin asks for this very version', () => {
   const { version } = JSON.parse(read('package.json'))
   assert.equal(JSON.parse(read('plugin/.claude-plugin/plugin.json')).version, version)
   for (const file of ['plugin/hooks/hooks.json', 'plugin/skills/repolly/SKILL.md', 'plugin/README.md']) {
-    const asked = [...read(file).matchAll(/npx -y repolly(@[\d.]*\d)?/g)].map((m) => m[1])
+    const asked = [...read(file).matchAll(/npx -y (?:--prefix \S+ )?repolly(@[\d.]*\d)?/g)].map((m) => m[1])
     assert.deepEqual([...new Set(asked)], ['@' + version], file)
   }
+  // npm reads the package.json and the .npmrc of the folder it works for, and may refuse because of them.
+  const [{ hooks }] = JSON.parse(read('plugin/hooks/hooks.json')).hooks.PostToolUse
+  assert.match(hooks[0].command, /^npx -y --prefix "\$\{CLAUDE_PLUGIN_ROOT\}" repolly@/)
 })
 
 const run = (args, { input, cwd = repo, env } = {}) => {
