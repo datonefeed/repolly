@@ -1,0 +1,16 @@
+name: mini
+on:
+  push:
+    branches: [release-0.2.0-try]
+permissions:
+  contents: read
+jobs:
+  mini:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p out && head -c 3000000 /dev/urandom > out/x.bin && sha256sum out/x.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mini
+          path: out
+          retention-days: 1
