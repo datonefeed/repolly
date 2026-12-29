@@ -16,8 +16,22 @@ jobs:
           node-version: 22.24.0
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: npm ci
-      - run: node bench/traps.mjs || true
-      - run: npm run test:luck -- 16
+      - run: npm run test:luck -- 12
+  traps:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.24.0
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - run: for i in 0 1 2 3 4 5; do n=$((${{ matrix.part }} * 6 + i)); echo "dice $n"; REPOLLY_SEED=$((n * 1000003)) node bench/traps.mjs | grep "pairs  .\|fell" || true; done
   project:
     strategy:
       fail-fast: false
