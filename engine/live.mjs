@@ -12,6 +12,27 @@ const give = (x) => {
 }
 // Every call a function makes to a callback we gave it, in order.
 export const calls = []
+// And what was in there at that moment. onStep(state), state.n++ and state.n++, onStep(state) look the same afterwards.
+const then = new WeakMap()
+const asText = (args) => {
+  try {
+    return JSON.stringify(args) ?? ''
+  } catch {
+    return ''
+  }
+}
+export function note(args) {
+  if (calls.length >= 200) return
+  calls.push(args)
+  then.set(args, asText(args))
+}
+// The first calls as they were, if any of them looks different now.
+export function calledWith(list) {
+  const was = list.map((args) => then.get(args))
+  return was.some((t, i) => t !== undefined && t !== asText(list[i]))
+    ? `[${was.map((t) => t || 'null')}]`
+    : null
+}
 // And which callback that was. view.open() and view.close() get the same and hand back the same. They go by their number
 // in the question. Of a plain () => 1 it only counts whether it was called and with what, and not how often.
 let made = 0
@@ -40,7 +61,7 @@ export const whoRang = (bells) => {
   return { text, names: [...new Set([...rung, ...plain])].flatMap((n) => names[n] ?? []).slice(0, 3) }
 }
 
-export function makeLive(FakeDate, hole, reply) {
+export function makeLive(FakeDate, hole, reply, listen) {
   const live = (x) => {
     if (!x || typeof x !== 'object') return x
     if (Array.isArray(x)) return x.map(live)
@@ -76,7 +97,11 @@ export function makeLive(FakeDate, hole, reply) {
         owed = true
         plain.add(n)
         const again = before?.length === args.length && args.every((y, i) => Object.is(y, before[i]))
-        if (!again && calls.length < 200) calls.push(args)
+        if (!again && calls.length < 200) {
+          calls.push(args)
+          then.set(args, asText(args))
+          listen(then.get(args))
+        }
         before = args
         return 1
       })
@@ -84,13 +109,16 @@ export function makeLive(FakeDate, hole, reply) {
     if (x.$cb) {
       const n = made++
       return give((...args) => {
+        const text = asText(args)
+        listen(text)
         if (calls.length < 200) {
           calls.push(args)
           rung.push(n)
+          then.set(args, text)
         }
         if (mayWait(x.$cb.r)) owed = true
         if (x.$cb.k === 'throw') throw new Error('callback failed')
-        return live(reply(x.$cb, args))
+        return live(reply(x.$cb, text))
       })
     }
     if (x.$hole) return give(hole())

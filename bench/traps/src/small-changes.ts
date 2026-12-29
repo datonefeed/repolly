@@ -417,3 +417,21 @@ export const k40_D_b = (pattern: RegExp) => new RegExp(pattern.source)
 
 export const k41_D_a = (pattern: RegExp, text: string) => text.replace(pattern, '')
 export const k41_D_b = (pattern: RegExp, text: string) => text.split(pattern).join('')
+
+const HEADLINES: Record<string, string> = {
+  DEVICE_GONE: 'The device is gone, so nothing started.',
+  DEVICE_SLOW: 'It took too long. Try again.',
+  KEY_BAD: 'The key was turned down.',
+}
+const headline = (code: string) => HEADLINES[code]
+export const k42_D_a = (error: string, codes: readonly string[]) =>
+  codes.some((code) => error.includes(code) || (Boolean(headline(code)) && error.includes(headline(code))))
+export const k42_D_b = (error: string, codes: readonly string[]) => codes.some((code) => error.includes(code))
+
+export function k43_D_a(parent: string, path: string): boolean {
+  if (path === parent) return true
+  return path.startsWith(parent.endsWith('/') ? parent : parent + '/')
+}
+export function k43_D_b(parent: string, path: string): boolean {
+  return path === parent || path.startsWith(`${parent}/`)
+}

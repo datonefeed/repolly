@@ -6,7 +6,7 @@ import { syncBuiltinESMExports } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
 import { promiseHooks } from 'node:v8'
-import { calls, makeLive } from './live.mjs'
+import { calls, makeLive, note } from './live.mjs'
 import { made, STAND_IN, written } from './ser.mjs'
 import { fits, values } from './shapes.mjs'
 import { NOW } from './values.mjs'
@@ -270,6 +270,10 @@ globalThis.__repollyGot = (f, k, answer) => {
   if (answer !== undefined) __repollyHit(f, k)
   return answer
 }
+globalThis.__repollyBack = (f, k, answer) => {
+  __repollyHit(f, k)
+  return answer
+}
 // CODES.has(code): which entries have come up? Only for tables that stand still, see lib/prepare.mjs. Every place in the
 // code where something is looked up has a list of its own.
 const MOST = 600
@@ -499,19 +503,19 @@ const repliesTo = (r) => {
   replies.set(r, all)
   return all
 }
-const reply = ({ r, k, a }, args) => {
-  const { list, size } = a ? { list: a, size: 0 } : (replies.get(r) ?? repliesTo(r))
-  let text = ''
-  try {
-    text = JSON.stringify(args) ?? ''
-  } catch {}
-  work += 20 + ((text.length + size) >> 3)
+// To listen to what a callback is told is work as well.
+const listen = (text) => {
+  work += 20 + (text.length >> 3)
   if (work > end) tire()
+}
+const reply = ({ r, k, a }, text) => {
+  const { list, size } = a ? { list: a, size: 0 } : (replies.get(r) ?? repliesTo(r))
+  work += size >> 3
   const said = list[(pick(text, list.length) + k) % list.length]
   if (said === 'constructor') S.risky = true
   return said
 }
-export const live = makeLive(FakeDate, hole, reply)
+export const live = makeLive(FakeDate, hole, reply, listen)
 
 // Errors a function makes itself come through here. Errors V8 makes do not.
 for (const k of [
@@ -621,7 +625,7 @@ URL.canParse = (...a) => {
 // What a function logs is part of its answer.
 for (const k of ['log', 'warn', 'error', 'info', 'debug', 'trace', 'table'])
   console[k] = (...args) => {
-    if (S.armed && calls.length < 200) calls.push(['console.' + k, ...args])
+    if (S.armed) note(['console.' + k, ...args])
   }
 
 const exit = process.reallyExit.bind(process)

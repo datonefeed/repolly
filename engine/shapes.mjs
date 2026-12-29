@@ -240,7 +240,7 @@ export function fits(s, v) {
   return true
 }
 const plainKind = (s) =>
-  s.t === 'array' && /^(string|number)$/.test(s.of.t) ? `array<${s.of.t}>` : P[s.t] ? s.t : null
+  s.t === 'array' && /^(string|number|unknown)$/.test(s.of.t) ? `array<${s.of.t}>` : P[s.t] ? s.t : null
 
 // Values for one shape, the most ordinary one first.
 export function values(s, max, { name, words = [], numbers = [], times = [], edges = [] } = {}) {
@@ -279,7 +279,11 @@ export function values(s, max, { name, words = [], numbers = [], times = [], edg
     case 'unknown':
     case 'record':
     case 'error':
-      out = [...take(P[s.t], Math.min(max, 24)), ...take(words, 6)]
+      out = [
+        ...take(P[s.t], Math.min(max, 24)),
+        ...take(words, 6),
+        ...edges.slice(0, 5).flatMap((n) => [n, n - 1, n + 1]),
+      ]
       if (s.t !== 'unknown') out = out.filter((v) => typeof v === 'object')
       if (s.h) out = [s.h[0], ...take(out, 8), ...s.h.slice(1), ...out]
       break
@@ -518,10 +522,11 @@ function choices(need, more) {
     ...all.flatMap(([at, kind]) => (kind === 'number' ? near : take(words, room)).map((x) => put(q, at, x))),
   ])
 }
+const isOpen = (s) => s.t === 'string' || s.t === 'unknown'
 // one.saved === saved && one.detected === detected: there is one in the list, and it is the one that is meant. Which part
 // belongs to which parameter is not written anywhere, so they take turns.
 function matched(need, more) {
-  const texts = ['a1', 'b2', 'c3'].slice(0, need.filter((s) => s.t === 'string').length)
+  const texts = ['a1', 'b2', 'c3'].slice(0, need.filter(isOpen).length)
   if (!texts.length) return []
   const turns = texts.flatMap((_, i) => {
     const turn = [...texts.slice(i), ...texts.slice(0, i)]
@@ -533,7 +538,7 @@ function matched(need, more) {
     if (s.t !== 'object') return values(s, 1, { name, ...more })[0]
     let i = 0
     const parts = Object.entries(s.p).map(([k, x]) => {
-      if (x.t !== 'string') return [k, fill(x, k, turn)]
+      if (!isOpen(x)) return [k, fill(x, k, turn)]
       met = true
       return [k, turn[i++ % turn.length]]
     })
@@ -541,9 +546,51 @@ function matched(need, more) {
   }
   const out = turns.map((turn) => {
     let i = 0
-    return need.map((s) => (s.t === 'string' ? texts[i++ % 3] : fill(s, '', turn)))
+    return need.map((s) => (isOpen(s) ? texts[i++ % 3] : fill(s, '', turn)))
   })
   return met ? out : []
+}
+// ms.find((m) => m.role === role), or findLast(): two in the list are the one that is meant, and differ in the rest.
+// logs.filter((x) => x.level === 'error').slice(-20): as many of those as the code says, and one more.
+function twins(need, more) {
+  const at = need.findIndex((s) => s.t === 'array' && s.of.t === 'object')
+  if (at < 0) return []
+  const sizes = (more.edges ?? []).filter((n) => Number.isInteger(n) && n > 1 && n <= 60).slice(0, 3)
+  const parts = Object.entries(need[at].of.p).slice(0, 12)
+  const base = need.map((s) => values(s, 1, more)[0])
+  const one = (k, s, n) =>
+    isOpen(s)
+      ? `${k}${n}`
+      : s.t === 'number'
+        ? n + 1
+        : ((all) => all[n % all.length])(values(s, 4, { name: k }))
+  const item = (n) =>
+    Object.fromEntries(parts.map(([k, s]) => [k, one(k, s, n)]).filter(([, v]) => v?.$omit !== 1))
+  const out = []
+  for (const n of sizes)
+    for (const [k, s] of parts.filter(([, s]) => isOpen(s) || s.t === 'lit' || s.t === 'union').slice(0, 4))
+      for (const w of [k + 1, ...(more.words ?? []).slice(0, 12)].filter((w) => fits(s, w)))
+        for (const size of [n, n + 1])
+          out.push(
+            base.with(
+              at,
+              Array.from({ length: size }, (_, i) => ({ ...item(i), [k]: w })),
+            ),
+          )
+  for (const [k, s] of parts) {
+    if (!isOpen(s) && s.t !== 'number') continue
+    const v = one(k, s, 0)
+    const list = [
+      { ...item(1), [k]: v },
+      { ...item(2), [k]: v },
+      { ...item(3), [k]: one(k, s, 3) },
+    ]
+    for (const all of [list, list.toReversed()]) {
+      out.push(base.with(at, all))
+      for (const [i, x] of need.entries()) if (i !== at && fits(x, v)) out.push(base.with(at, all).with(i, v))
+    }
+  }
+  return out
 }
 // name.startsWith('__Host-'), and what comes after that is the other parameter.
 const isText = (s) => s.t === 'string' || (s.t === 'union' && s.of.some((x) => x.t === 'string'))
@@ -644,7 +691,7 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
     if (max > 500) {
       const { numbers = [], times = [] } = more
       out.push(...choices(need, more), ...namesIn(need, more), ...evenly(need, { ...more, numbers }))
-      out.push(...nearlySame(need, more), ...besides(need, more))
+      out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))

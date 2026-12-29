@@ -62,7 +62,7 @@ export const code = (fn) =>
   Function.prototype.toString
     .call(fn)
     .replace(/__repollyHit\([^)]*\)/g, '_')
-    .replace(/__repolly(Saw|Said|Got)\(\S+, \S+, /g, '_(')
+    .replace(/__repolly(Saw|Said|Got|Back)\(\S+, \S+, /g, '_(')
     // These depend on what else is in the file, so nothing of them may stay.
     .replace(/__repolly(Table|Key)\(\d+, \d+, \d, |, "repolly:\d+:\d+"\)/g, '')
 // Two classes can share their name and what is in them, and still not do the same: { x: 1 }.double() is 2 for the one

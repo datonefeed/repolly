@@ -383,6 +383,10 @@ export const ZONES = ['America/New_York', 'Asia/Tokyo', 'Europe/London', 'UTC', 
 // Is the second one inside the first? On Windows there may be no way from one to the other. Every other question is asked
 // there, so there are a few of those in a row.
 export const INSIDE = [
+  ['/a/', '/a/b'],
+  ['/', '/a'],
+  ['C:\\a\\', 'C:\\a\\b'],
+  ['C:\\', 'C:\\a'],
   ['/a/b', '/a/b/c'],
   ['/a/b', '/a/bc'],
   ['/a/b', '/a/b/../c'],

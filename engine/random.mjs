@@ -59,6 +59,8 @@ const thrower = (start) => {
 
 // Returns a function that changes one small thing in a question: a letter, a number, an item, or it makes two
 // things equal that were not.
+// Nobody has 659706316958623.25 of anything. That far out even toFixed(1) and String() do not agree about the last digit.
+const sane = (n) => (typeof n === 'number' && Math.abs(n) > 1e9 && !Number.isInteger(n) ? Math.round(n) : n)
 export function nudger(words, small, start, strange) {
   const steps = tiny(small)
   const roll = thrower(start)
@@ -92,19 +94,21 @@ export function nudger(words, small, start, strange) {
   const number = (n) =>
     strange && roll(4) === 0
       ? pick([{ $nan: 1 }, { $inf: 1 }, { $inf: -1 }, 1e200])
-      : pick([
-          n + 1,
-          n - 1,
-          -n,
-          n * 10,
-          n / 2,
-          n + 0.5,
-          Math.round(n),
-          0,
-          1,
-          n + pick(steps),
-          n - pick(steps),
-        ])
+      : sane(
+          pick([
+            n + 1,
+            n - 1,
+            -n,
+            n * 10,
+            n / 2,
+            n + 0.5,
+            Math.round(n),
+            0,
+            1,
+            n + pick(steps),
+            n - pick(steps),
+          ]),
+        )
   // Every place in the question that holds a text, a number or a list.
   const places = (v, set, out) => {
     if (typeof v === 'string' || typeof v === 'number') out.push([v, set])
@@ -177,7 +181,8 @@ export function dreamer(
   let letters = ''
   // Things already used in this question. Same id twice, same name in both lists: that is where functions differ.
   let used = []
-  const remember = (v) => {
+  const remember = (x) => {
+    const v = sane(x)
     // Not the long ones: JSON in JSON in JSON is twice as long every time, and in the end there is no memory left.
     if (typeof v !== 'string' || v.length < 4000) used.push(v)
     return v
@@ -385,7 +390,8 @@ export function dreamer(
     if (k < 7) return remember(roll(12))
     if (k < 8)
       return remember(halves ? roll(160) / 8 - 5 : chance(20) ? roll(1e9) / 1e8 : roll(2000) / 100 - 5)
-    return remember(pick([1, 1, 1, -1]) * Math.floor(10 ** (roll(130) / 10)))
+    // The longest side of a triangle in the trillions has another last digit, depending on who works it out.
+    return remember(pick([1, 1, 1, -1]) * Math.floor(10 ** (roll(halves ? 90 : 130) / 10)))
   }
   // A number as a text.
   const figures = mentions.Number || mentions.parseInt || mentions.parseFloat || mentions.BigInt

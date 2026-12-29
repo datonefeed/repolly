@@ -28,7 +28,7 @@ import {
   wasTired,
   workedHard,
 } from './jail.mjs'
-import { bells, calls, hush, owes, wasCalled, whoRang } from './live.mjs'
+import { bells, calledWith, calls, hush, owes, wasCalled, whoRang } from './live.mjs'
 import { aside, blindSpots, cannotSee, code, nameOfError, restOfError, sawStandIn, ser } from './ser.mjs'
 import { dreamer, nudger } from './random.mjs'
 import { fits, meet, numbersIn, questions, take } from './shapes.mjs'
@@ -235,6 +235,7 @@ function read(r, args, had, all, question, watchInput) {
       }
       // Before anybody looks into the question itself: that may call something as well.
       const said = calls.slice(0, 50)
+      const was = calledWith(said)
       const rang = whoRang(all)
       let changed = false
       if (watchInput && question.things) {
@@ -249,6 +250,7 @@ function read(r, args, had, all, question, watchInput) {
         if (dark > question.before[1]) cannotSee()
       }
       if (said.length) text += ' > ' + write(said)
+      if (was) text += ' was ' + was
       if (rang) text += ' @ ' + rang.text
       // What it called when the answer was there already, and an error that nobody will ever catch.
       if (r.early !== undefined) text += ' / ' + r.early
@@ -256,7 +258,7 @@ function read(r, args, had, all, question, watchInput) {
       if (lost) text += ' ! ' + JSON.stringify(lost)
       const line = r.later ? `${r.later} ${text}` : text
       const sort = nature(r.o, had, defined) + (changed ? brought(args, had, defined) : '')
-      return { text, line, out, plus, last, args, r, changed, said, rang, lost, sort }
+      return { text, line, out, plus, last, args, r, changed, said, was, rang, lost, sort }
     },
     [],
     true,
@@ -864,7 +866,7 @@ async function cross(group, at) {
     for (const p of everybody) {
       const alone = { ...person(0, p.fn, p.m, p.text), ks: p.ks, open: p.open }
       const own = group.simple
-        ? [...take(p.m.must, 1000), ...take(p.m.probes, 800)].map(ready)
+        ? [...p.m.must.slice(0, 1600), ...take(p.m.probes, 600)].map(ready)
         : take(about([p]).list, 400)
       if (!(await interview(alone, [...own, ...exam(group, [p], 500)], at, () => true, p.m.numbers))) continue
       if (alone.said.size < 2 && alone.seen.size < 3) {
@@ -1073,7 +1075,7 @@ const inShort = (a, room = CUT, sort = false) => {
     ...(a.plus && { plus: cut(a.plus) }),
     ...(a.last && { last: cut(a.last) }),
     ...(a.changed && { now: cut(write(a.args)) }),
-    ...(a.said.length && { calls: cut(write(a.said.slice(0, 5))) }),
+    ...(a.said.length && { calls: cut(a.was ?? write(a.said.slice(0, 5))) }),
     ...(a.rang?.names.length && { by: a.rang.names.join() }),
     ...(a.r.early !== undefined && { early: a.r.early }),
     ...(a.lost && { lost: cut(a.lost[0]) }),
