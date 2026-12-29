@@ -176,3 +176,244 @@ export const k24_D_a = (row: { stalls: number; missing: number; late: boolean })
   row.stalls || row.missing || row.late ? 1 : 0
 export const k24_D_b = (row: { stalls: number; missing: number; late: boolean }) =>
   row.stalls || (row.missing && row.late) ? 1 : 0
+
+export const k25_D_a = (value: number, step: number) => Math.floor((value + step / 2) / step) * step
+export const k25_D_b = (value: number, step: number) => Math.round(value * (1 / step)) / (1 / step)
+
+export function k26_D_a(window: string) {
+  const units: Record<string, number> = { s: 1000, m: 60_000, h: 3_600_000, d: 86_400_000 }
+  return parseInt(window.slice(0, -1), 10) * units[window.slice(-1)]
+}
+export function k26_D_b(window: string) {
+  const units: Record<string, number> = { s: 1000, m: 60_000, h: 3_601_000, d: 86_400_000 }
+  return parseInt(window.slice(0, -1), 10) * units[window.slice(-1)]
+}
+
+export const k27_D_a = (type: unknown) => typeof type === 'string' && type.split(' ')[0] === 'string'
+export const k27_D_b = (type: unknown) => typeof type === 'string' && type === 'string'
+
+const SECURE = '__Secure-'
+const HOST = '__Host-'
+export const k28_D_a = (cookie: string, prefix: string | string[]) => {
+  const name = cookie.startsWith(SECURE) ? cookie.slice(9) : cookie
+  return [prefix].flat().some((p) => p !== '' && name.startsWith(p))
+}
+export const k28_D_b = (cookie: string, prefix: string | string[]) => {
+  const name = cookie.startsWith(SECURE)
+    ? cookie.slice(9)
+    : cookie.startsWith(HOST)
+      ? cookie.slice(7)
+      : cookie
+  return [prefix].flat().some((p) => p !== '' && name.startsWith(p))
+}
+
+// June has thirty days, and July has not.
+export function k29_D_a(value: string): boolean {
+  const [year, month, day] = value.slice(0, 10).split('-').map(Number)
+  if (year === undefined || month === undefined || day === undefined) return false
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
+  const last = month === 2 ? (leap ? 29 : 28) : [4, 6, 9, 11].includes(month) ? 30 : 31
+  return month >= 1 && month <= 12 && day >= 1 && day <= last
+}
+export function k29_D_b(value: string): boolean {
+  const [year, month, day] = value.slice(0, 10).split('-').map(Number)
+  if (year === undefined || month === undefined || day === undefined) return false
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
+  const last = month === 2 ? (leap ? 29 : 28) : [4, 7, 9, 11].includes(month) ? 30 : 31
+  return month >= 1 && month <= 12 && day >= 1 && day <= last
+}
+
+// The callback has to say more than 32 before it matters.
+type Ruler = { width(text: string): number; metrics(): { ascent: number; descent: number } }
+export function k30_D_a(text: string, ruler: Ruler) {
+  const half = ruler.width(text) / 2
+  const { ascent, descent } = ruler.metrics()
+  const top = Math.min(0, 32 - ascent)
+  return { text, left: Math.min(0, 100 - half), top, height: Math.max(80, 32 + descent) - top }
+}
+export function k30_D_b(text: string, ruler: Ruler) {
+  const half = ruler.width(text) / 2
+  const { ascent, descent } = ruler.metrics()
+  const top = Math.min(0, 32 + ascent)
+  return { text, left: Math.min(0, 100 - half), top, height: Math.max(80, 32 + descent) - top }
+}
+
+// More than sixty words, two choices at once, and a table that is handed on.
+type Rule = { type: string; about: string }
+const ofRules: Record<string, Rule> = {
+  about: { type: 'scalar', about: 'What this rule covers' },
+  paths: { type: 'sequence', about: 'Files where it applies' },
+  order: { type: 'scalar', about: 'Which one comes first' },
+}
+const ofNotes: Record<string, Rule> = {
+  name: { type: 'scalar', about: 'How the note is called' },
+  about: { type: 'scalar', about: 'What the note says' },
+  applyTo: { type: 'scalar', about: 'Files the note is for' },
+  except: { type: 'scalar', about: 'Who does not get it' },
+}
+const ofSkills: Record<string, Rule> = {
+  name: { type: 'scalar', about: 'How the skill is called' },
+  about: { type: 'scalar', about: 'What the skill does' },
+  license: { type: 'scalar', about: 'Who may use it' },
+  needs: { type: 'scalar', about: 'Where the skill works' },
+  meta: { type: 'map', about: 'Anything else to keep' },
+  hint: { type: 'scalar', about: 'What to type after it' },
+  byPeople: { type: 'scalar', about: 'Whether people may call it' },
+  context: { type: 'scalar', about: 'Where the skill runs' },
+}
+const ofHelpers: Record<string, Rule> = {
+  name: { type: 'scalar', about: 'How the helper is called' },
+  about: { type: 'scalar', about: 'When to ask the helper' },
+  tools: { type: 'sequence', about: 'What the helper may use' },
+  notTools: { type: 'sequence', about: 'What it may not use' },
+  model: { type: 'scalar', about: 'Which model it runs on' },
+  mode: { type: 'scalar', about: 'How it asks for permission' },
+  hooks: { type: 'map', about: 'What happens before and after' },
+  memory: { type: 'scalar', about: 'What the helper keeps' },
+  color: { type: 'scalar', about: 'Its colour in the list' },
+  turns: { type: 'scalar', about: 'When the helper has to stop' },
+}
+const ofAgents: Record<string, Rule> = {
+  name: { type: 'scalar', about: 'How the agent is called' },
+  about: { type: 'scalar', about: 'What the agent is for' },
+  tools: { type: 'sequence', about: 'What the agent may use' },
+  model: { type: 'sequence', about: 'Models in this order' },
+  next: { type: 'sequence', about: 'Who goes on after it' },
+  agents: { type: 'sequence', about: 'Whom the agent may ask' },
+  servers: { type: 'map', about: 'Where its tools come from' },
+  target: { type: 'scalar', about: 'Where the agent lives' },
+  hidden: { type: 'scalar', about: 'Whether it is in the list' },
+}
+const ofAgents2: Record<string, Rule> = {
+  ...ofAgents,
+  hidden: { type: 'scalar', about: 'Whether it can be seen' },
+}
+type Kind = 'note' | 'skill' | 'agent' | 'prompt'
+type Home = 'editor' | 'cloud' | 'terminal'
+export function k31_D_a(name: string, kind: Kind, home: Home): Rule | undefined {
+  const own = (rules: Record<string, Rule>) => (Object.hasOwn(rules, name) ? rules[name] : undefined)
+  switch (kind) {
+    case 'note':
+      return home === 'terminal' ? own(ofRules) : own(ofNotes)
+    case 'skill':
+      return own(ofSkills)
+    case 'agent':
+      return home === 'terminal' ? own(ofHelpers) : own(ofAgents)
+    default:
+      return undefined
+  }
+}
+export function k31_D_b(name: string, kind: Kind, home: Home): Rule | undefined {
+  const own = (rules: Record<string, Rule>) => (Object.hasOwn(rules, name) ? rules[name] : undefined)
+  switch (kind) {
+    case 'note':
+      return home === 'terminal' ? own(ofRules) : own(ofNotes)
+    case 'skill':
+      return own(ofSkills)
+    case 'agent':
+      return home === 'terminal' ? own(ofHelpers) : own(ofAgents2)
+    default:
+      return undefined
+  }
+}
+
+// Somebody in the list has to be the one that is meant, and then it is about hours.
+type Dismissed = { saved: string; detected: string; dismissedAt: number }
+export function k32_D_a(saved: string, detected: string, dismissed: Dismissed[]): boolean {
+  if (saved === detected) return false
+  const now = Date.now()
+  const most = 30 * 24 * 60 * 60 * 1000
+  return !dismissed.some(
+    (one) => one.saved === saved && one.detected === detected && now - one.dismissedAt < most,
+  )
+}
+export function k32_D_b(saved: string, detected: string, dismissed: Dismissed[]): boolean {
+  if (saved === detected) return false
+  const now = Date.now()
+  const most = 30 * 24 * 60 * 60 * 1000
+  return !dismissed.some(
+    (one) => one.saved === saved && one.detected === detected && now - one.dismissedAt <= most,
+  )
+}
+
+const MOST = 16384 * 16384
+export function k33_D_a(width: number, height: number, scale: number): boolean {
+  const up = Math.max(1, scale)
+  return Math.round(width * up) * Math.round(height * up) <= MOST
+}
+export function k33_D_b(width: number, height: number, scale: number): boolean {
+  const up = Math.max(2, scale)
+  return Math.round(width * up) * Math.round(height * up) <= MOST
+}
+
+// "jobs:1"
+export function k34_D_a(text: string) {
+  return text.split(',').map((part) => {
+    const [name, many] = part.split(':')
+    const n = Number(many)
+    return { name, many: Number.isFinite(n) && n > 0 ? n : 3 }
+  })
+}
+export function k34_D_b(text: string) {
+  return text.split(',').map((part) => {
+    const [name, many] = part.split(':')
+    const n = Number(many)
+    return { name, many: Number.isFinite(n) && n > 1 ? n : 3 }
+  })
+}
+
+// "en-US@rg=gbzzzz"
+export function k35_D_a(tag: string) {
+  const at = tag.indexOf('@')
+  if (at < 0) return tag
+  return /(?:^|;)rg=([a-z]{2})/.exec(tag.slice(at + 1))?.[1] ?? tag.slice(0, at)
+}
+export function k35_D_b(tag: string) {
+  const at = tag.indexOf('@')
+  if (at < 0) return tag
+  return /(?:^|;)rg=([a-z]{2})/.exec(tag.slice(at))?.[1] ?? tag.slice(0, at)
+}
+
+// "-0"
+export function k36_D_a(value: string): string {
+  let out = ''
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    const digit = code >= 0x30 && code <= 0x39
+    const early = i === 0 || (i === 1 && value.charCodeAt(0) === 0x2d)
+    out += digit && early ? '\\' + code.toString(16) + ' ' : value[i]
+  }
+  return out
+}
+export function k36_D_b(value: string): string {
+  let out = ''
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    const digit = code >= 0x30 && code <= 0x39
+    const early = i === 0 || (i === 1 && value.charCodeAt(0) === 0x2d && code > 0x30)
+    out += digit && early ? '\\' + code.toString(16) + ' ' : value[i]
+  }
+  return out
+}
+
+const HOSTNAME = /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/
+export const k37_D_a = (host: string) => host.length <= 253 && HOSTNAME.test(host)
+export const k37_D_b = (host: string) => host.length <= 254 && HOSTNAME.test(host)
+
+const round5 = (n: number) => Math.round(n * 1e5) / 1e5
+export const k38_D_a = (degrees: number) => round5(((degrees % 360) + 360) % 360) % 360
+export const k38_D_b = (degrees: number) => round5(((degrees % 360) + 360) % 360)
+
+// by: any
+export function k39_D_a(list: any[], by: any): any {
+  return list.reduce((best, x) => (best === undefined || by(x) > by(best) ? x : best), undefined)
+}
+export function k39_D_b(list: any[], by: any): any {
+  return list.reduce((best, x) => (best === undefined || by(x) >= by(best) ? x : best), undefined)
+}
+
+export const k40_D_a = (pattern: RegExp) => new RegExp(pattern.source, pattern.flags)
+export const k40_D_b = (pattern: RegExp) => new RegExp(pattern.source)
+
+export const k41_D_a = (pattern: RegExp, text: string) => text.replace(pattern, '')
+export const k41_D_b = (pattern: RegExp, text: string) => text.split(pattern).join('')

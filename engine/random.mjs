@@ -1,7 +1,7 @@
 // The final exam: random questions built from the words, numbers and property names in a group's own code.
 // Same group, same questions, every time.
 import { fits, numbersIn, textFor, WHEN } from './shapes.mjs'
-import { ANY_OBJECT, isHost, isOurTime, MIDDLES, NOW, ODD_NUMSTR } from './values.mjs'
+import { ANY_OBJECT, isHost, isOurTime, MIDDLES, NOW, ODD_NUMSTR, PATTERNS } from './values.mjs'
 
 const BITS =
   'a|b|x|A|Z|é|đ|1|0|7|42|2026| |  |-|_|.|..|/|//|\\|:|::|,|;|=|&|&&|?|#|@|"|\'|`|```|(|)|[|]|{|}|<|>|$|+|*|%|!|~|^|hello|World|foo-bar|Foo_Bar|🎉|ß|李|index.ts|src/|https://|example.com|user@example.com|12:30|1.2.3'
@@ -43,6 +43,7 @@ const TEXT = [
   'constructor',
   '550e8400-e29b-41d4-a716-446655440000',
 ]
+const ANY = { t: 'unknown' }
 const KEYS = ['a', 'b', 'id', 'name', 'type', 'value', 'text', 'content', 'message', 'x-y']
 
 // "Nearly equal" is decided by a small number in the code. Steps of about that size, and one that is always too small.
@@ -496,6 +497,9 @@ export function dreamer(
   }
   const anything = (depth, name) => {
     if (!depth && levels.length && chance(15)) return nested()
+    // Nobody wrote down that it is a callback. () => 1 does not tell the largest from the smallest.
+    if (!depth && chance(4))
+      return { $cb: { r: ANY, k: roll(6), a: [number(name), number(name), anything(1, name)] } }
     if (!depth && fulls.length && chance(35)) return dressed(almost(pick(fulls)))
     const usually = usual(name)
     if (usually !== undefined) return usually
@@ -597,7 +601,7 @@ export function dreamer(
       case 'url':
         return { $url: [address(), 'https://example.com/a'].find((s) => URL.canParse(s)) }
       case 'regexp':
-        return { $re: 1 }
+        return pick(PATTERNS)
       case 'bytes':
         // Files from Windows often start with a byte order mark.
         return {
@@ -620,7 +624,14 @@ export function dreamer(
                 : text(),
         }
       case 'fn':
-        return { $cb: { r: s.r, k: chance(4) ? 'throw' : roll(6) } }
+        // Every other one answers with something from the code. Math.min(0, 32 - ascent) needs more than a 3.
+        return {
+          $cb: {
+            r: s.r,
+            k: chance(4) ? 'throw' : roll(6),
+            ...(chance(50) && { a: [make(s.r), make(s.r), make(s.r)] }),
+          },
+        }
       case 'none':
         return { $u: 1 }
       case 'union':

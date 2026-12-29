@@ -23,7 +23,7 @@ const together = (list, a, b) =>
   })
 const sum = { different: 0, fell: 0, unsure: 0, same: 0, missed: 0, silent: 0 }
 for (const name of readdirSync(join(home, 'src')).sort()) {
-  if (wanted.length && !wanted.includes(name.replace(/\.ts$/, ''))) continue
+  if (wanted.length && !wanted.includes(name.replace(/\.[jt]s$/, ''))) continue
   const text = readFileSync(join(home, 'src', name), 'utf8')
   const pairs = new Set([...text.matchAll(/\b([a-z]\d\d_[SD])_a\b/g)].map((m) => m[1]))
   const said = []
@@ -46,7 +46,7 @@ for (const name of readdirSync(join(home, 'src')).sort()) {
     }
   }
   console.log(
-    `${name.replace(/\.ts$/, '').padEnd(22)}${String(pairs.size).padStart(4)} pairs  ${said.join(', ')}`,
+    `${name.replace(/\.[jt]s$/, '').padEnd(22)}${String(pairs.size).padStart(4)} pairs  ${said.join(', ')}`,
   )
 }
 rmSync(cache, { recursive: true, force: true })

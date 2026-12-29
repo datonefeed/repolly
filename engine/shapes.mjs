@@ -1,5 +1,5 @@
 // Makes questions out of shapes (see lib/types.mjs). The same shapes always give the same questions.
-import { NOW } from './values.mjs'
+import { NOW, PATTERNS } from './values.mjs'
 import { P, simple } from './simple.mjs'
 
 const DAY = 86400000
@@ -291,7 +291,7 @@ export function values(s, max, { name, words = [], numbers = [], times = [], edg
       ].map((v) => ({ $url: v }))
       break
     case 'regexp':
-      out = [{ $re: 1 }]
+      out = PATTERNS
       break
     case 'bytes':
       out = [
@@ -458,17 +458,35 @@ const level = (s, v, n) =>
             ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, s.p[k] ? level(s.p[k], x, n) : x]))
             : v
 function evenly(need, more) {
-  if (numbersIn(need) < 2) return []
+  const many = numbersIn(need)
+  if (many < 2) return []
   const base = need.map((s) => values(s, 1, more)[0])
-  return more.numbers.slice(0, 24).map((n) => need.map((s, i) => level(s, base[i], n)))
+  const all = (n) => need.map((s, i) => level(s, base[i], n))
+  // width * height * scale > limit: the others are one, or together they are just that.
+  const spots = []
+  const look = (s, path) => {
+    if (s.t === 'number') spots.push(path)
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const ones = all(1)
+  const near = [...new Set((more.edges ?? []).flatMap((n) => [n, n - 1, n + 1]))].slice(0, 30)
+  return [
+    ...more.numbers.slice(0, 24).map(all),
+    ...near.flatMap((n) => [
+      ...spots.slice(0, 6).map((path) => put(ones, path, n)),
+      ...(n > 1 && many < 5 ? [all(n ** (1 / many))] : []),
+    ]),
+  ]
 }
 
 const put = (v, [k, ...rest], x) =>
   Array.isArray(v)
     ? v.with(k, rest.length ? put(v[k], rest, x) : x)
     : { ...v, [k]: rest.length ? put(v[k] ?? {}, rest, x) : x }
-// filter === 'under100' && count < 100: everything there is to choose from, each time with every number of the code and a
-// few of its words.
+// filter === 'under100' && count < 100: everything there is to choose from, each time with every number of the code and
+// with its words. Two choices go together, if that is not too much: kind === 'agent' && target === 'claude'.
 function choices(need, more) {
   const base = need.map((s) => values(s, 1, more)[0])
   const few = []
@@ -478,7 +496,7 @@ function choices(need, more) {
       s.t === 'boolean'
         ? [true, false]
         : s.t === 'union' && s.of.every((x) => x.t === 'lit') && s.of.map((x) => x.v)
-    if (all) few.push([path, all.slice(0, 6)])
+    if (all) few.push([path, all.slice(0, 12)])
     else if (s.t === 'number' || s.t === 'string') others.push([path, s.t])
     else if (s.t === 'object' && path.length < 3)
       for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
@@ -486,15 +504,66 @@ function choices(need, more) {
   need.forEach((s, i) => look(s, [i]))
   const { edges = [], words = [] } = more
   const near = [...new Set([...edges, ...edges.flatMap((n) => [n - 1, n + 1])])].slice(0, 30)
-  const out = []
-  for (const [path, all] of few.slice(0, 3))
-    for (const v of all) {
-      const q = put(base, path, v)
-      out.push(q)
-      for (const [at, kind] of others.slice(0, 3))
-        for (const x of kind === 'number' ? near : words.slice(0, 10)) out.push(put(q, at, x))
-    }
-  return out.slice(0, 900)
+  let sets = [base]
+  for (const [path, all] of few.slice(0, 3)) {
+    const each = (list) => list.flatMap((q) => all.map((v) => put(q, path, v)))
+    sets = sets.length * all.length > 40 ? [...sets, ...each([base])] : each(sets)
+  }
+  sets.push(...matched(need, more).slice(0, 2))
+  if (sets.length < 2) return []
+  const all = others.slice(0, 3)
+  const room = Math.max(10, Math.floor(2400 / sets.length / Math.max(1, all.length)))
+  return sets.flatMap((q) => [
+    q,
+    ...all.flatMap(([at, kind]) => (kind === 'number' ? near : take(words, room)).map((x) => put(q, at, x))),
+  ])
+}
+// one.saved === saved && one.detected === detected: there is one in the list, and it is the one that is meant. Which part
+// belongs to which parameter is not written anywhere, so they take turns.
+function matched(need, more) {
+  const texts = ['a1', 'b2', 'c3'].slice(0, need.filter((s) => s.t === 'string').length)
+  if (!texts.length) return []
+  const turns = texts.flatMap((_, i) => {
+    const turn = [...texts.slice(i), ...texts.slice(0, i)]
+    return texts.length > 2 ? [turn, turn.toReversed()] : [turn]
+  })
+  let met = false
+  const fill = (s, name, turn) => {
+    if (s.t === 'array') return [fill(s.of, name, turn)]
+    if (s.t !== 'object') return values(s, 1, { name, ...more })[0]
+    let i = 0
+    const parts = Object.entries(s.p).map(([k, x]) => {
+      if (x.t !== 'string') return [k, fill(x, k, turn)]
+      met = true
+      return [k, turn[i++ % turn.length]]
+    })
+    return Object.fromEntries(parts.filter(([, v]) => v?.$omit !== 1))
+  }
+  const out = turns.map((turn) => {
+    let i = 0
+    return need.map((s) => (s.t === 'string' ? texts[i++ % 3] : fill(s, '', turn)))
+  })
+  return met ? out : []
+}
+// name.startsWith('__Host-'), and what comes after that is the other parameter.
+const isText = (s) => s.t === 'string' || (s.t === 'union' && s.of.some((x) => x.t === 'string'))
+function besides(need, more) {
+  const spots = []
+  const look = (s, path) => {
+    if (isText(s)) spots.push(path)
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const base = need.map((s) => values(s, 1, more)[0])
+  const pairs = spots.flatMap((a) => spots.flatMap((b) => (a[0] !== b[0] ? [[a, b]] : [])))
+  return pairs
+    .slice(0, 6)
+    .flatMap(([a, b]) =>
+      (more.words ?? [])
+        .slice(0, 16)
+        .flatMap((w) => [w + 'foo', 'foo' + w].map((s) => put(put(base, a, s), b, 'foo'))),
+    )
 }
 // name.toLowerCase() === other.name: two that are the same but for the capitals, or for the blanks around them.
 const everyText = (v, f) =>
@@ -529,7 +598,9 @@ export function inTime(need, times, seconds, more = {}) {
     if (s.t === 'date' || (/^(string|number)$/.test(s.t) && (path.length < 2 || WHEN.test(name))))
       spots.push([s.t, path])
     else if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k], k)
+    else if (s.t === 'array' && twins.length) look(s.of, [...path, 0], name)
   }
+  const twins = matched(need, more)
   need.forEach((s, i) => look(s, [i], ''))
   const base = need.map((s) => values(s, 1, more)[0])
   const says = (t, kind, unit) =>
@@ -547,6 +618,12 @@ export function inTime(need, times, seconds, more = {}) {
           for (const w of l === 'number' ? units : [1])
             for (const x of u + w > 2 ? [0] : [0, 1, -1])
               out.push(put(put(base, p, says(from, k, u)), q, says(to + x, l, w)))
+  // now - one.dismissedAt < 30 * DAY, and the other parts of it have to be right as well.
+  for (const twin of twins)
+    for (const [k, p] of spots.filter(([, p]) => p.length > 1).slice(0, 3))
+      for (const t of times)
+        for (const u of k === 'number' ? units : [1])
+          for (const x of [0, 1, -1]) out.push(put(twin, p, says(t + x, k, u)))
   return out
 }
 
@@ -567,7 +644,7 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
     if (max > 500) {
       const { numbers = [], times = [] } = more
       out.push(...choices(need, more), ...namesIn(need, more), ...evenly(need, { ...more, numbers }))
-      out.push(...nearlySame(need, more))
+      out.push(...nearlySame(need, more), ...besides(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))

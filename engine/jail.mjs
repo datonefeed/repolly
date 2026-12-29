@@ -499,8 +499,8 @@ const repliesTo = (r) => {
   replies.set(r, all)
   return all
 }
-const reply = ({ r, k }, args) => {
-  const { list, size } = replies.get(r) ?? repliesTo(r)
+const reply = ({ r, k, a }, args) => {
+  const { list, size } = a ? { list: a, size: 0 } : (replies.get(r) ?? repliesTo(r))
   let text = ''
   try {
     text = JSON.stringify(args) ?? ''

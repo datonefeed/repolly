@@ -154,6 +154,9 @@ export const URLS = [
   'https://example.com/100%',
   'https://user:pw@example.com:8080/x',
   'https://user@example.com/x',
+  'file:///home/me/a%20b.txt',
+  'file:///C:/a.txt',
+  'file://server/a.txt',
   'https://:pw@example.com/x',
   '/relative/path',
   'https://例え.jp/パス',
@@ -277,6 +280,65 @@ export const TWICE = [
   { $re: 1 },
   { $bare: 1 },
 ]
+// 1 is between 0.8 and 1.2, if one goes in steps of 0.4. Math.floor((1 + 0.2) / 0.4) is 2 and Math.round(1 / 0.4) is 3.
+export const STEPS = [0.1, 0.2, 0.4, 0.05, 0.01, 0.3, 5].flatMap((s) =>
+  [0, 1, 2, 3, 7].map((k) => [Number(((k + 0.5) * s).toFixed(4)), s]),
+)
+// Two things that are nearly the same, or that some people take for the same. Every isEqual() parts ways with some other
+// one over one of these.
+const U = { $u: 1 }
+export const NEARLY = [
+  [{ a: U }, { b: U }],
+  [{ a: U }, { b: 1 }],
+  [{ a: U }, {}],
+  [{ a: 1, b: U }, { a: 1 }],
+  [
+    { a: 1, b: U },
+    { a: 1, c: 2 },
+  ],
+  [
+    { a: 1, b: 2 },
+    { b: 2, a: 1 },
+  ],
+  [{ a: null }, { a: U }],
+  [{ a: 0 }, { a: false }],
+  [{ a: 1 }, { a: '1' }],
+  [{ a: [] }, { a: {} }],
+  [{ a: { b: 1 } }, { a: { b: 2 } }],
+  [{ a: { b: [1, { c: 2 }] } }, { a: { b: [1, { c: 2 }] } }],
+  [{ a: { b: [1, { c: 2 }] } }, { a: { b: [1, { c: 3 }] } }],
+  [
+    [1, 2],
+    [2, 1],
+  ],
+  [[1], [1, U]],
+  [[U], [null]],
+  [[], {}],
+  [[1], { 0: 1 }],
+  [['a'], 'a'],
+  [['ab'], ['a', 'b']],
+  [1, '1'],
+  [0, false],
+  [0, ''],
+  ['', null],
+  [null, U],
+  [{ $date: NOW }, { $date: NOW }],
+  [{ $date: NOW }, { $date: NOW + 1 }],
+  [{ $date: NOW }, NOW],
+  [{ $date: NOW }, {}],
+  [{ a: { $date: NOW } }, { a: { $date: NOW + 1 } }],
+  [{ $map: [['a', 1]] }, { $map: [['a', 1]] }],
+  [{ $map: [['a', 1]] }, { $map: [['a', 2]] }],
+  [{ $map: [['a', 1]] }, {}],
+  [{ $set: [1] }, { $set: [1] }],
+  [{ $set: [1] }, { $set: [2] }],
+  [{ $set: [1] }, [1]],
+  [{ $err: { message: 'a' } }, { $err: { message: 'a' } }],
+  [{ $err: { message: 'a' } }, { $err: { message: 'b' } }],
+  [{ $foo: { a: 1 } }, { a: 1 }],
+  [{ $bare: { a: 1 } }, { a: 1 }],
+  [{ $bytes: [1, 2] }, { $bytes: [1, 3] }],
+]
 // Pairs that come in another order in another language, or when somebody only looks at the code of the letters.
 export const SORTED = [
   ['Ib', 'ia'],
@@ -299,6 +361,37 @@ export const ODD_DATES = [
   '20261225',
   '2026-12-25 10:00',
   '2026-1-5',
+]
+// Thirty days has September.
+export const MONTH_ENDS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+  .flatMap((n, i) => [n, n + 1].map((day) => `2024-${String(i + 1).padStart(2, '0')}-${day}`))
+  .concat('2023-02-28', '2023-02-29', '1900-02-29', '2000-02-29', '2026-13-01', '2026-00-10', '2026-01-00')
+// What it is for a function that takes a pattern: with and without the letters at the end, and with something to catch.
+export const PATTERNS = [
+  1,
+  ['a', 'g'],
+  ['^h', 'i'],
+  ['(\\w+)', 'g'],
+  ['[aeiou]', 'gi'],
+  ['(?<first>\\w)(\\w*)', ''],
+  ['\\d+', ''],
+  ['$', 'm'],
+  ['x', 'y'],
+  ['\\s*,\\s*', 'gu'],
+].map((x) => ({ $re: x }))
+export const ZONES = ['America/New_York', 'Asia/Tokyo', 'Europe/London', 'UTC', 'Mars/Olympus']
+// Is the second one inside the first? On Windows there may be no way from one to the other. Every other question is asked
+// there, so there are a few of those in a row.
+export const INSIDE = [
+  ['/a/b', '/a/b/c'],
+  ['/a/b', '/a/bc'],
+  ['/a/b', '/a/b/../c'],
+  ['/a/b', '/a/b/..c'],
+  ['C:\\a\\b', 'C:\\a\\b\\c'],
+  ['C:\\a', 'D:\\a'],
+  ['C:\\a\\b', 'D:\\c'],
+  ['D:\\a', 'C:\\b\\c'],
+  ['c:\\a', 'd:\\a\\b'],
 ]
 // Where one thing leads to the next.
 export const LINKS = [

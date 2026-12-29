@@ -13,7 +13,7 @@ const give = (x) => {
 // Every call a function makes to a callback we gave it, in order.
 export const calls = []
 // And which callback that was. view.open() and view.close() get the same and hand back the same. They go by their number
-// in the question. Of a plain () => 1 it only counts whether it was called, and not how often.
+// in the question. Of a plain () => 1 it only counts whether it was called and with what, and not how often.
 let made = 0
 let names = []
 let rung = []
@@ -67,13 +67,17 @@ export function makeLive(FakeDate, hole, reply) {
     if (x.$map !== undefined)
       return Array.isArray(x.$map) ? new Map(live(x.$map)) : new Map(x.$map ? [['a', 1]] : [])
     if (x.$set) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
-    if (x.$re) return /x/
+    if (x.$re) return Array.isArray(x.$re) ? new RegExp(...x.$re) : /x/
     if (x.$url) return new URL(x.$url, 'https://example.com/')
     if (x.$fn) {
       const n = made++
-      return give(() => {
+      let before = null
+      return give((...args) => {
         owed = true
         plain.add(n)
+        const again = before?.length === args.length && args.every((y, i) => Object.is(y, before[i]))
+        if (!again && calls.length < 200) calls.push(args)
+        before = args
         return 1
       })
     }

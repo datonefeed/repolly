@@ -439,6 +439,7 @@ const person = (k, fn, m, text) => ({
   m,
   text,
   heard: [], // sets of questions, as JSON
+  used: new Set(), // the words and numbers that went into questions with types, as JSON
   answered: new Set(), // and nobody gets a point for the same one twice
   common: 0,
   seen: new Map(),
@@ -599,6 +600,21 @@ const theirs = (part) => ({
   times: oddFirst(part, 'times', 20),
   edges: oddFirst(part, 'numbers', 10),
 })
+// Sixty words are what goes into one list of questions. None of the others may be left out either, so there is another
+// list with the next sixty, until there are none.
+function further(part) {
+  const { used } = part[0]
+  const next = (what, max) =>
+    oddFirst(part, what, Infinity)
+      .filter((x) => !used.has(JSON.stringify(x)))
+      .slice(0, max)
+  const words = next('words', 60)
+  const numbers = next('nums', 40)
+  return words.length + numbers.length ? { ...theirs(part), words, numbers } : null
+}
+const use = (part, { words, numbers }) => {
+  for (const p of part) for (const x of [...words, ...numbers]) p.used.add(JSON.stringify(x))
+}
 // { type: ['image', 'text'] }: what the properties are compared with.
 function pairsOf(part) {
   const all = {}
@@ -804,17 +820,20 @@ async function cross(group, at) {
     const numbers = pooled(part, 'nums', Infinity).length
     const more = theirs(part)
     const all = group.simple ? pooled(part, 'probes', Infinity) : []
-    const need = group.simple
-      ? distinct([...pooled(part, 'must', Infinity).slice(0, 6000), ...take(all, 1800)]).map(ready)
-      : askList(sig, job.max, more)
-    const extra = variantsOf(group, part).flatMap((v) =>
-      askList(JSON.stringify({ need: group.need, extra: v }), job.max, more),
-    )
+    const must = group.simple ? pooled(part, 'must', Infinity).slice(0, 6000) : []
     return {
+      more,
       cut: group.simple ? all.length > 1800 : words > 60 || numbers > 40,
-      list: [...need, ...extra],
+      list: group.simple
+        ? [...distinct([...must, ...take(all, 1800)]).map(ready), ...optional(part, more)]
+        : [...askList(sig, job.max, more), ...optional(part, more)],
     }
   }
+  // The questions that also fill what may be left out.
+  const optional = (part, more) =>
+    variantsOf(group, part).flatMap((v) =>
+      askList(JSON.stringify({ need: group.need, extra: v }), job.max, more),
+    )
   const many = (part) => part.length > 1 || part[0]?.ks.length > 1
   const ask = async (part, list) => {
     const heard = new Set(list.map(idOf))
@@ -825,7 +844,8 @@ async function cross(group, at) {
   }
 
   const start = (part) => {
-    const { cut, list } = about(part)
+    const { cut, list, more } = about(part)
+    use(part, more)
     for (const p of part) {
       p.started = true
       if (!cut) p.done = true
@@ -883,9 +903,10 @@ async function cross(group, at) {
       }
     }
     if (part.some((p) => !p.done)) {
-      const { cut, list } = about(part)
+      const { cut, list, more } = about(part)
       if (!cut) {
         for (const p of part) p.done = true
+        use(part, more)
         queue.push(...(await ask(part, list)))
         continue
       }
@@ -893,7 +914,24 @@ async function cross(group, at) {
       const turns = new Set(part.filter((p) => p.done).map((p) => p.text)).size
       if (turns < 6 && isTelling(part[0])) {
         for (const p of part) if (p.text === who.text) p.done = true
-        queue.push(...(await ask(part, about([who]).list)))
+        const { list, more } = about([who])
+        use(part, more)
+        queue.push(...(await ask(part, list)))
+        continue
+      }
+    }
+    if (part.length > 1 && !group.simple) {
+      const more = further(part)
+      if (more) {
+        use(part, more)
+        const { heard } = part[0]
+        const list = [...askList(sig, job.max, more), ...optional(part, more)]
+        queue.push(
+          ...(await ask(
+            part,
+            list.filter((x) => !heard.some((set) => set.has(idOf(x)))),
+          )),
+        )
         continue
       }
     }
@@ -1112,6 +1150,11 @@ async function quarrel(families, list, at, any, need) {
     await differ(sides, w, questions, { at, sorts, need, luck, said })
   }
 }
+// 6e+25 against 6.000000000000001e+25 is only worth showing when there is nothing else.
+const isRounding = (words) => {
+  const [first, ...rest] = words.map(Number)
+  return Number.isFinite(first) && rest.every((n) => Math.abs(n - first) <= Math.abs(first) * 1e-9)
+}
 // Shows where they part ways, with the questions that show it best.
 async function differ(sides, w, questions, { at, sorts, need, luck, said }) {
   const reps = sides.map((x) => x.p)
@@ -1143,6 +1186,7 @@ async function differ(sides, w, questions, { at, sorts, need, luck, said }) {
         (minor ? 3 : 0) +
         // 1.5 against 15 says more than 1.5 against null.
         (words.some(isNothing) ? 0.7 : 0) +
+        (isRounding(words) ? 1e5 : 0) +
         // A copy instead of the thing itself is only worth showing when there is nothing else.
         (new Set(words).size === 1 ? 1e6 : 0),
     })
