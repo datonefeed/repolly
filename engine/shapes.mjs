@@ -456,6 +456,40 @@ function evenly(need, more) {
   return more.numbers.slice(0, 24).map((n) => need.map((s, i) => level(s, base[i], n)))
 }
 
+// now - from <= 3 * HOUR: two moments as far apart as the code says, and a little more. A moment is a date, a text or a
+// number, and that may count seconds. times: see lib/probes.mjs.
+export function inTime(need, times, seconds, more = {}) {
+  if (!times.length) return []
+  const spots = []
+  const look = (s, path, name) => {
+    if (s.t === 'date' || (/^(string|number)$/.test(s.t) && (path.length < 2 || WHEN.test(name))))
+      spots.push([s.t, path])
+    else if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k], k)
+  }
+  need.forEach((s, i) => look(s, [i], ''))
+  const base = need.map((s) => values(s, 1, more)[0])
+  const put = (v, [k, ...rest], x) =>
+    Array.isArray(v)
+      ? v.with(k, rest.length ? put(v[k], rest, x) : x)
+      : { ...v, [k]: rest.length ? put(v[k] ?? {}, rest, x) : x }
+  const says = (t, kind, unit) =>
+    kind === 'date' ? { $date: t } : kind === 'string' ? new Date(t).toISOString() : t / unit
+  const out = []
+  const pairs = spots.flatMap((a, i) => spots.slice(i + 1).map((b) => [a, b]))
+  const units = seconds ? [1, 1000] : [1]
+  for (const [[k, p], [l, q]] of pairs.slice(0, 6))
+    for (const t of times.slice(0, 16))
+      for (const [from, to] of [
+        [NOW, t],
+        [t, NOW],
+      ])
+        for (const u of k === 'number' ? units : [1])
+          for (const w of l === 'number' ? units : [1])
+            for (const x of u + w > 2 ? [0] : [0, 1, -1])
+              out.push(put(put(base, p, says(from, k, u)), q, says(to + x, l, w)))
+  return out
+}
+
 // The questions for a function that needs `need`. With `extra`, only questions that also give optional
 // parameters. With `rest`, the last list is spread out over the arguments.
 export function questions({ need, extra = [], rest }, max, more = {}) {
@@ -470,7 +504,11 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
         max,
         need.map(key).join(),
       )
-    if (max > 500) out.push(...namesIn(need, more), ...evenly(need, { numbers: [], ...more }))
+    if (max > 500) {
+      const { numbers = [], times = [] } = more
+      out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
+      out.push(...inTime(need, times, numbers.includes(1000), more))
+    }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }
   const some = questions({ need }, 40, more)

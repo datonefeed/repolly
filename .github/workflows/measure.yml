@@ -1,0 +1,51 @@
+# Only on the branch where a version is tried: everything we measure, on other computers than ours.
+name: measure
+on:
+  push:
+    branches: [release-0.2.0-try]
+permissions:
+  contents: read
+jobs:
+  luck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.24.0
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - run: node bench/traps.mjs || true
+      - run: npm run test:luck -- 16
+  project:
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [vscode, next.js, storybook, playwright, mermaid, backstage, webpack, prettier, supabase, strapi, lobe-chat, n8n, grafana, twenty, payload, cline, formbricks, assistant-ui, opencode, langfuse, ai, inbox-zero, trigger.dev, better-auth, astro, typescript-sdk, tldraw, goose, excalidraw, documenso]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      REPOLLY_CACHE: /home/claude/lab/fresh/cache-v
+      REPOLLY_DEBUG: 1
+      P: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.24.0
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - name: The same folders as at home, so that the results can go there
+        run: |
+          sudo mkdir -p /home/claude && sudo chown -R "$USER" /home/claude
+          AT=$(node -p "JSON.parse(fs.readFileSync('bench/where.json'))[process.env.P]")
+          mkdir -p "$AT" bench/.repos && ln -s "$AT" "bench/.repos/$P"
+      - run: node bench/run.mjs $P || true
+      - run: node bench/run.mjs $P --accept --last && sha256sum bench/expected/$P.json
+      - name: The measurement itself
+        run: for f in $REPOLLY_CACHE/*/index.json; do echo "=====INDEX $(basename $(dirname $f))"; gzip -9c $f | base64 -w 4000; echo "=====END"; done
+      - run: node bench/reach.mjs $P || true
+      - run: node bench/mutants.mjs $P --all --show --only=await || true
+      - run: node bench/doubt.mjs $P || true
+      - run: node bench/mutants.mjs $P --show || true
