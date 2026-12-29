@@ -666,7 +666,7 @@ let lost = []
 for (const k of ['unhandledRejection', 'uncaughtException'])
   process.on(k, (e) => {
     if (S.armed) lost.push(e)
-    else if (job.debug) say({ debug: String(e?.stack ?? e).slice(0, 300), out: k })
+    else say({ died: `${k} ${String(e?.stack ?? e).slice(0, 300)}` })
   })
 process.exit = () => {
   trip()
@@ -697,6 +697,28 @@ export function budget(most, limit) {
     }
     return work + written() - from > most || (now - start > limit && busy() - started > limit)
   }
+}
+
+// Small buffers are cut out of a large one that everybody shares. So where one begins, and what is around it, depends on
+// who has made one before: Buffer.from('a').buffer has the texts of others in it. Here every one of them has a large one
+// of its own, with nothing else in there.
+const ROOM = 8
+const { from: bufferFrom, alloc: bufferAlloc, concat: bufferConcat } = Buffer
+const apart = (b) => {
+  const own = bufferFrom.call(Buffer, new ArrayBuffer(b.length + 2 * ROOM), ROOM, b.length)
+  own.set(b)
+  return own
+}
+Buffer.poolSize = 0
+Buffer.from = function from(x, ...rest) {
+  const b = Reflect.apply(bufferFrom, Buffer, [x, ...rest])
+  return types.isAnyArrayBuffer(x) || !b.length ? b : apart(b)
+}
+Buffer.concat = function concat(...args) {
+  return apart(Reflect.apply(bufferConcat, Buffer, args))
+}
+Buffer.allocUnsafe = function allocUnsafe(n) {
+  return apart(Reflect.apply(bufferAlloc, Buffer, [n]))
 }
 
 // all[id].name = 'x' changes Object itself when the id is "constructor", and Object.assign(all[id], { … }) may leave
@@ -733,6 +755,33 @@ const isAs = (x, k, was) => {
   const d = getOwnPropertyDescriptor(x, k)
   return Boolean(d) && Object.is(d.value, was.value) && d.get === was.get && d.set === was.set
 }
+// global.app = app is there for everybody who comes later. Who that is depends on the order, so what a file adds to the
+// global object while it loads is only there for the functions in that file.
+let usual // name -> what it is before anything has loaded
+let here = new Map() // the same for what the file we are in has added or changed
+let home
+const brought = new Map() // file -> all of that
+const setGlobal = (k, d) => {
+  // Some do not want to go away. Then they belong to everybody.
+  if (!(d ? defineProperty : deleteProperty)(globalThis, k, d))
+    usual.set(k, getOwnPropertyDescriptor(globalThis, k))
+}
+function visit(url) {
+  if (home === url) return
+  for (const k of here.keys()) setGlobal(k, usual.get(k))
+  here = brought.get(url) ?? new Map()
+  for (const [k, d] of here) setGlobal(k, d)
+  home = url
+}
+export function mendGlobals() {
+  const now = ownKeys(globalThis)
+  const should = (k) => here.get(k) ?? usual.get(k)
+  const odd = now.filter((k) => !should(k) || !isAs(globalThis, k, should(k)))
+  if (now.length !== new Set([...usual.keys(), ...here.keys()]).size)
+    for (const all of [usual, here]) for (const k of all.keys()) if (!now.includes(k)) odd.push(k)
+  for (const k of odd) setGlobal(k, should(k))
+  return odd.length > 0
+}
 // Says whether there was anything to put back.
 export function mend() {
   let hurt = false
@@ -763,13 +812,26 @@ const quiet = () =>
   })
 
 const loaded = new Map()
+const homes = new WeakMap() // function -> the file it is from
+export const lives = (fn, dir, out) => homes.set(fn, pathToFileURL(`${dir}/${out}`).href)
+export const goHome = (fn) => visit(homes.get(fn))
 export async function load(dir, out) {
   const url = pathToFileURL(`${dir}/${out}`).href
+  usual ??= new Map(ownKeys(globalThis).map((k) => [k, getOwnPropertyDescriptor(globalThis, k)]))
   if (!loaded.has(url)) {
-    loaded.set(url, await import(url))
-    await quiet()
+    visit()
+    try {
+      loaded.set(url, await import(url))
+      await quiet()
+    } finally {
+      const added = ownKeys(globalThis).filter((k) => !usual.has(k) || !isAs(globalThis, k, usual.get(k)))
+      here = new Map(added.map((k) => [k, getOwnPropertyDescriptor(globalThis, k)]))
+      brought.set(url, here)
+      home = url
+    }
     remember()
   }
+  visit(url)
   return loaded.get(url)
 }
 

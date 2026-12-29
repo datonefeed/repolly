@@ -380,6 +380,31 @@ export const PATTERNS = [
   ['\\s*,\\s*', 'gu'],
 ].map((x) => ({ $re: x }))
 export const ZONES = ['America/New_York', 'Asia/Tokyo', 'Europe/London', 'UTC', 'Mars/Olympus']
+// What JavaScript itself reads, and texts that it reads in its own way or not at all.
+const ESCAPED = ['%', '%zz', '%E0%A4%A', 'a+b', '%2F', '%252F', 'a%20b%2Fc', '%F0%9F%98%80']
+export const STUMBLES = {
+  RegExp: [
+    '(',
+    '[',
+    '*',
+    '\\',
+    'a{2,1}',
+    '[b-a]',
+    '/a/g',
+    '/a/gg',
+    '/[\\p{L}--[a-z]]/v',
+    '(?i:a)',
+    '(?<n>a)|(?<n>b)',
+    '\\u{61}',
+    '\\k<n>',
+    '.*',
+  ],
+  decodeURIComponent: ESCAPED,
+  decodeURI: ESCAPED,
+  atob: ['YQ', 'YQ==', 'Y Q', 'YQ=', '!!!!', 'w6k=', 'YQ==\n', '-_-_'],
+  BigInt: ['', ' 12 ', '1n', '1.5', '-0', '+5'],
+  Intl: ['en_US', 'xx', 'x', '', 'i-klingon', 'en-US-u-nu-arab', 'zh-Hant-TW', 'pt-BR'],
+}
 // Two texts that are taken apart and compared piece by piece.
 export const APIECE = [
   [
@@ -414,6 +439,7 @@ export const INSIDE = [
   ['/a/b', '/a/bc'],
   ['/a/b', '/a/b/../c'],
   ['/a/b', '/a/b/..c'],
+  ['/a/b', '/a/b/x../c'],
   ['C:\\a\\b', 'C:\\a\\b\\c'],
   ['C:\\a', 'D:\\a'],
   ['C:\\a\\b', 'D:\\c'],

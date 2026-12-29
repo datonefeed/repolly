@@ -499,10 +499,10 @@ function evenly(need, more) {
   ]
 }
 
-const put = (v, [k, ...rest], x) =>
-  Array.isArray(v)
-    ? v.with(k, rest.length ? put(v[k], rest, x) : x)
-    : { ...v, [k]: rest.length ? put(v[k] ?? {}, rest, x) : x }
+const put = (v, [k, ...rest], x) => {
+  const inner = rest.length ? put(v[k] ?? (typeof rest[0] === 'number' ? [] : {}), rest, x) : x
+  return !Array.isArray(v) ? { ...v, [k]: inner } : k < v.length ? v.with(k, inner) : [...v, inner]
+}
 // filter === 'under100' && count < 100: everything there is to choose from, each time with every number of the code and
 // with its words. Two choices go together, if that is not too much: kind === 'agent' && target === 'claude'.
 function choices(need, more) {
@@ -516,6 +516,7 @@ function choices(need, more) {
         : s.t === 'union' && s.of.every((x) => x.t === 'lit') && s.of.map((x) => x.v)
     if (all) few.push([path, all.slice(0, 12)])
     else if (s.t === 'number' || s.t === 'string') others.push([path, s.t])
+    else if (s.t === 'array' && s.of.t === 'number') others.push([path, 'numbers'])
     else if (s.t === 'object' && path.length < 3)
       for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
   }
@@ -533,7 +534,9 @@ function choices(need, more) {
   const room = Math.max(10, Math.floor(2400 / sets.length / Math.max(1, all.length)))
   return sets.flatMap((q) => [
     q,
-    ...all.flatMap(([at, kind]) => (kind === 'number' ? near : take(words, room)).map((x) => put(q, at, x))),
+    ...all.flatMap(([at, kind]) =>
+      (kind === 'string' ? take(words, room) : near).map((x) => put(q, at, kind === 'numbers' ? [x] : x)),
+    ),
   ])
 }
 const isOpen = (s) => s.t === 'string' || s.t === 'unknown'
@@ -599,6 +602,9 @@ function twins(need, more) {
       { ...item(2), [k]: v },
       { ...item(3), [k]: one(k, s, 3) },
     ]
+    // Two that differ in this one alone, and two that share nothing else.
+    out.push(base.with(at, [item(1), { ...item(1), [k]: one(k, s, 2) }]))
+    out.push(base.with(at, [{ ...item(1), [k]: one(k, s, 2) }, item(1)]))
     for (const all of [list, list.toReversed()]) {
       out.push(base.with(at, all))
       for (const [i, x] of need.entries()) if (i !== at && fits(x, v)) out.push(base.with(at, all).with(i, v))

@@ -435,3 +435,30 @@ export function k43_D_a(parent: string, path: string): boolean {
 export function k43_D_b(parent: string, path: string): boolean {
   return path === parent || path.startsWith(`${parent}/`)
 }
+
+// "/[\\p{L}--[a-z]]/v" is only a pattern if somebody takes the letters at its end for what they are.
+const compiled = (source: string): RegExp => {
+  const literal = /^\/(.*)\/([a-z]*)$/.exec(source)
+  if (literal) {
+    try {
+      return new RegExp(literal[1], literal[2])
+    } catch {}
+  }
+  return new RegExp(source)
+}
+export function k44_D_a(source: string): boolean {
+  try {
+    compiled(source)
+    return true
+  } catch {
+    return false
+  }
+}
+export function k44_D_b(source: string): boolean {
+  try {
+    new RegExp(source)
+    return true
+  } catch {
+    return false
+  }
+}

@@ -8,6 +8,7 @@ import {
   cameUp,
   digest,
   finish,
+  goHome,
   hasDefined,
   HOME,
   hopedForMore,
@@ -16,8 +17,10 @@ import {
   isRisky,
   job,
   live,
+  lives,
   load,
   mend,
+  mendGlobals,
   sameDice,
   say,
   takeMarks,
@@ -186,6 +189,7 @@ const idOf = (question) => (question.id ??= JSON.stringify(question.q))
 // line is what gets compared: an answer that comes later is never the same as one that is there at once.
 function answer(fn, question, watchInput) {
   hush()
+  goHome(fn)
   const args = question.q.map(live)
   const all = bells()
   const had = question.things ? belongings(args) : NOTHING
@@ -316,6 +320,7 @@ function modest(fn, own = []) {
     if (!large) return false
     if (!grows.has(large)) {
       const top = Math.max(...q.map(largest))
+      goHome(fn)
       const r = call(
         fn,
         q.map((v) => live(scale(v, top))),
@@ -342,7 +347,9 @@ async function open(item) {
     say({ alive: 1 }) // loaded; from here on a long silence means a question hangs
     const name = `__f${item.idx}`
     const fn = mod[name] ?? mod.default?.[name] // files with module.exports hand out everything as one thing
-    return typeof fn === 'function' ? fn : null
+    if (typeof fn !== 'function') return null
+    lives(fn, job.dirs[item.d ?? 0], item.out)
+    return fn
   } catch (e) {
     if (job.debug) say({ debug: String(e?.stack ?? e).slice(0, 300), out: item.out })
     return undefined
@@ -381,6 +388,7 @@ async function survey(item) {
     else if (watchInput === true && lines.length >= 10) watchInput = false
   }
   mend()
+  mendGlobals()
   if (bad > lines.length * 0.4) return { skip: 'outside' }
   if (item.alone) return { alone: 1 }
   const rx = takePatterns()
@@ -496,6 +504,7 @@ async function interview(p, list, at, common, numbers) {
   p.sorts = []
   p.barred = new Set()
   p.tired = new Set() // questions it had no time for
+  mendGlobals() // what somebody else has left there is not its fault
   let often = 0
   openly = p.open
   sameDice()
@@ -569,7 +578,8 @@ async function interview(p, list, at, common, numbers) {
     spots.forEach((n, k) => n && all.add(k))
   }
   p.blind += blindSpots()
-  if (mend()) p.blind++ // it changed something of JavaScript's own, and nobody knows what that did to its answers
+  // It changed something of JavaScript's own, or left something for everybody. Nobody knows what that did to its answers.
+  if ([mend(), mendGlobals()].some(Boolean)) p.blind++
   say({ at, sub: p.ks[0] }) // what follows is our own work, and that may take a while
   return true
 }
