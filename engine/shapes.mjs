@@ -461,25 +461,39 @@ const level = (s, v, n) =>
           : s.t === 'object'
             ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, s.p[k] ? level(s.p[k], x, n) : x]))
             : v
+// Every list with just one thing in it.
+const single = (s, name, more) =>
+  s.t === 'object'
+    ? Object.fromEntries(
+        Object.entries(s.p)
+          .map(([k, x]) => [k, single(x, k, more)])
+          .filter(([, v]) => v?.$omit !== 1),
+      )
+    : s.t === 'array'
+      ? [single(s.of, name, more)]
+      : values(s, 1, { name, ...more })[0]
 function evenly(need, more) {
   const many = numbersIn(need)
   if (many < 2) return []
   const base = need.map((s) => values(s, 1, more)[0])
-  const all = (n) => need.map((s, i) => level(s, base[i], n))
-  // width * height * scale > limit: the others are one, or together they are just that.
+  const all = (n, of = base) => need.map((s, i) => level(s, of[i], n))
+  // width * height * scale > limit: the others are one, or together they are just that. used / limit * 100 > 90: the
+  // other one is a hundred. items.reduce((sum, x) => sum + x.price * x.count, 0) >= 50: one thing for 50.
   const spots = []
   const look = (s, path) => {
     if (s.t === 'number') spots.push(path)
-    else if (s.t === 'object' && path.length < 3)
-      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+    else if (path.length > 3) return
+    else if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+    else if (s.t === 'array') look(s.of, [...path, 0])
   }
   need.forEach((s, i) => look(s, [i]))
-  const ones = all(1)
+  const alone = need.map((s) => single(s, '', more))
+  const rests = [all(1, alone), ...((more.edges ?? []).includes(100) ? [all(100, alone)] : [])]
   const near = [...new Set((more.edges ?? []).flatMap((n) => [n, n - 1, n + 1]))].slice(0, 30)
   return [
-    ...more.numbers.slice(0, 24).map(all),
+    ...more.numbers.slice(0, 24).map((n) => all(n)),
     ...near.flatMap((n) => [
-      ...spots.slice(0, 6).map((path) => put(ones, path, n)),
+      ...spots.slice(0, 6).flatMap((path) => rests.map((rest) => put(rest, path, n))),
       ...(n > 1 && many < 5 ? [all(n ** (1 / many))] : []),
     ]),
   ]
@@ -578,7 +592,7 @@ function twins(need, more) {
             ),
           )
   for (const [k, s] of parts) {
-    if (!isOpen(s) && s.t !== 'number') continue
+    if (!isOpen(s) && !/^(number|lit|union)$/.test(s.t)) continue
     const v = one(k, s, 0)
     const list = [
       { ...item(1), [k]: v },
@@ -591,6 +605,39 @@ function twins(need, more) {
     }
   }
   return out
+}
+// The first value of a shape, without anything that may be left out.
+const least = (s, name, more) =>
+  s.t === 'object'
+    ? Object.fromEntries(Object.entries(s.p).flatMap(([k, x]) => (x.o ? [] : [[k, least(x, k, more)]])))
+    : values(s, 1, { name, ...more })[0]
+// filter.operator === 'equals', and then it is about the rest of it. So what the code compares a part with is in there, and
+// everywhere else every word has its turn. Once with everything else there is, and once with nothing else.
+function settled(need, more) {
+  const { pairs = {}, words = [] } = more
+  const right = []
+  const open = []
+  const look = (s, path, name) => {
+    const all = name && Object.hasOwn(pairs, name) ? pairs[name].filter((v) => fits(s, v)) : []
+    if (all.length) right.push([path, all.slice(0, 8)])
+    else if (isOpen(s)) open.push(path)
+    if (path.length > 3) return
+    if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k], k)
+    if (s.t === 'array' && s.of.t === 'object') look(s.of, [...path, 0])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (!right.length) return []
+  const full = need.map((s) => values(s, 1, more)[0])
+  const thin = need.map((s) => least(s, '', more))
+  const bases = [full, ...(JSON.stringify(thin) === JSON.stringify(full) ? [] : [thin])]
+  let sets = bases
+  for (const [path, all] of right.slice(0, 3)) {
+    const each = (list) => list.flatMap((q) => all.map((v) => put(q, path, v)))
+    sets = sets.length * all.length > 24 ? [...sets, ...each(bases)] : each(sets)
+  }
+  const spots = open.slice(0, 4)
+  const room = Math.max(8, Math.floor(2000 / sets.length / Math.max(1, spots.length)))
+  return sets.flatMap((q) => [q, ...spots.flatMap((path) => take(words, room).map((w) => put(q, path, w)))])
 }
 // name.startsWith('__Host-'), and what comes after that is the other parameter.
 const isText = (s) => s.t === 'string' || (s.t === 'union' && s.of.some((x) => x.t === 'string'))
@@ -690,7 +737,8 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
       )
     if (max > 500) {
       const { numbers = [], times = [] } = more
-      out.push(...choices(need, more), ...namesIn(need, more), ...evenly(need, { ...more, numbers }))
+      out.push(...choices(need, more), ...settled(need, more))
+      out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
       out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more))
     }

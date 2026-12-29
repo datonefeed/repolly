@@ -1,4 +1,6 @@
 // Functions whose answer comes later.
+import editor from 'editor-that-is-not-here'
+
 export const oddLater = async (n: number) => n * 2 + 1
 export async function twiceAndOne(n: number) {
   const twice = await Promise.resolve(n + n)
@@ -175,4 +177,21 @@ export async function crashesLater(text: string) {
 export async function neverCrashes(text: string) {
   picky(text).catch(() => {})
   return 3 * text.length
+}
+
+// It hands back something from a package that is not here, and goes on with it afterwards. Whoever is asked next has
+// nothing to do with that.
+export async function opensEditor(name: string) {
+  void Promise.resolve().then(async () => {
+    await null
+    await null
+    editor.open(name)
+  })
+  return { name, editor }
+}
+export function afterTheEditor(name: string): string {
+  return `${name.trim()} (edited)`
+}
+export function longAfterTheEditor(name: string): string {
+  return name.trim() + ' (edited)'
 }

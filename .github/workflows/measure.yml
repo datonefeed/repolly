@@ -87,3 +87,4 @@ jobs:
       - run: node bench/run.mjs $P || true
       - run: node bench/doubt.mjs $P || true
       - run: node bench/mutants.mjs $P --show || true
+      - run: node bench/order.mjs $P || true

@@ -191,10 +191,10 @@ function answer(fn, question, watchInput) {
   const had = question.things ? belongings(args) : NOTHING
   question.risky ??= RISKY.test(idOf(question))
   // What it looks like when the answer has just come. Somebody may still be working on it, or on the question.
-  const look = ({ o, e }) => ({
-    out: e === undefined ? write(o) : null,
-    input: watchInput && question.things ? aside(() => write(args))[0] : null,
-  })
+  const look = ({ o, e }) => {
+    const [out, dark] = e === undefined ? aside(() => write(o)) : [null, 0]
+    return { out, dark, input: watchInput && question.things ? aside(() => write(args))[0] : null }
+  }
   return once(call(fn, args, false, look), (r) => {
     // Before we go on: we need Object.assign ourselves.
     const risky = question.risky || isRisky()
@@ -205,11 +205,16 @@ function answer(fn, question, watchInput) {
   })
 }
 function read(r, args, had, all, question, watchInput) {
-  if (!r) return null
+  // Somebody may have looked at the answer already. What was in it is nothing for whoever is asked next.
+  if (!r) {
+    sawStandIn()
+    return null
+  }
   // To look at an answer is to run code as well: a getter, an iterator, a toJSON.
   const seen = call(
     () => {
       const defined = hasDefined() // before we use it ourselves
+      if (r.first?.dark) cannotSee()
       if (r.later === 'thenable') cannotSee('thenable') // it has more to it than what it resolves to
       // Nothing we handed in was a promise, and there it could have been one. See __repollyWait in jail.mjs.
       // await done(x) hopes as well, even if its type says that done() has nothing to say.
@@ -601,6 +606,7 @@ const theirs = (part) => ({
   numbers: oddFirst(part, 'nums', 40),
   times: oddFirst(part, 'times', 20),
   edges: oddFirst(part, 'numbers', 10),
+  pairs: pairsOf(part),
 })
 // Sixty words are what goes into one list of questions. None of the others may be left out either, so there is another
 // list with the next sixty, until there are none.
@@ -922,7 +928,7 @@ async function cross(group, at) {
         continue
       }
     }
-    if (part.length > 1 && !group.simple) {
+    if (!group.simple) {
       const more = further(part)
       if (more) {
         use(part, more)

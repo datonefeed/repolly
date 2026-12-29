@@ -47,6 +47,7 @@
     "bench:merges": "node bench/merges.mjs",
     "bench:marks": "node bench/marks.mjs",
     "bench:traps": "node bench/traps.mjs",
+    "bench:order": "node bench/order.mjs",
     "bench:reach": "node bench/reach.mjs",
     "format": "npx -y prettier@3 --no-config --no-semi --single-quote --print-width 110 --write \"{bin,engine,lib,bench,site,test,tools}/*.{mjs,cjs}\"",
     "site": "node site/build.mjs",

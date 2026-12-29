@@ -99,7 +99,7 @@ export function nudger(words, small, start, strange) {
             n + 1,
             n - 1,
             -n,
-            n * 10,
+            Math.abs(n) < 1e9 ? n * 10 : n,
             n / 2,
             n + 0.5,
             Math.round(n),
@@ -182,7 +182,9 @@ export function dreamer(
   // Things already used in this question. Same id twice, same name in both lists: that is where functions differ.
   let used = []
   const remember = (x) => {
-    const v = sane(x)
+    let v = sane(x)
+    // The longest side of a triangle in the trillions has another last digit, depending on who works it out.
+    if (halves && !mentions.Date && typeof v === 'number' && Math.abs(v) > 1e10) v = Math.round(v) % 1e6
     // Not the long ones: JSON in JSON in JSON is twice as long every time, and in the end there is no memory left.
     if (typeof v !== 'string' || v.length < 4000) used.push(v)
     return v
@@ -390,8 +392,7 @@ export function dreamer(
     if (k < 7) return remember(roll(12))
     if (k < 8)
       return remember(halves ? roll(160) / 8 - 5 : chance(20) ? roll(1e9) / 1e8 : roll(2000) / 100 - 5)
-    // The longest side of a triangle in the trillions has another last digit, depending on who works it out.
-    return remember(pick([1, 1, 1, -1]) * Math.floor(10 ** (roll(halves ? 90 : 130) / 10)))
+    return remember(pick([1, 1, 1, -1]) * Math.floor(10 ** (roll(130) / 10)))
   }
   // A number as a text.
   const figures = mentions.Number || mentions.parseInt || mentions.parseFloat || mentions.BigInt

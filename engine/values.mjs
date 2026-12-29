@@ -380,6 +380,29 @@ export const PATTERNS = [
   ['\\s*,\\s*', 'gu'],
 ].map((x) => ({ $re: x }))
 export const ZONES = ['America/New_York', 'Asia/Tokyo', 'Europe/London', 'UTC', 'Mars/Olympus']
+// Two texts that are taken apart and compared piece by piece.
+export const APIECE = [
+  [
+    [1, 2, 3, 4],
+    [1, 2, 3, 5],
+  ],
+  [
+    [1, 2],
+    [1, 2, 0],
+  ],
+  [
+    [1, 9, 0],
+    [1, 10, 0],
+  ],
+  [
+    ['a', 'b'],
+    ['b', 'a'],
+  ],
+  [
+    ['a', 'b'],
+    ['a', 'b', 'c'],
+  ],
+]
 // Is the second one inside the first? On Windows there may be no way from one to the other. Every other question is asked
 // there, so there are a few of those in a row.
 export const INSIDE = [

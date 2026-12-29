@@ -131,6 +131,7 @@ test('keeps what a call leaves running with that call', () => {
   assert.equal(verdict('trackedA', 'trackedNextTick'), 'certain')
   assert.equal(verdict('toldFirst', 'toldAfterwards'), 'no', 'an await is missing')
   assert.equal(verdict('crashesLater', 'neverCrashes'), 'no', 'an error that nobody catches ends the process')
+  assert.equal(verdict('afterTheEditor', 'longAfterTheEditor'), 'certain', 'asked right after somebody like that')
 })
 test('loads files that need a missing package, and finds a copy in another package', () => {
   assert.equal(verdict('formatVnd', 'toMoney'), 'certain')
