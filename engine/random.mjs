@@ -293,6 +293,17 @@ export function dreamer(
       for (const x of Object.values(v)) if (out.length < 40) inside(x, out, depth + 1)
     return out
   }
+  // How long the texts and lists in there are, one by one and all of the texts together.
+  const sizesIn = (v) => {
+    const texts = inside(v).filter((x) => typeof x === 'string')
+    const lists = []
+    const look = (x, depth) => {
+      if (Array.isArray(x)) lists.push(x.length)
+      if (x && typeof x === 'object' && depth < 4) for (const y of Object.values(x)) look(y, depth + 1)
+    }
+    look(v, 0)
+    return [...texts.map((s) => s.length), ...lists, texts.reduce((n, s) => n + s.length, 0)]
+  }
   const asText = (keys) => keys.join(pick(seps.length ? seps : ['.', '.', '/']))
   // trim() takes away more kinds of space than new URL() does.
   const text = (name) => {
@@ -348,6 +359,9 @@ export function dreamer(
       const [a, b] = [pick(two), pick(two)]
       return remember(pick([a + b, a - b, a - b, (a + b) / 2]))
     }
+    // to - from > 30: as far apart as the code says.
+    if (two.length && numbers.length && chance(6))
+      return remember(pick(two) + pick([1, -1]) * known() + pick([0, 0, 1, -1]))
     const old = again('number')
     if (old !== undefined) return chance(60) ? old : remember(old + pick([1, -1, 0.5, ...steps]))
     if (scale && chance(90))
@@ -678,8 +692,12 @@ export function dreamer(
       const [i, j] = [pick(roots), pick([...need.keys()])]
       // An id is a number here and a text there.
       const all = i !== j ? inside(out[i]).flatMap((v) => (typeof v === 'number' ? [v, String(v)] : [v])) : []
-      const known = all.filter((v) => fits(need[j], v))
-      if (known.length) out[j] = pick(known)
+      // cut(messages, 200): just as many as there are, or one less.
+      if (i !== j && need[j].t === 'number' && chance(50)) out[j] = pick(sizesIn(out[i])) - pick([0, 0, 1])
+      else {
+        const known = all.filter((v) => fits(need[j], v))
+        if (known.length) out[j] = pick(known)
+      }
     }
     // get(settings, ['editor', 'font']), get(list, [0, 'id']): the way into one of the values.
     if (roots.length && ways.length && chance(12)) {

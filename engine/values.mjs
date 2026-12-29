@@ -153,6 +153,8 @@ export const URLS = [
   'https://example.com/a%20b',
   'https://example.com/100%',
   'https://user:pw@example.com:8080/x',
+  'https://user@example.com/x',
+  'https://:pw@example.com/x',
   '/relative/path',
   'https://例え.jp/パス',
   'https://example.com/?a=1&a=2',
@@ -189,6 +191,9 @@ export const COLORS = [
   'red',
   'hsl(0, 100%, 50%)',
   'transparent',
+  '#0000ff',
+  '#00ff00',
+  '#808080',
 ]
 export const NUMSTR = [
   '0',

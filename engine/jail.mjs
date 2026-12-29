@@ -23,6 +23,7 @@ const S = (globalThis.__repolly = {
   hoped: false,
   left: false,
   risky: false,
+  defined: false,
   windows: false,
   moved: [],
   steps: 0,
@@ -306,6 +307,7 @@ function isTable(place, how, table) {
     place.all = entriesOf(table, how).filter((x) => how > 2 || isEntry(x))
     place.at = how > 2 ? null : new Map(place.all.slice(0, MOST).map((x, i) => [x, i]))
     place.now = new Set()
+    place.numbered = how === 1 && Array.isArray(table)
   }
   if (!place.all?.length) __repollyHit(place.f, place.k)
   return Boolean(place.all?.length)
@@ -532,6 +534,36 @@ for (const k of [
 }
 export const byHand = (e) => e !== null && typeof e === 'object' && made.has(e)
 
+// out.unshift(x) moves everything that is in there already, and only a slow computer would have noticed.
+for (const k of ['unshift', 'splice']) {
+  const real = Array.prototype[k]
+  const { [k]: value } = {
+    [k](...a) {
+      work += (this?.length ?? 0) >> 6
+      if (S.armed && work > end) tire()
+      return Reflect.apply(real, this, a)
+    },
+  }
+  Object.defineProperty(Array.prototype, k, { value, writable: true, configurable: true })
+}
+// { writable: false }: nobody sees that in an answer, unless somebody asks. So we only ask when it was used.
+for (const [on, k] of [
+  [Object, 'defineProperty'],
+  [Object, 'defineProperties'],
+  [Object, 'create'],
+  [Object, 'seal'],
+  [Object, 'preventExtensions'],
+  [Reflect, 'defineProperty'],
+]) {
+  const real = on[k]
+  const { [k]: value } = {
+    [k](...a) {
+      if (S.armed && (k !== 'create' || a.length > 1)) S.defined = true
+      return Reflect.apply(real, on, a)
+    },
+  }
+  Object.defineProperty(on, k, { value, writable: true, configurable: true })
+}
 // These take real time, and so nobody knows when they come back.
 for (const [on, names] of [
   [Atomics, ['wait', 'waitAsync']],
@@ -711,6 +743,7 @@ export function mend() {
   return hurt
 }
 export const isRisky = () => S.risky
+export const hasDefined = () => S.defined
 
 // Files start things as well: main() at the bottom of a script. What comes of it must not come during a question.
 const quiet = () =>
@@ -753,6 +786,7 @@ export function call(fn, args, goOn, look = () => {}) {
     lost = []
     S.hoped = false
     S.risky = false
+    S.defined = false
     forget()
   }
   let o, e, later

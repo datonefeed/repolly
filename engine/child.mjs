@@ -8,6 +8,7 @@ import {
   cameUp,
   digest,
   finish,
+  hasDefined,
   HOME,
   hopedForMore,
   hurry,
@@ -116,7 +117,25 @@ const isWindow = (x, bytes) =>
           x.byteOffset < b.byteOffset + b.byteLength,
       )
     : bytes.some((b) => b.buffer === x)
-function nature(o, { given, bytes }) {
+// Which of its properties cannot be written, taken away or listed. Only when somebody has used Object.defineProperty.
+function traits(x) {
+  let out = ''
+  for (const k of Reflect.ownKeys(x).slice(0, 40)) {
+    const d = Reflect.getOwnPropertyDescriptor(x, k)
+    if (!d || (k === 'length' && Array.isArray(x))) continue
+    const is = [
+      d.writable === false && 'w',
+      !d.configurable && 'c',
+      !d.enumerable && 'e',
+      d.get && 'g',
+      d.set && 's',
+    ]
+    const signs = is.filter(Boolean).join('')
+    if (signs) out += `${String(k)}:${signs} `
+  }
+  return out && `(${out.trim()})`
+}
+function nature(o, { given, bytes }, defined) {
   if (!isThing(o)) return ''
   let n = 0
   let out = ''
@@ -124,6 +143,7 @@ function nature(o, { given, bytes }) {
     look(o, 0, (x) => {
       if (n > 60) return false
       if (Object.isFrozen(x)) out += n + '!'
+      if (defined) out += traits(x)
       if (given.has(x)) {
         out += n++ + '='
         return false
@@ -138,13 +158,14 @@ function nature(o, { given, bytes }) {
 }
 // box.list.push(x) and box.list = [...box.list, x]: whoever has the old list as well sees the first one and not the
 // second. So these are the things in a changed question that did not go in.
-function brought(args, { given }) {
+function brought(args, { given }, defined) {
   let n = 0
   const out = []
   try {
     look(args, -1, (x) => {
       if (n > 60) return false
-      if (!given.has(x)) out.push(n)
+      const is = defined ? traits(x) : ''
+      if (is || !given.has(x)) out.push(n + is)
       n++
     })
   } catch {
@@ -188,6 +209,7 @@ function read(r, args, had, all, question, watchInput) {
   // To look at an answer is to run code as well: a getter, an iterator, a toJSON.
   const seen = call(
     () => {
+      const defined = hasDefined() // before we use it ourselves
       if (r.later === 'thenable') cannotSee('thenable') // it has more to it than what it resolves to
       // Nothing we handed in was a promise, and there it could have been one. See __repollyWait in jail.mjs.
       // await done(x) hopes as well, even if its type says that done() has nothing to say.
@@ -233,7 +255,7 @@ function read(r, args, had, all, question, watchInput) {
       const lost = r.lost?.map((e) => (byHand(e) ? nameOfError(e) + ':' + e.message : (e?.name ?? write(e))))
       if (lost) text += ' ! ' + JSON.stringify(lost)
       const line = r.later ? `${r.later} ${text}` : text
-      const sort = nature(r.o, had) + (changed ? brought(args, had) : '')
+      const sort = nature(r.o, had, defined) + (changed ? brought(args, had, defined) : '')
       return { text, line, out, plus, last, args, r, changed, said, rang, lost, sort }
     },
     [],
@@ -575,6 +597,7 @@ const theirs = (part) => ({
   words: oddFirst(part, 'words', 60),
   numbers: oddFirst(part, 'nums', 40),
   times: oddFirst(part, 'times', 20),
+  edges: oddFirst(part, 'numbers', 10),
 })
 // { type: ['image', 'text'] }: what the properties are compared with.
 function pairsOf(part) {
@@ -753,7 +776,8 @@ function swaps(group, part) {
           }
           const text = JSON.stringify(other)
           const question = out.get(text) ?? out.set(text, { ...ready(other), instead: [] }).get(text)
-          if (how < 2) question.instead.push([id, n])
+          // Not SIZES[i]. That a 6 is in the question somewhere does not mean that i was 6.
+          if (how < 2 && !t.numbered) question.instead.push([id, n])
         }
       }
   return [...out.values()]

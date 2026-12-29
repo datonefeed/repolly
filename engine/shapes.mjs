@@ -243,8 +243,8 @@ const plainKind = (s) =>
   s.t === 'array' && /^(string|number)$/.test(s.of.t) ? `array<${s.of.t}>` : P[s.t] ? s.t : null
 
 // Values for one shape, the most ordinary one first.
-export function values(s, max, { name, words = [], numbers = [], times = [] } = {}) {
-  const more = { words, numbers, times }
+export function values(s, max, { name, words = [], numbers = [], times = [], edges = [] } = {}) {
+  const more = { words, numbers, times, edges }
   const when = name && WHEN.test(name) ? times : times.slice(0, 5)
   let out
   switch (s.t) {
@@ -303,6 +303,9 @@ export function values(s, max, { name, words = [], numbers = [], times = [] } = 
         [226, 130, 172],
         [137, 80, 78, 71, 13, 10],
         [255, 216, 255],
+        // "////////" and "++++++++" in base64.
+        [255, 255, 255, 255, 255, 255],
+        [251, 239, 190, 251, 239, 190],
         // A byte order mark in front. TextDecoder takes it away, Buffer keeps it.
         [239, 187, 191, 97],
       ].map((v) => ({ $bytes: v }))
@@ -338,6 +341,10 @@ export function values(s, max, { name, words = [], numbers = [], times = [] } = 
       const roll = dice(hash(key(s.of)))
       for (let i = 0; i < Math.min(80, max / 4); i++)
         out.push(Array.from({ length: 2 + roll(3) }, () => e[roll(e.length)]))
+      // errors.slice(0, 20): one more than that, and all of the same sort.
+      if (max >= 40)
+        for (const n of edges.filter((n) => Number.isInteger(n) && n > 7 && n <= 60).slice(0, 3))
+          for (const v of e.slice(0, 3)) out.splice(6, 0, Array(n + 1).fill(v))
       break
     }
     case 'tuple':
@@ -456,6 +463,63 @@ function evenly(need, more) {
   return more.numbers.slice(0, 24).map((n) => need.map((s, i) => level(s, base[i], n)))
 }
 
+const put = (v, [k, ...rest], x) =>
+  Array.isArray(v)
+    ? v.with(k, rest.length ? put(v[k], rest, x) : x)
+    : { ...v, [k]: rest.length ? put(v[k] ?? {}, rest, x) : x }
+// filter === 'under100' && count < 100: everything there is to choose from, each time with every number of the code and a
+// few of its words.
+function choices(need, more) {
+  const base = need.map((s) => values(s, 1, more)[0])
+  const few = []
+  const others = []
+  const look = (s, path) => {
+    const all =
+      s.t === 'boolean'
+        ? [true, false]
+        : s.t === 'union' && s.of.every((x) => x.t === 'lit') && s.of.map((x) => x.v)
+    if (all) few.push([path, all.slice(0, 6)])
+    else if (s.t === 'number' || s.t === 'string') others.push([path, s.t])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const { edges = [], words = [] } = more
+  const near = [...new Set([...edges, ...edges.flatMap((n) => [n - 1, n + 1])])].slice(0, 30)
+  const out = []
+  for (const [path, all] of few.slice(0, 3))
+    for (const v of all) {
+      const q = put(base, path, v)
+      out.push(q)
+      for (const [at, kind] of others.slice(0, 3))
+        for (const x of kind === 'number' ? near : words.slice(0, 10)) out.push(put(q, at, x))
+    }
+  return out.slice(0, 900)
+}
+// name.toLowerCase() === other.name: two that are the same but for the capitals, or for the blanks around them.
+const everyText = (v, f) =>
+  typeof v === 'string'
+    ? f(v)
+    : Array.isArray(v)
+      ? v.map((x) => everyText(x, f))
+      : v && typeof v === 'object' && !Object.keys(v)[0]?.startsWith('$')
+        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, everyText(x, f)]))
+        : v
+const ALTERED = [(s) => s.toUpperCase(), (s) => s.toLowerCase(), (s) => ` ${s} `]
+function nearlySame(need, more) {
+  const out = []
+  const base = need.map((s) => values(s, 1, more)[0])
+  for (const [i, s] of need.entries())
+    for (const [j, t] of need.entries())
+      if (i !== j && key(s) === key(t))
+        for (const v of values(s, 2, more))
+          for (const f of ALTERED) {
+            const w = everyText(v, f)
+            if (fits(t, w)) out.push(base.with(i, v).with(j, w))
+          }
+  return out
+}
+
 // now - from <= 3 * HOUR: two moments as far apart as the code says, and a little more. A moment is a date, a text or a
 // number, and that may count seconds. times: see lib/probes.mjs.
 export function inTime(need, times, seconds, more = {}) {
@@ -468,10 +532,6 @@ export function inTime(need, times, seconds, more = {}) {
   }
   need.forEach((s, i) => look(s, [i], ''))
   const base = need.map((s) => values(s, 1, more)[0])
-  const put = (v, [k, ...rest], x) =>
-    Array.isArray(v)
-      ? v.with(k, rest.length ? put(v[k], rest, x) : x)
-      : { ...v, [k]: rest.length ? put(v[k] ?? {}, rest, x) : x }
   const says = (t, kind, unit) =>
     kind === 'date' ? { $date: t } : kind === 'string' ? new Date(t).toISOString() : t / unit
   const out = []
@@ -506,7 +566,8 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
       )
     if (max > 500) {
       const { numbers = [], times = [] } = more
-      out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
+      out.push(...choices(need, more), ...namesIn(need, more), ...evenly(need, { ...more, numbers }))
+      out.push(...nearlySame(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))

@@ -149,3 +149,12 @@ export const w29_D_b = (e: { key: string; ctrlKey: boolean; metaKey: boolean }) 
 export const w30_D_a = (e: { key: string; shiftKey: boolean }) => e.key === 'Enter' && !e.shiftKey
 export const w30_D_b = (e: { key: string; shiftKey: boolean; isComposing?: boolean }) =>
   e.key === 'Enter' && !e.shiftKey && !e.isComposing
+
+export const w31_D_a = (s: string) => s.replace(/\\n/g, '\n').replace(/\\\\/g, '\\')
+export const w31_D_b = (s: string) => s.replace(/\\\\/g, '\\').replace(/\\n/g, '\n')
+
+export const w32_D_a = (s: string) => s.replaceAll('%20', ' ').replaceAll('%25', '%')
+export const w32_D_b = (s: string) => s.replaceAll('%25', '%').replaceAll('%20', ' ')
+
+export const w33_D_a = (s: string) => s.replaceAll('~1', '/').replaceAll('~0', '~')
+export const w33_D_b = (s: string) => s.replaceAll('~0', '~').replaceAll('~1', '/')
