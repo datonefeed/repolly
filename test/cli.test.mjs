@@ -245,7 +245,7 @@ test('check says what it could not ask, instead of nothing at all', () => {
   const file = join(repo, 'src', 'out-of-reach.ts')
   writeFileSync(
     file,
-    `export async function later(s: string): Promise<string> { return s.trim() }
+    `export async function later(s: string): Promise<string> { return (await fetch(s)).text() }
 export class Shop {
   constructor(readonly name: string) {}
   label(s: string): string { return this.name + s.trim() }
@@ -258,16 +258,16 @@ import { readFileSync } from 'node:fs'
 [1].forEach((n) => n + 1)
 `,
   )
-  writeFileSync(join(repo, 'src', 'shared.cjs'), 'exports.slow = async (s) => s.trim()\n')
+  writeFileSync(join(repo, 'src', 'shared.cjs'), 'exports.slow = async (s) => (await fetch(s)).text()\n')
   try {
     const r = run(['check', 'src/out-of-reach.ts'])
     assert.equal(r.code, 0)
     assert.doesNotMatch(r.out, /No new or changed function to look at/, 'there are six of them')
     assert.match(r.out, /6 new or changed functions could not be asked/)
-    assert.match(r.out, /later \(async\)/)
+    assert.match(r.out, /later \(reaches outside\)/)
     const { data } = json('check', 'src/out-of-reach.ts')
     assert.deepEqual(Object.fromEntries(data.notAsked.map((f) => [f.name, f.why])), {
-      later: 'async',
+      later: 'outside',
       'Shop.label': 'method',
       'tools.tidy': 'object',
       default: 'unnamed',
@@ -284,7 +284,6 @@ import { readFileSync } from 'node:fs'
     rmSync(join(repo, 'src', 'shared.cjs'))
   }
   assert.deepEqual(json('check').data.notAsked, [], 'the rest of the repo has not changed')
-  // labelLater is async, but nobody has touched it.
   const labels = join(repo, 'src', 'server', 'labels.ts')
   const was = readFileSync(labels, 'utf8')
   try {
