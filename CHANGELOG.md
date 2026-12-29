@@ -1,5 +1,44 @@
 # Changelog
 
+## Not released yet
+
+Async functions are asked as well. [Reece Harding](https://github.com/ReeceHarding) wrote that, and it is the first part of repolly by somebody else.
+
+- A rejection counts like an error that was thrown, and a function that hands back a promise is only ever the same as others that do.
+- An `await` that is missing is not overlooked. Nothing repolly hands in is a real promise, so a function that waits for one, or should, is only certain when the others are written the same. We left out AWAITS in the projects we measure, one at a time, and never once were the two functions called copies.
+- What goes on after the answer counts too, also when the function itself is not async: a log that comes too late, a list that is filled when it was handed back already, an error that nobody catches.
+
+Fewer wrong ones. We wrote 634 pairs of functions that look like copies and are not ([bench/traps](bench/traps/README.md)). 0.1.1 fell for 34 of them, and this version for none. Two functions are only called the same when they also agree on these:
+
+- An error, an instance of some class or an object without a parent that has the very part they look for ([#11](https://github.com/datonefeed/repolly/issues/11)).
+- Bytes that start with a byte order mark, like many files from Windows. `TextDecoder` takes it away and `Buffer` keeps it.
+- Lists that go deeper than the number in `flat(3)`, up to `flat(7)`. Nobody can look further down than that.
+- Another year. `© 2026` used to be the same as `© ${new Date().getFullYear()}`.
+- Right now, and just as far from now as the code says. `exp * 1000 < Date.now()` used to be the same as `exp * 1000 < Date.now() + 60_000`.
+- The same name twice, in `?page=1&page=2`, in cookies or in the lines of a file. Some take the first one, some the last.
+- `{ a: undefined }`, which has a key and nothing in it.
+- What a class does, and not only what it is called and what is in it.
+- Bytes of their own or a window on those that went in, like `slice` and `subarray`. And whether a list that went in got one more item, or was replaced by a longer one.
+
+The same result every time:
+
+- A function that changes something of JavaScript itself, such as `Object.assign(all[id], more)` when the id is "constructor", no longer spoils the answers of everybody after it.
+- What a file starts while it loads no longer gets in the way of the first question.
+- `navigator` says the same on every computer.
+
+Where it used to say nothing:
+
+- The hook says once when it has nothing to compare with: before the first run in a repo, and after an update of repolly or of Node. It used to say nothing, which looked just like "no copy".
+- The hook works in a repo that asks for another package manager (`devEngines` in its `package.json`) or for a registry of its own. There npm refuses to start anything with `npx`, and nobody heard of it. The skill knows what to do about it.
+- `repolly check` lists the new and changed functions it could not ask, and why: methods, functions inside objects, a default export without a name. It used to say "No new or changed function to look at". In the data they are `notAsked`.
+- The skill knows that the first run in a large repo takes minutes, and that nothing is kept when it is cut off.
+
+Better advice in repos with many packages:
+
+- The hook and `repolly check` point to a copy that the file can use: one in the same package, or one that another package hands out, if a `package.json` above the file asks for that package. They used to name the best one in the whole repo. In the projects we measure, REACH of those could not be imported from where the copy was.
+- The hook says what to import it from, such as `"@n8n/utils/is-record"`.
+- When no copy is within reach, the hook says nothing, because there is nothing to import. `repolly check` still lists them and says so. In the data that is `withinReach`.
+
 ## 0.1.1
 
 From the first runs on other people's projects.

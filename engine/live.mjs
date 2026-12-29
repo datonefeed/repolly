@@ -18,8 +18,15 @@ let made = 0
 let names = []
 let rung = []
 const plain = new Set()
+// Was one of them called that may have to answer with a promise? Ours never do. See __repollyWait in jail.mjs.
+let owed = false
+export const owes = () => owed
+export const wasCalled = () => rung.length + plain.size > 0
+const mayWait = (r) =>
+  !r || Boolean(r.l) || /^(unknown|hole)$/.test(r.t) || (r.t === 'union' && r.of.some(mayWait))
 export function hush() {
   made = 0
+  owed = false
   names = []
   rung = []
   calls.length = 0
@@ -64,7 +71,11 @@ export function makeLive(FakeDate, hole, reply) {
     if (x.$url) return new URL(x.$url, 'https://example.com/')
     if (x.$fn) {
       const n = made++
-      return give(() => (plain.add(n), 1))
+      return give(() => {
+        owed = true
+        plain.add(n)
+        return 1
+      })
     }
     if (x.$cb) {
       const n = made++
@@ -73,6 +84,7 @@ export function makeLive(FakeDate, hole, reply) {
           calls.push(args)
           rung.push(n)
         }
+        if (mayWait(x.$cb.r)) owed = true
         if (x.$cb.k === 'throw') throw new Error('callback failed')
         return live(reply(x.$cb, args))
       })
@@ -81,14 +93,18 @@ export function makeLive(FakeDate, hole, reply) {
     if (x.$sym) return Symbol.for('s')
     if (x.$big) return 10n
     if (x.$box !== undefined) return Object(x.$box)
-    if (x.$foo) return new Foo()
+    if (x.$foo) return Object.assign(new Foo(), typeof x.$foo === 'object' && live(x.$foo))
     // Plain objects by their parent, but not by what they call themselves.
     if (x.$args)
       return (function () {
         return arguments
       })('a', 1)
     if (x.$tag) return { [Symbol.toStringTag]: x.$tag, a: 1 }
-    if (x.$bare !== undefined) return Object.assign(Object.create(null), x.$bare ? { a: 1 } : {})
+    if (x.$bare !== undefined)
+      return Object.assign(
+        Object.create(null),
+        typeof x.$bare === 'object' ? live(x.$bare) : x.$bare && { a: 1 },
+      )
     if (x.$bytes) return new Uint8Array(Array.isArray(x.$bytes) ? x.$bytes : [1, 2])
     if (x.$buf !== undefined) return Buffer.from(x.$buf)
     if (x.$loop) {

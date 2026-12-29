@@ -6,6 +6,10 @@ You do not have to write code to make repolly better. This is what helps, the qu
 
 Run it on a repo you know, open a flock and read the code. If you find an input on which two of its functions give different answers, [send it](https://github.com/datonefeed/repolly/issues/new?template=wrong-flock.yml). Nothing is worth more here: the question that was missing becomes a test, and from the next version on it is asked in every repo. Your name goes on [the list](README.md#prove-it-wrong).
 
+## Set a trap
+
+Write two functions that somebody could take for the same, and that are not. [bench/traps](bench/traps/README.md) has 654 pairs like that, from `>` and `>=` to a token that is good for another half a minute. Add yours and run `npm run bench:traps`. If repolly falls for it, open a pull request with nothing but the pair.
+
 ## Show what it found
 
 Post a picture of your sky in [Show and tell](https://github.com/datonefeed/repolly/discussions/categories/show-and-tell), or the strangest two functions that turned out to be the same.
@@ -16,7 +20,7 @@ The issues with the label [good first issue](https://github.com/datonefeed/repol
 
 ## Build one of the big ones
 
-[Help wanted](https://github.com/datonefeed/repolly/labels/help%20wanted) has the parts that are missing: methods of classes, async functions, other languages. Open a draft pull request early, so that we can talk about the way before you have gone all of it.
+[Help wanted](https://github.com/datonefeed/repolly/labels/help%20wanted) has the parts that are missing: methods of classes, real promises for async functions, other languages. Open a draft pull request early, so that we can talk about the way before you have gone all of it.
 
 ## Working on the code
 

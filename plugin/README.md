@@ -9,7 +9,7 @@ It works in JavaScript and TypeScript repos and needs Node 22.13 or newer.
 ## What it adds
 
 - **A skill.** Before Claude writes a helper function it asks `repolly find` for one that already turns this input into that output. After a refactoring it asks `repolly diff` which answers changed. It also knows how to clean up duplicates one group at a time.
-- **A hook.** After Claude has written or edited a file, repolly looks in the background whether there is a new function in it that does the same as an old one. If so, it tells Claude where the old one is. Otherwise it says nothing.
+- **A hook.** After Claude has written or edited a file, repolly looks in the background whether there is a new function in it that does the same as an old one. If so, and if that file can import the old one, it tells Claude where it is. Otherwise it says nothing. It needs one run of repolly in your repo to compare with, one in every worktree, and another one after an update. If that is missing it says so, once, and does nothing until then.
 
 ## What it runs, sends and stores
 

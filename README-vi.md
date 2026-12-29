@@ -24,7 +24,7 @@
 npx repolly
 ```
 
-Không cần cấu hình, không cần tài khoản, không gọi AI. Code của bạn không rời khỏi máy. Chạy xong, nó mở ra bầu trời của riêng bạn: mỗi con chim là một hàm, những con bay chung đàn là những hàm làm cùng một việc. Cần Node 22.13 trở lên.
+Không cần cấu hình, không cần tài khoản, không gọi AI. Code của bạn không rời khỏi máy. Chạy xong, nó mở ra bầu trời của riêng bạn: mỗi con chim là một hàm, những con bay chung đàn là những hàm làm cùng một việc. Cần Node 22.13 trở lên. Nếu npm báo `EBADDEVENGINES` thì repo của bạn đòi một trình quản lý gói khác: `npx --prefix ~/ repolly`.
 
 ## Nó tìm thấy gì trong những dự án bạn biết
 
@@ -100,7 +100,7 @@ Agent hay viết lại hàm đã có, vì nó không nhìn thấy cả repo. rep
 /plugin install repolly --marketplace datonefeed/repolly
 ```
 
-Claude sẽ có thêm một skill để hỏi `repolly find` trước khi viết hàm mới và chạy `repolly diff` sau khi refactor. Kèm theo là một hook chạy nền, chỉ lên tiếng khi Claude vừa viết lại một hàm đã có. Lúc chưa dùng tới, cả hai chỉ tốn khoảng 70 token mỗi phiên.
+Claude sẽ có thêm một skill để hỏi `repolly find` trước khi viết hàm mới và chạy `repolly diff` sau khi refactor. Kèm theo là một hook chạy nền, chỉ lên tiếng khi Claude vừa viết lại một hàm đã có. Hook bắt đầu làm việc sau lần đầu bạn chạy repolly trong repo; nếu chưa ai chạy, nó nhắc đúng một lần. Lúc chưa dùng tới, cả hai chỉ tốn khoảng 70 token mỗi phiên.
 
 Với Codex, Cursor và các agent đọc được skill: `npx skills add datonefeed/repolly`
 
@@ -124,9 +124,9 @@ Nó chạy code trong repo của bạn nên code đó bị khoá lại: một ti
 
 ## Chưa làm được gì
 
-Hàm async, class, hàm nằm trong hàm khác, component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. Ở một repo bình thường, nó hỏi được khoảng một nửa số hàm nằm ở cấp ngoài cùng của file. Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
+Class, hàm nằm trong hàm khác, component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. Ở một repo bình thường, nó hỏi được khoảng một nửa số hàm nằm ở cấp ngoài cùng của file. Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
 
-[Hàm trong class](https://github.com/datonefeed/repolly/issues/1) sẽ làm trước, rồi tới [hàm async](https://github.com/datonefeed/repolly/issues/2). Bạn muốn nhận một phần không?
+[Hàm trong class](https://github.com/datonefeed/repolly/issues/1) sẽ làm trước. Bạn muốn nhận phần đó không?
 
 ## Chứng minh nó sai
 

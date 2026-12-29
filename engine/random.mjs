@@ -1,6 +1,6 @@
 // The final exam: random questions built from the words, numbers and property names in a group's own code.
 // Same group, same questions, every time.
-import { fits, numbersIn, textFor } from './shapes.mjs'
+import { fits, numbersIn, textFor, WHEN } from './shapes.mjs'
 import { ANY_OBJECT, isHost, isOurTime, MIDDLES, NOW, ODD_NUMSTR } from './values.mjs'
 
 const BITS =
@@ -44,8 +44,6 @@ const TEXT = [
   '550e8400-e29b-41d4-a716-446655440000',
 ]
 const KEYS = ['a', 'b', 'id', 'name', 'type', 'value', 'text', 'content', 'message', 'x-y']
-
-const WHEN = /(At|Time|timestamp|date|when|since|until)$/i
 
 // "Nearly equal" is decided by a small number in the code. Steps of about that size, and one that is always too small.
 const tiny = (small) => (small.length ? [1e-9, ...small.flatMap((n) => [n / 2, n, n * 2])] : [0.25])
@@ -159,6 +157,7 @@ export function dreamer(
     fulls = [], // what the code hopes to get, see lib/expects.mjs
     names = [],
     globals = [],
+    flats = [],
     odd = {},
   },
   start,
@@ -333,6 +332,8 @@ export function dreamer(
     if (k < 8) return remember(Array.from({ length: 1 + roll(6) }, bit).join(chance(15) ? ' ' : ''))
     return remember(pick(TEXT))
   }
+  // new Date(token.exp * 1000)
+  const seconds = mentions.Date && numbers.includes(1000)
   const number = (name) => {
     const usually = usual(name, 'number')
     if (usually !== undefined) return remember(usually)
@@ -361,7 +362,8 @@ export function dreamer(
               ? roll(scale * 80) / 4
               : roll(scale * 100) / 10,
       )
-    if (((name && WHEN.test(name)) || mentions.Date) && chance(40)) return remember(moment())
+    if (((name && WHEN.test(name)) || mentions.Date) && chance(40))
+      return remember(seconds && chance(50) ? Math.round(moment() / 1000) : moment())
     const k = roll(10)
     if (k < 4 && numbers.length)
       return remember(known() * pick([1, 1, 1, 1, 1000, 60, -1]) + pick([0, 0, 0, 1, -1, 0.5]))
@@ -464,8 +466,23 @@ export function dreamer(
         .map(([k, x]) => [chance(4) ? pick(KEYS) : k, chance(3) ? { $u: 1 } : (usual(k) ?? almost(x, k))]),
     )
   }
+  // Everything is in its place, but on an error, on an instance of some class or on an object without a parent.
+  const dressed = (v) => {
+    const plain = v && typeof v === 'object' && !Array.isArray(v) && !Object.keys(v)[0]?.startsWith('$')
+    if (!plain || !chance(12)) return v
+    return pick([{ $err: { message: 'x', ...v } }, { $foo: v }, { $bare: v }])
+  }
+  // flat(3): only a list that goes deeper than that shows it. Below ten levels nobody can look into a question any
+  // more (deep in child.mjs), so nobody is certain about flat(8), see DEEP in lib/mine.mjs.
+  const levels = flats.filter((n) => n > 0 && n <= 7)
+  const nested = () => {
+    let v = number()
+    for (let n = pick(levels) + 1 + roll(2); n > 0; n--) v = chance(30) ? [v, text()] : [v]
+    return v
+  }
   const anything = (depth, name) => {
-    if (!depth && fulls.length && chance(35)) return almost(pick(fulls))
+    if (!depth && levels.length && chance(15)) return nested()
+    if (!depth && fulls.length && chance(35)) return dressed(almost(pick(fulls)))
     const usually = usual(name)
     if (usually !== undefined) return usually
     if (mentions.Error && depth < 2 && chance(20)) return oops()
@@ -487,7 +504,7 @@ export function dreamer(
         const kind = pick([number, text, () => record(depth + 1), null, null])
         return Array.from({ length: n }, () => (kind ? kind(name) : anything(depth + 1, name)))
       }
-      if (k < 93) return record(depth + 1)
+      if (k < 93) return dressed(record(depth + 1))
       if (k < 96) return oops()
     }
     return k < 98
@@ -568,7 +585,10 @@ export function dreamer(
       case 'regexp':
         return { $re: 1 }
       case 'bytes':
-        return { $bytes: Array.from({ length: roll(9) }, byte) }
+        // Files from Windows often start with a byte order mark.
+        return {
+          $bytes: [...(chance(12) ? [0xef, 0xbb, 0xbf] : []), ...Array.from({ length: roll(9) }, byte)],
+        }
       case 'buffer':
         // A sign that takes three bytes, in two pieces.
         if (half && chance(60)) {
@@ -576,7 +596,15 @@ export function dreamer(
           return { $buf: [0xac, 0x41] }
         }
         half = chance(18)
-        return { $buf: half ? [0x42, 0xe2, 0x82] : chance(8) ? [0xff, 0xfe] : text() }
+        return {
+          $buf: half
+            ? [0x42, 0xe2, 0x82]
+            : chance(8)
+              ? [0xff, 0xfe]
+              : chance(12)
+                ? '\ufeff' + text()
+                : text(),
+        }
       case 'fn':
         return { $cb: { r: s.r, k: chance(4) ? 'throw' : roll(6) } }
       case 'none':
@@ -603,6 +631,8 @@ export function dreamer(
         for (const [k, v] of Object.entries(s.p)) {
           const y = make(v, k)
           if (y?.$omit !== 1) o[k] = y
+          // { ...defaults, ...options }: a part that is there with nothing in it is not one that is missing.
+          else if (chance(8)) o[k] = { $u: 1 }
         }
         // Types say what has to be there, not what else there is: { ...user } and { id: user.id } are not the same.
         if (chance(6)) o.more = pick([1, 'x', true])

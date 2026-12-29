@@ -30,7 +30,7 @@
 npx repolly
 ```
 
-No config, no account, no AI. Nothing leaves your computer. When it is done it opens your own sky: every bird is one of your functions, and the ones that fly together do the same. Needs Node 22.13 or newer.
+No config, no account, no AI. Nothing leaves your computer. When it is done it opens your own sky: every bird is one of your functions, and the ones that fly together do the same. Needs Node 22.13 or newer. If npm says `EBADDEVENGINES`, your repo asks for another package manager: `npx --prefix ~/ repolly`.
 
 ## What it finds in projects you know
 
@@ -136,7 +136,7 @@ Agents write helpers that are already there, because they cannot see the whole r
 /plugin install repolly --marketplace datonefeed/repolly
 ```
 
-That gives Claude a skill, so it asks `repolly find` before it writes a helper and `repolly diff` after a refactoring, and a hook that speaks up in the background when Claude has just written something again. The hook only ever says something when there is something to say. Together they take about 70 tokens of a session until they are needed. [What the plugin runs and sends](plugin/README.md)
+That gives Claude a skill, so it asks `repolly find` before it writes a helper and `repolly diff` after a refactoring, and a hook that speaks up in the background when Claude has just written something again. The hook only ever says something when there is something to say. It starts to work after the first run of repolly in a repo, and says so once if nobody has done that yet. Together they take about 70 tokens of a session until they are needed. [What the plugin runs and sends](plugin/README.md)
 
 For Codex, Cursor and other agents that read skills: `npx skills add datonefeed/repolly`
 
@@ -199,9 +199,9 @@ It runs code from your repo, so it locks that code in: a process of its own that
 
 ## What it does not do yet
 
-Async functions, classes, functions inside other functions, React components, and anything that needs the network, the disk or the screen. In a typical repo it can ask about half of the functions at the top level of a file. Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
+Classes, functions inside other functions, React components, and anything that needs the network, the disk or the screen. In a typical repo it can ask about half of the functions at the top level of a file. Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
 
-[Methods of classes](https://github.com/datonefeed/repolly/issues/1) come first, then [async functions](https://github.com/datonefeed/repolly/issues/2). Do you want to build one of them?
+[Methods of classes](https://github.com/datonefeed/repolly/issues/1) come first. Do you want to build them?
 
 ## Prove it wrong
 

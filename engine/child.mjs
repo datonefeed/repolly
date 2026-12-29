@@ -9,21 +9,26 @@ import {
   digest,
   finish,
   HOME,
+  hopedForMore,
   hurry,
+  inYears,
+  isRisky,
   job,
   live,
   load,
+  mend,
   sameDice,
   say,
   takeMarks,
   takePatterns,
   throwOut,
   travel,
+  TRIPS,
   wasTired,
   workedHard,
 } from './jail.mjs'
-import { bells, calls, hush, whoRang } from './live.mjs'
-import { aside, blindSpots, cannotSee, nameOfError, restOfError, sawStandIn, ser } from './ser.mjs'
+import { bells, calls, hush, owes, wasCalled, whoRang } from './live.mjs'
+import { aside, blindSpots, cannotSee, code, nameOfError, restOfError, sawStandIn, ser } from './ser.mjs'
 import { dreamer, nudger } from './random.mjs'
 import { fits, meet, numbersIn, questions, take } from './shapes.mjs'
 import { strs } from './simple.mjs'
@@ -38,9 +43,12 @@ const write = (x) => {
     return '?'
   }
 }
-const NOTHING = [() => {}, () => {}]
-const isPromise = (o) => o && typeof o === 'object' && typeof o.then === 'function'
 const isThing = (v) => v !== null && typeof v === 'object'
+
+// What a function handed back at once is dealt with at once, and only a promise is waited for. An await for nothing
+// would let whatever an earlier call left behind run in between, and that changes what some functions say.
+const Later = Promise // somebody may put another one in its place
+const once = (x, then) => (x instanceof Later ? x.then(then) : then(x))
 
 // Questions for one signature, with what the input looks like before anybody touches it.
 const asked = new Map()
@@ -77,17 +85,39 @@ const upTo = function* (n, make) {
   while (n-- > 0) yield make()
 }
 // Two answers can look alike and still not be the same thing: the very list that went in, or a copy of it. A copy
-// with the same objects inside, or a deep one. One that may be changed, or a frozen one. "0=" is the answer itself
-// being part of the input, "3!" the third thing in it being frozen.
-function nature(o, args) {
+// with the same objects inside, or a deep one. Bytes of their own, or a window on the bytes that went in. One that may be
+// changed, or a frozen one. "0=" is the answer itself being part of the input, "1&" the next thing in it being such a
+// window, "3!" the one after that being frozen.
+const look = (x, depth, visit) => {
+  if (!isThing(x) || depth > 4 || visit(x) === false) return
+  const all = x instanceof Map ? [...x].flat() : x instanceof Set ? [...x] : null
+  if (all) for (const y of all.slice(0, 30)) look(y, depth + 1, visit)
+  else if (Array.isArray(x) || [Object.prototype, null].includes(Object.getPrototypeOf(x)))
+    for (const k of Object.keys(x).slice(0, 30)) look(x[k], depth + 1, visit)
+}
+// What went in, before anybody had a chance to change it.
+const NOTHING = { given: new Set(), bytes: [] }
+function belongings(args) {
+  const [given, bytes] = [new Set(), []]
+  look(args, -1, (x) => {
+    if (given.size >= 400 || given.has(x)) return false
+    given.add(x)
+    if (ArrayBuffer.isView(x)) bytes.push(x)
+  })
+  return { given, bytes }
+}
+// Small buffers may live in the same large one, so it also matters where they begin and end.
+const isWindow = (x, bytes) =>
+  ArrayBuffer.isView(x)
+    ? bytes.some(
+        (b) =>
+          b.buffer === x.buffer &&
+          b.byteOffset < x.byteOffset + x.byteLength &&
+          x.byteOffset < b.byteOffset + b.byteLength,
+      )
+    : bytes.some((b) => b.buffer === x)
+function nature(o, { given, bytes }) {
   if (!isThing(o)) return ''
-  const given = new Set()
-  const look = (x, depth, visit) => {
-    if (!isThing(x) || depth > 4 || visit(x) === false) return
-    if (Array.isArray(x) || [Object.prototype, null].includes(Object.getPrototypeOf(x)))
-      for (const k of Object.keys(x).slice(0, 30)) look(x[k], depth + 1, visit)
-  }
-  look(args, -1, (x) => given.size < 400 && !given.has(x) && Boolean(given.add(x)))
   let n = 0
   let out = ''
   try {
@@ -98,6 +128,7 @@ function nature(o, args) {
         out += n++ + '='
         return false
       }
+      if (bytes.length && isWindow(x, bytes)) out += n + '&'
       n++
     })
   } catch {
@@ -105,23 +136,67 @@ function nature(o, args) {
   }
   return out
 }
+// box.list.push(x) and box.list = [...box.list, x]: whoever has the old list as well sees the first one and not the
+// second. So these are the things in a changed question that did not go in.
+function brought(args, { given }) {
+  let n = 0
+  const out = []
+  try {
+    look(args, -1, (x) => {
+      if (n > 60) return false
+      if (!given.has(x)) out.push(n)
+      n++
+    })
+  } catch {
+    cannotSee()
+  }
+  return out.length ? ' + ' + out.join() : ''
+}
+// Something that can only be looked through once.
+const ONCE = /"\$it":\["(?!Map"|Set")/
+// Is there anything in its parameters that could be a promise? Not in a number or a text, and then it does not matter
+// whether somebody waits for it.
+let openly = true
+const isOpen = (shapes) => /"t":"(unknown|record|hole)"/.test(JSON.stringify(shapes))
+// The names of what every object has from birth lead to JavaScript's own things, and some functions change those.
+const RISKY = /constructor|prototype|__proto__/
+const idOf = (question) => (question.id ??= JSON.stringify(question.q))
 // One answer as text: what came back or was thrown, what happened to the input, which callbacks were called.
+// line is what gets compared: an answer that comes later is never the same as one that is there at once.
 function answer(fn, question, watchInput) {
   hush()
   const args = question.q.map(live)
   const all = bells()
-  const r = call(fn, args)
+  const had = question.things ? belongings(args) : NOTHING
+  question.risky ??= RISKY.test(idOf(question))
+  // What it looks like when the answer has just come. Somebody may still be working on it, or on the question.
+  const look = ({ o, e }) => ({
+    out: e === undefined ? write(o) : null,
+    input: watchInput && question.things ? aside(() => write(args))[0] : null,
+  })
+  return once(call(fn, args, false, look), (r) => {
+    // Before we go on: we need Object.assign ourselves.
+    const risky = question.risky || isRisky()
+    if (risky) mend()
+    const a = read(r, args, had, all, question, watchInput)
+    if (risky) mend()
+    return a
+  })
+}
+function read(r, args, had, all, question, watchInput) {
   if (!r) return null
-  if (isPromise(r.o)) {
-    r.o.then(...NOTHING)
-    throwOut()
-    return { promise: true }
-  }
   // To look at an answer is to run code as well: a getter, an iterator, a toJSON.
   const seen = call(
     () => {
+      if (r.later === 'thenable') cannotSee('thenable') // it has more to it than what it resolves to
+      // Nothing we handed in was a promise, and there it could have been one. See __repollyWait in jail.mjs.
+      // await done(x) hopes as well, even if its type says that done() has nothing to say.
+      const hopes = hopedForMore() && (openly || wasCalled())
+      if ((r.later || r.left) && (hopes || owes())) cannotSee('promise')
       const own = byHand(r.e)
-      let text = r.e ? 'E:' + (own ? nameOfError(r.e) + ':' + r.e.message : r.e.name) : write(r.o)
+      let text = r.e
+        ? 'E:' + (own ? nameOfError(r.e) + ':' + r.e.message : r.e.name)
+        : (r.first?.out ?? write(r.o))
       const out = text
       const rest = own && restOfError(r.e)
       const plus = rest && JSON.stringify(rest)
@@ -129,6 +204,13 @@ function answer(fn, question, watchInput) {
       // and cannotSee() has already said so.
       if (own) sawStandIn()
       if (plus) text += ' + ' + plus
+      // list.forEach(async (x) => { out.push(await f(x)) }); return out. What it hands back is filled when it is out already.
+      let last
+      if (r.more && !r.e && isThing(r.o)) {
+        if (ONCE.test(out)) cannotSee('iterator')
+        else if ((last = write(r.o)) !== out) text += ' ... ' + last
+        else last = undefined
+      }
       // Before anybody looks into the question itself: that may call something as well.
       const said = calls.slice(0, 50)
       const rang = whoRang(all)
@@ -139,13 +221,20 @@ function answer(fn, question, watchInput) {
         if (after !== question.before[0]) {
           text += ' ~ ' + after
           changed = true
+          if (r.more && r.first.input !== after) text += ' ... ' + r.first.input
         }
         // A question that is hard to look into itself is not the fault of whoever answers it.
         if (dark > question.before[1]) cannotSee()
       }
       if (said.length) text += ' > ' + write(said)
       if (rang) text += ' @ ' + rang.text
-      return { text, out, plus, args, r, changed, said, rang, sort: nature(r.o, question.things ? args : []) }
+      // What it called when the answer was there already, and an error that nobody will ever catch.
+      if (r.early !== undefined) text += ' / ' + r.early
+      const lost = r.lost?.map((e) => (byHand(e) ? nameOfError(e) + ':' + e.message : (e?.name ?? write(e))))
+      if (lost) text += ' ! ' + JSON.stringify(lost)
+      const line = r.later ? `${r.later} ${text}` : text
+      const sort = nature(r.o, had) + (changed ? brought(args, had) : '')
+      return { text, line, out, plus, last, args, r, changed, said, rang, lost, sort }
     },
     [],
     true,
@@ -202,9 +291,15 @@ function modest(fn, own = []) {
         fn,
         q.map((v) => live(scale(v, top))),
       )
-      grows.set(large, workedHard(LARGE / 10) || (Boolean(r) && isBulky(r.o)))
-      throwOut()
+      return once(r, (r) => {
+        grows.set(large, workedHard(LARGE / 10) || (Boolean(r) && isBulky(r.o)))
+        throwOut()
+        return spared(q, large)
+      })
     }
+    return spared(q, large)
+  }
+  function spared(q, large) {
     if (!grows.get(large)) return false
     const top = Math.max(...q.map(largest))
     if (!near.has(top)) return true
@@ -241,19 +336,22 @@ async function survey(item) {
   sameDice()
   for (const question of list) {
     if (tired()) return { skip: 'slow' }
-    if (spared(question)) {
+    let large = spared(question)
+    if (large instanceof Later) large = await large
+    if (large) {
       lines.push('large')
       continue
     }
-    const a = answer(fn, question, watchInput)
-    if (a?.promise) return { skip: 'async' }
+    let a = answer(fn, question, watchInput)
+    if (a instanceof Later) a = await a
     if (!a) bad++
     if (!a && bad > 24 && bad === lines.length + 1) return { skip: 'outside' }
-    lines.push(a ? a.text + ' ' + a.sort : '-')
+    lines.push(a ? a.line + ' ' + a.sort : '-')
     // A function that leaves its input alone ten times in a row is not one that changes it.
     if (a?.changed) watchInput = 'always'
     else if (watchInput === true && lines.length >= 10) watchInput = false
   }
+  mend()
   if (bad > lines.length * 0.4) return { skip: 'outside' }
   if (item.alone) return { alone: 1 }
   const rx = takePatterns()
@@ -342,7 +440,7 @@ async function gather(group, at) {
       const text = wording(fn)
       const twin = people.find((p) => p.text === text && p.m.kin === m.kin)
       if (twin) twin.ks.push(k)
-      else people.push(person(k, fn, m, text))
+      else people.push({ ...person(k, fn, m, text), open: isOpen(m.own ?? group.need) })
     } else say({ i: at, lost: k })
   }
   blindSpots()
@@ -369,13 +467,14 @@ async function interview(p, list, at, common, numbers) {
   p.barred = new Set()
   p.tired = new Set() // questions it had no time for
   let often = 0
+  openly = p.open
   sameDice()
   for (const [i, question] of list.entries()) {
     if (i % 1000 === 999) {
       travel(HOME)
       await breath()
     }
-    travel(job.kind === 'cross' && i % 2 ? AWAY : HOME)
+    travel(question.later ?? (job.kind === 'cross' && i % 2 ? AWAY : HOME))
     if (tired()) {
       hurry()
       travel(HOME)
@@ -388,18 +487,22 @@ async function interview(p, list, at, common, numbers) {
       if (question.instead) tick(p, question.instead)
       continue
     }
-    const spare = spared(question)
-    const a = spare ? null : answer(p.fn, question, true)
+    let spare = spared(question)
+    if (spare instanceof Later) spare = await spare
+    let a = spare ? null : answer(p.fn, question, true)
+    if (a instanceof Later) a = await a
     if (spare || (!a && wasTired())) p.tired.add(i)
     if (!a && !spare && wasTired()) hurry(++often)
-    if (!a || a.promise) {
+    if (!a) {
       p.lines.push('-')
       p.sorts.push('')
       continue
     }
-    p.answered.add((question.id ??= JSON.stringify(question.q)))
-    p.lines.push(a.text)
+    p.lines.push(a.line)
     p.sorts.push(a.sort)
+    // What the clock says is nothing that a function knows, and it takes more than a few hours to see it from all sides.
+    if (question.later) continue
+    p.answered.add(idOf(question))
     for (const place of cameUp()) remember(p, place, question.q)
     if (question.instead) tick(p, question.instead)
     if (!common(i)) continue
@@ -427,14 +530,16 @@ async function interview(p, list, at, common, numbers) {
       p.whole = p.whole.filter((path) => write(reach(fresh, path)) === a.text)
     }
   }
+  openly = true
   hurry()
   travel(HOME)
   p.print = digest().update(p.lines.join('\n')).update(p.sorts.join('\n')).digest('base64')
-  for (const [file, spots] of takeMarks()) {
+  for (const [file, spots] of list[0]?.later ? [] : takeMarks()) {
     const all = p.ran.get(file) ?? p.ran.set(file, new Set()).get(file)
     spots.forEach((n, k) => n && all.add(k))
   }
   p.blind += blindSpots()
+  if (mend()) p.blind++ // it changed something of JavaScript's own, and nobody knows what that did to its answers
   say({ at, sub: p.ks[0] }) // what follows is our own work, and that may take a while
   return true
 }
@@ -465,6 +570,12 @@ function odd(part, what, max) {
 }
 const oddFirst = (part, what, max) =>
   distinct([...odd(part, what, max), ...pooled(part, what, max)]).slice(0, max)
+// What goes into the questions about typed objects.
+const theirs = (part) => ({
+  words: oddFirst(part, 'words', 60),
+  numbers: oddFirst(part, 'nums', 40),
+  times: oddFirst(part, 'times', 20),
+})
 // { type: ['image', 'text'] }: what the properties are compared with.
 function pairsOf(part) {
   const all = {}
@@ -511,6 +622,7 @@ function exam(group, part, size) {
   const seed = job.seed + digest().update(JSON.stringify(group.need)).digest().readUInt32LE(0)
   const shared = {
     globals: pooled(part, 'globals', 30),
+    flats: pooled(part, 'flats', 6),
     names: Array.from({ length: longest }, (_, i) => distinct(part.map((p) => p.m.names[i])).filter(Boolean)),
   }
   // Two words from the same function belong together, and among the words of twenty functions they would never meet.
@@ -569,7 +681,7 @@ function around(group, part, size, round) {
 // ---- Tables. CODES.has(code) says yes as soon as one of twelve codes has come up. The other eleven may be different
 // ones in the other function. So each of them takes the place that the first one had in the question.
 const MANY = 600
-const idOf = ({ f, k }) => f + ':' + k
+const placeId = ({ f, k }) => f + ':' + k
 const isWhole = (v, was) => v === was || (typeof v === 'number' && String(v) === was)
 // how: 0 where a value is the entry and nothing else, 1 where the name of a property is, 2 where a text has it inside.
 function put(v, was, now, how) {
@@ -606,7 +718,7 @@ function whereIs(q, entry) {
   return null
 }
 function remember(p, place, q) {
-  const id = idOf(place)
+  const id = placeId(place)
   if (!p.tables.has(id)) p.tables.set(id, { ...place, done: new Set(), tried: new Map(), by: [] })
   const t = p.tables.get(id)
   if (t.all.length > MANY) return
@@ -647,6 +759,12 @@ function swaps(group, part) {
   return [...out.values()]
 }
 
+// Some of the questions once more, at another time, and as many different answers as there are.
+function inOtherYears({ seen }) {
+  const asked = take(distinct([...seen.values()].map((x) => x.asked[0])), TRIPS)
+  return Array.from({ length: TRIPS }, (_, i) => ({ ...ready(asked[i % asked.length]), later: inYears(i) }))
+}
+
 // How many random questions a function deserves. Loops hide more than straight code.
 const effort = (text) => (job.exam + text.length * 4) * (/\b(for|while)\b|\.reduce\(/.test(text) ? 2 : 1)
 
@@ -660,7 +778,7 @@ async function cross(group, at) {
   const about = (part) => {
     const words = pooled(part, 'words', Infinity).length
     const numbers = pooled(part, 'nums', Infinity).length
-    const more = { words: oddFirst(part, 'words', 60), numbers: oddFirst(part, 'nums', 40) }
+    const more = theirs(part)
     const all = group.simple ? pooled(part, 'probes', Infinity) : []
     const need = group.simple
       ? distinct([...pooled(part, 'must', Infinity).slice(0, 6000), ...take(all, 1800)]).map(ready)
@@ -675,10 +793,10 @@ async function cross(group, at) {
   }
   const many = (part) => part.length > 1 || part[0]?.ks.length > 1
   const ask = async (part, list) => {
-    const heard = new Set(list.map((x) => (x.id ??= JSON.stringify(x.q))))
+    const heard = new Set(list.map(idOf))
     for (const p of part) p.heard = [...p.heard, heard]
     const all = await interviews(part, list, at)
-    if (all.length > 1) quarrel(all, list, at, group.any, group.need)
+    if (all.length > 1) await quarrel(all, list, at, group.any, group.need)
     return all.filter(many)
   }
 
@@ -700,7 +818,7 @@ async function cross(group, at) {
     const people = []
     const silent = []
     for (const p of everybody) {
-      const alone = { ...person(0, p.fn, p.m, p.text), ks: p.ks }
+      const alone = { ...person(0, p.fn, p.m, p.text), ks: p.ks, open: p.open }
       const own = group.simple
         ? [...take(p.m.must, 1000), ...take(p.m.probes, 800)].map(ready)
         : take(about([p]).list, 400)
@@ -718,7 +836,7 @@ async function cross(group, at) {
         say({
           i: at,
           same: same.flatMap((p) => report(p)),
-          show: samples(same[0], askList(sig, job.max)),
+          show: await samples(same[0], askList(sig, job.max)),
         })
     queue = await ask(people, distinct(first).map(ready))
   }
@@ -789,12 +907,13 @@ async function cross(group, at) {
         if (list.length) sitting.push(...(await ask(f, list)))
         else whole.push(f)
       }
-      sitting = whole
+      sitting = []
+      for (const f of whole) sitting.push(...(f.length > 1 ? await ask(f, inOtherYears(f[0])) : [f]))
     }
     for (const same of sitting) {
       // If they are all written the same, then what never ran is the same as well.
       const all = same.flatMap((p) => report(p, same.length > 1, group.any))
-      say({ i: at, same: all, show: samples(same[0], askList(sig, job.max)) })
+      say({ i: at, same: all, show: await samples(same[0], askList(sig, job.max)) })
     }
   }
 }
@@ -805,7 +924,7 @@ async function compare(group, at) {
   const sig = JSON.stringify({ need: group.need, ...(group.rest && { rest: 1 }) })
   const own = group.simple
     ? distinct([...pooled(people, 'must', 400), ...take(pooled(people, 'probes', Infinity), 200)]).map(ready)
-    : askList(sig, 400, { words: oddFirst(people, 'words', 60), numbers: oddFirst(people, 'nums', 40) })
+    : askList(sig, 400, theirs(people))
   const list = [
     ...askList(sig, 160),
     ...(group.ask ?? []).map(ready),
@@ -813,17 +932,10 @@ async function compare(group, at) {
     ...exam(group, people, job.exam),
   ]
   const all = await interviews(people, list, at)
-  if (all.length > 1) quarrel(all, list, at, false, group.need)
+  if (all.length > 1) await quarrel(all, list, at, false, group.need)
 }
 
-// The code itself, without its own name and our marks. The bundler already removed types, comments and layout.
-const code = (fn) =>
-  Function.prototype.toString
-    .call(fn)
-    .replace(/__repollyHit\([^)]*\)/g, '_')
-    .replace(/__repolly(Saw|Said|Got)\(\S+, \S+, /g, '_(')
-    // These depend on what else is in the file, so nothing of them may stay.
-    .replace(/__repolly(Table|Key)\(\d+, \d+, \d, |, "repolly:\d+:\d+"\)/g, '')
+// The code itself, without its own name.
 function wording(fn) {
   const text = code(fn)
   // Only where it is the function itself. clear(view) calls view.clear(), and cancel(view) calls view.cancel().
@@ -895,20 +1007,22 @@ const inShort = (a, room = CUT, sort = false) => {
   const cut = (s) => (s.length > room ? s.slice(0, room) + '…' : s)
   return {
     ...(a.r.e ? { e: cut(a.out.slice(2)) } : { v: cut(a.out) }),
+    ...(a.r.later && { later: 1 }),
     ...(a.plus && { plus: cut(a.plus) }),
+    ...(a.last && { last: cut(a.last) }),
     ...(a.changed && { now: cut(write(a.args)) }),
     ...(a.said.length && { calls: cut(write(a.said.slice(0, 5))) }),
     ...(a.rang?.names.length && { by: a.rang.names.join() }),
+    ...(a.r.early !== undefined && { early: a.r.early }),
+    ...(a.lost && { lost: cut(a.lost[0]) }),
     ...(sort && a.sort && { sort: a.sort }),
   }
 }
-const spell = (p, question, ...how) => {
-  const a = answer(p.fn, question, true)
-  return !a || a.promise ? null : inShort(a, ...how)
-}
+const spell = (p, question, ...how) =>
+  once(answer(p.fn, question, true), (a) => (a ? inShort(a, ...how) : null))
 // A few questions and answers that give an idea of what a function does. iso("hello") is "hello" and iso(42) is 42, but
 // it was written for dates. So at most two of them just hand back what they got, if there is anything else to show.
-function samples(p, list) {
+async function samples(p, list) {
   const seen = new Set()
   const out = []
   const spare = []
@@ -919,8 +1033,9 @@ function samples(p, list) {
     .map((x, i) => [cost(x), i, x])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1])
   for (const [, , x] of easy.slice(0, 80)) {
-    const a = answer(p.fn, x, true)
-    if (!a || a.promise) continue
+    let a = answer(p.fn, x, true)
+    if (a instanceof Later) a = await a
+    if (!a) continue
     const says = inShort(a)
     if ((says.e && out.length) || (says.v?.length ?? 0) > 90) continue
     const key = JSON.stringify(says)
@@ -935,24 +1050,28 @@ function samples(p, list) {
 }
 // Asked the same thing twice, does it say something else? A counter does, or dice of its own. What sets two of
 // those apart is not the question.
-const moody = (p, list) =>
-  list.some((question) => {
-    const [a, b] = [0, 1].map(() => {
+const moody = async (p, list) => {
+  for (const question of list) {
+    const said = []
+    for (let i = 0; i < 2; i++) {
       sameDice()
-      return JSON.stringify(spell(p, question))
-    })
-    return a !== b
-  })
+      const a = spell(p, question)
+      said.push(JSON.stringify(a instanceof Later ? await a : a))
+    }
+    if (said[0] !== said[1]) return true
+  }
+  return false
+}
 // Functions that agree on most questions but not on all of them. Those that only share a name go their own way.
-function quarrel(families, list, at, any, need) {
+async function quarrel(families, list, at, any, need) {
   // Who hands back a copy and who the thing itself only matters when somebody asks about just these two.
   const all = any ? families : inWords(families)
   if (all.length < 2) return
   const reps = all.slice(0, 8).map((f) => f[0])
   const twice = new Set()
-  const asked = [...list.entries()].filter(([i, { q }]) => {
+  const asked = [...list.entries()].filter(([i, { q, later }]) => {
     if (reps.some((p) => p.barred.has(i) || p.lines[i] === '-')) return false
-    const id = JSON.stringify(q)
+    const id = JSON.stringify([q, later])
     return !twice.has(id) && twice.add(id)
   })
   if (!asked.length) return
@@ -966,11 +1085,11 @@ function quarrel(families, list, at, any, need) {
   for (const { who, luck, said } of parts) {
     if (who.length < 2) continue
     const sides = who.map((k) => ({ k, p: reps[k], ks: all[k].flatMap((p) => p.ks) }))
-    differ(sides, w, questions, { at, sorts, need, luck, said })
+    await differ(sides, w, questions, { at, sorts, need, luck, said })
   }
 }
 // Shows where they part ways, with the questions that show it best.
-function differ(sides, w, questions, { at, sorts, need, luck, said }) {
+async function differ(sides, w, questions, { at, sorts, need, luck, said }) {
   const reps = sides.map((x) => x.p)
   let same = 0
   const over = {} // how often in which way
@@ -1006,7 +1125,7 @@ function differ(sides, w, questions, { at, sorts, need, luck, said }) {
   }
   if (!splits.length || (same < questions.length / 10 && !sorts)) return
   const first = splits.slice(0, 12).map((s) => s.question)
-  if (!sorts && reps.some((p) => moody(p, first))) return
+  if (!sorts) for (const p of reps) if (await moody(p, first)) return
   const on = first.map((x) => x.q)
   const show = []
   const told = new Set() // pairs already shown to differ
@@ -1034,7 +1153,7 @@ function differ(sides, w, questions, { at, sorts, need, luck, said }) {
     }
     const { s } = best
     if (splits.length) splits.splice(splits.indexOf(s), 1)
-    const says = answers(reps, s.question, Boolean(sorts))
+    const says = await answers(reps, s.question, Boolean(sorts))
     if (!says.apart) {
       // Asked on its own, everybody says the same. It takes dice for that, or a function that remembers something.
       spare ??= [s.question.q, says.list]
@@ -1065,7 +1184,7 @@ function differ(sides, w, questions, { at, sorts, need, luck, said }) {
 
 // Long answers are cut, but not the part in which they differ.
 function trim(says) {
-  for (const k of ['v', 'e', 'plus', 'now', 'calls']) {
+  for (const k of ['v', 'e', 'plus', 'last', 'now', 'calls', 'lost']) {
     const texts = says.map((a) => a[k]).filter((t) => t !== undefined)
     if (!texts.some((t) => t.length > CUT)) continue
     let at = 0
@@ -1078,20 +1197,24 @@ function trim(says) {
   }
   return says
 }
-// What everybody says to one question. If they only differ on another computer, then that is said along with it.
-function answers(reps, question, sorts) {
+// What everybody says to one question. If they only differ on another computer or at another time, then that is said
+// along with it.
+async function answers(reps, question, sorts) {
   let home
   for (const [place, note] of [
     [HOME, {}],
     [{ ...HOME, language: AWAY.language }, { tr: 1 }],
     [{ ...HOME, windows: true }, { win: 1 }],
     [AWAY, { tr: 1, win: 1 }],
+    ...(question.later ? [[question.later, { yr: 1 }]] : []),
   ]) {
     travel(place)
-    const says = reps.map((p) => {
+    const says = []
+    for (const p of reps) {
       sameDice()
-      return spell(p, question, 20_000, sorts)
-    })
+      const a = spell(p, question, 20_000, sorts)
+      says.push(a instanceof Later ? await a : a)
+    }
     travel(HOME)
     if (new Set(says.map((a) => JSON.stringify(a))).size > 1)
       return { apart: true, list: trim(says.map((a) => ({ ...a, ...note }))) }
@@ -1104,8 +1227,9 @@ function answers(reps, question, sorts) {
 async function find(item) {
   const fn = await open(item)
   if (!fn) return null
-  const a = answer(fn, ready(item.q), false)
-  return a && !a.promise && !a.r.e ? { out: a.out } : null
+  let a = answer(fn, ready(item.q), false)
+  if (a instanceof Later) a = await a
+  return a && !a.r.later && !a.r.e ? { out: a.out } : null
 }
 
 const work = { survey, cross, compare, find }[job.kind]

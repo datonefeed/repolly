@@ -60,7 +60,10 @@ const TEXT_BY_NAME = [
   [/(json|payload|body|raw|content|text|message)$/i, ['some text', '{"a":1}', '[1,2]', '{bad']],
 ]
 const NUMBER = [10, 0, 1, -1, 2.5, 1000, 999999, 90000, 0.1234, 60, 3]
-const NUMBER_BY_NAME = [[/(At|Time|timestamp|date)$/i, [NOW - DAY, NOW, NOW - 61000, 0, NOW + DAY]]]
+// What is called like this is a moment.
+export const WHEN =
+  /(At|Time|timestamp|date|when|since|until|deadline|expir\w*|created|updated|modified)$|(^|_)(exp|iat|nbf|ts|now)$/i
+const NUMBER_BY_NAME = [[WHEN, [NOW - DAY, NOW, NOW - 61000, 0, NOW + DAY]]]
 const byName = (table, name) => (name && table.find(([re]) => re.test(name))?.[1]) || []
 export const textFor = (name) => byName(TEXT_BY_NAME, name)
 const OMIT = { $omit: 1 }
@@ -145,10 +148,11 @@ export function tidy(s) {
   if (s.o) x.o = 1
   if (s.z) x.z = 1
   if (s.w) x.w = 1
+  if (s.l) x.l = 1
   return x
 }
 // The shape without "may be missing" and "may be null".
-export function strip({ o: _, z: __, w: ___, ...x }) {
+export function strip({ o: _, z: __, w: ___, l: ____, ...x }) {
   if (x.of) x.of = Array.isArray(x.of) ? x.of.map(strip) : strip(x.of)
   if (x.k) x.k = strip(x.k)
   if (x.v?.t) x.v = strip(x.v)
@@ -162,6 +166,7 @@ export function join(a, b) {
   if (b.o) x.o = 1
   if (b.z) x.z = 1
   if (b.w) x.w = 1
+  if (b.r?.l) x.r = { ...a.r, l: 1 }
   if (b.h) x.h = [...(a.h ?? []), ...b.h].slice(0, 80)
   if (Array.isArray(a.of)) x.of = a.of.map((v, i) => join(v, b.of[i]))
   else if (a.of) x.of = join(a.of, b.of)
@@ -238,15 +243,29 @@ const plainKind = (s) =>
   s.t === 'array' && /^(string|number)$/.test(s.of.t) ? `array<${s.of.t}>` : P[s.t] ? s.t : null
 
 // Values for one shape, the most ordinary one first.
-export function values(s, max, { name, words = [], numbers = [] } = {}) {
-  const more = { words, numbers }
+export function values(s, max, { name, words = [], numbers = [], times = [] } = {}) {
+  const more = { words, numbers, times }
+  const when = name && WHEN.test(name) ? times : times.slice(0, 5)
   let out
   switch (s.t) {
     case 'string':
-      out = [...byName(TEXT_BY_NAME, name), ...TEXT.slice(0, 3), ...words, ...TEXT.slice(3)]
+      out = [
+        ...byName(TEXT_BY_NAME, name),
+        ...TEXT.slice(0, 3),
+        ...when.map((t) => new Date(t).toISOString()),
+        ...words,
+        ...TEXT.slice(3),
+      ]
       break
     case 'number':
-      out = [...byName(NUMBER_BY_NAME, name), ...NUMBER.slice(0, 4), ...numbers, ...NUMBER.slice(4)]
+      out = [
+        ...byName(NUMBER_BY_NAME, name),
+        ...NUMBER.slice(0, 4),
+        // Many a time is counted in seconds.
+        ...when.flatMap((t) => (t % 1000 ? [t] : [t, t / 1000])),
+        ...numbers,
+        ...NUMBER.slice(4),
+      ]
       break
     case 'boolean':
       out = [true, false]
@@ -255,7 +274,7 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
       out = [s.v]
       break
     case 'date':
-      out = DATES
+      out = [...DATES, ...times.map((t) => ({ $date: t }))]
       break
     case 'unknown':
     case 'record':
@@ -284,10 +303,12 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
         [226, 130, 172],
         [137, 80, 78, 71, 13, 10],
         [255, 216, 255],
+        // A byte order mark in front. TextDecoder takes it away, Buffer keeps it.
+        [239, 187, 191, 97],
       ].map((v) => ({ $bytes: v }))
       break
     case 'buffer':
-      out = ['hello', '', 'Đà Nẵng', [0xff, 0x00]].map((v) => ({ $buf: v }))
+      out = ['hello', '', 'Đà Nẵng', [0xff, 0x00], '\ufeffa'].map((v) => ({ $buf: v }))
       break
     case 'fn':
       out = [0, 1, 'throw'].map((k) => ({ $cb: { r: s.r, k } }))
@@ -352,11 +373,11 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
         const rows = combine(each, max, key(s))
         // As little as the type allows, and then one thing more at a time. People write { title } and not all nine.
         const may = names.flatMap((n, i) => (s.p[n].o ? [i] : []))
-        if (may.length > 1) {
-          const least = each.map((e, i) => (may.includes(i) ? OMIT : e[0]))
-          const thin = [least, ...may.map((i) => least.with(i, each[i][0]))]
-          rows.splice(1, 0, ...thin.slice(0, Math.max(1, Math.floor(max / 4))))
-        }
+        const least = each.map((e, i) => (may.includes(i) ? OMIT : e[0]))
+        const thin = may.length > 1 ? [least, ...may.map((i) => least.with(i, each[i][0]))] : []
+        // { ...defaults, ...options }: a part that is there with nothing in it is not one that is missing.
+        const blank = may.slice(0, 8).flatMap((i) => [rows[0], least].map((row) => row.with(i, { $u: 1 })))
+        rows.splice(1, 0, ...thin.slice(0, Math.max(1, Math.floor(max / 4))), ...(max >= 40 ? blank : []))
         out = rows.map((row) => {
           const o = {}
           row.forEach((v, i) => {
@@ -395,6 +416,46 @@ function combine(each, max, seed) {
   return single
 }
 
+// valueOf(metadata, 'isPinned'): the name of a part is the other parameter. So every name comes up, with a few values,
+// and a name that the type does not know with one value of every kind.
+const ANY_KIND = [true, false, 5, 'x', null, ['x'], { a: 1 }]
+function namesIn(need, more) {
+  const [box, name] = [need.findIndex((s) => s.t === 'object'), need.findIndex((s) => s.t === 'string')]
+  if (box < 0 || name < 0) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  const ask = (k, v) => base.with(box, { ...base[box], [k]: v }).with(name, k)
+  return [
+    ...Object.entries(need[box].p)
+      .slice(0, 40)
+      .flatMap(([k, s]) =>
+        values(s, 4, { name: k, ...more })
+          .filter((v) => v?.$omit !== 1)
+          .map((v) => ask(k, v)),
+      ),
+    ...ANY_KIND.map((v) => ask('more', v)),
+  ]
+}
+
+// (r * 299 + g * 587 + b * 114) / 1000 > 128: only when all three are 128 it is just that. So every number in the
+// question becomes the same one.
+const level = (s, v, n) =>
+  s.t === 'number'
+    ? n
+    : !v || typeof v !== 'object'
+      ? v
+      : s.t === 'array'
+        ? v.map((x) => level(s.of, x, n))
+        : s.t === 'tuple'
+          ? v.map((x, i) => level(s.of[i], x, n))
+          : s.t === 'object'
+            ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, s.p[k] ? level(s.p[k], x, n) : x]))
+            : v
+function evenly(need, more) {
+  if (numbersIn(need) < 2) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  return more.numbers.slice(0, 24).map((n) => need.map((s, i) => level(s, base[i], n)))
+}
+
 // The questions for a function that needs `need`. With `extra`, only questions that also give optional
 // parameters. With `rest`, the last list is spread out over the arguments.
 export function questions({ need, extra = [], rest }, max, more = {}) {
@@ -409,6 +470,7 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
         max,
         need.map(key).join(),
       )
+    if (max > 500) out.push(...namesIn(need, more), ...evenly(need, { numbers: [], ...more }))
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }
   const some = questions({ need }, 40, more)

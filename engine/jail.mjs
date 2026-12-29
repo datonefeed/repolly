@@ -5,6 +5,7 @@ import { readFileSync, writeSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
+import { promiseHooks } from 'node:v8'
 import { calls, makeLive } from './live.mjs'
 import { made, STAND_IN, written } from './ser.mjs'
 import { fits, values } from './shapes.mjs'
@@ -19,6 +20,9 @@ const S = (globalThis.__repolly = {
   armed: false,
   touched: false,
   tired: false,
+  hoped: false,
+  left: false,
+  risky: false,
   windows: false,
   moved: [],
   steps: 0,
@@ -32,20 +36,34 @@ const trip = () => {
 }
 
 // Time stands still and random numbers repeat, so that two functions are asked under the same conditions.
-const now = job.now ?? NOW
+const start = job.now ?? NOW
+let ahead = 0 // see travel()
 class FakeDate extends Date {
   constructor(...a) {
     if (a.length) super(...a)
-    else super(now)
+    else super(start + ahead)
   }
   static now() {
-    return now
+    return start + ahead
   }
 }
 globalThis.Date = FakeDate
 const clock = performance.now.bind(performance)
 const usage = process.cpuUsage.bind(process)
-performance.now = () => 1000
+performance.now = () => 1000 + ahead
+Object.defineProperty(performance, 'timeOrigin', { value: start - 1000, configurable: true })
+if (globalThis.Temporal) {
+  const { Now, Instant } = Temporal
+  const instant = () => Instant.fromEpochMilliseconds(start + ahead)
+  const there = (zone = Now.timeZoneId()) => instant().toZonedDateTimeISO(zone)
+  Object.assign(Now, {
+    instant,
+    zonedDateTimeISO: there,
+    plainDateTimeISO: (zone) => there(zone).toPlainDateTime(),
+    plainDateISO: (zone) => there(zone).toPlainDate(),
+    plainTimeISO: (zone) => there(zone).toPlainTime(),
+  })
+}
 // Every Response has a WeakRef in it, and those are only let go of when Node gets to do something else for a moment.
 // Without that, a few functions that make them use up all the memory there is.
 const soon = setImmediate
@@ -80,6 +98,12 @@ for (const [k, value] of Object.entries({
     return shuffle(randomFillSync(view, ...where), ...where.map((n) => n * unit))
   },
   randomFill: () => trip(),
+  // These come back when the computer is done with them, and that is not the same moment every time.
+  ...Object.fromEntries(
+    'checkPrime generateKey generateKeyPair generatePrime hkdf pbkdf2 scrypt'
+      .split(' ')
+      .map((k) => [k, () => trip()]),
+  ),
   pseudoRandomBytes: (n) => shuffle(randomBytes(n)),
   randomInt: (a, b, then) => {
     if (typeof b === 'function' || then) return trip()
@@ -93,6 +117,8 @@ for (const [k, value] of Object.entries({
   for (const at of [crypto, Crypto.prototype])
     if (Object.getOwnPropertyDescriptor(at, k)?.configurable)
       Object.defineProperty(at, k, { value, writable: true, configurable: true, enumerable: true })
+for (const k of Object.getOwnPropertyNames(SubtleCrypto.prototype))
+  if (k !== 'constructor') Object.defineProperty(SubtleCrypto.prototype, k, { value: () => trip() })
 syncBuiltinESMExports()
 
 // Whatever a function takes from the computer it runs on is fixed here: Linux, American English. Every other
@@ -100,10 +126,16 @@ syncBuiltinESMExports()
 // has no dot and paths have backslashes. Two functions are only the same if they are the same there too.
 export const HOME = { language: 'en-US', windows: false }
 export const AWAY = { language: 'tr-TR', windows: true }
+// "© 2026" is the same as "© " + new Date().getFullYear(), until somebody asks again in another year. After a year and a
+// month every trip goes a day and an hour further, so that every hour and every day of the week has its turn.
+export const TRIPS = 24
+const LATER = Array.from({ length: TRIPS }, (_, i) => ({ ...HOME, ahead: ((400 + i) * 24 + i) * 3_600_000 }))
+export const inYears = (i) => LATER[i % TRIPS]
 let place = HOME
 export function travel(to) {
   if (to === place) return
   place = to
+  ahead = to.ahead ?? 0
   S.windows = to.windows
   S.moved.forEach((f) => f())
 }
@@ -345,6 +377,55 @@ export const takePatterns = () => {
   patterns = new Map()
   return all.length > 6 ? [] : all
 }
+// await x, where x is not a promise. Nothing we hand in comes late, and neither does what a callback of ours answers.
+// Whoever waits for it all the same hopes for something we cannot give. With a real promise, somebody who forgot to wait
+// would say something else, and so would somebody who asks for everything at once. Promise.resolve(x).then(…) hopes as
+// well, and Promise.all([x]) does it that way.
+const wrapped = new WeakSet()
+globalThis.__repollyWait = (x) => {
+  if (S.armed && (typeof x?.then !== 'function' || wrapped.has(x))) S.hoped = true
+  return x
+}
+const { resolve: wrap, prototype: later } = Promise
+const { then } = later
+Promise.resolve = function (...a) {
+  const p = Reflect.apply(wrap, this, a)
+  if (S.armed && a[0] !== undefined && typeof a[0]?.then !== 'function') wrapped.add(p)
+  return p
+}
+later.then = function (...a) {
+  if (S.armed && wrapped.has(this)) S.hoped = true
+  return Reflect.apply(then, this, a)
+}
+const { fromAsync } = Array
+if (fromAsync)
+  Array.fromAsync = function (...a) {
+    if (S.armed) S.hoped = true
+    return Reflect.apply(fromAsync, this, a)
+  }
+// Whoever makes a promise may go on when the answer is there already: void save(x). So may whoever asks for the next tick.
+// awaited: the promise that is the answer. early: how often something of ours had been called when it got its value. Many
+// have one already when they are handed back, so as long as the function runs, those are kept in atOnce.
+let awaited = null
+let early = 0
+const atOnce = new Set()
+let running = false
+let busyStill = false // did anything go on after the answer?
+promiseHooks.createHook({
+  init: () => {
+    S.left = true
+  },
+  settled: (p) => {
+    if (running) atOnce.size < 10_000 && atOnce.add(p)
+    else if (p === awaited) early = calls.length
+    else busyStill = true
+  },
+})
+const { nextTick } = process
+process.nextTick = (...a) => {
+  S.left = true
+  return Reflect.apply(nextTick, process, a)
+}
 // import(name), where the name is not written down. It could be anything.
 globalThis.__repollyImport = () => {
   trip()
@@ -424,7 +505,9 @@ const reply = ({ r, k }, args) => {
   } catch {}
   work += 20 + ((text.length + size) >> 3)
   if (work > end) tire()
-  return list[(pick(text, list.length) + k) % list.length]
+  const said = list[(pick(text, list.length) + k) % list.length]
+  if (said === 'constructor') S.risky = true
+  return said
 }
 export const live = makeLive(FakeDate, hole, reply)
 
@@ -449,8 +532,20 @@ for (const k of [
 }
 export const byHand = (e) => e !== null && typeof e === 'object' && made.has(e)
 
+// These take real time, and so nobody knows when they come back.
+for (const [on, names] of [
+  [Atomics, ['wait', 'waitAsync']],
+  [AbortSignal, ['timeout']],
+])
+  for (const k of names) {
+    const real = on[k]
+    if (real) on[k] = (...a) => (S.armed ? trip() : Reflect.apply(real, on, a))
+  }
+// Neither does WebAssembly, and there is hardly any memory for it in here. Node 22 makes some as soon as anybody looks
+// at WebSocket, as we do right below, and that it failed would come out in the middle of somebody's question.
+for (const k of ['compile', 'instantiate']) WebAssembly[k] = () => (S.armed ? trip() : new Promise(() => {}))
 const BROWSER =
-  'window document localStorage sessionStorage location history fetch WebSocket EventSource BroadcastChannel XMLHttpRequest HTMLElement Element Node Image Bun Deno indexedDB requestAnimationFrame cancelAnimationFrame matchMedia getComputedStyle ResizeObserver MutationObserver IntersectionObserver customElements DOMParser CSS self React'
+  'window document localStorage sessionStorage location history fetch WebSocket EventSource BroadcastChannel XMLHttpRequest HTMLElement Element Node Image Bun Deno indexedDB requestAnimationFrame cancelAnimationFrame matchMedia getComputedStyle MessageChannel CompressionStream DecompressionStream ResizeObserver MutationObserver IntersectionObserver customElements DOMParser CSS self React'
 for (const k of BROWSER.split(' '))
   Object.defineProperty(globalThis, k, { value: hole(), writable: true, configurable: true })
 for (const k of ['setTimeout', 'setInterval', 'setImmediate', 'queueMicrotask'])
@@ -458,6 +553,30 @@ for (const k of ['setTimeout', 'setInterval', 'setImmediate', 'queueMicrotask'])
     trip()
     return { unref() {}, ref() {} }
   }
+// Node has a navigator as well, and it says what computer this is.
+Object.defineProperty(globalThis, 'navigator', {
+  value: new Proxy(
+    {
+      hardwareConcurrency: 8,
+      userAgent: 'Node.js',
+      get platform() {
+        return place.windows ? 'Win32' : 'Linux x86_64'
+      },
+      get language() {
+        return place.language
+      },
+      get languages() {
+        return [place.language]
+      },
+    },
+    {
+      get: (t, k) => (k in t || typeof k === 'symbol' ? t[k] : (trip(), hole())),
+      has: (t, k) => k in t || (trip(), false),
+    },
+  ),
+  writable: true,
+  configurable: true,
+})
 // Node 22 changes its mind: URL.canParse('http://é/') says yes, and no after a few thousand calls, when it has been
 // optimized.
 URL.canParse = (...a) => {
@@ -505,9 +624,14 @@ for (const [k, value] of Object.entries({
   Object.defineProperty(process, k, { value, writable: true, configurable: true })
 for (const k of ['stdout', 'stderr', 'stdin'])
   Object.defineProperty(process, k, { value: hole(), configurable: true })
-// REPOLLY_DEBUG=2 shows what else goes wrong in here.
+// An error that nobody catches ends the process when it is a real one. So that is a part of the answer. REPOLLY_DEBUG=2
+// shows what else goes wrong in here.
+let lost = []
 for (const k of ['unhandledRejection', 'uncaughtException'])
-  process.on(k, (e) => job.debug && say({ debug: String(e?.stack ?? e).slice(0, 300), out: k }))
+  process.on(k, (e) => {
+    if (S.armed) lost.push(e)
+    else if (job.debug) say({ debug: String(e?.stack ?? e).slice(0, 300), out: k })
+  })
 process.exit = () => {
   trip()
 }
@@ -539,32 +663,153 @@ export function budget(most, limit) {
   }
 }
 
+// all[id].name = 'x' changes Object itself when the id is "constructor", and Object.assign(all[id], { … }) may leave
+// everybody after it without Object.assign. So all of this is put back the way it was when the files had loaded.
+const things = [
+  ...[
+    Object,
+    Function,
+    Array,
+    String,
+    Number,
+    Boolean,
+    Symbol,
+    BigInt,
+    RegExp,
+    Promise,
+    Map,
+    Set,
+    WeakMap,
+    WeakSet,
+  ],
+  ...[Date, Object.getPrototypeOf(Date), Error, TypeError, RangeError, SyntaxError].map(
+    (x) => x.prototype.constructor,
+  ),
+  ...[ArrayBuffer, Uint8Array, Object.getPrototypeOf(Uint8Array), Buffer, URL, URLSearchParams],
+].flatMap((x) => [x, x.prototype])
+things.push(Math, JSON, Reflect, Intl, console)
+let before = []
+const { ownKeys, getOwnPropertyDescriptor, defineProperty, deleteProperty } = Reflect
+const remember = () => {
+  before = things.map((x) => [x, ownKeys(x).map((k) => [k, getOwnPropertyDescriptor(x, k)])])
+}
+const isAs = (x, k, was) => {
+  const d = getOwnPropertyDescriptor(x, k)
+  return Boolean(d) && Object.is(d.value, was.value) && d.get === was.get && d.set === was.set
+}
+// Says whether there was anything to put back.
+export function mend() {
+  let hurt = false
+  for (const [x, was] of before) {
+    const keys = ownKeys(x)
+    if (keys.length === was.length && was.every(([k, d]) => isAs(x, k, d))) continue
+    hurt = true
+    const known = new Set(was.map(([k]) => k))
+    for (const k of keys) if (!known.has(k)) deleteProperty(x, k)
+    for (const [k, d] of was) if (!isAs(x, k, d)) defineProperty(x, k, d)
+  }
+  return hurt
+}
+export const isRisky = () => S.risky
+
+// Files start things as well: main() at the bottom of a script. What comes of it must not come during a question.
+const quiet = () =>
+  new Promise((done) => {
+    let turns = 0
+    const turn = () => {
+      if (!S.left || ++turns > TURNS) return done()
+      S.left = false
+      soon(turn)
+    }
+    S.left = false
+    soon(turn)
+  })
+
 const loaded = new Map()
 export async function load(dir, out) {
   const url = pathToFileURL(`${dir}/${out}`).href
-  if (!loaded.has(url)) loaded.set(url, await import(url))
+  if (!loaded.has(url)) {
+    loaded.set(url, await import(url))
+    await quiet()
+    remember()
+  }
   return loaded.get(url)
 }
 
 // Asks one question. Returns null if the function reached outside, or { o } or { e }. goOn: this still belongs to the
-// question before.
-export function call(fn, args, goOn) {
+// question before. A function that hands back a promise is waited for, and so is one that has started something. Then
+// this returns a promise of the same, with later: 'promise', or 'thenable' for what only passes for one. look: what to do
+// with the answer as soon as it is there, because somebody may still be working on it. first is what that gave.
+export function call(fn, args, goOn, look = () => {}) {
   S.touched = false
   S.tired = false
   S.steps = 0
+  S.left = false
   S.armed = true
   began = work
   end = work + WORK * patience
   if (!goOn) {
     news.length = 0
+    lost = []
+    S.hoped = false
+    S.risky = false
     forget()
   }
-  let o, e
+  let o, e, later
   try {
+    running = !goOn
     o = fn(...args)
+    running = false
+    later =
+      o !== null &&
+      typeof o === 'object' &&
+      typeof o.then === 'function' &&
+      (isPlain(o) ? 'promise' : 'thenable')
   } catch (x) {
     e = x ?? new Error('null')
   }
+  running = false
+  const answer = !goOn && (later || S.left) ? wait({ o, e }, later, look) : heard({ o, e })
+  atOnce.clear()
+  return answer
+}
+// Nothing but a promise: no class of its own, and nothing hung on it that whoever awaits it would never see.
+const isPlain = (o) =>
+  types.isPromise(o) && Object.getPrototypeOf(o) === Promise.prototype && !Reflect.ownKeys(o).length
+// Everything stays replaced while we wait, so what the function does afterwards is part of its answer. One turn is
+// enough for everything that is only waiting for another promise. What has not come after a hundred turns never will.
+// early: how often it had called something when the answer was there.
+const TURNS = 100
+function wait(r, later, look) {
+  const see = (x) => ({ ...x, first: look(x) })
+  let got = later ? null : see(r)
+  early = calls.length
+  busyStill = false
+  if (later) {
+    awaited = later === 'promise' ? r.o : new Promise((resolve) => resolve(r.o))
+    if (!atOnce.has(awaited)) early = Infinity
+    const hear = (x) => {
+      got = see(x)
+      busyStill = false
+    }
+    Reflect.apply(then, awaited, [(o) => hear({ o }), (e) => hear({ e: e ?? new Error('null') })])
+  }
+  return new Promise((done) => {
+    let turns = 0
+    const turn = () => {
+      if (++turns > TURNS) S.touched = true
+      else if (!got || S.left) {
+        S.left = false
+        return soon(turn)
+      }
+      awaited = null
+      done(heard({ ...got, later, early, left: true, more: busyStill }))
+    }
+    S.left = false
+    soon(turn)
+  })
+}
+function heard({ o, e, first, later, early, left, more }) {
   S.armed = false
   end = Infinity
   const outside =
@@ -573,10 +818,19 @@ export function call(fn, args, goOn) {
     e?.message === 'stub' ||
     (e?.name === 'ReferenceError' && / is not defined$/.test(e.message)) ||
     e?.code === 'ERR_ACCESS_DENIED'
-  if (!outside) return { o, e }
+  if (!outside)
+    return {
+      o,
+      e,
+      ...(later && { later }),
+      ...(left && { left, first, more }),
+      ...(early < calls.length && { early }),
+      ...(lost.length && { lost }),
+    }
   throwOut()
   return null
 }
 export const wasTired = () => S.tired
+export const hopedForMore = () => S.hoped
 export const workedHard = (much) => S.tired || work - began > much
 export const digest = () => createHash('md5')

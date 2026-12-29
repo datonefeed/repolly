@@ -72,6 +72,29 @@ On the way to 0.1.1 another 42 flocks turned up that are written in more than on
 
 Those are questions now, too.
 
+## Setting traps
+
+Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went the other way round and wrote pairs of functions that look like copies and are not, one corner apart each. There are 634 of them that repolly can ask, and 20 pairs that are the same, so that nobody passes by saying "different" to everything. `npm run bench:traps` sets them all.
+
+0.1.1 called 34 of the pairs the same. It had never asked
+
+- about right now, or a moment as far from now as the code says: `exp * 1000 < Date.now()` and `exp * 1000 < Date.now() + 60_000`
+- in another year, so `© 2026` was the same as `© ${new Date().getFullYear()}`
+- about a text that has the same name in it twice. Some take the first `page` in `?page=1&page=2` and some the last
+- about `{ a: undefined }`, which has a key and nothing in it
+- about three numbers that are all the same: `(r * 299 + g * 587 + b * 114) / 1000` is only just 128 for one grey
+- about lists that are more than six lists deep, or bytes that start with a byte order mark
+
+and it had not looked at
+
+- what a function does when its answer is out already, like a line in the log that comes a moment later
+- whether what comes back is a window on the bytes that went in, or has bytes of its own
+- whether a list that went in got one more item, or was replaced by a longer one
+- the methods of what comes back, when two classes have the same name
+- how many cores the computer has, which is not something that a function knows
+
+Now it falls for none of them. That says less than it sounds, because these are the traps we could think of. [Yours](traps/README.md) are the ones that count.
+
 ## Projects it was tuned on
 
 Before that, the same was done with VS Code, LobeChat, n8n and Payload while the questions were still being worked out: about 730 flocks read, 28 of them wrong. Those are the tests called "does not fall again for what it once got wrong in …".

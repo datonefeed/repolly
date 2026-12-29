@@ -1,5 +1,6 @@
-# Puts a version on npm as soon as its tag is here. npm knows this file (it is a "trusted publisher"), so there is no
-# token to lose, and the page on npm says which commit the package was made from.
+# Hands a version to npm as soon as its tag is here. npm knows this file (it is a "trusted publisher"), so there is no
+# token to lose, and the page on npm says which commit the package was made from. Nobody can install it before one of us
+# has said yes on npmjs.com, with a second factor: whoever gets into the repo still cannot publish anything.
 #   npm version patch && git push --follow-tags
 name: publish
 on:
@@ -23,4 +24,5 @@ jobs:
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: npm ci
       - run: npm test
-      - run: npm publish
+      - run: npm install -g npm@12 # staged publishing came with 11.15
+      - run: npm stage publish
