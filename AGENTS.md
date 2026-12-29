@@ -14,6 +14,7 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
     npm run bench:mutants -- cline    # change one small thing in every function, and see whether repolly notices
     npm run bench:merges              # copies that people merged by hand, and whether repolly saw them before
     npm run bench:marks               # whether the marks we write into the code ever break it
+    npm run bench:traps               # 654 pairs that look alike, and whether repolly falls for one. A minute
     npm run bench:reach               # which copy the hook would point to, and whether the file could import it
     npm run film                      # the film for the README, from the measurement of VS Code
     npm run pictures                  # and the pictures in it
@@ -46,8 +47,8 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
 4. **No network, no AI, no telemetry.**
 5. **Every number we publish comes from `npm run bench` or one of the scripts next to it.** `bench/review.md` says how often we were wrong when we read flocks by hand, and how many of the versions that differ were worth a look.
 6. **Same repo, same result.** On every run and on every machine. Nothing may depend on how fast the computer is.
-7. After a change to `engine/` or to anything in `lib/` that decides what is asked, run `npm run test:luck` and the bench on at least `excalidraw` and `cline`, and read the code of every flock that came or went.
-8. **Every wrong flock becomes a test.** Put the pair in `test/fixture/src/close-calls.ts` and say in `test/engine.test.mjs` what tells them apart.
+7. After a change to `engine/` or to anything in `lib/` that decides what is asked, run `npm run test:luck`, `npm run bench:traps` and the bench on at least `excalidraw` and `cline`, and read the code of every flock that came or went.
+8. **Every wrong flock becomes a test.** Put the pair in `test/fixture/src/close-calls.ts` and say in `test/engine.test.mjs` what tells them apart. And think of ten more like it for `bench/traps`: one missing question seldom comes alone.
 
 ## Traps we fell into
 
