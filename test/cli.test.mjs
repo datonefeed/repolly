@@ -143,6 +143,25 @@ test('find looks for a function by example', () => {
   assert.match(json('find', 'hi', '6869').data.hits[0].name, /^hex(Of|Too|Short)$/, 'and a text as well')
   assert.equal(run(['find', 'Hello', 'no function says this']).code, 1)
 })
+test('find requires every example to match the same function', () => {
+  const cwd = mkdtempSync(join(temp, 'examples-'))
+  writeFileSync(join(cwd, 'text.ts'), [
+    'export function lower(s: string) { return s.toLowerCase() }',
+    'export function trimLower(s: string) { return s.trim().toLowerCase() }',
+  ].join('\n'))
+  const args = ['find', 'HI', 'hi', '--and', ' OK ', 'ok']
+  const text = run(args, { cwd })
+  assert.equal(text.code, 0, text.err)
+  assert.match(text.out, /= trimLower/)
+  assert.doesNotMatch(text.out, /= lower/)
+  const data = JSON.parse(run([...args, '--json'], { cwd }).out)
+  assert.deepEqual(data.hits.map((h) => h.name), ['trimLower'])
+  assert.deepEqual(data.hits[0].examples.map((e) => e.answer), ['"hi"', '"ok"'])
+  assert.equal(run(['find', '--', '--and', '--and'], { cwd }).code, 0)
+  assert.equal(run([...args, '--and', 'X', 'y'], { cwd }).code, 1)
+  assert.match(run([...args, '--and', 'X'], { cwd }).err, /each example/)
+})
+
 test('same proves it, or shows where two functions part ways', () => {
   const yes = run(['same', 'slugify', 'makeSlug'])
   assert.equal(yes.code, 0)

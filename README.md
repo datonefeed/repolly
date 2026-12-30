@@ -123,6 +123,7 @@ The commit in the picture is [real](https://github.com/vercel/ai/commit/958a7bf1
 <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/find.webp" width="100%" alt="9 functions in VS Code already turn Hello, World! into hello-world.">
 
 ```
+npx repolly find "HI" "hi" --and " OK " "ok"     # match both examples exactly
 npx repolly find "Hello, World!" "hello-world"    # by example, not by name
 npx repolly check                                 # did I just write something again?
 npx repolly same slugify src/new.ts:toSlug        # do these two do the same?
