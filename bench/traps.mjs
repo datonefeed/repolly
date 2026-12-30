@@ -30,7 +30,7 @@ for (const name of files) {
 let fell = 0
 async function set(root, typed) {
   const ix = await build(root)
-  const by = new Map(ix.fns.map((f) => [f.i, `${f.file}#${f.name}`]))
+  const by = new Map(ix.fns.map((f) => [f.i, `${f.file}#${f.name.split('.').at(-1)}`]))
   const ran = new Set(by.values())
   const together = (list, a, b) =>
     list.some((g) => {

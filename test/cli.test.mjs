@@ -249,9 +249,11 @@ test('check says what it could not ask, instead of nothing at all', () => {
 export class Shop {
   constructor(readonly name: string) {}
   label(s: string): string { return this.name + s.trim() }
+  toString(): string { return super.toString() + this.name }
+  async save(s: string): Promise<string> { return (await fetch(this.name + s)).text() }
 }
-export const tools = { tidy: (s: string): string => s.trim(), size: 3 }
-export default function (s: string): string { return s.trim() }
+export const tools = { tidy: (s: string): string => s.trim() + '#7', size: 3 }
+export default function (s: string): string { return s.trimEnd() + '?9' }
 export function today(): number { return 5 }
 export function load(path: string): string { return readFileSync(path, 'utf8') }
 import { readFileSync } from 'node:fs'
@@ -262,19 +264,18 @@ import { readFileSync } from 'node:fs'
   try {
     const r = run(['check', 'src/out-of-reach.ts'])
     assert.equal(r.code, 0)
-    assert.doesNotMatch(r.out, /No new or changed function to look at/, 'there are six of them')
-    assert.match(r.out, /6 new or changed functions could not be asked/)
+    assert.match(r.out, /5 new or changed functions could not be asked/)
     assert.match(r.out, /later \(reaches outside\)/)
     const { data } = json('check', 'src/out-of-reach.ts')
     assert.deepEqual(Object.fromEntries(data.notAsked.map((f) => [f.name, f.why])), {
       later: 'outside',
-      'Shop.label': 'method',
-      'tools.tidy': 'object',
-      default: 'unnamed',
+      'Shop.toString': 'method',
+      'Shop.save': 'outside',
       today: 'nothing',
       load: 'outside',
     })
-    assert.equal(data.checked, 0)
+    // Shop.label, tools.tidy, and the one without a name.
+    assert.equal(data.checked, 3)
     assert.deepEqual(
       json('check', 'src/shared.cjs').data.notAsked.map((f) => f.name),
       ['slow'],
