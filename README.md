@@ -123,10 +123,16 @@ The commit in the picture is [real](https://github.com/vercel/ai/commit/958a7bf1
 <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/find.webp" width="100%" alt="9 functions in VS Code already turn Hello, World! into hello-world.">
 
 ```
+npx repolly --include docs --exclude legacy      # folder names at any depth
 npx repolly find "Hello, World!" "hello-world"    # by example, not by name
 npx repolly check                                 # did I just write something again?
 npx repolly same slugify src/new.ts:toSlug        # do these two do the same?
 ```
+
+Repeat `--include` or `--exclude` to match more folder names. Names match exactly at any depth.
+Excluding a folder wins over including it. These options do not bring in hidden folders,
+`node_modules` or skipped file types such as `*.test.ts`. Both `find` and `diff` use the last scan's
+choices. Run a scan without either option to go back to the defaults.
 
 ## For Claude Code and other agents
 
