@@ -5,7 +5,7 @@ class Foo {
   }
 }
 // Things we handed in ourselves. Seeing one come back in an answer is not a mystery.
-export const given = new WeakSet()
+export const given = new WeakSet([Foo]) // box[key], and the key is "constructor"
 const give = (x) => {
   given.add(x)
   return x

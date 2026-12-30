@@ -149,10 +149,11 @@ export function tidy(s) {
   if (s.z) x.z = 1
   if (s.w) x.w = 1
   if (s.l) x.l = 1
+  if (s.g) x.g = 1
   return x
 }
 // The shape without "may be missing" and "may be null".
-export function strip({ o: _, z: __, w: ___, l: ____, ...x }) {
+export function strip({ o: _, z: __, w: ___, l: ____, g: _____, ...x }) {
   if (x.of) x.of = Array.isArray(x.of) ? x.of.map(strip) : strip(x.of)
   if (x.k) x.k = strip(x.k)
   if (x.v?.t) x.v = strip(x.v)
@@ -166,6 +167,7 @@ export function join(a, b) {
   if (b.o) x.o = 1
   if (b.z) x.z = 1
   if (b.w) x.w = 1
+  if (!b.g) delete x.g
   if (b.r?.l) x.r = { ...a.r, l: 1 }
   if (b.h) x.h = [...(a.h ?? []), ...b.h].slice(0, 80)
   if (Array.isArray(a.of)) x.of = a.of.map((v, i) => join(v, b.of[i]))
@@ -180,7 +182,7 @@ export function join(a, b) {
 export function meet(a, b) {
   if (a.t !== b.t) return a
   const x = { ...a }
-  for (const k of ['o', 'z', 'w']) if (!b[k]) delete x[k]
+  for (const k of ['o', 'z', 'w']) if (!b[k] && !(b.g && k !== 'w')) delete x[k]
   if (b.h) x.h = b.h
   if (Array.isArray(a.of)) x.of = a.of.map((v, i) => (b.of[i] ? meet(v, b.of[i]) : v))
   else if (a.of) x.of = meet(a.of, b.of)
@@ -203,8 +205,9 @@ const MARK = {
 const isPlain = (v) => typeof v === 'object' && !Array.isArray(v) && !Object.keys(v)[0]?.startsWith('$')
 export function fits(s, v) {
   const open = s.t === 'unknown' || s.t === 'none' || s.t === 'hole'
-  if (v === undefined || v?.$u || v?.$omit) return open || Boolean(s.o)
-  if (v === null) return open || Boolean(s.z)
+  // g: a guess, because nobody has written down a type. Then nobody has promised either that something is there.
+  if (v === undefined || v?.$u || v?.$omit) return open || Boolean(s.o || s.g)
+  if (v === null) return open || Boolean(s.z || s.g)
   if (MARK[s.t]) return MARK[s.t].some((key) => Object.hasOwn(v, key))
   switch (s.t) {
     case 'number':
@@ -421,7 +424,7 @@ function combine(each, max, seed) {
     Math.ceil(max / 3),
     each.reduce((n, e) => Math.min(9999, n * e.length), 1),
   )
-  const single = rows.slice(0, max - mixed)
+  const single = rows.slice(0, Math.max(1, max - mixed)) // the ordinary one always comes first
   const roll = dice(hash(seed))
   for (let i = 0; i < mixed; i++) single.push(each.map((e) => e[roll(e.length)]))
   return single
@@ -570,10 +573,18 @@ function matched(need, more) {
 // ms.find((m) => m.role === role), or findLast(): two in the list are the one that is meant, and differ in the rest.
 // logs.filter((x) => x.level === 'error').slice(-20): as many of those as the code says, and one more.
 function twins(need, more) {
-  const at = need.findIndex((s) => s.t === 'array' && s.of.t === 'object')
-  if (at < 0) return []
+  const spots = []
+  const look = (s, path) => {
+    if (s.t === 'array' && s.of.t === 'object') spots.push([path, s])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  return spots.slice(0, 2).flatMap(([path, s]) => twinsAt(path, s, need, more))
+}
+function twinsAt(path, list, need, more) {
   const sizes = (more.edges ?? []).filter((n) => Number.isInteger(n) && n > 1 && n <= 60).slice(0, 3)
-  const parts = Object.entries(need[at].of.p).slice(0, 12)
+  const parts = Object.entries(list.of.p).slice(0, 12)
   const base = need.map((s) => values(s, 1, more)[0])
   const one = (k, s, n) =>
     isOpen(s)
@@ -589,28 +600,52 @@ function twins(need, more) {
       for (const w of [k + 1, ...(more.words ?? []).slice(0, 12)].filter((w) => fits(s, w)))
         for (const size of [n, n + 1])
           out.push(
-            base.with(
-              at,
+            put(
+              base,
+              path,
               Array.from({ length: size }, (_, i) => ({ ...item(i), [k]: w })),
             ),
           )
   for (const [k, s] of parts) {
-    if (!isOpen(s) && !/^(number|lit|union)$/.test(s.t)) continue
-    const v = one(k, s, 0)
-    const list = [
-      { ...item(1), [k]: v },
-      { ...item(2), [k]: v },
-      { ...item(3), [k]: one(k, s, 3) },
-    ]
     // Two that differ in this one alone, and two that share nothing else.
-    out.push(base.with(at, [item(1), { ...item(1), [k]: one(k, s, 2) }]))
-    out.push(base.with(at, [{ ...item(1), [k]: one(k, s, 2) }, item(1)]))
-    for (const all of [list, list.toReversed()]) {
-      out.push(base.with(at, all))
-      for (const [i, x] of need.entries()) if (i !== at && fits(x, v)) out.push(base.with(at, all).with(i, v))
+    if (isOpen(s) || /^(number|lit|union)$/.test(s.t)) {
+      out.push(put(base, path, [item(1), { ...item(1), [k]: one(k, s, 2) }]))
+      out.push(put(base, path, [{ ...item(1), [k]: one(k, s, 2) }, item(1)]))
+    } else if (s.t !== 'boolean') continue
+    // What the code compares this part with, or anything at all.
+    const right = Object.hasOwn(more.pairs ?? {}, k)
+      ? more.pairs[k].filter((v) => fits(s, v)).slice(0, 4)
+      : []
+    for (const v of [...(s.t === 'boolean' ? [true, false] : [one(k, s, 0)]), ...right]) {
+      const all = [
+        { ...item(1), [k]: v },
+        { ...item(2), [k]: v },
+        { ...item(3), [k]: one(k, s, 3) },
+      ]
+      for (const l of [all, all.toReversed()]) {
+        out.push(put(base, path, l))
+        for (const [i, x] of need.entries())
+          if (i !== path[0] && fits(x, v)) out.push(put(base, path, l).with(i, v))
+      }
     }
   }
   return out
+}
+// schema.modes[0]?.id ?? 'direct', and the id is an empty text. So one part after the other has nothing in it.
+function hollow(need, more) {
+  const spots = []
+  const look = (s, path) => {
+    if (s.t === 'object' && path.length < 5) for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+    else if (s.t === 'array' && s.of.t === 'object' && path.length < 4) look(s.of, [...path, 0])
+    else spots.push([path, s])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const base = need.map((s) => values(s, 1, more)[0])
+  return spots
+    .slice(0, 24)
+    .flatMap(([path, s]) =>
+      ['', 0, false, null, { $u: 1 }, []].filter((v) => fits(s, v)).map((v) => put(base, path, v)),
+    )
 }
 // The first value of a shape, without anything that may be left out.
 const least = (s, name, more) =>
@@ -892,7 +927,7 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
       out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
       out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more), ...ways(need, more))
-      out.push(...kept(need, more), ...atTheEdge(need, more))
+      out.push(...kept(need, more), ...atTheEdge(need, more), ...hollow(need, more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }
