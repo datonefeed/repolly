@@ -12,6 +12,7 @@ import {
   rmSync,
   symlinkSync,
   unlinkSync,
+  utimesSync,
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -112,6 +113,16 @@ test('does not ask again when nothing has changed', () => {
   rmSync(join(repo, 'src', 'extra.ts'))
   assert.doesNotMatch(run([]).out, /Nothing has changed since/, 'a file less')
   assert.match(run([]).out, /Nothing has changed since/)
+  // GitHub checks out the repo anew every time, and then every file has the date of today.
+  const text = join(repo, 'src', 'text.ts')
+  utimesSync(text, new Date(), new Date(Date.now() + 5000))
+  assert.match(run([]).out, /Nothing has changed since/, 'the same file with another date')
+  const was = readFileSync(text, 'utf8')
+  writeFileSync(text, was.replace(' - 1', ' - 2'))
+  assert.notEqual(readFileSync(text, 'utf8'), was)
+  assert.doesNotMatch(run([]).out, /Nothing has changed since/, 'as long as before, and not the same')
+  writeFileSync(text, was)
+  run([])
 })
 test('--json has everything the text has', () => {
   const { data, code } = json()
@@ -193,19 +204,48 @@ test('a comment above a function that says why keeps it out, and one that does n
     `${note}\nexport const cutTitle = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)\n`
   try {
     writeFileSync(file, twin('// repolly-ignore: the page must not load the code of the server'))
-    const quiet = run(['check'])
+    const quiet = run(['check', 'src/on-purpose.ts'])
     assert.equal(quiet.code, 0, quiet.out)
     assert.match(quiet.out, /1 function was left out, because of a comment above it/)
     writeFileSync(file, twin('/** repolly-ignore */'))
-    const loud = run(['check'])
+    const loud = run(['check', 'src/on-purpose.ts'])
     assert.equal(loud.code, 1)
     assert.match(loud.out, /repolly-ignore in src\/on-purpose\.ts:1 does not say why, so it does not count/)
   } finally {
     rmSync(file)
   }
 })
+test('in a pull request on GitHub it looks at what that would add to the branch', () => {
+  const shop = join(temp, 'pull')
+  mkdirSync(join(shop, 'src'), { recursive: true })
+  const g = (...args) =>
+    spawnSync('git', ['-C', shop, '-c', 'user.name=a', '-c', 'user.email=a@example.com', ...args], {
+      encoding: 'utf8',
+    }).stdout
+  const put = (name, text) => writeFileSync(join(shop, 'src', name), text)
+  const twin = (name) => `export const ${name} = (s: string) => s.trim().split(/\\s+/).join('_') + '!'\n`
+  g('init', '-q', '-b', 'main')
+  put('a.ts', twin('joined'))
+  g('add', '-A')
+  g('commit', '-qm', 'first')
+  g('checkout', '-qb', 'more')
+  put('b.ts', twin('glued'))
+  g('add', '-A')
+  g('commit', '-qm', 'mine')
+  g('checkout', '-q', 'main')
+  put('c.ts', twin('stuck'))
+  g('add', '-A')
+  g('commit', '-qm', 'somebody else')
+  g('merge', '-q', '--no-ff', '-m', 'merge', 'more')
+  const r = run(['check', '--json'], { cwd: shop, env: { GITHUB_BASE_REF: 'main' } })
+  const { copies } = JSON.parse(r.out)
+  assert.deepEqual(
+    copies.map((c) => c.function.name),
+    ['glued'],
+    'and not the one that somebody else has put there',
+  )
+})
 test('on GitHub it leaves a note at the line, and a page for the whole run', () => {
-  const file = join(repo, 'src', 'new-file.ts')
   const text = join(repo, 'src', 'text.ts')
   const was = readFileSync(text, 'utf8')
   const page = join(temp, 'page.md')
@@ -219,7 +259,6 @@ test('on GitHub it leaves a note at the line, and a page for the whole run', () 
     GITHUB_SERVER_URL: 'https://github.com',
   }
   try {
-    writeFileSync(file, readFileSync(join(temp, 'new-file.ts'), 'utf8'))
     const r = run(['check'], { env })
     assert.equal(r.code, 1)
     const notes = r.out.split('\n').filter((l) => l.startsWith('::'))
@@ -240,7 +279,6 @@ test('on GitHub it leaves a note at the line, and a page for the whole run', () 
     assert.match(said, /\(https:\/\/github\.com\/me\/shop\/blob\/abc\/shop\/src\/new-file\.ts#L\d+\)/)
     assert.match(said, /```diff\n {2}\w+\(/)
   } finally {
-    rmSync(file)
     writeFileSync(text, was)
   }
 })

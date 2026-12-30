@@ -45,6 +45,15 @@ test('compares functions on different types, as long as they read the same thing
   assert.equal(verdict('sumItems', 'orderTotal'), 'certain')
   assert.equal(verdict('priceLine', 'priceRow'), 'certain')
 })
+test('reads types that are made from other types', () => {
+  assert.equal(verdict('clickIn', 'pressIn'), 'certain')
+  assert.equal(verdict('clickIn', 'clickOver'), 'no')
+})
+test('reads what zod knows about a type', () => {
+  assert.equal(verdict('longLoans', 'topLoans'), 'certain')
+  assert.equal(verdict('longLoans', 'lowLoans'), 'no')
+  assert.equal(verdict('loanNote', 'loanLine'), 'certain', 'and nobody looks at the part that is transformed')
+})
 test('reads types all the way down, so that no possible value is forgotten', () => {
   assert.equal(verdict('isLinear', 'hasPoints'), 'certain')
   assert.equal(verdict('isLinear', 'isArrow'), 'no')
