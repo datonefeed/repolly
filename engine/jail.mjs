@@ -626,16 +626,17 @@ for (const k of ['unshift', 'splice']) {
   }
   Object.defineProperty(Array.prototype, k, { value, writable: true, configurable: true })
 }
-// A text of half a billion letters, or a list with as many places in it. There is no room for that in here, and who dies
-// of it depends on the computer. So everything that makes a lot at once says how much it is.
+// A text of a hundred million letters, or a list with as many places in it. There is no room for that in here, and who
+// dies of it depends on the computer. So everything that makes a lot at once says how much it is. What is even more than
+// `most` is refused by JavaScript itself, and at once.
 const HUGE = 20_000_000
-const heavy = (home, k, size) => {
+const heavy = (home, k, most, size) => {
   const real = home[k]
   const { [k]: value } = {
     [k](...a) {
       const n = S.armed ? size(this, a) : 0
-      if (n > 4000) {
-        work = Math.min(work + Math.floor(n / 16), end + 1)
+      if (n > 4000 && n <= most) {
+        if (n <= HUGE) work += Math.floor(n / 16)
         if (n > HUGE || work > end) tire()
       }
       return Reflect.apply(real, this, a)
@@ -644,14 +645,15 @@ const heavy = (home, k, size) => {
   inPlaceOf.add(value)
   Object.defineProperty(home, k, { value, writable: true, configurable: true })
 }
-heavy(String.prototype, 'repeat', (text, [n]) => (typeof text === 'string' ? text.length * n : 0))
-heavy(String.prototype, 'padStart', (text, [n]) => n)
-heavy(String.prototype, 'padEnd', (text, [n]) => n)
-heavy(Array.prototype, 'fill', (list) => (Array.isArray(list) ? list.length : 0))
-heavy(Array.prototype, 'join', (list, [by]) =>
+const [LETTERS, PLACES] = [2 ** 29 - 24, 2 ** 32 - 1]
+heavy(String.prototype, 'repeat', LETTERS, (text, [n]) => (typeof text === 'string' ? text.length * n : 0))
+heavy(String.prototype, 'padStart', LETTERS, (text, [n]) => n)
+heavy(String.prototype, 'padEnd', LETTERS, (text, [n]) => n)
+heavy(Array.prototype, 'fill', PLACES, (list) => (Array.isArray(list) ? list.length : 0))
+heavy(Array.prototype, 'join', LETTERS, (list, [by]) =>
   Array.isArray(list) ? list.length * (typeof by === 'string' ? by.length || 1 : 1) : 0,
 )
-heavy(Array, 'from', (_, [x]) =>
+heavy(Array, 'from', PLACES, (_, [x]) =>
   typeof x === 'object' && x !== null ? getOwnPropertyDescriptor(x, 'length')?.value : 0,
 )
 // So does a pattern on a long text, see far.mjs. test(), replace(), split() and the others all come through exec().
