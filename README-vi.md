@@ -124,9 +124,9 @@ Nó chạy code trong repo của bạn nên code đó bị khoá lại: một ti
 
 ## Chưa làm được gì
 
-Class, hàm nằm trong hàm khác, component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. Trong 30 dự án trên, nó hỏi được gần một nửa số hàm nằm ở cấp ngoài cùng của file. Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
+Nó hỏi được hàm nằm ở cấp ngoài cùng của file, kể cả hàm `async`, có ghi kiểu dữ liệu hay không đều được. Nó chưa hỏi được hàm trong class, hàm nằm trong hàm khác, component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. Trong 30 dự án trên, nó hỏi được gần một nửa số hàm nằm ở cấp ngoài cùng của file. Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
 
-[Hàm trong class](https://github.com/datonefeed/repolly/issues/1) sẽ làm trước. Bạn muốn nhận phần đó không?
+[Hàm trong class](https://github.com/datonefeed/repolly/issues/1) và hàm nằm trong hàm khác đang được làm, sẽ có trong 0.3.0.
 
 ## Chứng minh nó sai
 

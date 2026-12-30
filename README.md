@@ -199,9 +199,9 @@ It runs code from your repo, so it locks that code in: a process of its own that
 
 ## What it does not do yet
 
-Classes, functions inside other functions, React components, and anything that needs the network, the disk or the screen. In the 30 projects it could ask a bit less than half of the functions at the top level of a file. Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
+It asks functions at the top level of a file, `async` ones as well, with or without types. It does not ask methods of classes, functions inside other functions, React components, and anything that needs the network, the disk or the screen. In the 30 projects it could ask a bit less than half of the functions at the top level of a file. Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
 
-[Methods of classes](https://github.com/datonefeed/repolly/issues/1) come first. Do you want to build them?
+[Methods of classes](https://github.com/datonefeed/repolly/issues/1) and functions inside other functions are being built right now, for 0.3.0.
 
 ## Prove it wrong
 
