@@ -75,6 +75,22 @@ test('asks about an option again without the crowd that has none', () => {
 test('runs functions in files that hand out something with export =', () => {
   assert.equal(verdict('queryTexts', 'givenTexts'), 'certain')
 })
+test('looks for the same name twice, for shared bytes, for blanks and for what the clock says', () => {
+  assert.equal(verdict('pageAsked', 'lastPageAsked'), 'no', '?page=a&page=b')
+  assert.equal(verdict('cookieCalled', 'lastCookieCalled'), 'no', 'a=x; a=y')
+  assert.equal(verdict('headBytes', 'headCopied'), 'certain')
+  assert.equal(verdict('headBytes', 'headWindow'), 'no', 'they change together with what went in')
+  assert.equal(verdict('tagAdded', 'tagListed'), 'no', 'the old list, or a new one')
+  assert.equal(verdict('marginsNamed', 'marginsGiven'), 'no', '{ left: undefined }')
+  assert.equal(verdict('dialAt', 'dialTurned'), 'certain')
+  assert.equal(verdict('dialAt', 'dialSetTo'), 'no', 'a method that does something else')
+  assert.equal(verdict('copyrightOf', 'copyrightNow'), 'no', 'a year later')
+  assert.notEqual(verdict('greeted', 'welcomed'), 'certain', 'an hour later')
+  assert.equal(verdict('noteFlag', 'flagIn'), 'certain', 'a part that the type does not know')
+  assert.equal(verdict('sessionOver', 'sessionEnded'), 'certain')
+  assert.equal(verdict('sessionOver', 'sessionNearlyOver'), 'no', 'a token that is good for half a minute')
+  assert.equal(verdict('darkText', 'darkTextToo'), 'no', 'the grey in the middle')
+})
 test('waits for async functions, and only puts them with each other', () => {
   assert.equal(verdict('oddLater', 'twiceAndOne'), 'certain')
   assert.equal(verdict('oddLater', 'oddNow'), 'no', 'f(x) is not await f(x)')
@@ -89,14 +105,37 @@ test('is not certain about whoever waits for something that is no promise', () =
   assert.equal(verdict('logsParams', 'logsParamsLater'), 'maybe', 'one logs the promise')
   assert.equal(verdict('putAway', 'putAside'), 'certain', 'written the same, letter for letter')
   assert.equal(verdict('shoutedNames', 'loudNames'), 'certain', 'neither of them waits')
+  assert.equal(
+    verdict('answeredOrNot', 'answeredOrNone'),
+    'maybe',
+    'only one of them catches what comes later',
+  )
+  assert.equal(verdict('wrappedId', 'idWrapped'), 'maybe', 'the promise is around the id, or in it')
+  assert.notEqual(verdict('loudlyAsked', 'askedLoudly'), 'certain')
 })
 test('drops whoever never gets to an answer, or needs a clock for it', () => {
   for (const n of ['neverOdd', 'alwaysWaiting', 'oddAfterSleep', 'hashedFirst', 'countedUp'])
     assert.ok(!ran.has(n), `${n} should not count as run`)
 })
 test('keeps what a call leaves running with that call', () => {
-  assert.equal(verdict('measuredLogsLater', 'measuredLogsNow'), 'certain')
+  assert.equal(
+    verdict('measuredLogsLater', 'measuredLogsNow'),
+    'no',
+    'one logs when the answer is out already',
+  )
   assert.equal(verdict('measuredLogsLater', 'measuredQuietly'), 'no')
+  // The same for functions that are not async themselves.
+  assert.equal(verdict('trackedA', 'trackedB'), 'no', 'they log something else')
+  assert.equal(verdict('trackedA', 'untracked'), 'no')
+  assert.equal(verdict('trackedA', 'trackedToo'), 'certain')
+  assert.equal(verdict('trackedA', 'trackedNextTick'), 'certain')
+  assert.equal(verdict('toldFirst', 'toldAfterwards'), 'no', 'an await is missing')
+  assert.equal(verdict('crashesLater', 'neverCrashes'), 'no', 'an error that nobody catches ends the process')
+  assert.equal(
+    verdict('afterTheEditor', 'longAfterTheEditor'),
+    'certain',
+    'asked right after somebody like that',
+  )
 })
 test('loads files that need a missing package, and finds a copy in another package', () => {
   assert.equal(verdict('formatVnd', 'toMoney'), 'certain')
@@ -275,6 +314,16 @@ test('does not fall again for what a reader found in 0.1.1', () => {
   assert.equal(verdict('openThree', 'openFour'), 'no', 'a list that is five deep')
   assert.equal(verdict('openOnce', 'openTwice'), 'no', 'a list that is three deep')
   assert.equal(verdict('partsOf', 'unpacked'), 'certain', 'not asked about lists that are twenty deep')
+  assert.equal(verdict('openSix', 'openSeven'), 'no', 'a list that is eight deep')
+  assert.notEqual(verdict('openEight', 'openNine'), 'certain', 'nobody can look that deep')
+  assert.equal(verdict('hasJson', 'hasJsonToo'), 'no', 'an error that has the part they look for')
+})
+test('says the same on every computer', () => {
+  assert.equal(verdict('workersFor', 'twoAtMost'), 'no', 'how many cores there are')
+})
+test('puts back what somebody changed in JavaScript itself', () => {
+  assert.ok(ran.has('fileUnder'))
+  assert.equal(verdict('withKind', 'asBox'), 'certain', 'Object.assign is still there')
 })
 test('looks into errors, patterns and search parameters', () => {
   assert.equal(verdict('toErr', 'wrapErr'), 'no')

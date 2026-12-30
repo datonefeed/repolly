@@ -31,3 +31,14 @@ jobs:
           npm install --silent "$GITHUB_WORKSPACE"/repolly-*.tgz
           npx repolly --version
           npx repolly "$GITHUB_WORKSPACE/test/fixture" --no-open
+  # A thousand pairs of functions that look alike. Whoever changes a question may make repolly fall for one of them.
+  traps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - run: npm run bench:traps

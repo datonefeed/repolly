@@ -169,6 +169,10 @@
    "chunkItems packages/shared/src/server/repositories/events-dispatch.ts:41"
   ],
   [
+   "clamp web/src/features/traces/components/TraceTimeline/components/Timeline/fns/clamp.ts:1",
+   "clampWidthFraction web/src/components/table/peek/store/peekPanelStore.ts:46"
+  ],
+  [
    "codePointLength packages/shared/src/server/clickhouse/eventsCoreTruncation.ts:86",
    "length web/src/components/illustrations/engine/slots.ts:56"
   ],
@@ -530,21 +534,21 @@
    "normalizeMessage packages/shared/src/utils/chatml/adapters/semantic-kernel.ts:54"
   ],
   [
-   "safeStringify packages/shared/src/server/llm/ai-sdk/messages.ts:14",
-   "safeStringify web/src/features/traces/components/AdvancedJsonViewer/lazy/react/LazyJsonList.tsx:51",
-   "safeStringify web/src/features/traces/components/AdvancedJsonViewer/utils/jsonTypes.ts:122",
-   "safeStringify web/src/utils/reportError.ts:14",
-   "safeStringify worker/src/features/in-app-agent/runtime/batchTool.ts:572"
+   "normalizeMessages packages/shared/src/utils/chatml/adapters/gemini.ts:353",
+   "normalizeMessages packages/shared/src/utils/chatml/adapters/microsoft-agent.ts:237",
+   "normalizeMessages packages/shared/src/utils/chatml/adapters/pydantic-ai.ts:236",
+   "normalizeMessages packages/shared/src/utils/chatml/adapters/semantic-kernel.ts:95"
   ],
   [
    "preprocessData packages/shared/src/utils/chatml/adapters/aisdk.ts:321",
    "preprocessData packages/shared/src/utils/chatml/adapters/generic.ts:68",
+   "preprocessData packages/shared/src/utils/chatml/adapters/langgraph.ts:230",
    "preprocessData packages/shared/src/utils/chatml/adapters/openai.ts:399"
   ],
   [
-   "truncate packages/shared/src/server/instrumentation/bootstrap/ioredisRequestHook.ts:22",
-   "truncate packages/shared/src/utils/stringChecks.ts:62",
-   "truncate web/src/components/illustrations/engine/slots.ts:22"
+   "round packages/mcp-bench/experiments/tau2-support/seed/facts.ts:98",
+   "round web/src/components/illustrations/engine/projection.ts:25",
+   "round web/src/features/dashboard/lib/score-analytics-utils.ts:25"
   ],
   [
    "escapeMarkdownLinkDestination web/src/features/in-app-agent/components/utils/tableCopy.ts:71",
@@ -575,20 +579,12 @@
    "normalize web/src/components/BaseUrlPicker/fns/findBaseUrlPreset.ts:10"
   ],
   [
-   "normalizeMessages packages/shared/src/utils/chatml/adapters/pydantic-ai.ts:236",
-   "normalizeMessages packages/shared/src/utils/chatml/adapters/semantic-kernel.ts:95"
-  ],
-  [
    "percent web/src/components/illustrations/engine/keyframes.ts:9",
    "percent web/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelResultView/DecisionModelResultView.tsx:226"
   ],
   [
    "quote web/src/features/search-bar/lib/explain.ts:40",
    "quote web/src/features/search-bar/lib/quoting.ts:20"
-  ],
-  [
-   "round web/src/components/illustrations/engine/projection.ts:25",
-   "round web/src/features/dashboard/lib/score-analytics-utils.ts:25"
   ],
   [
    "topicCountLabel web/src/features/topics/TopicGroupRail.tsx:76",

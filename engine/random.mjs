@@ -1,7 +1,7 @@
 // The final exam: random questions built from the words, numbers and property names in a group's own code.
 // Same group, same questions, every time.
-import { fits, numbersIn, textFor } from './shapes.mjs'
-import { ANY_OBJECT, isHost, isOurTime, MIDDLES, NOW, ODD_NUMSTR } from './values.mjs'
+import { fits, numbersIn, textFor, WHEN } from './shapes.mjs'
+import { ANY_OBJECT, isHost, isOurTime, MIDDLES, NOW, ODD_NUMSTR, PATTERNS } from './values.mjs'
 
 const BITS =
   'a|b|x|A|Z|é|đ|1|0|7|42|2026| |  |-|_|.|..|/|//|\\|:|::|,|;|=|&|&&|?|#|@|"|\'|`|```|(|)|[|]|{|}|<|>|$|+|*|%|!|~|^|hello|World|foo-bar|Foo_Bar|🎉|ß|李|index.ts|src/|https://|example.com|user@example.com|12:30|1.2.3'
@@ -43,9 +43,8 @@ const TEXT = [
   'constructor',
   '550e8400-e29b-41d4-a716-446655440000',
 ]
+const ANY = { t: 'unknown' }
 const KEYS = ['a', 'b', 'id', 'name', 'type', 'value', 'text', 'content', 'message', 'x-y']
-
-const WHEN = /(At|Time|timestamp|date|when|since|until)$/i
 
 // "Nearly equal" is decided by a small number in the code. Steps of about that size, and one that is always too small.
 const tiny = (small) => (small.length ? [1e-9, ...small.flatMap((n) => [n / 2, n, n * 2])] : [0.25])
@@ -60,6 +59,8 @@ const thrower = (start) => {
 
 // Returns a function that changes one small thing in a question: a letter, a number, an item, or it makes two
 // things equal that were not.
+// Nobody has 659706316958623.25 of anything. That far out even toFixed(1) and String() do not agree about the last digit.
+const sane = (n) => (typeof n === 'number' && Math.abs(n) > 1e9 && !Number.isInteger(n) ? Math.round(n) : n)
 export function nudger(words, small, start, strange) {
   const steps = tiny(small)
   const roll = thrower(start)
@@ -93,19 +94,21 @@ export function nudger(words, small, start, strange) {
   const number = (n) =>
     strange && roll(4) === 0
       ? pick([{ $nan: 1 }, { $inf: 1 }, { $inf: -1 }, 1e200])
-      : pick([
-          n + 1,
-          n - 1,
-          -n,
-          n * 10,
-          n / 2,
-          n + 0.5,
-          Math.round(n),
-          0,
-          1,
-          n + pick(steps),
-          n - pick(steps),
-        ])
+      : sane(
+          pick([
+            n + 1,
+            n - 1,
+            -n,
+            Math.abs(n) < 1e9 ? n * 10 : n,
+            n / 2,
+            n + 0.5,
+            Math.round(n),
+            0,
+            1,
+            n + pick(steps),
+            n - pick(steps),
+          ]),
+        )
   // Every place in the question that holds a text, a number or a list.
   const places = (v, set, out) => {
     if (typeof v === 'string' || typeof v === 'number') out.push([v, set])
@@ -178,7 +181,10 @@ export function dreamer(
   let letters = ''
   // Things already used in this question. Same id twice, same name in both lists: that is where functions differ.
   let used = []
-  const remember = (v) => {
+  const remember = (x) => {
+    let v = sane(x)
+    // The longest side of a triangle in the trillions has another last digit, depending on who works it out.
+    if (halves && !mentions.Date && typeof v === 'number' && Math.abs(v) > 1e10) v = Math.round(v) % 1e6
     // Not the long ones: JSON in JSON in JSON is twice as long every time, and in the end there is no memory left.
     if (typeof v !== 'string' || v.length < 4000) used.push(v)
     return v
@@ -295,6 +301,17 @@ export function dreamer(
       for (const x of Object.values(v)) if (out.length < 40) inside(x, out, depth + 1)
     return out
   }
+  // How long the texts and lists in there are, one by one and all of the texts together.
+  const sizesIn = (v) => {
+    const texts = inside(v).filter((x) => typeof x === 'string')
+    const lists = []
+    const look = (x, depth) => {
+      if (Array.isArray(x)) lists.push(x.length)
+      if (x && typeof x === 'object' && depth < 4) for (const y of Object.values(x)) look(y, depth + 1)
+    }
+    look(v, 0)
+    return [...texts.map((s) => s.length), ...lists, texts.reduce((n, s) => n + s.length, 0)]
+  }
   const asText = (keys) => keys.join(pick(seps.length ? seps : ['.', '.', '/']))
   // trim() takes away more kinds of space than new URL() does.
   const text = (name) => {
@@ -334,6 +351,8 @@ export function dreamer(
     if (k < 8) return remember(Array.from({ length: 1 + roll(6) }, bit).join(chance(15) ? ' ' : ''))
     return remember(pick(TEXT))
   }
+  // new Date(token.exp * 1000)
+  const seconds = mentions.Date && numbers.includes(1000)
   const number = (name) => {
     const usually = usual(name, 'number')
     if (usually !== undefined) return remember(usually)
@@ -348,6 +367,9 @@ export function dreamer(
       const [a, b] = [pick(two), pick(two)]
       return remember(pick([a + b, a - b, a - b, (a + b) / 2]))
     }
+    // to - from > 30: as far apart as the code says.
+    if (two.length && numbers.length && chance(6))
+      return remember(pick(two) + pick([1, -1]) * known() + pick([0, 0, 1, -1]))
     const old = again('number')
     if (old !== undefined) return chance(60) ? old : remember(old + pick([1, -1, 0.5, ...steps]))
     if (scale && chance(90))
@@ -362,7 +384,8 @@ export function dreamer(
               ? roll(scale * 80) / 4
               : roll(scale * 100) / 10,
       )
-    if (((name && WHEN.test(name)) || mentions.Date) && chance(40)) return remember(moment())
+    if (((name && WHEN.test(name)) || mentions.Date) && chance(40))
+      return remember(seconds && chance(50) ? Math.round(moment() / 1000) : moment())
     const k = roll(10)
     if (k < 4 && numbers.length)
       return remember(known() * pick([1, 1, 1, 1, 1000, 60, -1]) + pick([0, 0, 0, 1, -1, 0.5]))
@@ -465,9 +488,15 @@ export function dreamer(
         .map(([k, x]) => [chance(4) ? pick(KEYS) : k, chance(3) ? { $u: 1 } : (usual(k) ?? almost(x, k))]),
     )
   }
+  // Everything is in its place, but on an error, on an instance of some class or on an object without a parent.
+  const dressed = (v) => {
+    const plain = v && typeof v === 'object' && !Array.isArray(v) && !Object.keys(v)[0]?.startsWith('$')
+    if (!plain || !chance(12)) return v
+    return pick([{ $err: { message: 'x', ...v } }, { $foo: v }, { $bare: v }])
+  }
   // flat(3): only a list that goes deeper than that shows it. Below ten levels nobody can look into a question any
-  // more (deep in child.mjs), so flat(6) and flat(7) stay the same to us.
-  const levels = flats.filter((n) => n > 0 && n <= 5)
+  // more (deep in child.mjs), so nobody is certain about flat(8), see DEEP in lib/mine.mjs.
+  const levels = flats.filter((n) => n > 0 && n <= 7)
   const nested = () => {
     let v = number()
     for (let n = pick(levels) + 1 + roll(2); n > 0; n--) v = chance(30) ? [v, text()] : [v]
@@ -475,7 +504,10 @@ export function dreamer(
   }
   const anything = (depth, name) => {
     if (!depth && levels.length && chance(15)) return nested()
-    if (!depth && fulls.length && chance(35)) return almost(pick(fulls))
+    // Nobody wrote down that it is a callback. () => 1 does not tell the largest from the smallest.
+    if (!depth && chance(4))
+      return { $cb: { r: ANY, k: roll(6), a: [number(name), number(name), anything(1, name)] } }
+    if (!depth && fulls.length && chance(35)) return dressed(almost(pick(fulls)))
     const usually = usual(name)
     if (usually !== undefined) return usually
     if (mentions.Error && depth < 2 && chance(20)) return oops()
@@ -497,7 +529,7 @@ export function dreamer(
         const kind = pick([number, text, () => record(depth + 1), null, null])
         return Array.from({ length: n }, () => (kind ? kind(name) : anything(depth + 1, name)))
       }
-      if (k < 93) return record(depth + 1)
+      if (k < 93) return dressed(record(depth + 1))
       if (k < 96) return oops()
     }
     return k < 98
@@ -576,11 +608,12 @@ export function dreamer(
       case 'url':
         return { $url: [address(), 'https://example.com/a'].find((s) => URL.canParse(s)) }
       case 'regexp':
-        return { $re: 1 }
+        return pick(PATTERNS)
       case 'bytes':
         // Files from Windows often start with a byte order mark.
         return {
           $bytes: [...(chance(12) ? [0xef, 0xbb, 0xbf] : []), ...Array.from({ length: roll(9) }, byte)],
+          ...(chance(25) && { at: 8 }),
         }
       case 'buffer':
         // A sign that takes three bytes, in two pieces.
@@ -599,7 +632,14 @@ export function dreamer(
                 : text(),
         }
       case 'fn':
-        return { $cb: { r: s.r, k: chance(4) ? 'throw' : roll(6) } }
+        // Every other one answers with something from the code. Math.min(0, 32 - ascent) needs more than a 3.
+        return {
+          $cb: {
+            r: s.r,
+            k: chance(4) ? 'throw' : roll(6),
+            ...(chance(50) && { a: [make(s.r), make(s.r), make(s.r)] }),
+          },
+        }
       case 'none':
         return { $u: 1 }
       case 'union':
@@ -624,6 +664,8 @@ export function dreamer(
         for (const [k, v] of Object.entries(s.p)) {
           const y = make(v, k)
           if (y?.$omit !== 1) o[k] = y
+          // { ...defaults, ...options }: a part that is there with nothing in it is not one that is missing.
+          else if (chance(8)) o[k] = { $u: 1 }
         }
         // Types say what has to be there, not what else there is: { ...user } and { id: user.id } are not the same.
         if (chance(6)) o.more = pick([1, 'x', true])
@@ -669,8 +711,12 @@ export function dreamer(
       const [i, j] = [pick(roots), pick([...need.keys()])]
       // An id is a number here and a text there.
       const all = i !== j ? inside(out[i]).flatMap((v) => (typeof v === 'number' ? [v, String(v)] : [v])) : []
-      const known = all.filter((v) => fits(need[j], v))
-      if (known.length) out[j] = pick(known)
+      // cut(messages, 200): just as many as there are, or one less.
+      if (i !== j && need[j].t === 'number' && chance(50)) out[j] = pick(sizesIn(out[i])) - pick([0, 0, 1])
+      else {
+        const known = all.filter((v) => fits(need[j], v))
+        if (known.length) out[j] = pick(known)
+      }
     }
     // get(settings, ['editor', 'font']), get(list, [0, 'id']): the way into one of the values.
     if (roots.length && ways.length && chance(12)) {

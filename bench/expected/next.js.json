@@ -28,6 +28,11 @@
    "stripComments evals/evals/agent-049-prefetch-stage/EVAL.ts:24"
   ],
   [
+   "cleanFilename scripts/trace-dd.mjs:7",
+   "cleanFilename scripts/trace-to-event-format.mjs:20",
+   "cleanFilename scripts/trace-to-tree.mjs:95"
+  ],
+  [
    "formatBytes apps/bundle-analyzer/components/sidebar.tsx:30",
    "formatBytes apps/bundle-analyzer/lib/utils.ts:46",
    "formatBytes packages/next/src/cli/internal/turbo-trace-server.ts:37"
@@ -36,6 +41,16 @@
    "getPackageName scripts/trace-dd.mjs:19",
    "getPackageName scripts/trace-to-event-format.mjs:32",
    "getPackageName scripts/trace-to-tree.mjs:107"
+  ],
+  [
+   "handler bench/basic-app/pages/api/page-api.js:1",
+   "handler packages/create-next-app/templates/default-tw/js/pages/api/hello.js:3",
+   "handler packages/create-next-app/templates/default/js/pages/api/hello.js:3"
+  ],
+  [
+   "median bench/nested-deps-app-router-many-pages/bench-warm-build.mjs:215",
+   "median bench/render-pipeline/client-trace.ts:295",
+   "median evals/lib/effort-gate.js:1"
   ],
   [
    "normalizePath packages/next/src/lib/normalize-path.ts:3",
@@ -99,6 +114,10 @@
    "formatStringOrUrl packages/next/src/client/link.tsx:293"
   ],
   [
+   "generateMetadata packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-props/access-props-26.input.tsx:17",
+   "generateMetadata packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-props/access-props-26.output.tsx:17"
+  ],
+  [
    "generateMetadata packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-props/access-props-27.input.tsx:7",
    "generateMetadata packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-props/access-props-27.output.tsx:7"
   ],
@@ -127,6 +146,10 @@
    "isGroupSegment packages/next/src/shared/lib/segment.ts:7"
   ],
   [
+   "isInside packages/next/src/lib/go-sdk.ts:95",
+   "isPathInside packages/next/src/lib/turbopack-root.ts:5"
+  ],
+  [
    "isMatchableSlot packages/next/src/server/lib/router-utils/normalize-catchall-routes.ts:508",
    "isParallelRouteSegment packages/next/src/shared/lib/segment.ts:12"
   ],
@@ -153,10 +176,6 @@
   [
    "literalFeedbackCommandPayloads evals/evals/agent-057-agent-feedback-anonymization/EVAL.ts:75",
    "literalFeedbackCommandPayloads evals/evals/agent-058-agent-feedback-distinct-issues/EVAL.ts:56"
-  ],
-  [
-   "median bench/nested-deps-app-router-many-pages/bench-warm-build.mjs:215",
-   "median evals/lib/effort-gate.js:1"
   ],
   [
    "normalizeAppPath packages/eslint-plugin-next/src/utils/url.ts:103",
@@ -223,6 +242,10 @@
   [
    "isValidFastHeaderValue packages/next/src/server/node-environment-extensions/fast-response-helpers.external.ts:37",
    "isValidFastHeaderValue packages/next/src/server/send-response.ts:62"
+  ],
+  [
+   "round bench/vercel/chart.js:27",
+   "round packages/next/src/export/static-generation-profile.ts:539"
   ],
   [
    "truncateMiddle apps/bundle-analyzer/components/route-typeahead.tsx:277",

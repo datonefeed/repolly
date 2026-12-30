@@ -1,12 +1,13 @@
 // Stands in for every package that is not installed. Silent while a file loads. If a function touches it
 // while being asked, that question is thrown out.
-const S = (globalThis.__repolly ??= { armed: false, touched: false, mark: Symbol('stand-in') })
+const S = (globalThis.__repolly ??= { armed: false, touched: false, home: 0, mark: Symbol('stand-in') })
 class StubTouched extends Error {}
 const hit = () => {
   if (S.armed) {
     S.touched = true
     throw new StubTouched('stub')
   }
+  S.home += 10 // see __repollyTick in jail.mjs
 }
 // Somebody may freeze it, and from then on a proxy has to tell the truth about what is frozen. So there is as little to
 // tell as possible, and its prototype really is the one it says.

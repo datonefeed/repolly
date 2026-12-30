@@ -78,6 +78,11 @@
    "variableInterpolation public/app/features/plugins/datasource_srv.ts:370"
   ],
   [
+   "floorMod packages/grafana-data/src/datetime/luxon_moment_compat/luxon.js:1842",
+   "modulo packages/grafana-ui/src/components/Typeahead/Typeahead.tsx:18",
+   "modulo public/app/core/components/SuggestionsInput/SuggestionsInput.tsx:19"
+  ],
+  [
    "formatLabel public/app/core/components/Select/DashboardPicker.tsx:28",
    "getAPIReducerPath packages/grafana-alerting/src/grafana/api/util.ts:15",
    "viewKey public/app/features/dashboard-scene/lifecycle/pendingChangePreview.ts:125"
@@ -185,6 +190,10 @@
   [
    "escapePrometheusLabelValue public/app/features/alerting/unified/triage/instance-details/instanceStateUtils.ts:10",
    "formatString packages/grafana-ui/src/components/JSONFormatter/json_explorer/helpers.ts:7"
+  ],
+  [
+   "extractLogsFieldsTransform public/app/plugins/panel/logstable/transforms/extractLogsFieldsTransform.ts:3",
+   "getLogsExtractFields public/app/features/logs/utils.ts:640"
   ],
   [
    "extractV1Entries public/app/features/dashboard-scene/serialization/groupByMigration.ts:168",
@@ -371,10 +380,6 @@
    "modulo packages/grafana-ui/src/components/Menu/hooks.ts:4"
   ],
   [
-   "modulo packages/grafana-ui/src/components/Typeahead/Typeahead.tsx:18",
-   "modulo public/app/core/components/SuggestionsInput/SuggestionsInput.tsx:19"
-  ],
-  [
    "moveItemImmutably packages/grafana-data/src/utils/arrayUtils.ts:4",
    "reorder public/app/features/dashboard-scene/panel-edit/PanelEditNext/QueryEditor/Sidebar/DraggableList/useSidebarDragAndDrop.ts:20"
   ],
@@ -449,14 +454,6 @@
    "clamp public/app/features/dashboard-scene/scene/planningSampleData.ts:477"
   ],
   [
-   "daysFromCivil packages/grafana-data/src/datetime/easytz.js:265",
-   "daysFromCivil packages/grafana-data/src/datetime/luxon_moment_compat/luxon.js:1919"
-  ],
-  [
-   "daysInMonth packages/grafana-data/src/datetime/easytz.js:264",
-   "daysInMonth packages/grafana-data/src/datetime/luxon_moment_compat/luxon.js:1911"
-  ],
-  [
    "filterRulerRulesConfig public/app/features/alerting/unified/components/import-to-gma/ConfirmConvertModal.tsx:271",
    "filterRulerRulesConfig public/app/features/alerting/unified/components/import-to-gma/useImport.ts:105"
   ],
@@ -471,6 +468,10 @@
   [
    "isAllowedRefresh public/app/features/dashboard-scene/serialization/creationPreferences.ts:38",
    "isAllowedRefresh public/app/features/org/dashboard-preferences/model.ts:140"
+  ],
+  [
+   "isDateTimeInput packages/grafana-data/src/datetime/moment_wrapper.ts:75",
+   "isDateTimeInput public/app/plugins/panel/text/v2/handlebars.ts:281"
   ],
   [
    "isObject packages/grafana-data/src/types/data.ts:234",

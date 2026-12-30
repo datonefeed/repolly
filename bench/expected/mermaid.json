@@ -692,10 +692,6 @@
    "targetPort packages/layout-tala/src/layoutgraph/routing-access.ts:84"
   ],
   [
-   "lengthOf packages/diagram-architecture/src/render/edges.ts:152",
-   "routeLength packages/layout-tala/src/geo/route.ts:24"
-  ],
-  [
    "lineBefore packages/shared/src/parser/facet.ts:168",
    "lineText packages/diagram-architecture/src/facet/completions.ts:42"
   ],
@@ -830,10 +826,6 @@
   [
    "series packages/core/src/theme/specs/palettes.ts:16",
    "words packages/core/src/svg/allowlist.ts:15"
-  ],
-  [
-   "shift packages/layout-tala/src/adapter/out.ts:144",
-   "translate packages/core/src/layout/swimlane/adapter.ts:199"
   ],
   [
    "short packages/diagram-block/src/facet/hover.ts:46",
@@ -972,18 +964,6 @@
    "clamp packages/layout-tala/src/adapter/box-ends.ts:64"
   ],
   [
-   "esc packages/core/src/parser-kit/ast.ts:110",
-   "esc packages/core/src/svg/escape.ts:42",
-   "esc packages/dev/src/gallery.ts:41",
-   "esc packages/diagram-block/src/parser/text.ts:177"
-  ],
-  [
-   "near packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:35",
-   "near packages/diagram-treeview/src/layout/invariants.ts:35",
-   "near packages/diagram-xychart/src/layout/invariants.ts:43",
-   "near packages/shared/src/testing/layout-invariants.ts:15"
-  ],
-  [
    "parserTokens packages/conformance/src/architecture/grammar/architecture-grammar.ts:51",
    "parserTokens packages/conformance/src/c4beta/grammar/c4beta-grammar.ts:51",
    "parserTokens packages/conformance/src/eventmodeling/grammar/eventmodeling-grammar.ts:110",
@@ -1018,6 +998,11 @@
    "lex packages/diagram-c4/src/beta/lexer.ts:81",
    "lex packages/diagram-json/src/parser/lexer.ts:345",
    "lex packages/diagram-zenuml/src/parser/lexer.ts:497"
+  ],
+  [
+   "near packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:35",
+   "near packages/diagram-treeview/src/layout/invariants.ts:35",
+   "near packages/shared/src/testing/layout-invariants.ts:15"
   ],
   [
    "overlaps packages/core/src/layout/validate.ts:21",
@@ -1070,20 +1055,12 @@
    "commented packages/conformance/src/class/lexer-capture.ts:37"
   ],
   [
-   "completionAt packages/bench/src/language-block.ts:66",
-   "completionAt packages/bench/src/language-cynefin.ts:38"
-  ],
-  [
    "corners packages/diagram-architecture/src/render/edges.ts:135",
    "corners packages/diagram-c4/src/beta/scene.ts:148"
   ],
   [
    "countCrossingsBetweenAdjacent packages/core/src/layout/swimlane/phase2.crossOptimization.ts:13",
    "countCrossingsBetweenAdjacent packages/core/src/layout/swimlane/phase3.ordering.ts:88"
-  ],
-  [
-   "decode packages/diagram-xychart/src/render/read-svg.ts:27",
-   "decode packages/plugin-icons/src/body.ts:64"
   ],
   [
    "decoded packages/conformance/src/agentflow/v12.ts:55",
@@ -1096,6 +1073,14 @@
   [
    "errorMessage packages/conformance/src/oracle.ts:89",
    "errorMessage packages/dev/src/browser/compare-pane.ts:124"
+  ],
+  [
+   "esc packages/core/src/parser-kit/ast.ts:110",
+   "esc packages/diagram-block/src/parser/text.ts:177"
+  ],
+  [
+   "esc packages/core/src/svg/escape.ts:42",
+   "esc packages/dev/src/gallery.ts:41"
   ],
   [
    "inside packages/conformance/src/c4beta/layout-checks.ts:26",

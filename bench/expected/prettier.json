@@ -28,6 +28,14 @@
   [
    "isNextLeadingSpaceSensitiveCssDisplay src/language-html/utilities/index.js:467",
    "isPrevTrailingSpaceSensitiveCssDisplay src/language-html/utilities/index.js:463"
+  ],
+  [
+   "locEnd src/language-markdown/loc.js:2",
+   "locEnd src/language-yaml/loc.js:2"
+  ],
+  [
+   "locStart src/language-markdown/loc.js:1",
+   "locStart src/language-yaml/loc.js:1"
   ]
  ],
  "drifted": [

@@ -133,6 +133,11 @@
    "parseOutputFlag packages/cli-module-search/src/lib/intentFormat.ts:31"
   ],
   [
+   "printPage packages/cli-module-catalog/src/lib/intentFormat.ts:57",
+   "printPage packages/cli-module-scaffolder/src/lib/intentFormat.ts:57",
+   "printPage packages/cli-module-search/src/lib/intentFormat.ts:57"
+  ],
+  [
    "accessTokenNeedsRefresh packages/cli-module-auth/src/lib/auth.ts:34",
    "accessTokenNeedsRefresh packages/cli-node/src/auth/storage.ts:212"
   ],
@@ -287,6 +292,10 @@
   [
    "unique plugins/bitbucket-cloud-common/scripts/reduce-models.js:47",
    "unique plugins/catalog-backend/src/actions/createGetCatalogModelDescriptionAction.ts:372"
+  ],
+  [
+   "waitForExitOrSignal packages/cli-module-report-api/src/lib/waitForExitOrSignal.ts:23",
+   "waitForExitOrSignal packages/repo-tools/src/lib/waitForExitOrSignal.ts:23"
   ]
  ],
  "drifted": [

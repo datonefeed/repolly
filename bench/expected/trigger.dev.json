@@ -165,6 +165,11 @@
    "trqlString apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.concurrency_.$queueParam/route.tsx:817"
   ],
   [
+   "formatAlertValue apps/webapp/app/components/alerts/formatAlertTick.ts:41",
+   "formatCount apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables_.attention/route.tsx:1150",
+   "formatCount apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables_.compare/route.tsx:1110"
+  ],
+  [
    "hashOf internal-packages/run-store/src/activeRunStore/feedReader.ts:48",
    "hashOf internal-packages/run-store/src/activeRunStore/overlap.ts:69",
    "parseFields internal-packages/metrics-pipeline/src/consumer.ts:41"
@@ -178,6 +183,11 @@
    "lsnToUInt64 apps/webapp/app/services/runsReplicationService.server.ts:1895",
    "lsnToUInt64 apps/webapp/app/services/sessionsReplicationService.server.ts:837",
    "lsnToUInt64 apps/webapp/app/services/webhookDeliveriesReplicationService.server.ts:947"
+  ],
+  [
+   "normalizeConnectionString internal-packages/dashboard-agent-db/migrate-status.mjs:27",
+   "normalizeConnectionString internal-packages/dashboard-agent-db/migrate.mjs:36",
+   "normalizeConnectionString internal-packages/dashboard-agent-db/src/client.ts:39"
   ],
   [
    "parseClickHouseDateTime apps/webapp/app/presenters/v3/ApiErrorGroupPresenter.server.ts:33",
@@ -354,10 +364,6 @@
    "formatDuration apps/webapp/seed-ai-spans.mts:52"
   ],
   [
-   "formatCount apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables_.attention/route.tsx:1150",
-   "formatCount apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables_.compare/route.tsx:1110"
-  ],
-  [
    "formatCurrency apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.agents.$agentParam/route.tsx:584",
    "formatModelCost apps/webapp/app/utils/modelFormatters.ts:19"
   ],
@@ -486,10 +492,6 @@
    "normalizeCommandLineFlags packages/core/src/v3/machines/index.ts:61"
   ],
   [
-   "normalizeConnectionString internal-packages/dashboard-agent-db/migrate-status.mjs:27",
-   "normalizeConnectionString internal-packages/dashboard-agent-db/migrate.mjs:36"
-  ],
-  [
    "normalizeIconContrast apps/webapp/app/utils/themePreference.ts:35",
    "normalizeUnderlineLinks apps/webapp/app/utils/themePreference.ts:39"
   ],
@@ -516,6 +518,10 @@
   [
    "quoted apps/webapp/app/mcp/tools/format/logFields.ts:28",
    "quoted packages/cli-v3/src/mcp/untrusted.ts:61"
+  ],
+  [
+   "resolveRelative internal-packages/webhook-engine/src/engine/filter/evaluate.ts:98",
+   "walkPath internal-packages/webhook-engine/src/engine/sessionKey.ts:47"
   ],
   [
    "retryAfterSeconds apps/webapp/app/services/oidc/externalOidcRateLimit.server.ts:27",
@@ -552,6 +558,10 @@
   [
    "shuffleArray apps/webapp/app/routes/confirm-basic-details.tsx:69",
    "shuffleArray apps/webapp/app/routes/resources.orgs.$organizationSlug.select-plan.tsx:425"
+  ],
+  [
+   "singleton apps/webapp/app/utils/singleton.ts:1",
+   "singleton packages/core/src/v3/serverOnly/singleton.ts:1"
   ],
   [
    "snapshotIdFromWhere internal-packages/run-store/src/activeRunStore/snapshots.ts:62",
@@ -661,6 +671,10 @@
    "quoted apps/webapp/app/mcp/tools/format/errors.ts:248"
   ],
   [
+   "same apps/webapp/app/mcp/tools/dashboardsEdit.server.ts:46",
+   "same internal-packages/observability-map/src/report/prComment.ts:246"
+  ],
+  [
    "shiftDate apps/webapp/app/components/schedules/ScheduleUpcomingCalendar.tsx:1244",
    "shiftDate apps/webapp/app/v3/scheduleUpcoming.server.ts:138"
   ],
@@ -679,10 +693,6 @@
   [
    "traceJson apps/webapp/app/mcp/tools/format/runs.ts:433",
    "traceJson packages/cli-v3/src/mcp/formatters.ts:391"
-  ],
-  [
-   "truncateString apps/webapp/app/components/code/TSQLResultsTable.tsx:386",
-   "truncateString internal-packages/run-engine/src/engine/systems/runAttemptSystem.ts:3503"
   ],
   [
    "truncateString apps/webapp/app/components/code/TSQLResultsTable.tsx:386",

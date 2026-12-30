@@ -1,6 +1,6 @@
 # Read one by one
 
-`npm run bench:doubt` asks every flock 20,000 more questions. Of the 3,146 flocks that 0.1.0 found in the 30 projects three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not. One more, `Math.hypot` against `Math.sqrt`, only differs in the last digits, and one took too long to finish.
+`npm run bench:doubt` asks every flock 20,000 more questions. @DOUBTS@ Of the 3,146 that 0.1.0 had found three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not.
 
 That finds a wrong flock only if some question can find it, so it says little about the kinds of question that nobody thought of. Reading does.
 
@@ -72,6 +72,36 @@ On the way to 0.1.1 another 42 flocks turned up that are written in more than on
 
 Those are questions now, too.
 
+## Setting traps
+
+Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went the other way round and wrote pairs of functions that look like copies and are not, one corner apart each. There are 953 of them that repolly can ask, and 28 pairs that are the same, so that nobody passes by saying "different" to everything. `npm run bench:traps` sets them all, and then once more without their types, as if somebody had written them in JavaScript.
+
+0.1.1 called 77 of the pairs the same, and 88 without types. It had never asked
+
+- about right now, or a moment as far from now as the code says: `exp * 1000 < Date.now()` and `exp * 1000 < Date.now() + 60_000`
+- in another year, so `© 2026` was the same as `© ${new Date().getFullYear()}`
+- about a text that has the same name in it twice. Some take the first `page` in `?page=1&page=2` and some the last
+- about `{ a: undefined }`, which has a key and nothing in it
+- about three numbers that are all the same: `(r * 299 + g * 587 + b * 114) / 1000` is only just 128 for one grey
+- about lists that are more than six lists deep, or bytes that start with a byte order mark
+- with a callback that says different things, when nobody had written down that it is one. The largest and the smallest by `fn` were the same
+- about more than sixty of the words in the code, when its parameters were objects
+- about a list of exactly ten while the other half of the condition says no, as in `user.vip || items.length > 10`. That came up by luck, or not at all
+- about a list, when there were no types and all the code did with it was `list[i].price`. It took that for a letter of a text, and a letter costs nothing
+
+and it had not looked at
+
+- what a function does when its answer is out already, like a line in the log that comes a moment later
+- whether what comes back is a window on the bytes that went in, or has bytes of its own
+- whether a list that went in got one more item, or was replaced by a longer one
+- the methods of what comes back, when two classes have the same name
+- what was in an object at the moment a callback got it
+- whether a `return` ever came back, or threw every time
+- the exit code, or whatever else is left behind besides the answer
+- how many cores the computer has, which is not something that a function knows
+
+Now it falls for none of them. That says less than it sounds, because these are the traps we could think of. [Yours](traps/README.md) are the ones that count.
+
 ## Projects it was tuned on
 
 Before that, the same was done with VS Code, LobeChat, n8n and Payload while the questions were still being worked out: about 730 flocks read, 28 of them wrong. Those are the tests called "does not fall again for what it once got wrong in …".
@@ -109,14 +139,17 @@ The rules for what is shown and in which order were made while reading VS Code, 
 
 ## Changing one small thing
 
-`npm run bench:mutants` goes the other way round. It changes one small thing in a function, a `<` into a `<=` or a 5 into a 6, and looks whether repolly still calls it the same as before.
+`npm run bench:mutants` goes the other way round. It changes one small thing in a function, a `<` into a `<=` or a 5 into a 6, and looks whether repolly still calls it the same as before. For 0.2.0 we did that in all 30 projects.
 
-| | changes | noticed | not sure | missed |
-|---|--:|--:|--:|--:|
-| Cline | 2,299 | 86% | 12% | 3% |
-| Excalidraw | 2,042 | 87% | 11% | 2% |
+@TABLE@
 
-"Not sure" means that it would say "seems to do the same", mostly because part of the code never ran. We read the 108 changes it missed. Most of them change nothing: `list ?? []` and `list || []` are the same, because a list is never false. About fifteen do change something, like `<` instead of `<=` for a model that needs exactly as much memory as there is.
+"Not sure" means that it would say "seems to do the same", mostly because part of the code never ran, or because it waits for something that only comes from a server.
+
+We took a hundred of the missed ones by chance and read them. Ninety change nothing: `list ?? []` and `list || []` are the same, because a list is never false, and `i <= text.length` only goes one round further to find nothing there. The other ten do change something, but only for a stream with two events in it, for a name in front of a mail address that is empty, or for a changelog where `Minor Changes` count before version 1.0.0 and not after it. So repolly would have called about one change in five hundred the same although it is not.
+
+## In the opposite order
+
+`npm run bench:order` asks everybody twice, the second time in the opposite order. Then nobody should say something else, because who was asked before is none of their business. @ORDER@
 
 ## What we let pass
 

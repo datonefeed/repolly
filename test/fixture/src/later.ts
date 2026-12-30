@@ -1,4 +1,6 @@
 // Functions whose answer comes later.
+import editor from 'editor-that-is-not-here'
+
 export const oddLater = async (n: number) => n * 2 + 1
 export async function twiceAndOne(n: number) {
   const twice = await Promise.resolve(n + n)
@@ -28,7 +30,9 @@ export const trimmedEarly = (text: string) => {
 // A promise without the word async, and something that only looks like one.
 export const shoutedLater = async (text: string) => text.toUpperCase()
 export const shoutedPromise = (text: string) => Promise.resolve(text.toUpperCase())
-export const shoutedThenable = (text: string) => ({ then: (done: (x: string) => void) => done(text.toUpperCase()) })
+export const shoutedThenable = (text: string) => ({
+  then: (done: (x: string) => void) => done(text.toUpperCase()),
+})
 
 // Timers and the real work of the computer.
 export const oddAfterSleep = async (n: number) => {
@@ -105,4 +109,89 @@ export async function loudNames(rows: { id: string }[], nameOf: (id: string) => 
   const out: string[] = []
   for (const { id } of rows) out.push(`${nameOf(id)}!`)
   return out
+}
+
+// Nobody waits here, and still it is a promise that is missing: what ask() says is passed on without a word about it, or
+// put into a promise that somebody else waits for.
+type Ask = (name: string) => Promise<string>
+export async function answeredOrNot(name: string, ask: Ask) {
+  try {
+    return ask(name + '?')
+  } catch {
+    return 'none'
+  }
+}
+export const answeredOrNone = (name: string, ask: Ask) =>
+  Promise.resolve()
+    .then(() => ask(name + '?'))
+    .catch(() => 'none')
+export const loudlyAsked = (name: string, ask: Ask) => Promise.resolve(ask(name.trim())).then((s) => s + '!')
+export const askedLoudly = (name: string, ask: Ask) => Promise.resolve(ask(name.trim()) + '!')
+export const wrappedId = (x: any) => Promise.resolve(x.id).then((id) => ({ id }))
+export const idWrapped = (x: any) => Promise.resolve({ id: x.id })
+
+// Loose ends. The answer is there, but something is still going on.
+const tellA = async (text: string) => {
+  await null
+  console.log('a ' + text)
+}
+const tellB = async (text: string) => {
+  await null
+  console.log('b ' + text)
+}
+export function trackedA(text: string) {
+  void tellA(text)
+  return text.length + 1
+}
+export function trackedB(text: string) {
+  void tellB(text)
+  return 1 + text.length
+}
+export function untracked(text: string) {
+  const { length } = text
+  return length + 1
+}
+export function trackedToo(text: string) {
+  tellA(text).then(() => {})
+  return 1 + text.length
+}
+export function trackedNextTick(text: string) {
+  process.nextTick(() => console.log('a ' + text))
+  return 1 + text.length
+}
+export async function toldFirst(text: string) {
+  await tellA(text)
+  return text.length + 2
+}
+export async function toldAfterwards(text: string) {
+  void tellA(text)
+  return 2 + text.length
+}
+const picky = async (text: string) => {
+  if (text.length > 3) throw new Error('too long: ' + text)
+}
+export async function crashesLater(text: string) {
+  void picky(text)
+  return text.length * 3
+}
+export async function neverCrashes(text: string) {
+  picky(text).catch(() => {})
+  return 3 * text.length
+}
+
+// It hands back something from a package that is not here, and goes on with it afterwards. Whoever is asked next has
+// nothing to do with that.
+export async function opensEditor(name: string) {
+  void Promise.resolve().then(async () => {
+    await null
+    await null
+    editor.open(name)
+  })
+  return { name, editor }
+}
+export function afterTheEditor(name: string): string {
+  return `${name.trim()} (edited)`
+}
+export function longAfterTheEditor(name: string): string {
+  return name.trim() + ' (edited)'
 }

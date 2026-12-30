@@ -2,6 +2,7 @@
 // is gone. What nobody notices is either no change at all, or a question that is missing.
 //   npm run bench:mutants -- cline               up to three changes in up to 1,000 functions of a project
 //   npm run bench:mutants -- cline --all --show   in every function, and print what went unnoticed
+//   npm run bench:mutants -- cline --only=await   only this kind of change
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
@@ -16,6 +17,7 @@ import { chosen, fetchRepo, HERE } from './repos.mjs'
 const args = process.argv.slice(2)
 const show = args.includes('--show')
 const most = args.includes('--all') ? Infinity : 1000
+const only = args.find((x) => x.startsWith('--only='))?.slice(7)
 const EACH = 3
 const RESULTS = join(HERE, 'mutants.json')
 
@@ -65,6 +67,7 @@ const METHODS = {
   isFinite: 'isInteger',
   isSafeInteger: 'isInteger',
   find: 'findLast',
+  findLast: 'find',
   push: 'unshift',
   getHours: 'getUTCHours',
   getDate: 'getUTCDate',
@@ -109,6 +112,7 @@ function changes(root, src) {
       if (x.questionDotToken)
         out.push({ kind: '?.', start: x.questionDotToken.pos, end: x.questionDotToken.end, text: '.' })
       if (Object.hasOwn(METHODS, name) && !nothing(x, src)) add('method', x.name, METHODS[name])
+      if (!COMMON.has(name)) add('another part', x.name, name + 'X')
       if (
         /^(trim|toLowerCase|toUpperCase)$/.test(name) &&
         ts.isCallExpression(x.parent) &&
@@ -131,11 +135,51 @@ function changes(root, src) {
       /\b(return|continue|throw)\b/.test(x.thenStatement.getText(src))
     )
       add('guard left out', x, '')
+    else if (ts.isAwaitExpression(x)) add('await left out', x, x.expression.getText(src))
+    // [...list] and { ...box }: a copy of its own, or the very thing.
+    else if (
+      (ts.isArrayLiteralExpression(x) && x.elements.length === 1 && ts.isSpreadElement(x.elements[0])) ||
+      (ts.isObjectLiteralExpression(x) && x.properties.length === 1 && ts.isSpreadAssignment(x.properties[0]))
+    )
+      add('copy left out', x, (x.elements ?? x.properties)[0].expression.getText(src))
+    else if (x.kind === ts.SyntaxKind.TrueKeyword) add('yes or no', x, 'false')
+    else if (x.kind === ts.SyntaxKind.FalseKeyword) add('yes or no', x, 'true')
+    else if (x.kind === ts.SyntaxKind.NullKeyword && !ts.isBinaryExpression(x.parent))
+      add('nothing', x, 'undefined')
+    else if (ts.isIdentifier(x) && x.text === 'undefined' && !ts.isBinaryExpression(x.parent))
+      add('nothing', x, 'null')
     ts.forEachChild(x, walk)
   }
   walk(root)
-  return out
+  return only ? out.filter((c) => c.kind.startsWith(only)) : out
 }
+// What every list, text or date has is somebody else's. The rest are parts that this project gave a name.
+const COMMON = new Set([
+  ...['length', 'size', 'prototype', 'constructor'],
+  ...[
+    Array,
+    String,
+    Number,
+    Boolean,
+    Date,
+    RegExp,
+    Map,
+    Set,
+    WeakMap,
+    Promise,
+    Function,
+    Object,
+    Symbol,
+    BigInt,
+  ]
+    .flatMap((c) => [c.prototype, c])
+    .concat(Math, JSON, Reflect, Uint8Array.prototype, URL.prototype, URLSearchParams.prototype, console)
+    .flatMap((x) =>
+      Object.getOwnPropertyNames(x).filter(
+        (k) => typeof Object.getOwnPropertyDescriptor(x, k).value === 'function',
+      ),
+    ),
+])
 const dice = (text) => createHash('md5').update(text).digest().readUInt32LE(0)
 
 // The same file with changed functions at its end.
@@ -241,7 +285,7 @@ for (const r of chosen(args)) {
     for (const m of missed.sort((a, b) => (a.kind < b.kind ? -1 : 1)))
       console.log(`  ${m.kind.padEnd(15)} ${m.name} ${m.file}:${m.line}\n      ${m.around}`)
 }
-writeFileSync(RESULTS, JSON.stringify(results, null, 2) + '\n')
+if (!only) writeFileSync(RESULTS, JSON.stringify(results, null, 2) + '\n')
 console.log()
 for (const [kind, { noticed, unsure, missed }] of Object.entries(total).sort(
   (a, b) => b[1].missed - a[1].missed,

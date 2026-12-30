@@ -234,6 +234,11 @@
    "clamp packages/ui/src/components/react/assistant-ui/elements/flow-expand.tsx:30"
   ],
   [
+   "clampText packages/cloud/src/runTelemetry.ts:72",
+   "sliceAtCodePoint packages/ui/src/components/react-native/assistant-ui/elements/conversation-map.aui.tsx:19",
+   "sliceAtCodePoint packages/ui/src/components/react/assistant-ui/elements/conversation-map.aui.tsx:51"
+  ],
+  [
    "findBundled packages/ui/src/components/react/assistant-ui/elements/shiki-highlighter.tsx:102",
    "getOwn packages/react-mcp/src/resources/validateElicitationContent.ts:9",
    "ownValue packages/unist-util-statepatch/src/diff.ts:9"
@@ -413,10 +418,6 @@
    "isOptionalBoolean packages/react-pi/src/client/validation.ts:14"
   ],
   [
-   "isSameComponents packages/markdown/src/components.ts:8",
-   "shallowEqualRecords packages/react/src/unstable/useModelContextSnapshot.ts:58"
-  ],
-  [
    "isSize packages/generative-frame/src/widget.ts:407",
    "nonNeg packages/remote-components-protocol/src/validate.ts:21"
   ],
@@ -453,6 +454,10 @@
    "pad packages/generative-ui/src/temporal.ts:125"
   ],
   [
+   "parse packages/trajectory/src/convert/claude-code-channels.ts:212",
+   "parseObject scripts/check-version-patch.mjs:61"
+  ],
+  [
    "readOutcome apps/registry/templates/eve/components/eve-ask-question.tsx:22",
    "readOutcome templates/eve/components/eve-ask-question.tsx:22"
   ],
@@ -467,10 +472,6 @@
   [
    "setOwnProperty packages/generative-ui/src/setOwnProperty.ts:2",
    "setOwnProperty packages/react-devtools/src/utils/serialization.ts:6"
-  ],
-  [
-   "sliceAtCodePoint packages/ui/src/components/react-native/assistant-ui/elements/conversation-map.aui.tsx:19",
-   "sliceAtCodePoint packages/ui/src/components/react/assistant-ui/elements/conversation-map.aui.tsx:51"
   ],
   [
    "spec packages/generative-ui/src/native/testUtils.tsx:125",
@@ -505,6 +506,10 @@
    "toBuffer packages/assistant-stream/src/resumable/stores/redis.ts:162"
   ],
   [
+   "toVoiceTurn packages/ui/src/components/react-native/assistant-ui/elements/voice-conversation.aui.tsx:26",
+   "toVoiceTurn packages/ui/src/components/react/assistant-ui/elements/voice-conversation.aui.tsx:29"
+  ],
+  [
    "truncate packages/generative-frame/src/runtime/diagnostics.ts:15",
    "truncate packages/generative-frame/src/widget.ts:401"
   ],
@@ -535,6 +540,11 @@
    "deepEqual packages/remote-components-protocol/src/codec.ts:340"
   ],
   [
+   "isCalendarDate packages/generative-ui/src/temporal.ts:39",
+   "isCalendarDate packages/generative-ui/src/vocabulary/formatValue.ts:39",
+   "isCalendarDate packages/ui/src/components/react/assistant-ui/elements/data-table.tsx:100"
+  ],
+  [
    "isLoopbackHostname packages/cli/src/lib/cloud-url.ts:1",
    "isLoopbackHostname packages/react-mcp/src/utils/serverUrl.ts:9",
    "isLoopbackHostname packages/setup-agent/src/protocol.ts:366"
@@ -555,10 +565,6 @@
   [
    "indentOf packages/cmdfold/src/roles.ts:2794",
    "indentOf packages/trajectory/src/tree/heredoc.ts:89"
-  ],
-  [
-   "isCalendarDate packages/generative-ui/src/vocabulary/formatValue.ts:39",
-   "isCalendarDate packages/ui/src/components/react/assistant-ui/elements/data-table.tsx:100"
   ],
   [
    "isJsonRpcMessage packages/generative-frame/src/rpc.ts:83",

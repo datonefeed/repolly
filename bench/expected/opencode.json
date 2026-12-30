@@ -147,16 +147,6 @@
    "lines packages/core/src/codemode/diffs.ts:99"
   ],
   [
-   "decode packages/core/src/codemode/bun.ts:316",
-   "decode packages/util/src/bom.ts:44",
-   "kittyReplies packages/cli-rs/parity/pty/run.ts:448"
-  ],
-  [
-   "decodeText packages/core/src/codemode/snapshot-file.ts:159",
-   "decodeUtf8 packages/core/src/plugin/gui.ts:34",
-   "text packages/core/src/codemode/bun.ts:258"
-  ],
-  [
    "errorMessage packages/core/src/repository-cache.ts:241",
    "errorMessage packages/sdk/src/internal/environment/promise.ts:36",
    "message packages/cli-rs/crates/plugin/src/pipe/host.ts:354"
@@ -272,10 +262,6 @@
    "tool packages/cli-rs/parity/scenarios/E.7b/blocks.app.ts:20"
   ],
   [
-   "active packages/cli/src/commands/handlers/auth/form.ts:152",
-   "active packages/tui/src/component/dialog-integration.tsx:1056"
-  ],
-  [
    "asArray packages/codemode/src/codemode/openapi/spec.ts:20",
    "list packages/tui/src/mini/tool.ts:258"
   ],
@@ -336,12 +322,20 @@
    "modelKey packages/data/app/src/routes/compare-cards.tsx:184"
   ],
   [
+   "decode packages/core/src/codemode/bun.ts:316",
+   "kittyReplies packages/cli-rs/parity/pty/run.ts:448"
+  ],
+  [
    "decode packages/desktop/plugins/ssh/decode.js:4",
    "decode packages/desktop/plugins/wsl/decode.js:4"
   ],
   [
    "decode packages/tui/src/component/media/model.ts:229",
    "decode packages/util/src/media.ts:227"
+  ],
+  [
+   "decodeText packages/core/src/codemode/snapshot-file.ts:159",
+   "decodeUtf8 packages/core/src/plugin/gui.ts:34"
   ],
   [
    "dirKey packages/desktop/plugins/details/lists.js:66",
@@ -370,6 +364,10 @@
   [
    "encode packages/cli-rs/parity/lib/fake-server.ts:154",
    "frame packages/simulation/src/backend/openai.ts:100"
+  ],
+  [
+   "encode packages/plugins/s3-artifacts/index.ts:165",
+   "encodeQuery packages/desktop/plugins/browser/address.js:91"
   ],
   [
    "equalSecret packages/server/src/auth.ts:35",
@@ -746,24 +744,11 @@
  ],
  "drifted": [
   [
-   "errorMessage packages/cli/src/util/error.ts:1",
-   "errorMessage packages/client/src/solid/connection.ts:263",
-   "errorMessage packages/core/src/command.ts:114",
-   "errorMessage packages/core/src/repository-cache.ts:241",
-   "errorMessage packages/tui/src/util/error.ts:121"
-  ],
-  [
    "truncate packages/cli/src/commands/handlers/stats.ts:288",
    "truncate packages/core/src/plugin/goal.ts:565",
    "truncate packages/core/src/session/subagent-completion.ts:45",
    "truncate packages/script/src/highlights.ts:54",
    "truncate packages/tui/src/routes/session/form.tsx:42"
-  ],
-  [
-   "clamp packages/cli-rs/crates/plugin/src/pipe/compat/render.ts:880",
-   "clamp packages/plugin-browser/src/stream-mux.ts:1250",
-   "clamp services/site/src/component/font/plate.tsx:116",
-   "clamp services/site/src/component/site/device-preview-panel.tsx:631"
   ],
   [
    "matches packages/tui/src/plugin/context.tsx:666",
@@ -842,10 +827,6 @@
    "field services/site/src/component/site/settings.ts:1625"
   ],
   [
-   "formatGeoTokens packages/data/app/src/routes/[lab]/[model].tsx:1193",
-   "formatGeoTokens packages/data/app/src/share/sections.ts:643"
-  ],
-  [
    "formatModelPrice packages/data/app/src/component/model-compare-detail.tsx:1154",
    "formatModelPrice packages/data/app/src/routes/[lab]/[model].tsx:1482"
   ],
@@ -866,8 +847,8 @@
    "hueDistance packages/ui/src/theme/color.ts:182"
   ],
   [
-   "isIdentStart packages/desktop/scripts/web-icons.mjs:55",
-   "isIdentStart packages/desktop/scripts/web-minify.mjs:37"
+   "integer packages/data/core/src/domain/inference.ts:478",
+   "integer packages/data/core/src/honeycomb-backfill.ts:644"
   ],
   [
    "isJsonContentType packages/desktop/apps/web/boot.js:636",
@@ -876,6 +857,10 @@
   [
    "isMissing packages/core/src/environment/local.ts:221",
    "isMissing packages/core/src/util/private-executable.ts:91"
+  ],
+  [
+   "json packages/desktop/perf/mock-server.ts:327",
+   "json services/update/src/index.ts:698"
   ],
   [
    "legalText services/site/src/component/site/legal.tsx:437",
@@ -890,16 +875,16 @@
    "matchesIfNoneMatch packages/server/src/middleware/etag.ts:37"
   ],
   [
+   "modelCost packages/data/app/src/routes/compare-radar.tsx:313",
+   "modelCost packages/data/app/src/routes/compare/index.tsx:533"
+  ],
+  [
    "norm packages/core/src/session/context-usage-classify.ts:13",
    "norm packages/desktop/scripts/guardrails/engine-revision.mjs:46"
   ],
   [
    "normalizeInput packages/tui/src/mini/tool.ts:191",
    "normalizeInput packages/tui/src/util/permission.ts:178"
-  ],
-  [
-   "number packages/data/core/src/domain/inference.ts:492",
-   "number packages/data/core/src/honeycomb-backfill.ts:658"
   ],
   [
    "prefersMarkdown packages/data/app/src/lib/language.ts:20",

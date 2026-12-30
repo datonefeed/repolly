@@ -389,6 +389,11 @@
    "clamp01 src/vs/workbench/contrib/chat/browser/voiceClient/voiceGlowController.ts:138"
   ],
   [
+   "compareOrders src/vs/workbench/contrib/debug/common/debugUtils.ts:410",
+   "numberComparator src/vs/base/common/arrays.ts:717",
+   "numericSort src/vs/base/browser/ui/list/listWidget.ts:1282"
+  ],
+  [
    "endsWith extensions/css-language-features/server/src/utils/strings.ts:23",
    "endsWith extensions/html-language-features/server/src/utils/strings.ts:43",
    "endsWith extensions/json-language-features/server/src/utils/strings.ts:9"
@@ -681,10 +686,6 @@
    "compareTwoNullableNumbers src/vs/workbench/contrib/preferences/common/preferences.ts:205"
   ],
   [
-   "compareOrders src/vs/workbench/contrib/debug/common/debugUtils.ts:410",
-   "numericSort src/vs/base/browser/ui/list/listWidget.ts:1282"
-  ],
-  [
    "compute4GramTextSimilarity extensions/copilot/src/platform/editSurvivalTracking/common/editSurvivalTracker.ts:97",
    "compute4GramTextSimilarity src/vs/platform/agentHost/node/shared/editSurvivalTracker.ts:25"
   ],
@@ -745,6 +746,10 @@
    "readStringProperty src/vs/platform/agentHost/node/copilot/mapSessionEvents.ts:431"
   ],
   [
+   "disposeAll extensions/mermaid-markdown-features/src/util/dispose.ts:8",
+   "disposeAll extensions/simple-browser/src/dispose.ts:8"
+  ],
+  [
    "distinct src/vs/base/common/arrays.ts:408",
    "withoutDuplicates src/vs/base/common/arrays.ts:593"
   ],
@@ -787,10 +792,6 @@
   [
    "filterMessages extensions/terminal-suggest/src/completions/gh.ts:12",
    "filterMessages extensions/terminal-suggest/src/completions/pnpm.ts:11"
-  ],
-  [
-   "filterWorktreeSymlinkFolders extensions/git/src/worktreeSymlink.ts:39",
-   "filterWorktreeSymlinkFolders src/vs/platform/agentHost/node/agentHostGitService.ts:2163"
   ],
   [
    "findContainingDirectory extensions/git/src/worktreeInclude.ts:114",
@@ -847,10 +848,6 @@
   [
    "getExtensionGalleryManifestResourceUri src/vs/platform/extensionManagement/common/extensionGalleryManifest.ts:86",
    "getMcpGalleryManifestResourceUri src/vs/platform/mcp/common/mcpGalleryManifest.ts:51"
-  ],
-  [
-   "getLanguageModelCache extensions/css-language-features/server/src/languageModelCache.ts:14",
-   "getLanguageModelCache extensions/html-language-features/server/src/languageModelCache.ts:14"
   ],
   [
    "getLineStarts src/vs/platform/agentHost/node/agentHostFileEditRevert.ts:418",
@@ -1301,6 +1298,10 @@
    "pushTrimmedPart src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/consoleCompactor/consoleCompactor.ts:932"
   ],
   [
+   "readContent src/vs/platform/agentHost/node/fileEditAccept.ts:85",
+   "readContent src/vs/platform/agentHost/node/workingSetFileContents.ts:123"
+  ],
+  [
    "removeAnsiEscapeCodes extensions/debug-server-ready/src/extension.ts:39",
    "removeAnsiEscapeCodes src/vs/base/common/strings.ts:922"
   ],
@@ -1484,8 +1485,8 @@
    "truncate extensions/git/src/util.ts:299",
    "truncate src/vs/base/common/strings.ts:106",
    "truncate src/vs/platform/agentHost/node/copilot/copilotToolDisplay.ts:679",
-   "truncate src/vs/workbench/contrib/chat/browser/aiCustomization/copilotConnectorTools.ts:141",
-   "truncate src/vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider.ts:1660"
+   "truncate src/vs/platform/agentHost/node/shared/artifactIntegrationStatus.ts:37",
+   "truncate src/vs/workbench/contrib/chat/browser/aiCustomization/copilotConnectorTools.ts:141"
   ],
   [
    "escapeHtml extensions/copilot/src/extension/completions-core/vscode-node/extension/src/panelShared/highlighter.ts:60",
@@ -1503,6 +1504,11 @@
    "arrayHash extensions/json-language-features/client/src/utils/hash.ts:47",
    "arrayHash extensions/typescript-language-features/src/utils/hash.ts:47",
    "arrayHash src/vs/base/common/hash.ts:96"
+  ],
+  [
+   "countLines extensions/copilot/src/extension/completions-core/vscode-node/lib/src/suggestions/partialSuggestions.ts:14",
+   "countLines src/vs/workbench/contrib/chat/browser/widget/input/editor/chatPasteProviders.ts:583",
+   "countLines src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/consoleCompactor/consoleCompactor.ts:121"
   ],
   [
    "getErrorCode extensions/copilot/src/extension/chatSessions/vscode-node/legacySessionMetadataBackfill.ts:390",
@@ -1533,6 +1539,11 @@
    "stableStringify src/vs/base/common/objects.ts:207",
    "stableStringify src/vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheDiff.ts:267",
    "stableStringify src/vs/workbench/contrib/chat/browser/voiceClient/voiceClientService.ts:1922"
+  ],
+  [
+   "truncate extensions/git/src/util.ts:299",
+   "truncate src/vs/base/common/strings.ts:106",
+   "truncate src/vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider.ts:1660"
   ],
   [
    "asRecord extensions/copilot/src/platform/image/common/imageTelemetry.ts:223",
@@ -1667,8 +1678,12 @@
    "isUserDataProfileTemplate src/vs/workbench/services/userDataProfile/common/userDataProfile.ts:69"
   ],
   [
-   "normalizeMimeType extensions/copilot/src/util/common/imageUtils.ts:135",
-   "normalizeMimeType src/vs/base/common/dataTransfer.ts:151"
+   "isWhitespaceChar src/vs/editor/contrib/inlineCompletions/browser/model/editKind.ts:19",
+   "isWhitespaceChar src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/consoleCompactor/consoleCompactor.ts:1645"
+  ],
+  [
+   "normalizeMimeType src/vs/base/common/dataTransfer.ts:151",
+   "normalizeMimeType src/vs/base/common/mime.ts:128"
   ],
   [
    "normalizePath extensions/git/src/util.ts:308",
@@ -1717,14 +1732,6 @@
   [
    "toIconvLiteEncoding src/vs/base/node/terminalEncoding.ts:28",
    "toIconvLiteEncoding src/vs/workbench/services/textfile/common/encoding.ts:416"
-  ],
-  [
-   "truncate extensions/git/src/util.ts:299",
-   "truncate src/vs/platform/agentHost/node/shared/artifactIntegrationStatus.ts:37"
-  ],
-  [
-   "truncateMiddle src/vs/base/common/strings.ts:118",
-   "truncateMiddle src/vs/platform/agentHost/common/agentHostConversationContext.ts:86"
   ],
   [
    "withMessageRequestHiddenFromTranscript src/vs/platform/agentHost/common/meta/agentMessageMeta.ts:38",

@@ -218,6 +218,10 @@
    "verifyJSON apps/studio/components/grid/components/editor/JsonEditor.tsx:30"
   ],
   [
+   "isValidTimeZone apps/www/lib/eventsUtils.ts:57",
+   "isValidTimezone apps/studio/lib/datetime.tsx:35"
+  ],
+  [
    "joinSqlFragments apps/studio/data/logs/safe-analytics-sql.ts:131",
    "joinSqlFragments packages/pg-meta/src/pg-format/index.ts:421"
   ],
@@ -236,6 +240,10 @@
   [
    "parseEmails apps/studio/components/interfaces/Organization/BillingSettings/BillingEmail.utils.tsx:27",
    "parseEmails apps/studio/components/interfaces/Organization/TeamSettings/InviteMemberButton.utils.ts:44"
+  ],
+  [
+   "parseHref apps/www/lib/cross-zone.ts:17",
+   "parseHref apps/www/oxlint-rules/no-cross-zone-link.cjs:25"
   ],
   [
    "parseStoragePath apps/studio/components/interfaces/Storage/StorageExplorer/StorageExplorer.utils.tsx:68",
@@ -318,6 +326,10 @@
   [
    "isRecord apps/studio/data/database/db-integrity.schema.ts:102",
    "isRecord apps/studio/lib/ai/braintrust-logger.ts:47"
+  ],
+  [
+   "toNumber apps/studio/components/interfaces/DiskManagement/ComputeAndDiskUsageCharts.utils.ts:24",
+   "toNumber apps/studio/components/interfaces/Functions/EdgeFunctionOverview/EdgeFunctionOverview.utils.ts:127"
   ]
  ]
 }

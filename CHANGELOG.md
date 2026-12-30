@@ -2,26 +2,54 @@
 
 ## Not released yet
 
-- Async functions are asked as well. A rejection counts like an error that was thrown, and a function that hands back a promise is only ever compared as the same as others that do.
-- Whoever waits for something that is no promise hopes for one, and we have none to give. Such copies are only certain when they are written the same.
+Async functions are asked as well. [Reece Harding](https://github.com/ReeceHarding) wrote that, and it is the first part of repolly by somebody else.
+
+- A rejection counts like an error that was thrown, and a function that hands back a promise is only ever the same as others that do.
+- An `await` that is missing is not overlooked. Nothing repolly hands in is a real promise, so a function that waits for one, or should, is only certain when the others are written the same. We left out AWAITS in the projects we measure, one at a time, and never once were the two functions called copies.
+- What goes on after the answer counts too, also when the function itself is not async: a log that comes too late, a list that is filled when it was handed back already, an error that nobody catches.
+
+JavaScript without types is asked as thoroughly as TypeScript. repolly looks at what the code does with a parameter: `w * h` takes numbers, `new URL(x)` takes a text, `list[i].price` takes a list of things with a price, and whoever calls `fn(x)` takes a callback. Nobody has promised that any of it is there, so once one function asks whether it is, all of them are asked without it. A function in a script and its twin with types are seen as copies now, like three times `median` in Next.js.
+
+Fewer wrong ones. We wrote 953 pairs of functions that look like copies and are not ([bench/traps](bench/traps/README.md)), and asked all of them twice, once without their types. 0.1.1 fell for 77 of them, or for 88 without types, and this version for none. Two functions are only called the same when they also agree on these:
+
+- An error, an instance of some class or an object without a parent that has the very part they look for ([#11](https://github.com/datonefeed/repolly/issues/11)).
+- A callback that nobody has written a type for. It always said 1, and then the largest by `fn` is the same as the smallest by `fn`.
+- What a callback is told at that moment. `onStep(state); state.n++` used to be the same as `state.n++; onStep(state)`, if both caught its errors.
+- All of the words, numbers and names in the code. Questions about typed objects used to take the first sixty, and nobody heard about the rest.
+- Bytes that start with a byte order mark, like many files from Windows. `TextDecoder` takes it away and `Buffer` keeps it.
+- Lists that go deeper than the number in `flat(3)`, up to `flat(7)`. Nobody can look further down than that.
+- Another year. `© 2026` used to be the same as `© ${new Date().getFullYear()}`.
+- Right now, and just as far from now as the code says. `exp * 1000 < Date.now()` used to be the same as `exp * 1000 < Date.now() + 60_000`.
+- The same name twice, in `?page=1&page=2`, in cookies or in the lines of a file. Some take the first one, some the last.
+- `{ a: undefined }`, which has a key and nothing in it.
+- A list of exactly ten for somebody who is no VIP. `user.vip || items.length > 10` used to be told from `>= 10` by luck alone.
+- A part that is there and empty, however deep it is: `modes[0]?.id ?? 'direct'` and `||`.
+- What is left behind besides the answer: an exit code, a warning, a `console.group`, a performance mark.
+- What a class does, and not only what it is called and what is in it.
+- Bytes of their own or a window on those that went in, like `slice` and `subarray`. And whether a list that went in got one more item, or was replaced by a longer one.
+
+The same result every time:
+
+- A function that changes something of JavaScript itself, such as `Object.assign(all[id], more)` when the id is "constructor", no longer spoils the answers of everybody after it.
+- What a file starts while it loads no longer gets in the way of the first question, and what it leaves on the global object is only there for its own functions.
+- A buffer no longer has the texts of others next to it. `Buffer.from('a').buffer` said something else depending on who was asked before.
+- `navigator` says the same on every computer.
+- Nobody sees what time it is. `new Intl.DateTimeFormat().format()`, `performance.mark()`, `new Event('x').timeStamp`, `new File([], 'x').lastModified` and `process.threadCpuUsage()` still had the real clock.
+- A pattern that would take seconds on a long text no longer ends the child on a slow computer, and with it the answers of a function. How far it may run is counted like any other work.
+- A function with very long answers, or with a part of its own called `$map`, no longer goes missing.
 
 Where it used to say nothing:
 
 - The hook says once when it has nothing to compare with: before the first run in a repo, and after an update of repolly or of Node. It used to say nothing, which looked just like "no copy".
 - The hook works in a repo that asks for another package manager (`devEngines` in its `package.json`) or for a registry of its own. There npm refuses to start anything with `npx`, and nobody heard of it. The skill knows what to do about it.
-- `repolly check` lists the new and changed functions it could not ask, and why: async ones, methods, functions inside objects, a default export without a name. It used to say "No new or changed function to look at". In the data they are `notAsked`.
+- `repolly check` lists the new and changed functions it could not ask, and why: methods, functions inside objects, a default export without a name. It used to say "No new or changed function to look at". In the data they are `notAsked`.
 - The skill knows that the first run in a large repo takes minutes, and that nothing is kept when it is cut off.
 
 Better advice in repos with many packages:
 
-- The hook and `repolly check` point to a copy that the file can use: one in the same package, or one that another package hands out, if a `package.json` above the file asks for that package. They used to name the best one in the whole repo. In the projects we measure, nearly half of those could not be imported from where the copy was.
+- The hook and `repolly check` point to a copy that the file can use: one in the same package, or one that another package hands out, if a `package.json` above the file asks for that package. They used to name the best one in the whole repo. In the projects we measure, REACH of those could not be imported from where the copy was.
 - The hook says what to import it from, such as `"@n8n/utils/is-record"`.
 - When no copy is within reach, the hook says nothing, because there is nothing to import. `repolly check` still lists them and says so. In the data that is `withinReach`.
-
-Fewer wrong ones. Two functions are only called the same when they also agree on these:
-
-- Bytes that start with a byte order mark, like many files from Windows. `TextDecoder` takes it away and `Buffer` keeps it.
-- Lists that go deeper than the number in `flat(3)`, up to `flat(5)`. Nobody can look further down than that.
 
 ## 0.1.1
 

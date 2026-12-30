@@ -7,6 +7,11 @@
    "toButtonsMask packages/playwright-core/src/server/webkit/wkInput.ts:41"
   ],
   [
+   "disposeAll packages/isomorphic/disposable.ts:21",
+   "disposeAll packages/playwright-core/src/client/disposable.ts:73",
+   "disposeAll packages/playwright-core/src/server/disposable.ts:37"
+  ],
+  [
    "isRegExp packages/isomorphic/rtti.ts:19",
    "isRegExp packages/isomorphic/urlMatch.ts:106",
    "isRegExp packages/protocol/src/serializers.ts:196"
@@ -126,10 +131,6 @@
   [
    "indent packages/playwright/src/matchers/toMatchAriaSnapshot.ts:185",
    "indent packages/playwright/src/matchers/toMatchSnapshot.ts:456"
-  ],
-  [
-   "sanitizeForFilePath packages/playwright-core/src/tools/backend/tab.ts:816",
-   "sanitizeForFilePath packages/utils/fileUtils.ts:84"
   ]
  ]
 }

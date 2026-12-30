@@ -1272,3 +1272,100 @@ export function unpacked(crate: { boxed: unknown[] }): unknown[] {
   const all = crate.boxed.flat()
   return all.length > 20 ? all.slice(0, 20) : all
 }
+
+// Found in n8n. An error, an instance of some class or an object without a parent, with the very part that is looked for.
+const isLiteral = (x: unknown): x is Record<string, unknown> =>
+  typeof x === 'object' &&
+  x !== null &&
+  !Array.isArray(x) &&
+  (Object.getPrototypeOf(x) as object)?.constructor?.name === 'Object'
+const isAnyObject = (x: unknown): x is Record<string, unknown> =>
+  x !== null && typeof x === 'object' && !Array.isArray(x) && !(x instanceof Date)
+export function hasJson(item: unknown) {
+  if (!isLiteral(item)) return false
+  return Object.keys(item).includes('json')
+}
+export function hasJsonToo(item: unknown) {
+  if (!isAnyObject(item)) return false
+  return Object.keys(item).includes('json')
+}
+// Eight lists deep, which is as far as anybody can look.
+export const openSix = (list: unknown[]): unknown[] => list.flat(6)
+export const openSeven = (list: unknown[]): unknown[] => list.flat(7)
+export const openEight = (list: unknown[]): unknown[] => list.flat(8)
+export const openNine = (list: unknown[]): unknown[] => list.flat(9)
+// How many cores there are is a question about the computer.
+export const workersFor = (n: number) => Math.min(n, navigator.hardwareConcurrency)
+export const twoAtMost = (n: number) => (n > 2 ? 2 : n)
+// When the id is "constructor", this leaves everybody after it without Object.assign.
+export function fileUnder(all: Record<string, any>, id: string, more: object) {
+  Object.assign((all[id] ??= {}), more, { assign: id })
+  return all[id].assign
+}
+export const withKind = (x: { kind?: string; size?: number }) => Object.assign({}, x, { kind: 'box' })
+export const asBox = (x: { kind?: string; size?: number }) => ({ ...x, kind: 'box' })
+
+// The same name twice in one text: ?page=1&page=2, two cookies, two lines of a file.
+export const pageAsked = (query: string) => new URLSearchParams(query).get('page')
+export const lastPageAsked = (query: string) => new URLSearchParams(query).getAll('page').at(-1) ?? null
+export const cookieCalled = (cookies: string, name: string) =>
+  cookies.split('; ').find((c) => c.startsWith(name + '='))?.slice(name.length + 1)
+export const lastCookieCalled = (cookies: string, name: string) =>
+  cookies.split('; ').findLast((c) => c.startsWith(name + '='))?.slice(name.length + 1)
+// Bytes of their own, or a window on the ones that went in.
+export const headBytes = (bytes: Uint8Array) => bytes.slice(0, 4)
+export const headWindow = (bytes: Uint8Array) => bytes.subarray(0, 4)
+export const headCopied = (bytes: Uint8Array) => new Uint8Array([...bytes].slice(0, 4))
+// Whoever has the old list sees the first one and not the second.
+export function tagAdded(tags: Map<string, string[]>, key: string, tag: string) {
+  const list = tags.get(key) ?? []
+  list.push(tag)
+  tags.set(key, list)
+}
+export function tagListed(tags: Map<string, string[]>, key: string, tag: string) {
+  tags.set(key, [...(tags.get(key) ?? []), tag])
+}
+// { a: undefined } has a key, and nothing in it.
+type Margins = { left?: number; right?: number }
+export const marginsNamed = (m: Margins) => Object.keys(m).length
+export const marginsGiven = (m: Margins) => Object.values(m).filter((v) => v != null).length
+// The same name, the same insides, and a method that does something else.
+const Dial = (() => {
+  class Dial { constructor(public turn: number) {} next() { return this.turn + 1 } }
+  return Dial
+})()
+const OtherDial = (() => {
+  class Dial { constructor(public turn: number) {} next() { return this.turn + 2 } }
+  return Dial
+})()
+const SameDial = (() => {
+  class Dial { constructor(public turn: number) {} next() { return this.turn + 1 } }
+  return Dial
+})()
+export const dialAt = (turn: number) => new Dial(turn * 1.5)
+export const dialSetTo = (turn: number) => new OtherDial(turn * 1.5)
+export const dialTurned = (turn: number) => new SameDial(turn * 1.5)
+// The same until New Year, and the same all morning.
+export const copyrightOf = (owner: string) => `© ${new Date().getFullYear()} ${owner}`
+export const copyrightNow = (owner: string) => `© 2026 ${owner}`
+export const greeted = (guest: string) => (new Date().getHours() < 12 ? 'Good morning, ' : 'Hello, ') + guest
+export const welcomed = (guest: string) => (new Date().getHours() < 11 ? 'Good morning, ' : 'Hello, ') + guest
+// The type knows of no part that is a yes or a no, but whoever asks for one by name has to expect anything.
+type Notes = { title?: string; cost?: number; size?: { width: number } }
+export function noteFlag(notes: Notes | undefined, name: string): boolean | undefined {
+  const value = notes?.[name as keyof Notes] as unknown
+  return typeof value === 'boolean' ? value : undefined
+}
+export const flagIn = (box: Notes | undefined, key: string): boolean | undefined => {
+  const it = (box as Record<string, unknown> | undefined)?.[key]
+  if (typeof it !== 'boolean') return undefined
+  return it
+}
+// A token that is good for another half a minute, and the clock of that token counts seconds.
+type Pass = { exp?: number; sub?: string }
+export const sessionOver = (pass: Pass) => !pass.exp || pass.exp * 1000 < Date.now()
+export const sessionNearlyOver = (pass: Pass) => !pass.exp || pass.exp * 1000 < Date.now() + 60_000
+export const sessionEnded = (pass: Pass) => (pass.exp ? new Date().getTime() > pass.exp * 1000 : true)
+// Only a grey that is just in the middle.
+export const darkText = ([r, g, b]: [number, number, number]) => (r * 299 + g * 587 + b * 114) / 1000 > 128
+export const darkTextToo = ([r, g, b]: [number, number, number]) => (r * 299 + g * 587 + b * 114) / 1000 >= 128

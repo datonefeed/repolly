@@ -77,6 +77,10 @@
    "authenticatedOrPublished templates/with-vercel-website/src/access/authenticatedOrPublished.ts:3"
   ],
   [
+   "beforeSyncWithSearch templates/website/src/search/beforeSync.ts:3",
+   "beforeSyncWithSearch templates/with-vercel-website/src/search/beforeSync.ts:3"
+  ],
+  [
    "capitaliseFirstLetter templates/ecommerce/src/utilities/capitaliseFirstLetter.ts:1",
    "capitalizeFirstLetter packages/payload/src/utilities/formatLabels.ts:4"
   ],
@@ -157,16 +161,20 @@
    "isVersionedConfigTypeName packages/codemod/src/transforms/remove-versions-true/index.ts:12"
   ],
   [
+   "populateAuthors templates/website/src/collections/Posts/hooks/populateAuthors.ts:8",
+   "populateAuthors templates/with-vercel-website/src/collections/Posts/hooks/populateAuthors.ts:8"
+  ],
+  [
    "relationship packages/db-mongodb/src/models/buildSchema.ts:661",
    "upload packages/db-mongodb/src/models/buildSchema.ts:931"
   ],
   [
-   "removeUndefined packages/payload/src/utilities/removeUndefined.ts:1",
-   "removeUndefined packages/ui/src/utilities/removeUndefined.ts:1"
+   "relationship packages/payload/src/fields/validations.ts:856",
+   "upload packages/payload/src/fields/validations.ts:753"
   ],
   [
-   "revalidateDelete templates/website/src/collections/Pages/hooks/revalidatePage.ts:35",
-   "revalidateDelete templates/with-vercel-website/src/collections/Pages/hooks/revalidatePage.ts:35"
+   "removeUndefined packages/payload/src/utilities/removeUndefined.ts:1",
+   "removeUndefined packages/ui/src/utilities/removeUndefined.ts:1"
   ],
   [
    "revalidateFooter templates/website/src/Footer/hooks/revalidateFooter.ts:5",
@@ -224,6 +232,10 @@
   [
    "requireDocumentID packages/plugin-ecommerce/src/endpoints/confirmOrder.ts:576",
    "requireDocumentID packages/plugin-ecommerce/src/payments/adapters/stripe/confirmOrder.ts:185"
+  ],
+  [
+   "sanitizeUrl packages/payload/src/utilities/sanitizeUrl.ts:6",
+   "sanitizeUrl packages/richtext-lexical/src/lexical/utils/url.ts:1"
   ]
  ]
 }

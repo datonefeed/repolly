@@ -5,21 +5,49 @@ class Foo {
   }
 }
 // Things we handed in ourselves. Seeing one come back in an answer is not a mystery.
-export const given = new WeakSet()
+export const given = new WeakSet([Foo]) // box[key], and the key is "constructor"
 const give = (x) => {
   given.add(x)
   return x
 }
 // Every call a function makes to a callback we gave it, in order.
 export const calls = []
+// And what was in there at that moment. onStep(state), state.n++ and state.n++, onStep(state) look the same afterwards.
+const then = new WeakMap()
+const asText = (args) => {
+  try {
+    return JSON.stringify(args) ?? ''
+  } catch {
+    return ''
+  }
+}
+export function note(args) {
+  if (calls.length >= 200) return
+  calls.push(args)
+  then.set(args, asText(args))
+}
+// The first calls as they were, if any of them looks different now.
+export function calledWith(list) {
+  const was = list.map((args) => then.get(args))
+  return was.some((t, i) => t !== undefined && t !== asText(list[i]))
+    ? `[${was.map((t) => t || 'null')}]`
+    : null
+}
 // And which callback that was. view.open() and view.close() get the same and hand back the same. They go by their number
-// in the question. Of a plain () => 1 it only counts whether it was called, and not how often.
+// in the question. Of a plain () => 1 it only counts whether it was called and with what, and not how often.
 let made = 0
 let names = []
 let rung = []
 const plain = new Set()
+// Was one of them called that may have to answer with a promise? Ours never do. See __repollyWait in jail.mjs.
+let owed = false
+export const owes = () => owed
+export const wasCalled = () => rung.length + plain.size > 0
+const mayWait = (r) =>
+  !r || Boolean(r.l) || /^(unknown|hole)$/.test(r.t) || (r.t === 'union' && r.of.some(mayWait))
 export function hush() {
   made = 0
+  owed = false
   names = []
   rung = []
   calls.length = 0
@@ -33,13 +61,30 @@ export const whoRang = (bells) => {
   return { text, names: [...new Set([...rung, ...plain])].flatMap((n) => names[n] ?? []).slice(0, 3) }
 }
 
-export function makeLive(FakeDate, hole, reply) {
+export function makeLive(FakeDate, hole, reply, listen) {
+  const PLAIN = {}
   const live = (x) => {
     if (!x || typeof x !== 'object') return x
     if (Array.isArray(x)) return x.map(live)
+    try {
+      const y = special(x)
+      if (y !== PLAIN) return y
+    } catch {
+      // { $map: 'x' }: somebody has a part of his own that is called like one of our marks.
+    }
+    return Object.fromEntries(
+      Object.entries(x).map(([k, v]) => {
+        const n = made
+        const y = live(v)
+        if (typeof y === 'function' && made === n + 1) names[n] = k
+        return [k, y]
+      }),
+    )
+  }
+  const special = (x) => {
     if (x.$u || x.$omit) return undefined
     if (x.$nan) return NaN
-    if (x.$rep) {
+    if (Array.isArray(x.$rep)) {
       const [part, n, before = '', after = ''] = x.$rep
       return before + part.repeat(Math.ceil(n / part.length)).slice(0, n) + after
     }
@@ -57,39 +102,65 @@ export function makeLive(FakeDate, hole, reply) {
       } catch {}
       return e
     }
-    if (x.$map !== undefined)
+    if (Array.isArray(x.$map) || x.$map === 0 || x.$map === 1)
       return Array.isArray(x.$map) ? new Map(live(x.$map)) : new Map(x.$map ? [['a', 1]] : [])
-    if (x.$set) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
-    if (x.$re) return /x/
+    if (Array.isArray(x.$set) || x.$set === 1) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
+    if (x.$re) return Array.isArray(x.$re) ? new RegExp(...x.$re) : /x/
     if (x.$url) return new URL(x.$url, 'https://example.com/')
     if (x.$fn) {
       const n = made++
-      return give(() => (plain.add(n), 1))
+      let before = null
+      return give((...args) => {
+        owed = true
+        plain.add(n)
+        const again = before?.length === args.length && args.every((y, i) => Object.is(y, before[i]))
+        if (!again && calls.length < 200) {
+          calls.push(args)
+          then.set(args, asText(args))
+          listen(then.get(args))
+        }
+        before = args
+        return 1
+      })
     }
     if (x.$cb) {
       const n = made++
       return give((...args) => {
+        const text = asText(args)
+        listen(text)
         if (calls.length < 200) {
           calls.push(args)
           rung.push(n)
+          then.set(args, text)
         }
+        if (mayWait(x.$cb.r)) owed = true
         if (x.$cb.k === 'throw') throw new Error('callback failed')
-        return live(reply(x.$cb, args))
+        return live(reply(x.$cb, text))
       })
     }
     if (x.$hole) return give(hole())
     if (x.$sym) return Symbol.for('s')
     if (x.$big) return 10n
     if (x.$box !== undefined) return Object(x.$box)
-    if (x.$foo) return new Foo()
+    if (x.$foo) return Object.assign(new Foo(), typeof x.$foo === 'object' && live(x.$foo))
     // Plain objects by their parent, but not by what they call themselves.
     if (x.$args)
       return (function () {
         return arguments
       })('a', 1)
     if (x.$tag) return { [Symbol.toStringTag]: x.$tag, a: 1 }
-    if (x.$bare !== undefined) return Object.assign(Object.create(null), x.$bare ? { a: 1 } : {})
-    if (x.$bytes) return new Uint8Array(Array.isArray(x.$bytes) ? x.$bytes : [1, 2])
+    if (x.$bare !== undefined)
+      return Object.assign(
+        Object.create(null),
+        typeof x.$bare === 'object' ? live(x.$bare) : x.$bare && { a: 1 },
+      )
+    if (x.$bytes) {
+      const list = Array.isArray(x.$bytes) ? x.$bytes : [1, 2]
+      if (!x.at) return new Uint8Array(list)
+      const all = new Uint8Array(list.length + x.at + 3).fill(9)
+      all.set(list, x.at)
+      return all.subarray(x.at, x.at + list.length)
+    }
     if (x.$buf !== undefined) return Buffer.from(x.$buf)
     if (x.$loop) {
       const o = { a: 1 }
@@ -104,14 +175,7 @@ export function makeLive(FakeDate, hole, reply) {
       return a
     }
     if (x.$str) return { toString: give(() => x.$str) }
-    return Object.fromEntries(
-      Object.entries(x).map(([k, v]) => {
-        const n = made
-        const y = live(v)
-        if (typeof y === 'function' && made === n + 1) names[n] = k
-        return [k, y]
-      }),
-    )
+    return PLAIN
   }
   return live
 }

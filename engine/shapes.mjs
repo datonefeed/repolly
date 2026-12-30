@@ -1,5 +1,5 @@
 // Makes questions out of shapes (see lib/types.mjs). The same shapes always give the same questions.
-import { NOW } from './values.mjs'
+import { NOW, PATTERNS, WAYS } from './values.mjs'
 import { P, simple } from './simple.mjs'
 
 const DAY = 86400000
@@ -60,7 +60,10 @@ const TEXT_BY_NAME = [
   [/(json|payload|body|raw|content|text|message)$/i, ['some text', '{"a":1}', '[1,2]', '{bad']],
 ]
 const NUMBER = [10, 0, 1, -1, 2.5, 1000, 999999, 90000, 0.1234, 60, 3]
-const NUMBER_BY_NAME = [[/(At|Time|timestamp|date)$/i, [NOW - DAY, NOW, NOW - 61000, 0, NOW + DAY]]]
+// What is called like this is a moment.
+export const WHEN =
+  /(At|Time|timestamp|date|when|since|until|deadline|expir\w*|created|updated|modified)$|(^|_)(exp|iat|nbf|ts|now)$/i
+const NUMBER_BY_NAME = [[WHEN, [NOW - DAY, NOW, NOW - 61000, 0, NOW + DAY]]]
 const byName = (table, name) => (name && table.find(([re]) => re.test(name))?.[1]) || []
 export const textFor = (name) => byName(TEXT_BY_NAME, name)
 const OMIT = { $omit: 1 }
@@ -145,10 +148,12 @@ export function tidy(s) {
   if (s.o) x.o = 1
   if (s.z) x.z = 1
   if (s.w) x.w = 1
+  if (s.l) x.l = 1
+  if (s.g) x.g = 1
   return x
 }
 // The shape without "may be missing" and "may be null".
-export function strip({ o: _, z: __, w: ___, ...x }) {
+export function strip({ o: _, z: __, w: ___, l: ____, g: _____, ...x }) {
   if (x.of) x.of = Array.isArray(x.of) ? x.of.map(strip) : strip(x.of)
   if (x.k) x.k = strip(x.k)
   if (x.v?.t) x.v = strip(x.v)
@@ -162,6 +167,8 @@ export function join(a, b) {
   if (b.o) x.o = 1
   if (b.z) x.z = 1
   if (b.w) x.w = 1
+  if (!b.g) delete x.g
+  if (b.r?.l) x.r = { ...a.r, l: 1 }
   if (b.h) x.h = [...(a.h ?? []), ...b.h].slice(0, 80)
   if (Array.isArray(a.of)) x.of = a.of.map((v, i) => join(v, b.of[i]))
   else if (a.of) x.of = join(a.of, b.of)
@@ -235,18 +242,32 @@ export function fits(s, v) {
   return true
 }
 const plainKind = (s) =>
-  s.t === 'array' && /^(string|number)$/.test(s.of.t) ? `array<${s.of.t}>` : P[s.t] ? s.t : null
+  s.t === 'array' && /^(string|number|unknown)$/.test(s.of.t) ? `array<${s.of.t}>` : P[s.t] ? s.t : null
 
 // Values for one shape, the most ordinary one first.
-export function values(s, max, { name, words = [], numbers = [] } = {}) {
-  const more = { words, numbers }
+export function values(s, max, { name, words = [], numbers = [], times = [], edges = [] } = {}) {
+  const more = { words, numbers, times, edges }
+  const when = name && WHEN.test(name) ? times : times.slice(0, 5)
   let out
   switch (s.t) {
     case 'string':
-      out = [...byName(TEXT_BY_NAME, name), ...TEXT.slice(0, 3), ...words, ...TEXT.slice(3)]
+      out = [
+        ...byName(TEXT_BY_NAME, name),
+        ...TEXT.slice(0, 3),
+        ...when.map((t) => new Date(t).toISOString()),
+        ...words,
+        ...TEXT.slice(3),
+      ]
       break
     case 'number':
-      out = [...byName(NUMBER_BY_NAME, name), ...NUMBER.slice(0, 4), ...numbers, ...NUMBER.slice(4)]
+      out = [
+        ...byName(NUMBER_BY_NAME, name),
+        ...NUMBER.slice(0, 4),
+        // Many a time is counted in seconds.
+        ...when.flatMap((t) => (t % 1000 ? [t] : [t, t / 1000])),
+        ...numbers,
+        ...NUMBER.slice(4),
+      ]
       break
     case 'boolean':
       out = [true, false]
@@ -255,12 +276,16 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
       out = [s.v]
       break
     case 'date':
-      out = DATES
+      out = [...DATES, ...times.map((t) => ({ $date: t }))]
       break
     case 'unknown':
     case 'record':
     case 'error':
-      out = [...take(P[s.t], Math.min(max, 24)), ...take(words, 6)]
+      out = [
+        ...take(P[s.t], Math.min(max, 24)),
+        ...take(words, 6),
+        ...edges.slice(0, 5).flatMap((n) => [n, n - 1, n + 1]),
+      ]
       if (s.t !== 'unknown') out = out.filter((v) => typeof v === 'object')
       if (s.h) out = [s.h[0], ...take(out, 8), ...s.h.slice(1), ...out]
       break
@@ -269,10 +294,14 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
         'https://example.com/path?q=1#h',
         'http://localhost:3000/',
         'https://user:pw@example.com:8080/x/',
+        ...take(
+          words.filter((w) => typeof w === 'string' && /^[a-z][\w+.-]*:\/\/\S+$/i.test(w) && URL.canParse(w)),
+          16,
+        ),
       ].map((v) => ({ $url: v }))
       break
     case 'regexp':
-      out = [{ $re: 1 }]
+      out = PATTERNS
       break
     case 'bytes':
       out = [
@@ -284,9 +313,14 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
         [226, 130, 172],
         [137, 80, 78, 71, 13, 10],
         [255, 216, 255],
+        // "////////" and "++++++++" in base64.
+        [255, 255, 255, 255, 255, 255],
+        [251, 239, 190, 251, 239, 190],
         // A byte order mark in front. TextDecoder takes it away, Buffer keeps it.
         [239, 187, 191, 97],
       ].map((v) => ({ $bytes: v }))
+      // A window on more of them. Whoever looks at bytes.buffer sees the others as well.
+      out.splice(2, 0, { $bytes: [1, 2, 3, 4, 5, 6, 7, 8, 9], at: 8 })
       break
     case 'buffer':
       out = ['hello', '', 'Đà Nẵng', [0xff, 0x00], '\ufeffa'].map((v) => ({ $buf: v }))
@@ -319,6 +353,10 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
       const roll = dice(hash(key(s.of)))
       for (let i = 0; i < Math.min(80, max / 4); i++)
         out.push(Array.from({ length: 2 + roll(3) }, () => e[roll(e.length)]))
+      // errors.slice(0, 20): one more than that, and all of the same sort.
+      if (max >= 40)
+        for (const n of edges.filter((n) => Number.isInteger(n) && n > 7 && n <= 60).slice(0, 3))
+          for (const v of e.slice(0, 3)) out.splice(6, 0, Array(n + 1).fill(v))
       break
     }
     case 'tuple':
@@ -354,11 +392,11 @@ export function values(s, max, { name, words = [], numbers = [] } = {}) {
         const rows = combine(each, max, key(s))
         // As little as the type allows, and then one thing more at a time. People write { title } and not all nine.
         const may = names.flatMap((n, i) => (s.p[n].o ? [i] : []))
-        if (may.length > 1) {
-          const least = each.map((e, i) => (may.includes(i) ? OMIT : e[0]))
-          const thin = [least, ...may.map((i) => least.with(i, each[i][0]))]
-          rows.splice(1, 0, ...thin.slice(0, Math.max(1, Math.floor(max / 4))))
-        }
+        const least = each.map((e, i) => (may.includes(i) ? OMIT : e[0]))
+        const thin = may.length > 1 ? [least, ...may.map((i) => least.with(i, each[i][0]))] : []
+        // { ...defaults, ...options }: a part that is there with nothing in it is not one that is missing.
+        const blank = may.slice(0, 8).flatMap((i) => [rows[0], least].map((row) => row.with(i, { $u: 1 })))
+        rows.splice(1, 0, ...thin.slice(0, Math.max(1, Math.floor(max / 4))), ...(max >= 40 ? blank : []))
         out = rows.map((row) => {
           const o = {}
           row.forEach((v, i) => {
@@ -391,10 +429,487 @@ function combine(each, max, seed) {
     Math.ceil(max / 3),
     each.reduce((n, e) => Math.min(9999, n * e.length), 1),
   )
-  const single = rows.slice(0, max - mixed)
+  const single = rows.slice(0, Math.max(1, max - mixed)) // the ordinary one always comes first
   const roll = dice(hash(seed))
   for (let i = 0; i < mixed; i++) single.push(each.map((e) => e[roll(e.length)]))
   return single
+}
+
+// valueOf(metadata, 'isPinned'): the name of a part is the other parameter. So every name comes up, with a few values,
+// and a name that the type does not know with one value of every kind.
+const ANY_KIND = [true, false, 5, 'x', null, ['x'], { a: 1 }]
+function namesIn(need, more) {
+  const [box, name] = [need.findIndex((s) => s.t === 'object'), need.findIndex((s) => s.t === 'string')]
+  if (box < 0 || name < 0) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  const ask = (k, v) => base.with(box, { ...base[box], [k]: v }).with(name, k)
+  return [
+    ...Object.entries(need[box].p)
+      .slice(0, 40)
+      .flatMap(([k, s]) =>
+        values(s, 4, { name: k, ...more })
+          .filter((v) => v?.$omit !== 1)
+          .map((v) => ask(k, v)),
+      ),
+    ...ANY_KIND.map((v) => ask('more', v)),
+  ]
+}
+
+// (r * 299 + g * 587 + b * 114) / 1000 > 128: only when all three are 128 it is just that. So every number in the
+// question becomes the same one.
+const level = (s, v, n) =>
+  s.t === 'number'
+    ? n
+    : !v || typeof v !== 'object' || (/^(array|tuple)$/.test(s.t) && !Array.isArray(v))
+      ? v
+      : s.t === 'array'
+        ? v.map((x) => level(s.of, x, n))
+        : s.t === 'tuple'
+          ? v.map((x, i) => level(s.of[i], x, n))
+          : s.t === 'object'
+            ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, s.p[k] ? level(s.p[k], x, n) : x]))
+            : v
+// Every list with just one thing in it.
+const single = (s, name, more) =>
+  s.t === 'object'
+    ? Object.fromEntries(
+        Object.entries(s.p)
+          .map(([k, x]) => [k, single(x, k, more)])
+          .filter(([, v]) => v?.$omit !== 1),
+      )
+    : s.t === 'array'
+      ? [single(s.of, name, more)]
+      : values(s, 1, { name, ...more })[0]
+function evenly(need, more) {
+  const many = numbersIn(need)
+  if (many < 2) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  const all = (n, of = base) => need.map((s, i) => level(s, of[i], n))
+  // width * height * scale > limit: the others are one, or together they are just that. used / limit * 100 > 90: the
+  // other one is a hundred. items.reduce((sum, x) => sum + x.price * x.count, 0) >= 50: one thing for 50.
+  const spots = []
+  const look = (s, path) => {
+    if (s.t === 'number') spots.push(path)
+    else if (path.length > 3) return
+    else if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+    else if (s.t === 'array') look(s.of, [...path, 0])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const alone = need.map((s) => single(s, '', more))
+  const rests = [all(1, alone), ...((more.edges ?? []).includes(100) ? [all(100, alone)] : [])]
+  const near = [...new Set((more.edges ?? []).flatMap((n) => [n, n - 1, n + 1]))].slice(0, 30)
+  return [
+    ...more.numbers.slice(0, 24).map((n) => all(n)),
+    ...near.flatMap((n) => [
+      ...spots.slice(0, 6).flatMap((path) => rests.map((rest) => put(rest, path, n))),
+      ...(n > 1 && many < 5 ? [all(n ** (1 / many))] : []),
+    ]),
+  ]
+}
+
+const put = (v, [k, ...rest], x) => {
+  const inner = rest.length ? put(v[k] ?? (typeof rest[0] === 'number' ? [] : {}), rest, x) : x
+  return !Array.isArray(v) ? { ...v, [k]: inner } : k < v.length ? v.with(k, inner) : [...v, inner]
+}
+// filter === 'under100' && count < 100: everything there is to choose from, each time with every number of the code and
+// with its words. Two choices go together, if that is not too much: kind === 'agent' && target === 'claude'.
+function choices(need, more) {
+  const base = need.map((s) => values(s, 1, more)[0])
+  const few = []
+  const others = []
+  const look = (s, path) => {
+    const all =
+      s.t === 'boolean'
+        ? [true, false]
+        : s.t === 'union' && s.of.every((x) => x.t === 'lit') && s.of.map((x) => x.v)
+    if (all) few.push([path, all.slice(0, 12)])
+    else if (s.t === 'number' || s.t === 'string') others.push([path, s.t])
+    else if (s.t === 'array' && s.of.t === 'number') others.push([path, 'numbers'])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const { edges = [], words = [] } = more
+  const near = [...new Set([...edges, ...edges.flatMap((n) => [n - 1, n + 1])])].slice(0, 30)
+  let sets = [base]
+  for (const [path, all] of few.slice(0, 3)) {
+    const each = (list) => list.flatMap((q) => all.map((v) => put(q, path, v)))
+    sets = sets.length * all.length > 40 ? [...sets, ...each([base])] : each(sets)
+  }
+  sets.push(...matched(need, more).slice(0, 2))
+  if (sets.length < 2) return []
+  const all = others.slice(0, 3)
+  const room = Math.max(10, Math.floor(2400 / sets.length / Math.max(1, all.length)))
+  return sets.flatMap((q) => [
+    q,
+    ...all.flatMap(([at, kind]) =>
+      (kind === 'string' ? take(words, room) : near).map((x) => put(q, at, kind === 'numbers' ? [x] : x)),
+    ),
+  ])
+}
+const isOpen = (s) => s.t === 'string' || s.t === 'unknown'
+// one.saved === saved && one.detected === detected: there is one in the list, and it is the one that is meant. Which part
+// belongs to which parameter is not written anywhere, so they take turns.
+function matched(need, more) {
+  const texts = ['a1', 'b2', 'c3'].slice(0, need.filter(isOpen).length)
+  if (!texts.length) return []
+  const turns = texts.flatMap((_, i) => {
+    const turn = [...texts.slice(i), ...texts.slice(0, i)]
+    return texts.length > 2 ? [turn, turn.toReversed()] : [turn]
+  })
+  let met = false
+  const fill = (s, name, turn) => {
+    if (s.t === 'array') return [fill(s.of, name, turn)]
+    if (s.t !== 'object') return values(s, 1, { name, ...more })[0]
+    let i = 0
+    const parts = Object.entries(s.p).map(([k, x]) => {
+      if (!isOpen(x)) return [k, fill(x, k, turn)]
+      met = true
+      return [k, turn[i++ % turn.length]]
+    })
+    return Object.fromEntries(parts.filter(([, v]) => v?.$omit !== 1))
+  }
+  const out = turns.map((turn) => {
+    let i = 0
+    return need.map((s) => (isOpen(s) ? texts[i++ % 3] : fill(s, '', turn)))
+  })
+  return met ? out : []
+}
+// ms.find((m) => m.role === role), or findLast(): two in the list are the one that is meant, and differ in the rest.
+// logs.filter((x) => x.level === 'error').slice(-20): as many of those as the code says, and one more.
+function twins(need, more) {
+  const spots = []
+  const look = (s, path) => {
+    if (s.t === 'array' && s.of.t === 'object') spots.push([path, s])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  return spots.slice(0, 2).flatMap(([path, s]) => twinsAt(path, s, need, more))
+}
+function twinsAt(path, list, need, more) {
+  const sizes = (more.edges ?? []).filter((n) => Number.isInteger(n) && n > 1 && n <= 60).slice(0, 3)
+  const parts = Object.entries(list.of.p).slice(0, 12)
+  const base = need.map((s) => values(s, 1, more)[0])
+  const one = (k, s, n) =>
+    isOpen(s)
+      ? `${k}${n}`
+      : s.t === 'number'
+        ? n + 1
+        : ((all) => all[n % all.length])(values(s, 4, { name: k }))
+  const item = (n) =>
+    Object.fromEntries(parts.map(([k, s]) => [k, one(k, s, n)]).filter(([, v]) => v?.$omit !== 1))
+  const out = []
+  for (const n of sizes)
+    for (const [k, s] of parts.filter(([, s]) => isOpen(s) || s.t === 'lit' || s.t === 'union').slice(0, 4))
+      for (const w of [k + 1, ...(more.words ?? []).slice(0, 12)].filter((w) => fits(s, w)))
+        for (const size of [n, n + 1])
+          out.push(
+            put(
+              base,
+              path,
+              Array.from({ length: size }, (_, i) => ({ ...item(i), [k]: w })),
+            ),
+          )
+  for (const [k, s] of parts) {
+    // Two that differ in this one alone, and two that share nothing else.
+    if (isOpen(s) || /^(number|lit|union)$/.test(s.t)) {
+      out.push(put(base, path, [item(1), { ...item(1), [k]: one(k, s, 2) }]))
+      out.push(put(base, path, [{ ...item(1), [k]: one(k, s, 2) }, item(1)]))
+    } else if (s.t !== 'boolean') continue
+    // What the code compares this part with, or anything at all.
+    const right = Object.hasOwn(more.pairs ?? {}, k)
+      ? more.pairs[k].filter((v) => fits(s, v)).slice(0, 4)
+      : []
+    for (const v of [...(s.t === 'boolean' ? [true, false] : [one(k, s, 0)]), ...right]) {
+      const all = [
+        { ...item(1), [k]: v },
+        { ...item(2), [k]: v },
+        { ...item(3), [k]: one(k, s, 3) },
+      ]
+      for (const l of [all, all.toReversed()]) {
+        out.push(put(base, path, l))
+        for (const [i, x] of need.entries())
+          if (i !== path[0] && fits(x, v)) out.push(put(base, path, l).with(i, v))
+      }
+    }
+  }
+  return out
+}
+// schema.modes[0]?.id ?? 'direct', and the id is an empty text. So one part after the other has nothing in it.
+function hollow(need, more) {
+  const spots = []
+  const look = (s, path) => {
+    if (s.t === 'object' && path.length < 5) for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+    else if (s.t === 'array' && s.of.t === 'object' && path.length < 4) look(s.of, [...path, 0])
+    else spots.push([path, s])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const base = need.map((s) => values(s, 1, more)[0])
+  return spots
+    .slice(0, 24)
+    .flatMap(([path, s]) =>
+      ['', 0, false, null, { $u: 1 }, []].filter((v) => fits(s, v)).map((v) => put(base, path, v)),
+    )
+}
+// The first value of a shape, without anything that may be left out.
+const least = (s, name, more) =>
+  s.t === 'object'
+    ? Object.fromEntries(Object.entries(s.p).flatMap(([k, x]) => (x.o ? [] : [[k, least(x, k, more)]])))
+    : values(s, 1, { name, ...more })[0]
+// filter.operator === 'equals', and then it is about the rest of it. So what the code compares a part with is in there, and
+// everywhere else every word has its turn. Once with everything else there is, and once with nothing else.
+function settled(need, more) {
+  const { pairs = {}, words = [], props = [] } = more
+  const right = []
+  const open = []
+  const look = (s, path, name) => {
+    const all = name && Object.hasOwn(pairs, name) ? pairs[name].filter((v) => fits(s, v)) : []
+    if (all.length) right.push([path, all.slice(0, 8)])
+    else if (isOpen(s)) open.push(path)
+    if (path.length > 3) return
+    if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k], k)
+    if (s.t === 'array' && s.of.t === 'object') look(s.of, [...path, 0])
+    // headers.connection, and the type only says that every one of them is a text.
+    if (s.t === 'dict') for (const k of props) look(s.of, [...path, k], k)
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (!right.length) return []
+  const full = need.map((s) => values(s, 1, more)[0])
+  const thin = need.map((s) => least(s, '', more))
+  const bases = [full, ...(JSON.stringify(thin) === JSON.stringify(full) ? [] : [thin])]
+  let sets = bases
+  for (const [path, all] of right.slice(0, 3)) {
+    const each = (list) => list.flatMap((q) => all.map((v) => put(q, path, v)))
+    sets = sets.length * all.length > 24 ? [...sets, ...each(bases)] : each(sets)
+  }
+  const spots = open.slice(0, 4)
+  const room = Math.max(8, Math.floor(2000 / sets.length / Math.max(1, spots.length)))
+  return sets.flatMap((q) => [q, ...spots.flatMap((path) => take(words, room).map((w) => put(q, path, w)))])
+}
+// name.startsWith('__Host-'), and what comes after that is the other parameter.
+const isText = (s) => s.t === 'string' || (s.t === 'union' && s.of.some((x) => x.t === 'string'))
+function besides(need, more) {
+  const spots = []
+  const look = (s, path) => {
+    if (isText(s)) spots.push(path)
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const base = need.map((s) => values(s, 1, more)[0])
+  const pairs = spots.flatMap((a) => spots.flatMap((b) => (a[0] !== b[0] ? [[a, b]] : [])))
+  return pairs
+    .slice(0, 6)
+    .flatMap(([a, b]) =>
+      (more.words ?? [])
+        .slice(0, 16)
+        .flatMap((w) => [w + 'foo', 'foo' + w].map((s) => put(put(base, a, s), b, 'foo'))),
+    )
+}
+// name.toLowerCase() === other.name: two that are the same but for the capitals, or for the blanks around them.
+const everyText = (v, f) =>
+  typeof v === 'string'
+    ? f(v)
+    : Array.isArray(v)
+      ? v.map((x) => everyText(x, f))
+      : v && typeof v === 'object' && !Object.keys(v)[0]?.startsWith('$')
+        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, everyText(x, f)]))
+        : v
+const ALTERED = [(s) => s.toUpperCase(), (s) => s.toLowerCase(), (s) => ` ${s} `]
+// The address says who it is, and only somebody without one is known by his name.
+const withoutOne = (v) =>
+  v && isPlain(v)
+    ? Object.keys(v)
+        .filter((k) => typeof v[k] === 'string' && !k.startsWith('$'))
+        .slice(0, 4)
+        .map((k) => ({ ...v, [k]: '' }))
+    : []
+function nearlySame(need, more) {
+  const out = []
+  const base = need.map((s) => values(s, 1, more)[0])
+  for (const [i, s] of need.entries())
+    for (const [j, t] of need.entries())
+      if (i !== j && key(s) === key(t))
+        for (const v of values(s, 2, more).flatMap((v) => [v, ...withoutOne(v)]))
+          for (const f of ALTERED) {
+            const w = everyText(v, f)
+            if (fits(t, w)) out.push(base.with(i, v).with(j, w))
+          }
+  return out
+}
+
+// now - from <= 3 * HOUR: two moments as far apart as the code says, and a little more. A moment is a date, a text or a
+// number, and that may count seconds. times: see lib/probes.mjs.
+export function inTime(need, times, seconds, more = {}) {
+  if (!times.length) return []
+  const spots = []
+  const look = (s, path, name) => {
+    if (
+      s.t === 'date' ||
+      (/^(string|number)$/.test(s.t) && (path.length < 2 || WHEN.test(name))) ||
+      (s.t === 'unknown' && WHEN.test(name))
+    )
+      spots.push([s.t, path])
+    else if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k], k)
+    else if (s.t === 'array' && twins.length) look(s.of, [...path, 0], name)
+  }
+  const twins = matched(need, more)
+  need.forEach((s, i) => look(s, [i], ''))
+  const base = need.map((s) => values(s, 1, more)[0])
+  const says = (t, kind, unit) =>
+    kind === 'date' ? { $date: t } : kind === 'number' ? t / unit : new Date(t).toISOString()
+  const out = []
+  const pairs = spots.flatMap((a, i) => spots.slice(i + 1).map((b) => [a, b]))
+  const units = seconds ? [1, 1000] : [1]
+  for (const [[k, p], [l, q]] of pairs.slice(0, 6))
+    for (const t of times.slice(0, 16))
+      for (const [from, to] of [
+        [NOW, t],
+        [t, NOW],
+      ])
+        for (const u of k === 'number' ? units : [1])
+          for (const w of l === 'number' ? units : [1])
+            for (const x of u + w > 2 ? [0] : [0, 1, -1])
+              out.push(put(put(base, p, says(from, k, u)), q, says(to + x, l, w)))
+  // now - one.dismissedAt < 30 * DAY, and the other parts of it have to be right as well.
+  for (const twin of twins)
+    for (const [k, p] of spots.filter(([, p]) => p.length > 1).slice(0, 3))
+      for (const t of times)
+        for (const u of k === 'number' ? units : [1])
+          for (const x of [0, 1, -1]) out.push(put(twin, p, says(t + x, k, u)))
+  return out
+}
+
+// get({ object, path: 'a.b.c' }): a thing with anything in it, and a text that may be the way to something in there.
+function ways(need, more) {
+  const [things, texts] = [[], []]
+  const look = (s, path) => {
+    if (s.t === 'string') texts.push(path)
+    else if (s.t === 'record' || s.t === 'unknown') things.push([path, s])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (!things.length || !texts.length) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  return things
+    .slice(0, 2)
+    .flatMap(([at, s]) =>
+      texts
+        .slice(0, 2)
+        .flatMap((to) =>
+          WAYS.filter(([thing]) => fits(s, thing)).map(([thing, way]) => put(put(base, at, thing), to, way)),
+        ),
+    )
+}
+
+// names.get(name) ?? 'nobody': the one that is asked for is in there, and what it holds may be nothing. Or it is not the
+// only one, or not there at all.
+const EMPTY = ['', 0, false, null, { $u: 1 }]
+function kept(need, more) {
+  const [things, keys] = [[], []]
+  const look = (s, path) => {
+    if (/^(map|set|dict)$/.test(s.t)) things.push([path, s])
+    else if (/^(string|unknown|number)$/.test(s.t)) keys.push([path, s.t === 'number' ? 1 : 'k1'])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (!things.length || !keys.length) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  return things.slice(0, 2).flatMap(([at, s]) =>
+    keys.slice(0, 2).flatMap(([to, key]) => {
+      const other = key === 1 ? 2 : 'k2'
+      const holds = s.t === 'set' ? [] : [...EMPTY, ...values(s.t === 'map' ? s.v : s.of, 3, more)]
+      const all =
+        s.t === 'set'
+          ? [[key], [other, key], [other], []].map((list) => ({ $set: list }))
+          : holds.flatMap((v) =>
+              s.t === 'map'
+                ? [{ $map: [[key, v]] }, { $map: [[other, 'x'], [key, v]] }] // prettier-ignore
+                : [{ [key]: v }, { [other]: 'x', [key]: v }],
+            )
+      return all.filter((v) => fits(s, v)).map((v) => put(put(base, at, v), to, key))
+    }),
+  )
+}
+
+// on || items.length > 10, or role === 'admin' && !done && tries >= 3: whatever is just at the edge only matters while
+// everything else says no, or yes, or all but one of them do.
+function toned(s, yes, name, right) {
+  const { t } = s
+  if (right && name && Object.hasOwn(right, name)) {
+    const v = right[name].find((v) => fits(s, v))
+    if (v !== undefined) return v
+  }
+  if (t === 'object')
+    return Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, toned(x, yes, k, right)]))
+  if (t === 'array') return yes || s.of.t === 'object' ? [toned(s.of, yes, '', right)] : []
+  if (t === 'tuple') return s.of.map((x) => toned(x, yes, '', right))
+  if (t === 'set') return { $set: [] }
+  if (t === 'map') return { $map: [] }
+  if (t === 'dict') return {}
+  if (t === 'boolean' || t === 'unknown') return yes
+  if (t === 'number') return yes ? 1 : 0
+  if (t === 'string') return yes ? 'a' : ''
+  if (t === 'union') return toned(s.of[0], yes, name, right)
+  return values(s, 1, { name })[0]
+}
+const LETTERS = (n) => Array.from({ length: n }, (_, i) => 'w' + i)
+function atTheEdge(need, more) {
+  const near = [
+    ...new Set((more.edges ?? []).filter((n) => Number.isInteger(n) && n > 0).slice(0, 3)),
+  ].flatMap((n) => [n, n - 1, n + 1])
+  if (!near.length) return []
+  const spots = []
+  const flags = []
+  let parts = 0
+  const look = (s, path) => {
+    if (s.t === 'union') return look(s.of[0], path)
+    if (s.t === 'object') {
+      if (path.length < 4) for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+      return
+    }
+    parts++
+    if (/^(boolean|unknown)$/.test(s.t)) flags.push(path)
+    else if (/^(number|string|array|set|map|dict)$/.test(s.t)) spots.push([path, s])
+    if (s.t === 'array' && s.of.t === 'object' && path.length < 3) look(s.of, [...path, 0])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (parts < 2) return []
+  const { pairs } = more
+  const bases = [false, true].flatMap((yes) =>
+    (pairs && Object.keys(pairs).length ? [null, pairs] : [null]).flatMap((right) => {
+      const base = need.map((s) => toned(s, yes, '', right))
+      return [base, ...flags.slice(0, 4).map((path) => put(base, path, !yes))]
+    }),
+  )
+  const full = (s, n) => {
+    if (s.t === 'number') return n
+    if (s.t === 'string') return n <= 2000 ? 'x'.repeat(n) : undefined
+    if (n > 200) return undefined
+    const keys = LETTERS(n)
+    if (s.t === 'dict') return Object.fromEntries(keys.map((k) => [k, toned(s.of, true, '', null)]))
+    if (s.t === 'map')
+      return { $map: keys.map((k, i) => [s.k.t === 'number' ? i : k, toned(s.v, true, '', null)]) }
+    const of =
+      s.of.t === 'number'
+        ? keys.map((_, i) => i)
+        : s.of.t === 'string'
+          ? keys
+          : keys.map(() => toned(s.of, true, '', null))
+    return s.t === 'set' ? { $set: of } : of
+  }
+  return spots
+    .slice(0, 4)
+    .flatMap(([path, s]) =>
+      near.flatMap((n) => {
+        const v = full(s, n)
+        return v === undefined || !fits(s, v) ? [] : bases.map((q) => put(q, path, v))
+      }),
+    )
+    .filter((q) => q.every((v, i) => fits(need[i], v)))
 }
 
 // The questions for a function that needs `need`. With `extra`, only questions that also give optional
@@ -411,9 +926,18 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
         max,
         need.map(key).join(),
       )
+    if (max > 500) {
+      const { numbers = [], times = [] } = more
+      out.push(...choices(need, more), ...settled(need, more))
+      out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
+      out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
+      out.push(...inTime(need, times, numbers.includes(1000), more), ...ways(need, more))
+      out.push(...kept(need, more), ...atTheEdge(need, more), ...hollow(need, more))
+    }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }
   const some = questions({ need }, 40, more)
+  const moments = take(inTime(need, more.times ?? [], (more.numbers ?? []).includes(1000), more), 12)
   const base = need.map((s, i) =>
     kinds[i] ? P[kinds[i]][kinds[i] === 'string' ? 0 : 5 % P[kinds[i]].length] : values(s, 1)[0],
   )
@@ -423,6 +947,9 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
     if (s.t === 'hole') return
     for (const v of values(s, Math.ceil(max / 8), more)) out.push([...base, ...before, v])
     for (const v of values(s, 3, more)) for (const q of take(some, 10)) out.push([...q, ...before, v])
+    // sortDates(a, b, direction = 'desc'): 'asc' only shows between two dates that are not the same.
+    const said = [...(more.words ?? []), ...(more.edges ?? [])].filter((w) => fits(s, w)).slice(0, 8)
+    for (const v of said) for (const q of [...take(some, 24), ...moments]) out.push([...q, ...before, v])
   })
   return uniq(out)
 }

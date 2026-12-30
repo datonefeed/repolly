@@ -13,6 +13,7 @@ import {
   EMPTYISH,
   DATE_OBJ,
   DATE_FUT,
+  WAYS,
 } from './values.mjs'
 const uniq = (a) => {
   const s = new Set()
@@ -143,6 +144,9 @@ const unk = [
   { $str: 'custom' },
   { b: 1, A: 2, a: 3, B: 4 },
   { a: { b: { c: 1 } } },
+  { a: { $u: 1 } },
+  { 0: 'a', 1: 'b', length: 2 },
+  { $bytes: [65, 255] },
   { a: 'cut \ud83c' },
   'cut \ud83c',
   [[1], [2]],
@@ -193,6 +197,34 @@ const arrS = [
     [1, 2, 3, 4],
     nums.slice(0, 20),
   ]
+// Nobody has said what is in there. Some have the same name and are not the same.
+const crowd = [
+  { id: 'a', n: 1 },
+  { id: 'a', n: 2 },
+  { id: 'b', n: 3 },
+]
+const arrU = uniq([
+  crowd,
+  ...arrS,
+  ...arrN,
+  [null],
+  [U],
+  ['a', U, null, 'b'],
+  [{ $nan: 1 }],
+  ['a', 1],
+  [1, '1'],
+  [true, false],
+  [0, '', null],
+  [{ a: 1 }],
+  [{ a: 1 }, { a: 1 }],
+  crowd.toReversed(),
+  [[1], [2]],
+  [[1, [2, [3]]]],
+  [[], ['x']],
+  [{ $date: NOW }, { $date: NOW - 86400000 }],
+  [err],
+  [{ $fn: 1 }],
+])
 const dates = [
   ...DATE_OBJ,
   ...DATE_FUT,
@@ -217,6 +249,7 @@ export const P = {
   record: rec,
   'array<string>': arrS,
   'array<number>': arrN,
+  'array<unknown>': arrU,
 }
 export const few = {
   number: [2, 10, 50],
@@ -228,6 +261,7 @@ export const few = {
   error: [err],
   'array<string>': [['a', 'b']],
   'array<number>': [[1, 2, 3]],
+  'array<unknown>': [['a', 'b']],
 }
 const REL_SS = [
   ['a', 'a'],
@@ -249,6 +283,8 @@ const REL_SS = [
   ['/a', '/a/'],
   ['/a', '/a/b'],
   ['/a', '/a/b/c.ts'],
+  ['/a/', '/a/b'],
+  ['/', '/a'],
   ['/a', '/ab'],
   ['/a', '/b'],
   ['/a/b', '/a'],
@@ -294,6 +330,12 @@ const KNOWN = [
   [{ id: 5 }, '5'],
 ]
 const REL = {
+  'array<unknown>,string': [crowd, crowd.toReversed(), [crowd[2], ...crowd]].flatMap((list) =>
+    ['id', 'n', 'a', 'zz', ''].map((k) => [list, k]),
+  ),
+  'array<unknown>,number': arrU.flatMap((a) => [0, 1, 2, 3, 10, -1].map((k) => [a, k])),
+  'array<unknown>,unknown': arrU.flatMap((a) => ['a', 1, null, crowd[0], { $nan: 1 }].map((k) => [a, k])),
+  'array<unknown>,array<unknown>': arrU.slice(0, 16).flatMap((a) => arrU.slice(0, 16).map((b) => [a, b])),
   'string,string': REL_SS,
   'number,number': gridN.flatMap((a) => gridN.map((b) => [a, b])),
   'record,string': rec
@@ -306,6 +348,7 @@ const REL = {
       [{ a: 1 }, 'toString'],
       [{ a: 1 }, ''],
       ...KNOWN,
+      ...WAYS,
     ]),
   'unknown,string': [
     ...[
@@ -314,10 +357,13 @@ const REL = {
       [{ a: { b: 1 } }, 'a.b.c'],
       [[1, 2], '0'],
       [{ a: ['x'] }, 'a[0]'],
+      [{ a: '' }, 'a.length'],
+      [{ a: 0 }, 'a.constructor'],
       [{ '': 1 }, ''],
       [{ a: 1 }, '__proto__'],
       [{ a: 1 }, 'toString'],
       ...KNOWN,
+      ...WAYS,
       [{ $err: { message: 'bad input', name: 'TypeError', code: 'E_BAD', status: 404 } }, 'E_BAD'],
       [{ $err: { message: 'bad input', name: 'TypeError', code: 'E_BAD', status: 404 } }, 'TypeError'],
       [{ $err: { message: 'bad input', code: 404 } }, '404'],

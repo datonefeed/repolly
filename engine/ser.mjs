@@ -43,6 +43,10 @@ const builtin = (f) =>
   !f.name.startsWith('bound ') &&
   /\{\s*\[native code\]\s*\}$/.test(Function.prototype.toString.call(f))
 
+// The clock and a few others are not the real ones, but they stand for them.
+export const inPlaceOf = new WeakSet()
+const isKnown = (f) => inPlaceOf.has(f) || builtin(f)
+
 // What Object.keys passes over: symbols, whatever was defined as not enumerable, and the cause of an error.
 const hidden = (x, keys) => {
   const all = Reflect.ownKeys(x)
@@ -56,6 +60,31 @@ const classOf = (x) => {
   const proto = Object.getPrototypeOf(x)
   const name = proto === null || proto === Object.prototype ? '' : proto.constructor?.name
   return typeof name === 'string' ? name.replace(/\d+$/, '') : ''
+}
+// The code of a function, without our marks. The bundler already removed types, comments and layout.
+export const code = (fn) =>
+  Function.prototype.toString
+    .call(fn)
+    .replace(/__repollyHit\([^)]*\)/g, '_')
+    .replace(/__repolly(Saw|Said|Got|Back)\(\S+, \S+, /g, '_(')
+    // These depend on what else is in the file, so nothing of them may stay.
+    .replace(/__repolly(Table|Key)\(\d+, \d+, \d, |, "repolly:\d+:\d+"\)/g, '')
+// Two classes can share their name and what is in them, and still not do the same: { x: 1 }.double() is 2 for the one
+// and 3 for the other. So their methods have to be written the same.
+const doing = new WeakMap() // prototype -> [names of its methods, what they say in short], or null
+function methodsOf(proto) {
+  if (doing.has(proto)) return doing.get(proto)
+  const names = new Set()
+  let text = ''
+  for (let p = proto; p && p !== Object.prototype; p = Object.getPrototypeOf(p))
+    for (const k of Reflect.ownKeys(p))
+      for (const f of k === 'constructor' ? [] : Object.values(Object.getOwnPropertyDescriptor(p, k)))
+        if (typeof f === 'function' && !isKnown(f)) {
+          names.add(String(k))
+          text += String(k) + code(f)
+        }
+  doing.set(proto, text ? [[...names].slice(0, 3).join(), md5(text)] : null)
+  return doing.get(proto)
 }
 export const nameOfError = (e) => (String(e.name) === 'Error' ? classOf(e) || 'Error' : String(e.name))
 // Errors that the code makes itself, see byHand in jail.mjs. The JavaScript engine words its own ones by how the code was
@@ -79,10 +108,10 @@ export function ser(x, above = []) {
   if (typeof x === 'number')
     return Number.isInteger(x) ? x + 0 : Number.isFinite(x) ? Number(x.toPrecision(12)) : { $n: String(x) }
   if (typeof x === 'bigint') return { $n: x + 'n' }
-  if (typeof x === 'symbol') return { $s: String(x) }
+  if (typeof x === 'symbol') return { $s: String(x), ...(Symbol.keyFor(x) !== undefined && { $for: 1 }) }
   if (given.has(x)) return { $f: 1 }
   if (typeof x === 'function' && x[STAND_IN] === true) foreign = true
-  if (typeof x === 'function') return builtin(x) ? { $f: x.name } : cannotSee('function')
+  if (typeof x === 'function') return isKnown(x) ? { $f: x.name } : cannotSee('function')
   if (above.includes(x)) return { $loop: above.length - above.indexOf(x) }
   if (above.length > 12) return cannotSee('too deep')
 
@@ -121,6 +150,8 @@ export function ser(x, above = []) {
     if (!keys.length) return cannotSee(x.constructor?.name)
     o.$c = classOf(x)
   }
+  const acts = proto !== null && proto !== Object.prototype && methodsOf(proto)
+  if (acts) o.$m = acts
   const more = hidden(x, keys)
   if (more.length)
     o.$h = more.map((k) => {

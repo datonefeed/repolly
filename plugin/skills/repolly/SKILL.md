@@ -20,14 +20,14 @@ Think of one input and the output you want, and ask whether something does that 
     npx -y repolly@0.1.1 find "Hello, World!" "hello-world"
     npx -y repolly@0.1.1 find '{"price": 5, "qty": 2}' 10
 
-One argument per parameter, the wanted answer last, as JSON or plain text. `=` means it gives exactly that, `~` means close. If a function gives exactly that, read it, then import it instead of writing a new one. If it is not exported, export it.
+One argument per parameter, the wanted answer last, as JSON or plain text. `=` means it gives exactly that, `~` means close. If a function gives exactly that, read it, then import it instead of writing a new one. If it is not exported, export it. Async functions are not among them.
 
 ## After you changed functions
 
     npx -y repolly@0.1.1 diff          # against the last commit
     npx -y repolly@0.1.1 diff main     # the whole branch
 
-This lists every function whose answers changed, with the question that shows it, including functions nobody touched that use something you edited. When you were asked to refactor, nothing should be listed. If something is, either fix it or tell the user exactly which answer changed and why. Pass on what could not be asked as well: async functions and functions that reach outside are not covered.
+This lists every function whose answers changed, with the question that shows it, including functions nobody touched that use something you edited. When you were asked to refactor, nothing should be listed. If something is, either fix it or tell the user exactly which answer changed and why. Pass on what could not be asked as well: functions that reach outside are not covered. Nor does it hand in real promises, so when you moved or removed an `await` and it says that some of the code did not get to say anything, read that function yourself.
 
     npx -y repolly@0.1.1 check         # did I write something that was already there?
     npx -y repolly@0.1.1 same oldName src/new.ts:newName
@@ -55,4 +55,4 @@ What is under `variants` differs as well, but rarely by mistake. Leave it alone 
 
 - "does the same": the same answer to every question, every part of their own code ran, every check in it said yes as well as no, and every entry of every table came up. Strong evidence, not a proof. Read before you merge.
 - "seems to do the same": the same answers, but part of the code never ran, it depends on something that changes, or part of the answer cannot be looked into. Read both.
-- Only top-level functions with at least one parameter are asked. No classes, no async functions, no React components, nothing that needs the network, the disk or the screen.
+- Only top-level functions with at least one parameter are asked. No classes, no React components, nothing that needs the network, the disk or the screen.
