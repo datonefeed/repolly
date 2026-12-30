@@ -964,7 +964,7 @@ async function cross(group, at) {
         say({
           i: at,
           same: same.flatMap((p) => report(p)),
-          show: await samples(same[0], askList(sig, job.max)),
+          show: await samples(same, askList(sig, job.max)),
         })
     queue = await ask(people, distinct(first).map(ready))
   }
@@ -1067,7 +1067,7 @@ async function cross(group, at) {
       if (isUnknown(same)) for (const p of same) p.blind++
       // If they are all written the same, then what never ran is the same as well.
       const all = same.flatMap((p) => report(p, same.length > 1, group.any))
-      say({ i: at, same: all, show: await samples(same[0], askList(sig, job.max)) })
+      say({ i: at, same: all, show: await samples(same, askList(sig, job.max)) })
     }
   }
 }
@@ -1177,14 +1177,16 @@ const spell = (p, question, ...how) =>
   once(answer(p.fn, question, true), (a) => (a ? inShort(a, ...how) : null))
 // A few questions and answers that give an idea of what a function does. iso("hello") is "hello" and iso(42) is 42, but
 // it was written for dates. So at most two of them just hand back what they got, if there is anything else to show.
-async function samples(p, list) {
+// p speaks for all of them, so it is only about what every one of them could be asked.
+async function samples(same, list) {
+  const [p] = same
   const seen = new Set()
   const out = []
   const spare = []
   let echoes = 0
   sameDice()
   const easy = list
-    .filter((x) => accepts(p.m, x.q))
+    .filter((x) => same.every((o) => accepts(o.m, x.q)))
     .map((x, i) => [cost(x), i, x])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1])
   for (const [, , x] of easy.slice(0, 80)) {

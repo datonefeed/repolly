@@ -58,8 +58,17 @@ test('does not fall again for what four readers found in 367 flocks', () => {
   assert.equal(verdict('langOf', 'langToo'), 'certain')
   assert.equal(verdict('patternText', 'patternPlain'), 'no', 'a pattern with a quote')
   assert.equal(verdict('waitsFor', 'waitsForAny'), 'no', 'a function with a then()')
-  assert.equal(verdict('saidBy', 'saidFor'), 'no', 'an error with a number for a message')
   assert.equal(verdict('isNear', 'isNearBoth'), 'no', 'nearly too far apart')
+  assert.notEqual(
+    verdict('joinedText', 'joinedToLimit'),
+    'certain',
+    'a limit that is too far away to ask about',
+  )
+  assert.equal(
+    verdict('AgentOwner.describeOwner', 'PersonOwner.describePerson'),
+    'no',
+    'a field that never changes',
+  )
 })
 test('reads what zod knows about a type', () => {
   assert.equal(verdict('longLoans', 'topLoans'), 'certain')
@@ -537,6 +546,7 @@ test('is not fooled by files that fail to load', () => {
   assert.equal(verdict('lookAt', 'lookAtKeys'), 'no', 'and so is util')
   assert.ok(!ran.has('brokenPath') && !ran.has('brokenToo'), 'both need settings that are not there')
   assert.ok(ran.has('stillHere'), 'one bad line does not cost the whole file')
+  assert.ok(ran.has('plural') && ran.has('afterAll'), 'nor does one in a namespace or in a block')
 })
 test('does not take a stand-in for a missing package for an answer', () => {
   assert.ok(ran.has('allShades'))

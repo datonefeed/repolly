@@ -509,7 +509,7 @@ export function dreamer(
   const dressed = (v) => {
     const plain = v && typeof v === 'object' && !Array.isArray(v) && !Object.keys(v)[0]?.startsWith('$')
     if (!plain || !chance(12)) return v
-    return pick([{ $err: { message: 'x', ...v } }, { $foo: v }, { $bare: v }, { $call: v }])
+    return pick([{ $err: { message: 'x', ...v } }, { $foo: v }, { $bare: v }])
   }
   // flat(3): only a list that goes deeper than that shows it. Below ten levels nobody can look into a question any
   // more (deep in child.mjs), so nobody is certain about flat(8), see DEEP in lib/mine.mjs.

@@ -142,7 +142,7 @@ export function makeLive(FakeDate, hole, reply, listen) {
     }
     // A function that has parts of its own, and may pass for a promise or for a row of a table.
     if (x.$call !== undefined) {
-      const f = give(() => 1)
+      const f = special({ $fn: 1 })
       for (const [k, v] of Object.entries(live(x.$call) ?? {})) own(f, k, v)
       return f
     }

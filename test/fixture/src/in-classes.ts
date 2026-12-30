@@ -74,3 +74,17 @@ export function printLabels(all: string[]) {
   return all.map(numbered)
 }
 export default (text: string, room: number = 20) => (text.length <= room ? text : `${text.slice(0, room)}…`)
+// The same code, and another word in a field that never changes.
+const OWNERS = { agent: 'agent', person: 'person' } as const
+export class AgentOwner {
+  readonly kind = OWNERS.agent
+  describeOwner(id: string, name: string) {
+    return { kind: this.kind, id: id.trim(), label: `${this.kind}/${id.trim()}`, name: name.toLowerCase() }
+  }
+}
+export class PersonOwner {
+  readonly kind = OWNERS.person
+  describePerson(id: string, name: string) {
+    return { kind: this.kind, id: id.trim(), label: `${this.kind}/${id.trim()}`, name: name.toLowerCase() }
+  }
+}
