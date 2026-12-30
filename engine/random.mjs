@@ -613,6 +613,7 @@ export function dreamer(
         // Files from Windows often start with a byte order mark.
         return {
           $bytes: [...(chance(12) ? [0xef, 0xbb, 0xbf] : []), ...Array.from({ length: roll(9) }, byte)],
+          ...(chance(25) && { at: 8 }),
         }
       case 'buffer':
         // A sign that takes three bytes, in two pieces.

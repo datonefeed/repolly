@@ -86,6 +86,8 @@ Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went
 - about lists that are more than six lists deep, or bytes that start with a byte order mark
 - with a callback that says different things, when nobody had written down that it is one. The largest and the smallest by `fn` were the same
 - about more than sixty of the words in the code, when its parameters were objects
+- about a list of exactly ten while the other half of the condition says no, as in `user.vip || items.length > 10`. That came up by luck, or not at all
+- about a list, when there were no types and all the code did with it was `list[i].price`. It took that for a letter of a text, and a letter costs nothing
 
 and it had not looked at
 
@@ -95,6 +97,7 @@ and it had not looked at
 - the methods of what comes back, when two classes have the same name
 - what was in an object at the moment a callback got it
 - whether a `return` ever came back, or threw every time
+- the exit code, or whatever else is left behind besides the answer
 - how many cores the computer has, which is not something that a function knows
 
 Now it falls for none of them. That says less than it sounds, because these are the traps we could think of. [Yours](traps/README.md) are the ones that count.

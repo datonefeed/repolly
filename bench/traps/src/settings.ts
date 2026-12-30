@@ -59,3 +59,34 @@ export const v20_D_b = (s: Schema, id: string) => ({
   ...s,
   modes: s.modes.filter((m, i, all) => i !== all.findIndex((x) => x.id === id)),
 })
+
+// The name says what it is, and only then the number matters.
+export const v21_D_a = (err: unknown) =>
+  typeof err === 'object' && err !== null && 'name' in err && err.name === 'APIError' && 'statusCode' in err
+    ? (err.statusCode as number) >= 300
+    : false
+export const v21_D_b = (err: unknown) =>
+  typeof err === 'object' && err !== null && 'name' in err && err.name === 'APIError' && 'statusCode' in err
+    ? (err.statusCode as number) > 300
+    : false
+
+const LOOPBACK = /^(127(\.\d{1,3}){3}|\[::1\]|localhost)$/
+export const v22_D_a = (text: string) => {
+  const url = new URL(text)
+  if (LOOPBACK.test(url.hostname)) url.hostname = 'localhost'
+  return url
+}
+export const v22_D_b = (text: string) => {
+  const url = new URL(text)
+  return url
+}
+
+// These bytes may be a few out of the middle of others.
+export const v23_D_a = (bytes: Uint8Array) => new DataView(bytes.buffer).getUint8(0)
+export const v23_D_b = (bytes: Uint8Array) =>
+  new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint8(0)
+export const v24_D_a = (bytes: Uint8Array) => Buffer.from(bytes.buffer).toString('hex')
+export const v24_D_b = (bytes: Uint8Array) => Buffer.from(bytes).toString('hex')
+
+export const v25_D_a = (url: URL) => (LOOPBACK.test(url.hostname) ? 'home' : url.host)
+export const v25_D_b = (url: URL) => (url.hostname === 'localhost' ? 'home' : url.host)

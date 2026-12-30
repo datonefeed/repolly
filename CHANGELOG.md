@@ -8,7 +8,7 @@ Async functions are asked as well. [Reece Harding](https://github.com/ReeceHardi
 - An `await` that is missing is not overlooked. Nothing repolly hands in is a real promise, so a function that waits for one, or should, is only certain when the others are written the same. We left out AWAITS in the projects we measure, one at a time, and never once were the two functions called copies.
 - What goes on after the answer counts too, also when the function itself is not async: a log that comes too late, a list that is filled when it was handed back already, an error that nobody catches.
 
-JavaScript without types is asked as thoroughly as TypeScript. repolly looks at what the code does with a parameter: `w * h` takes numbers, `new URL(x)` takes a text, and whoever calls `fn(x)` takes a callback. So a function in a script and its twin with types are seen as copies now, like three times `median` in Next.js.
+JavaScript without types is asked as thoroughly as TypeScript. repolly looks at what the code does with a parameter: `w * h` takes numbers, `new URL(x)` takes a text, `list[i].price` takes a list of things with a price, and whoever calls `fn(x)` takes a callback. Nobody has promised that any of it is there, so once one function asks whether it is, all of them are asked without it. A function in a script and its twin with types are seen as copies now, like three times `median` in Next.js.
 
 Fewer wrong ones. We wrote @D@ pairs of functions that look like copies and are not ([bench/traps](bench/traps/README.md)), and asked all of them twice, once without their types. 0.1.1 fell for @FELL@ of them, or for @FELLJS@ without types, and this version for none. Two functions are only called the same when they also agree on these:
 
@@ -22,6 +22,9 @@ Fewer wrong ones. We wrote @D@ pairs of functions that look like copies and are 
 - Right now, and just as far from now as the code says. `exp * 1000 < Date.now()` used to be the same as `exp * 1000 < Date.now() + 60_000`.
 - The same name twice, in `?page=1&page=2`, in cookies or in the lines of a file. Some take the first one, some the last.
 - `{ a: undefined }`, which has a key and nothing in it.
+- A list of exactly ten for somebody who is no VIP. `user.vip || items.length > 10` used to be told from `>= 10` by luck alone.
+- A part that is there and empty, however deep it is: `modes[0]?.id ?? 'direct'` and `||`.
+- What is left behind besides the answer: an exit code, a warning, a `console.group`, a performance mark.
 - What a class does, and not only what it is called and what is in it.
 - Bytes of their own or a window on those that went in, like `slice` and `subarray`. And whether a list that went in got one more item, or was replaced by a longer one.
 

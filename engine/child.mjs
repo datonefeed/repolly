@@ -507,10 +507,24 @@ async function gather(group, at) {
 }
 // A function is only asked what its own types allow. own: the shapes of its parameters, when they are not
 // simply the ones the group shares.
-const accepts = ({ own, rest }, q) => {
+const accepts = ({ own, rest }, q, bare) => {
   if (!own) return true
   if (rest) return q.every((v, i) => fits(i < own.length - 1 ? own[i] : own.at(-1).of, v))
-  return q.length <= own.length && q.every((v, i) => fits(own[i], v))
+  return q.length <= own.length && q.every((v, i) => fits(own[i], v) || (bare && own[i].g && isMissing(v)))
+}
+const isMissing = (v) => v === null || v?.$u === 1
+// if (done) done(x), and just done(x). Without types nobody has promised that there is a done. So when somebody asks
+// whether it is there, all those who say the same and have no types either are asked without it (question.bare).
+function withoutIt(group, part) {
+  const shapes = part.map((p) => p.m.own ?? group.need)
+  const spots = [...group.need.keys()].filter(
+    (i) => shapes.some((s) => s[i]?.o || s[i]?.z) && shapes.some((s) => s[i]?.g && !(s[i].o && s[i].z)),
+  )
+  if (!spots.length) return []
+  const some = take(distinct([...part[0].seen.values()].map((x) => x.asked[0])), 12)
+  return spots.flatMap((i) =>
+    some.flatMap((q) => [{ $u: 1 }, null].map((v) => ({ ...ready(q.with(i, v)), bare: true }))),
+  )
 }
 // Asks one function a list of questions. False if it is too slow to finish. common(i): whether everybody in the
 // group gets question i. Only those count as evidence that the group has something to say.
@@ -541,7 +555,7 @@ async function interview(p, list, at, common, numbers) {
       travel(HOME)
       return false
     }
-    if (!accepts(p.m, question.q)) {
+    if (!accepts(p.m, question.q, question.bare)) {
       p.barred.add(i)
       p.lines.push('')
       p.sorts.push('')
@@ -620,7 +634,7 @@ async function interviews(part, list, at) {
     known
       .set(
         i,
-        picky.every((p) => accepts(p.m, list[i].q)),
+        picky.every((p) => accepts(p.m, list[i].q, list[i].bare)),
       )
       .get(i)
   const numbers = pooled(part, 'numbers', Infinity)
@@ -1018,10 +1032,14 @@ async function cross(group, at) {
         if (list.length) sitting.push(...(await ask(f, list)))
         else whole.push(f)
       }
-      sitting = []
-      for (const f of whole) {
-        const list = f.length > 1 ? inOtherYears(f[0]) : []
-        sitting.push(...(list.length ? await ask(f, list) : [f]))
+      sitting = whole
+      for (const last of [(f) => withoutIt(group, f), (f) => inOtherYears(f[0])]) {
+        const next = []
+        for (const f of sitting) {
+          const list = f.length > 1 ? last(f) : []
+          next.push(...(list.length ? await ask(f, list) : [f]))
+        }
+        sitting = next
       }
     }
     for (const same of sitting) {

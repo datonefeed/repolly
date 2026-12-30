@@ -182,7 +182,7 @@ export function join(a, b) {
 export function meet(a, b) {
   if (a.t !== b.t) return a
   const x = { ...a }
-  for (const k of ['o', 'z', 'w']) if (!b[k] && !(b.g && k !== 'w')) delete x[k]
+  for (const k of ['o', 'z', 'w']) if (!b[k]) delete x[k]
   if (b.h) x.h = b.h
   if (Array.isArray(a.of)) x.of = a.of.map((v, i) => (b.of[i] ? meet(v, b.of[i]) : v))
   else if (a.of) x.of = meet(a.of, b.of)
@@ -205,9 +205,8 @@ const MARK = {
 const isPlain = (v) => typeof v === 'object' && !Array.isArray(v) && !Object.keys(v)[0]?.startsWith('$')
 export function fits(s, v) {
   const open = s.t === 'unknown' || s.t === 'none' || s.t === 'hole'
-  // g: a guess, because nobody has written down a type. Then nobody has promised either that something is there.
-  if (v === undefined || v?.$u || v?.$omit) return open || Boolean(s.o || s.g)
-  if (v === null) return open || Boolean(s.z || s.g)
+  if (v === undefined || v?.$u || v?.$omit) return open || Boolean(s.o)
+  if (v === null) return open || Boolean(s.z)
   if (MARK[s.t]) return MARK[s.t].some((key) => Object.hasOwn(v, key))
   switch (s.t) {
     case 'number':
@@ -295,6 +294,10 @@ export function values(s, max, { name, words = [], numbers = [], times = [], edg
         'https://example.com/path?q=1#h',
         'http://localhost:3000/',
         'https://user:pw@example.com:8080/x/',
+        ...take(
+          words.filter((w) => typeof w === 'string' && /^[a-z][\w+.-]*:\/\/\S+$/i.test(w) && URL.canParse(w)),
+          16,
+        ),
       ].map((v) => ({ $url: v }))
       break
     case 'regexp':
@@ -316,6 +319,8 @@ export function values(s, max, { name, words = [], numbers = [], times = [], edg
         // A byte order mark in front. TextDecoder takes it away, Buffer keeps it.
         [239, 187, 191, 97],
       ].map((v) => ({ $bytes: v }))
+      // A window on more of them. Whoever looks at bytes.buffer sees the others as well.
+      out.splice(2, 0, { $bytes: [1, 2, 3, 4, 5, 6, 7, 8, 9], at: 8 })
       break
     case 'buffer':
       out = ['hello', '', 'Đà Nẵng', [0xff, 0x00], '\ufeffa'].map((v) => ({ $buf: v }))

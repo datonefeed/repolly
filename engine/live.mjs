@@ -154,7 +154,13 @@ export function makeLive(FakeDate, hole, reply, listen) {
         Object.create(null),
         typeof x.$bare === 'object' ? live(x.$bare) : x.$bare && { a: 1 },
       )
-    if (x.$bytes) return new Uint8Array(Array.isArray(x.$bytes) ? x.$bytes : [1, 2])
+    if (x.$bytes) {
+      const list = Array.isArray(x.$bytes) ? x.$bytes : [1, 2]
+      if (!x.at) return new Uint8Array(list)
+      const all = new Uint8Array(list.length + x.at + 3).fill(9)
+      all.set(list, x.at)
+      return all.subarray(x.at, x.at + list.length)
+    }
     if (x.$buf !== undefined) return Buffer.from(x.$buf)
     if (x.$loop) {
       const o = { a: 1 }
