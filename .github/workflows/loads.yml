@@ -1,0 +1,31 @@
+# Only on the branch where a version is tried: which files of VS Code do not load when all of them are there.
+name: loads
+on:
+  push:
+    branches: [release-0.3.0-try]
+permissions:
+  contents: read
+jobs:
+  loads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      REPOLLY_DEBUG: 2
+      P: vscode
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.24.0
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - name: The same folders as at home
+        run: |
+          sudo mkdir -p /home/claude && sudo chown -R "$USER" /home/claude
+          AT=$(node -p "JSON.parse(fs.readFileSync('bench/where.json'))[process.env.P]")
+          mkdir -p "$AT" bench/.repos && ln -s "$AT" "bench/.repos/$P"
+          node -e "import('./bench/repos.mjs').then((m) => m.fetchRepo(m.chosen(['vscode'])[0]))"
+      - run: NODE_OPTIONS=--max-old-space-size=8000 node bench/loads.mjs "$PWD" $P > loads.txt 2>&1 || true
+      - run: grep -E "^collected|^asked|^\{" loads.txt || true
+      - run: grep -vE "^collected|^asked|^\{" loads.txt | cut -c1-320 | sort | uniq -c | sort -rn | head -60 || true
+      - run: head -c 6000 /tmp/loads-failed.json || true
