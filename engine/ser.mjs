@@ -1,6 +1,7 @@
 // Turns an answer into something that can be compared. Anything we cannot look inside (a function, an object
 // with private fields) counts as a blind spot, and a flock with a blind spot is never called certain.
 import { createHash } from 'node:crypto'
+import { types } from 'node:util'
 import { Given } from './live.mjs'
 
 const MAX = 200
@@ -46,13 +47,16 @@ const builtin = (f) =>
 // The clock and a few others are not the real ones, but they stand for them.
 export const inPlaceOf = new WeakSet()
 const isKnown = (f) => inPlaceOf.has(f) || builtin(f)
+// Does it come from JavaScript, or from Node? URL is one of those that are written in JavaScript themselves.
+const isBorn = (f) =>
+  typeof f !== 'function' || isKnown(f) || (f.name in globalThis && globalThis[f.name] === f)
 
 // What Object.keys passes over: symbols, whatever was defined as not enumerable, and the cause of an error.
-const hidden = (x, keys) => {
+const hidden = (x, keys, but) => {
   const all = Reflect.ownKeys(x)
   if (all.length === keys.length) return []
   const open = new Set(keys)
-  const known = x instanceof Error ? ['stack', 'message'] : []
+  const known = x instanceof Error ? ['stack', 'message', but] : [but]
   return all.filter((k) => !open.has(k) && !known.includes(k)).slice(0, 20)
 }
 // What it is an instance of. The bundler calls the second class of the same name Range2.
@@ -139,6 +143,8 @@ function go(x) {
   if (typeof x === 'function') return isKnown(x) ? { $f: x.name } : cannotSee('function')
   if (above.includes(x)) return { $loop: above.length - above.indexOf(x) }
   if (above.length > 12) return cannotSee('too deep')
+  // new Proxy(texts, { get: (t, k) => t[k] ?? k }) answers to names that nobody finds by looking at it.
+  if (types.isProxy(x)) return cannotSee('proxy')
 
   const depth = above.length
   above.push(x)
@@ -167,16 +173,45 @@ function inside(x) {
     total += b.length >> 3 // all of them are read
     return { $b: [x.constructor?.name ?? '', b.length, md5(b)] }
   }
-  if (typeof x.toJSON === 'function') return { $j: go(x.toJSON()) }
-  if (typeof x[Symbol.iterator] === 'function') {
-    const a = []
-    for (const v of x) if (a.push(go(v)) > MAX) break
-    return { $it: [x.constructor?.name ?? '', ...a], ...(a.length > MAX && { $more: Number(x.size) || 1 }) }
+  // What it says about itself is not all there is to it: error.toJSON() may leave the status out, and a page of rows has a
+  // total. Only JavaScript's own things have nothing else.
+  const proto = Object.getPrototypeOf(x)
+  const isPlain = proto === null || (proto === Object.prototype && !types.isArgumentsObject(x))
+  const all = isPlain || !isBorn(proto.constructor) ? inThere : (_, o) => o
+  if (typeof x.toJSON === 'function') return all(x, { $j: go(x.toJSON()) }, 'toJSON')
+  if (typeof x[Symbol.iterator] === 'function') return all(x, oneByOne(x), Symbol.iterator)
+  return inThere(x, Object.create(null))
+}
+// An iterator may hand out the same list again and again, with something else in it each time. Whoever keeps them has the
+// last one three times. And a generator can say something at its end, which for (const x of it) never sees, or want to hear
+// something: const user = yield { type: 'call/user' }.
+function oneByOne(x) {
+  const it = x[Symbol.iterator]()
+  const list = []
+  const a = []
+  let end
+  for (;;) {
+    const { done, value } = it.next(a.length ? `answer ${a.length}` : undefined)
+    if (done) {
+      end = value
+      break
+    }
+    list.push(value)
+    if (a.push(go(value)) <= MAX) continue
+    it.return?.()
+    break
   }
-
-  const o = Object.create(null)
+  const o = { $it: [x.constructor?.name ?? '', ...a], ...(a.length > MAX && { $more: Number(x.size) || 1 }) }
+  if (it !== x) return o
+  if (end !== undefined) o.$end = go(end)
+  const [was, is] = [a.slice(0, 20), list.slice(0, 20).map(go)]
+  if (JSON.stringify(was) !== JSON.stringify(is)) o.$then = is
+  return o
+}
+// Everything it has, on top of what is known about it already. but: what that was.
+function inThere(x, o, but) {
   if (x instanceof Error) o.$e = [nameOfError(x), asCause && !made.has(x) ? '' : String(x.message)]
-  const keys = Object.keys(x)
+  const keys = Object.keys(x).filter((k) => k !== but)
   for (const k of keys.slice(0, MAX))
     try {
       o[k] = go(x[k])
@@ -186,12 +221,12 @@ function inside(x) {
   if (keys.length > MAX) o.$more = keys.length
   const proto = Object.getPrototypeOf(x)
   if (!o.$e && proto !== null && proto !== Object.prototype) {
-    if (!keys.length || hides(proto)) return cannotSee(x.constructor?.name)
+    if ((!keys.length && !but) || hides(proto)) return cannotSee(x.constructor?.name)
     o.$c = classOf(x)
   }
   const acts = proto !== null && proto !== Object.prototype && methodsOf(proto)
   if (acts) o.$m = acts
-  const more = hidden(x, keys)
+  const more = hidden(x, keys, but)
   if (more.length)
     o.$h = more.map((k) => {
       if (k === 'cause') asCause++

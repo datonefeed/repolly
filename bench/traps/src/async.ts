@@ -70,14 +70,15 @@ export async function r05_D_b(s: string) {
   }
 }
 
-export async function r06_S_a(s: string) {
+// It says so when it is done, or before it has begun.
+export async function r06_D_a(s: string) {
   try {
     return await check(s)
   } finally {
     console.log('done ' + s)
   }
 }
-export async function r06_S_b(s: string) {
+export async function r06_D_b(s: string) {
   console.log('done ' + s)
   return check(s)
 }

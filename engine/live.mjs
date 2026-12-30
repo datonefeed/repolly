@@ -34,16 +34,43 @@ export const calls = []
 let told = 0
 // And what was in there at that moment. onStep(state), state.n++ and state.n++, onStep(state) look the same afterwards.
 const then = new WeakMap()
+// JSON says {} about every Map and every Set.
+const isFull = (x) => x instanceof Map || x instanceof Set
+const inFull = (_, x) => (isFull(x) ? { [x instanceof Map ? 'map' : 'set']: [...x] } : x)
+const holds = (x, depth) =>
+  x !== null &&
+  typeof x === 'object' &&
+  (isFull(x) || (depth > 0 && Object.values(x).some((y) => holds(y, depth - 1))))
 const asText = (args) => {
   try {
-    return JSON.stringify(args) ?? ''
+    return JSON.stringify(args, args.some((x) => holds(x, 1)) ? inFull : undefined) ?? ''
   } catch {
     return ''
   }
 }
+const noted = new WeakSet() // console.log and the like, and no callback of ours
+export const isNoted = (args) => noted.has(args)
 export function note(args) {
+  noted.add(args)
   tell(args, asText(args))
 }
+// Has anybody else had a turn since the last call? That sets onRow() after each row apart from onRow() for all of them at
+// the end, and what is called at once from what is called after the first await.
+const nextTurn = queueMicrotask
+let another = false
+let waiting = false
+const turns = []
+const turned = () => {
+  waiting = false
+  another = true
+}
+function sameTurn() {
+  another = false
+  if (waiting) return
+  waiting = true
+  nextTurn(turned)
+}
+export const inTurns = () => (turns.includes(1) ? turns.join('') : '')
 // What the thing it works on looks like at that moment: a listener may look into it. this.items = next, this.onChange() is
 // not this.onChange(), this.items = next.
 let glance = null
@@ -75,6 +102,8 @@ function tell(args, text) {
       busy = false
     }
   }
+  if (turns.length < 50) turns.push(another ? 1 : 0)
+  if (another) sameTurn()
   if (calls.length >= 200) return false
   calls.push(args)
   then.set(args, text)
@@ -105,6 +134,76 @@ export function calledWith(list) {
   return was.some((t, i) => t !== undefined && t !== asText(list[i]))
     ? `[${was.map((t) => t || 'null')}]`
     : null
+}
+// ---- Moods. What a callback says depends only on what it was asked. It never fails or always does, nothing changes because
+// of it, and no time goes by while it works. That is a quiet world, and in there { width: r.u16(), height: r.u16() } is
+// the same the other way round, and so are "nothing was saved" and "the first two were", 30 ms and 0.03 seconds, a size
+// read before and after insert(). So some questions come once more in a mood, see MOODS in jail.mjs. In a mood every call
+// gets another answer, takes its time, and changes something: the object that the callback belongs to, and what it is
+// given. And one of the calls fails.
+let mood = null
+export const feel = (to) => (mood = to ?? null)
+let turn = 0 // how many callbacks have been called
+let way = null // where in the question we are
+const where = [] // and where every callback is
+// What changes: [the way to an object, one of its names, what is there now, what is there next, whether anybody's call
+// does it]. That is from another question about the same types, so it is something that can be in there.
+let plan = null
+export const planned = (args, given, changes) => (plan = { args, given, changes })
+const change = (o, k, v) => {
+  try {
+    o[k] = v
+  } catch {
+    // frozen, or there is only a getter
+  }
+}
+function stir(n, told) {
+  if (!plan) return
+  // The object itself, also when it is in a list there: box.listeners[2](). But c.req.header() has nothing to do with c.kind.
+  let mine = where[n] ?? []
+  while (mine.length > 1 && /^\d+$/.test(mine.at(-1))) mine = mine.slice(0, -1)
+  mine = mine.slice(0, -1)
+  for (const [at, k, was, next, always] of plan.changes) {
+    if (!always && (at.length !== mine.length || !at.every((x, i) => x === mine[i]))) continue
+    const o = at.reduce((x, y) => x?.[y], plan.args)
+    if (o !== null && typeof o === 'object') change(o, k, turn % 2 ? next : was)
+  }
+  if (turn > 2) return // while (ctx.depth > 0) has to end somewhere
+  for (const x of told) {
+    if (x === null || typeof x !== 'object' || Array.isArray(x) || ArrayBuffer.isView(x)) continue
+    if (plan.given.has(x) || Given.has(x)) continue
+    for (const k of Object.keys(x).slice(0, 20)) {
+      const { value: v } = Object.getOwnPropertyDescriptor(x, k)
+      if (typeof v === 'number') change(x, k, v + 1)
+      else if (typeof v === 'boolean') change(x, k, !v)
+      else if (typeof v === 'string') change(x, k, v + '*')
+    }
+  }
+}
+// Somebody else, while we wait: every part of the question that can be something else is, and every list has one more.
+export function meddle() {
+  if (!plan) return
+  for (const [at, k, , next] of plan.changes) {
+    const o = at.reduce((x, y) => x?.[y], plan.args)
+    if (o !== null && typeof o === 'object') change(o, k, next)
+  }
+  const longer = (x, depth) => {
+    if (Array.isArray(x)) {
+      if (x.length) change(x, x.length, x[0])
+    } else if (depth < 3 && x !== null && typeof x === 'object' && !ArrayBuffer.isView(x))
+      for (const k of Object.keys(x)) longer(x[k], depth + 1)
+  }
+  for (const x of plan.args) longer(x, 0)
+}
+const FAILURES = [
+  () => Object.assign(new TypeError('callback failed'), { code: 'ENOENT', status: 404, statusCode: 500 }),
+  () => Object.assign(new Error('callback failed', { cause: new Error('why') }), { name: 'AbortError' }),
+  () => 'callback failed',
+]
+function moody(n, told) {
+  mood.passes()
+  stir(n, told)
+  if (turn === mood.fails) throw FAILURES[(turn - 1) % FAILURES.length]()
 }
 // And which callback that was. view.open() and view.close() get the same and hand back the same. They go by their number
 // in the question. Of a plain () => 1 it only counts whether it was called and with what, and not how often.
@@ -154,11 +253,17 @@ export function hush() {
   pauses.length = 0
   whose.length = 0
   given.length = 0
+  here = []
   plain.clear()
+  turns.length = 0
+  sameTurn()
+  turn = 0
+  plan = null
+  where.length = 0
 }
 // The same question once more, to look at it. Its callbacks go by the same numbers.
 export function afresh(make) {
-  const [n, all] = [made, names]
+  const [n, all, now] = [made, names, here]
   made = 0
   names = []
   try {
@@ -166,6 +271,7 @@ export function afresh(make) {
   } finally {
     names = all
     made = n
+    here = now
   }
 }
 // How many callbacks there are in a question, to be asked right after it was made.
@@ -178,24 +284,68 @@ export const whoRang = (bells) => {
 
 const own = (x, k, value) =>
   Object.defineProperty(x, k, { value, enumerable: true, writable: true, configurable: true })
+// off(fn) { this.listeners.delete(fn) }: for that the very same callback has to be in two places, and everything in a question
+// is made anew. { $same: [0, 'listeners', 1], is } stands for whatever is there, the second one in the first parameter's
+// listeners. is: what that looks like, for those who only read the question, and for when there is nothing there any more.
+class Same {
+  constructor(path, is) {
+    Object.assign(this, { path, is })
+  }
+}
+let here = [] // the question as it is now
+const at = (path) => path.reduce((x, k) => (x instanceof Map || x instanceof Set ? [...x][k] : x?.[k]), here)
+export function linked(args, live) {
+  here = args
+  const seen = new Set()
+  const link = (x) => {
+    if (x === null || typeof x !== 'object' || seen.has(x) || ArrayBuffer.isView(x)) return x
+    if (x instanceof Same) {
+      const y = at(x.path)
+      return y === undefined || y instanceof Same ? live(x.is) : y
+    }
+    seen.add(x)
+    if (x instanceof Map || x instanceof Set) {
+      const all = [...x].map((y) => (x instanceof Map ? y.map(link) : link(y)))
+      x.clear()
+      for (const y of all) x instanceof Map ? x.set(...y) : x.add(y)
+    } else for (const k of Object.keys(x)) if (typeof x[k] === 'object') x[k] = link(x[k])
+    return x
+  }
+  return link(args)
+}
+// A listener that takes itself off the list as soon as it has heard something. Whoever goes through the list itself, and not
+// through a copy, passes over the next one then.
+function takeOff(f, path) {
+  const list = at(path)
+  if (Array.isArray(list) && list.includes(f)) list.splice(list.indexOf(f), 1)
+}
 export function makeLive(FakeDate, hole, reply, listen) {
   const PLAIN = {}
+  const inside = (k, x) => {
+    way.push(String(k))
+    const y = live(x)
+    way.pop()
+    return y
+  }
   const live = (x) => {
     if (!x || typeof x !== 'object') return x
-    if (Array.isArray(x)) return x.map(live)
+    if (Array.isArray(x)) return way ? x.map((y, i) => inside(i, y)) : x.map(live)
     const keys = Object.keys(x)
     // The mark always comes first.
-    if (keys.length && keys[0].charCodeAt(0) === 36)
+    if (keys.length && keys[0].charCodeAt(0) === 36) {
+      const depth = way?.length
       try {
         const y = special(x)
         if (y !== PLAIN) return y
       } catch {
         // { $map: 'x' }: somebody has a part of his own that is called like one of our marks.
+        if (way) way.length = depth
       }
+    }
     const o = {}
     for (const k of keys) {
       const n = made
-      const y = live(x[k])
+      const y = way ? inside(k, x[k]) : live(x[k])
       if (typeof y === 'function' && made === n + 1) names[n] = k
       if (k === '__proto__') own(o, k, y)
       else o[k] = y
@@ -204,10 +354,24 @@ export function makeLive(FakeDate, hole, reply, listen) {
   }
   const special = (x) => {
     if (x.$u || x.$omit) return undefined
+    if (Array.isArray(x.$same)) return new Same(x.$same, x.is)
     if (x.$nan) return NaN
     if (Array.isArray(x.$rep)) {
       const [part, n, before = '', after = ''] = x.$rep
       return before + part.repeat(Math.ceil(n / part.length)).slice(0, n) + after
+    }
+    // As many as that. No two of them are the same, unless there are only some that they can be.
+    if (Array.isArray(x.$many)) {
+      const [n, ...of] = x.$many
+      const one = (v, i) =>
+        typeof v === 'string'
+          ? v + i
+          : typeof v === 'number'
+            ? i
+            : Array.isArray(v)
+              ? v.map((y) => one(y, i))
+              : live(v)
+      return Array.from({ length: n }, (_, i) => (x.as ? live : one)(of[i % of.length], i))
     }
     if (x.$inf) return x.$inf * Infinity
     if (x.$date !== undefined) return new FakeDate(x.$date ?? NaN)
@@ -226,6 +390,8 @@ export function makeLive(FakeDate, hole, reply, listen) {
     }
     if (Array.isArray(x.$map) || x.$map === 0 || x.$map === 1)
       return Array.isArray(x.$map) ? new Map(live(x.$map)) : new Map(x.$map ? [['a', 1]] : [])
+    if (x.$map?.$many) return new Map(live(x.$map))
+    if (x.$set?.$many) return new Set(live(x.$set))
     if (Array.isArray(x.$set) || x.$set === 1) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
     if (Array.isArray(x.$re)) {
       const [text, flags, at] = x.$re
@@ -258,6 +424,7 @@ export function makeLive(FakeDate, hole, reply, listen) {
     }
     if (x.$cb) {
       const n = made++
+      if (way) where[n] = [...way]
       // A method, because an arrow function does not know whose it was, and an ordinary one could be used with new.
       const f = {
         ''(...args) {
@@ -266,10 +433,13 @@ export function makeLive(FakeDate, hole, reply, listen) {
             listen(text)
             calledOn(this, f, n)
             if (tell(args, text)) rung.push(n)
+            if (x.$off) takeOff(f, x.$off)
           }
           if (mayWait(x.$cb.r)) owed = true
-          if (x.$cb.k === 'throw') throw new Error('callback failed')
-          const back = live(reply(x.$cb, text))
+          if (!busy) turn++
+          if (mood && !busy) moody(n, args)
+          else if (x.$cb.k === 'throw') throw new Error('callback failed')
+          const back = live(reply(x.$cb, text, mood ? turn : 0))
           if (isPlain(back) && given.length < 50 && !busy) given.push([back, copyOf(back)])
           return back
         },
@@ -315,5 +485,15 @@ export function makeLive(FakeDate, hole, reply, listen) {
     if (x.$str) return { toString: give(() => x.$str) }
     return PLAIN
   }
-  return live
+  // Everything somebody is asked about. In a mood we also need to know which object a callback belongs to.
+  const all = (q) => {
+    if (!mood) return q.map(live)
+    way = []
+    try {
+      return q.map((x, i) => inside(i, x))
+    } finally {
+      way = null
+    }
+  }
+  return { live, all }
 }

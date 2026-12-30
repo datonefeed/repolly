@@ -187,6 +187,9 @@ class Basket {
   n23_S_a() {
     return this.open && this.#lines.length < (this.limit ?? 5)
   }
+  close() {
+    this.open = false
+  }
   n24_D_a() {
     return `${this.owner} (${this.#lines.length})`
   }

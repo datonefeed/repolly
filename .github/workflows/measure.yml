@@ -35,7 +35,7 @@ jobs:
         run: for f in $REPOLLY_CACHE/*/index.json; do echo "=====INDEX $(basename $(dirname $f))"; gzip -9c $f | base64 -w 4000; echo "=====END"; done
       - name: What fix would write
         run: |
-          node bench/fix.mjs $P --patch=/tmp/patch || true
+          node --max-old-space-size=13000 bench/fix.mjs $P --patch=/tmp/patch || true
           for f in /tmp/patch/*.patch; do echo "=====PATCH $(basename $f .patch)"; gzip -9c $f | base64 -w 4000; echo "=====END"; done
           echo "=====FIXES $(node -p "JSON.stringify(JSON.parse(fs.readFileSync('/tmp/patch/fixes.json')))")"
   long:

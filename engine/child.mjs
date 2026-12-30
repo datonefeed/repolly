@@ -1,6 +1,7 @@
 // The only file that ever runs code from the repo, always inside a locked process.
 import { types } from 'node:util'
 import {
+  allOf,
   AWAY,
   breath,
   budget,
@@ -22,6 +23,7 @@ import {
   load,
   mend,
   mendGlobals,
+  MOODS,
   sameDice,
   say,
   takeMarks,
@@ -39,8 +41,13 @@ import {
   calledWith,
   calls,
   handedOut,
+  linked,
   hush,
+  inTurns,
+  isNoted,
+  meddle,
   owes,
+  planned,
   rewritten,
   wasCalled,
   watching,
@@ -234,6 +241,29 @@ function brought(args, { given }, defined) {
   }
   return out.length ? ' + ' + out.join() : ''
 }
+// setItems(items) and setItems([...items]): React draws nothing new for the first one. So it matters as well whether a
+// callback is given the thing itself or a copy of it, the same one as the last time, and one that is also handed back.
+function handed(said, o, { given }) {
+  const [back, met, lent] = [new Set(), new Set(), new Set(handedOut())]
+  let n = 0
+  let out = ''
+  try {
+    look(o, 0, (x) => (given.has(x) ? false : void back.add(x)))
+    for (const args of said)
+      if (!isNoted(args))
+        look(args, -1, (x) => {
+          if (n > 60) return false
+          const sign = given.has(x) ? '=' : met.has(x) ? '@' : lent.has(x) ? '<' : back.has(x) ? '^' : ''
+          met.add(x)
+          if (sign) out += n + sign
+          n++
+          return !sign && undefined
+        })
+  } catch {
+    cannotSee()
+  }
+  return out && ` told ${out}`
+}
 // What two answers to the same question have in common: not something that looks the same, but the very same thing.
 function kept(a, b) {
   const first = new Set()
@@ -269,8 +299,14 @@ const idOf = (question) => (question.id ??= JSON.stringify(question.q))
 const getters = new WeakMap()
 const makesGetters = (fn) =>
   getters.get(fn) ?? getters.set(fn, /\bget\s+[\w$]+\s*\(\)\s*\{/.test(code(fn))).get(fn)
+// Everything in it, made anew. Now and then the very same thing is in two places, see linked() in live.mjs.
+const makeAll = (question) => {
+  const args = allOf(question.q)
+  return (question.linked ??= /"\$(same|off)"/.test(idOf(question))) ? linked(args, live) : args
+}
+const firstOf = (question) => (question.linked ? makeAll(question)[0] : live(question.q[0]))
 // The question as it was, to compare with.
-const asItWas = (question) => (question.before ??= aside(() => write(afresh(() => question.q.map(live)))))
+const asItWas = (question) => (question.before ??= aside(() => write(afresh(() => makeAll(question)))))
 // One answer as text: what came back or was thrown, what happened to the input, which callbacks were called.
 // line is what gets compared: an answer that comes later is never the same as one that is there at once.
 // stirs: it changes something on the way, so it also matters what is in there when somebody is called, or when it says
@@ -278,9 +314,11 @@ const asItWas = (question) => (question.before ??= aside(() => write(afresh(() =
 function answer(fn, question, watchInput, stirs = false) {
   hush()
   goHome(fn)
-  const args = question.q.map(live)
+  const args = makeAll(question)
   const all = bells()
   const had = question.things ? belongings(args) : NOTHING
+  const { mood } = question.later ?? {}
+  if (mood) planned(args, had.given, question.stirs)
   question.risky ??= RISKY.test(idOf(question))
   // What it looks like when the answer has just come. Somebody may still be working on it, or on the question.
   const look = ({ o, e }) => {
@@ -292,7 +330,16 @@ function answer(fn, question, watchInput, stirs = false) {
     watching(() => aside(() => write(args))[0])
     look.start = () => aside(() => write(args))[0]
   }
-  return once(call(fn, args, false, look), (r) => {
+  if (mood?.meanwhile) {
+    const before = look.start
+    look.start = () => {
+      const seen = before?.()
+      meddle()
+      return seen
+    }
+  }
+  const f = mood?.twice ? (...a) => Later.all([fn(...a), fn(...a)]) : fn
+  return once(call(f, args, false, look), (r) => {
     // Before we go on: we need Object.assign ourselves.
     const risky = question.risky || isRisky()
     if (risky) mend()
@@ -362,9 +409,11 @@ function read(r, args, had, all, question, watchInput, gets) {
       const line = r.later ? `${r.later} ${text}` : text
       const more = between(question.before?.[0])
       if (r.start !== undefined && r.start !== question.before[0]) more.push('at first ' + r.start)
+      if ((r.later || r.left) && inTurns()) more.push('turns ' + inTurns())
       const sort =
         nature(r.o, had, defined) +
         (changed ? brought(args, had, defined) : '') +
+        (said.length ? handed(said, r.o, had) : '') +
         (more.length ? ' ' + print(more) : '')
       return { text, line, out, plus, last, args, had, r, changed, wrote, said, was, rang, lost, sort }
     },
@@ -420,10 +469,7 @@ function modest(fn, own = []) {
     if (!grows.has(large)) {
       const top = Math.max(...q.map(largest))
       goHome(fn)
-      const r = call(
-        fn,
-        q.map((v) => live(scale(v, top))),
-      )
+      const r = call(fn, makeAll({ q: q.map((v) => scale(v, top)) }))
       return once(r, (r) => {
         grows.set(large, workedHard(LARGE / 10) || (Boolean(r) && isBulky(r.o)))
         throwOut()
@@ -566,6 +612,9 @@ const person = (k, fn, m, text) => ({
   late: new Set(), // and the ones of another year
   common: 0,
   seen: new Map(),
+  rang: new Map(), // answers where it called somebody -> [question, how often]
+  later: false, // hands back a promise
+  acts: false, // hands back something with methods of its own
   said: new Map(),
   own: new Set(),
   ownCount: 0,
@@ -685,6 +734,10 @@ async function interview(p, list, at, common, numbers) {
     p.common++
     if (!a.r.e) p.returned = true
     const text = brief(a.text)
+    if (a.r.later) p.later = true
+    if (!p.acts && text.includes('"$m":')) p.acts = true
+    if ((a.said.length || a.r.later) && p.rang.size < 600 && !p.rang.has(text))
+      p.rang.set(text, [question.q, a.said.length])
     const known = p.seen.get(text)
     if (!known) p.seen.set(text, { n: 1, asked: [question.q] })
     // Yes and no are given for many different reasons, so more examples are kept when there are few answers.
@@ -692,7 +745,7 @@ async function interview(p, list, at, common, numbers) {
     // An error of the JavaScript engine only says that a function did not expect the question.
     if (!a.r.e || byHand(a.r.e)) {
       p.said.set(text, (p.said.get(text) ?? 0) + 1)
-      if (a.r.e || a.text !== (question.first ??= aside(() => write(afresh(() => live(question.q[0]))))[0])) {
+      if (a.r.e || a.text !== (question.first ??= aside(() => write(afresh(() => firstOf(question))))[0])) {
         p.ownCount++
         if (p.strange.length < 60 && !p.own.has(text)) p.strange.push(question.q)
         p.own.add(text)
@@ -700,7 +753,7 @@ async function interview(p, list, at, common, numbers) {
     }
     if (a.r.e) p.whole = []
     else if (!p.whole || p.whole.length) {
-      const fresh = afresh(() => question.q.map(live))
+      const fresh = afresh(() => makeAll(question))
       const isIt = (path) => path.length && aside(() => write(reach(fresh, path)))[0] === a.text
       p.whole = (p.whole ?? pieces(fresh, [], 0, [])).filter(isIt)
     }
@@ -754,6 +807,13 @@ const theirs = (part) => ({
   edges: oddFirst(part, 'numbers', 10),
   props: oddFirst(part, 'props', 8),
   pairs: pairsOf(part),
+  // For whatever a callback hands back, see replying() in shapes.mjs.
+  texts: oddFirst(part, 'texts', 600),
+  sums: oddFirst(part, 'sums', 300),
+  unfold: (part[0].m.unfold ?? []).map(([path], i) => [
+    path,
+    take(distinct(part.flatMap((p) => p.m.unfold[i][1])), 2500),
+  ]),
 })
 // Sixty words are what goes into one list of questions. None of the others may be left out either, so there is another
 // list with the next sixty, until there are none.
@@ -961,6 +1021,49 @@ function inOtherYears({ seen }) {
   return Array.from({ length: TRIPS }, (_, i) => ({ ...ready(asked[i % asked.length]), later: inYears(i) }))
 }
 
+// And in every mood there is, see live.mjs. What changes when somebody is called is taken from another question about the
+// same types. A job that is cancelled may be so because of anybody.
+const MANY_MOODS = 24
+const OVER = /^(is_?|was_?)?(abort|cancel|clos|stop|dispos|destroy|kill|unmount|terminat)/i
+const ENDED = /^(is|was)?(aborted|cancell?ed|closed|stopped|disposed|destroyed|killed|unmounted|terminated)$/i
+const kindOf = (v) => (v === null ? 'null' : Array.isArray(v) ? 'list' : typeof v)
+function changes(a, b, at = [], out = []) {
+  if (!isThing(a)) return out
+  const keys = Object.keys(a)
+  if (keys[0]?.startsWith('$')) return out
+  const other = isThing(b) && Array.isArray(a) === Array.isArray(b) ? b : {}
+  // { type: 'text', text } and { type: 'image', url } are two different things.
+  const isAlike =
+    !Array.isArray(a) &&
+    Object.keys(other).length === keys.length &&
+    keys.every((k) => Object.hasOwn(other, k) && kindOf(a[k]) === kindOf(other[k]))
+  for (const k of keys) {
+    if (typeof a[k] === 'boolean' ? OVER.test(k) : ENDED.test(k)) out.push([at, k, a[k], !a[k], true])
+    else if (isAlike && /string|number|boolean/.test(typeof a[k]) && a[k] !== other[k])
+      out.push([at, k, a[k], other[k]])
+    changes(a[k], other[k], [...at, k], out)
+  }
+  return out
+}
+function inMoods({ rang, later }) {
+  const all = [...rang.values()]
+  const often = take(
+    all.filter(([, n]) => n > 1),
+    MANY_MOODS,
+  )
+  const asked = distinct([...often, ...take(all, MANY_MOODS)].slice(0, MANY_MOODS).map(([q]) => q))
+  const moved = asked.map((q, i) => {
+    for (let k = 1; k < asked.length; k++) {
+      const list = changes(q, asked[(i + k) % asked.length])
+      if (list.some(([, , , , always]) => !always)) return list
+    }
+    return changes(q, q)
+  })
+  return MOODS.filter(({ mood }) => later || !(mood.twice || mood.meanwhile)).flatMap((to) =>
+    asked.map((q, i) => ({ ...ready(q), later: to, stirs: moved[i] })),
+  )
+}
+
 // How many random questions a function deserves. Loops hide more than straight code.
 const effort = (text) => (job.exam + text.length * 4) * (/\b(for|while)\b|\.reduce\(/.test(text) ? 2 : 1)
 
@@ -997,7 +1100,8 @@ async function cross(group, at) {
     const heard = new Set(list.map(idOf))
     for (const p of part) p.heard = [...p.heard, heard]
     const all = await interviews(part, list, at)
-    if (all.length > 1) await quarrel(all, list, at, group.any, group.need)
+    // What sets them apart in a mood is hard to show to anybody.
+    if (all.length > 1 && !list[0]?.later?.mood) await quarrel(all, list, at, group.any, group.need)
     return all.filter(many)
   }
 
@@ -1128,7 +1232,7 @@ async function cross(group, at) {
         else whole.push(f)
       }
       sitting = whole
-      for (const last of [(f) => withoutIt(group, f), (f) => inOtherYears(f[0])]) {
+      for (const last of [(f) => withoutIt(group, f), (f) => inOtherYears(f[0]), (f) => inMoods(f[0])]) {
         const next = []
         for (const f of sitting) {
           const list = f.length > 1 ? last(f) : []
@@ -1194,6 +1298,7 @@ const report = (p, withSpots, any) => {
     // The same thing to every question, or nothing at all.
     ...((p.said.size < 2 || !p.returned) && { quiet: true }),
     ...(p.blind && { blind: p.blind }),
+    ...(p.acts && { acts: true }),
     ...(ran && (i ? { like: p.ks[0] } : { ran })),
   }))
 }
@@ -1221,7 +1326,7 @@ function cost({ q }) {
   const s = JSON.stringify(q)
   if (PLAIN.includes(s)) return 0
   let n = s.length / 15 + 0.5 + (s.match(/""/g)?.length ?? 0) * 2
-  if (/"\$(map|set|re|fn|cb|hole|sym|big|foo|bytes|buf|str|bare|loop)"/.test(s)) n += 5
+  if (/"\$(map|set|re|fn|cb|hole|sym|big|foo|bytes|buf|str|bare|loop|same)"/.test(s)) n += 5
   if (/[<>`\\{}]{2}|\\/.test(s)) n += 2
   if (HARD_TO_SEE.test(s)) n += 2
   if (/\d\.\d{3}|\d{7}/.test(s)) n += 2

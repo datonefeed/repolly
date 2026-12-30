@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
 import { promiseHooks } from 'node:v8'
 import { distance } from './far.mjs'
-import { calls, makeLive, note, pause } from './live.mjs'
+import { calls, feel, makeLive, note, pause } from './live.mjs'
 import { inPlaceOf, made, STAND_IN, written } from './ser.mjs'
 import { fits, values, varied } from './shapes.mjs'
 import { NOW } from './values.mjs'
@@ -190,11 +190,24 @@ export const AWAY = { language: 'tr-TR', windows: true }
 export const TRIPS = 24
 const LATER = Array.from({ length: TRIPS }, (_, i) => ({ ...HOME, ahead: ((400 + i) * 24 + i) * 3_600_000 }))
 export const inYears = (i) => LATER[i % TRIPS]
+// What callbacks do besides answering, see live.mjs. fails: which call it is that fails. twice: the function is called two
+// times at once, and total += await size(row) forgets one of them. meanwhile: somebody else changes what it was given while
+// it waits. A queue is filled while it is sent.
+const goesBy = (ms) => () => (ahead += ms)
+export const MOODS = [
+  { fails: 0, passes: goesBy(1_234) },
+  { fails: 1, passes: goesBy(61_007) },
+  { fails: 2, passes: goesBy(1_234) },
+  { fails: 3, passes: goesBy(3_700_000) },
+  { fails: 0, passes: goesBy(1_234), twice: true },
+  { fails: 0, passes: goesBy(1_234), meanwhile: true },
+].map((mood) => ({ ...HOME, mood }))
 let place = HOME
 export function travel(to) {
   if (to === place) return
   place = to
   ahead = to.ahead ?? 0
+  feel(to.mood)
   S.windows = to.windows
   S.moved.forEach((f) => f())
 }
@@ -607,14 +620,14 @@ const listen = (text) => {
   work += 20 + (text.length >> 3)
   if (work > end) tire()
 }
-const reply = ({ r, k, a }, text) => {
+const reply = ({ r, k, a }, text, turn) => {
   const { list, size } = a ? { list: a, size: 0 } : (replies.get(r) ?? repliesTo(r))
   work += size >> 3
-  const said = list[(pick(text, list.length) + k) % list.length]
+  const said = list[(pick(text, list.length) + (k === 'throw' ? 0 : k) + turn) % list.length]
   if (said === 'constructor') S.risky = true
   return said
 }
-export const live = makeLive(FakeDate, hole, reply, listen)
+export const { live, all: allOf } = makeLive(FakeDate, hole, reply, listen)
 
 // Errors a function makes itself come through here. Errors V8 makes do not.
 for (const k of [
@@ -1057,6 +1070,7 @@ export function call(fn, args, goOn, look = () => {}) {
   began = work
   end = work + WORK * patience
   if (!goOn) {
+    ahead = place.ahead ?? 0 // in a mood time goes by
     process.exitCode = undefined
     if (S.marked) forgetMarks()
     news.length = 0

@@ -146,3 +146,37 @@ export const plainPlaceKey = (id: string, at: Address) => `${id}/${at.toString(t
 export function placeKeyToo(id: string, at: Address) {
   return [id, at.toString()].join('/')
 }
+// The very same callback in two places, and one that takes itself off the list while somebody goes through it.
+type Ear = (what: string) => void
+export class Radio {
+  private ears: Ear[] = []
+  private once = new Set<Ear>()
+  addEar(ear: Ear) { this.ears.push(ear); this.once.add(ear) }
+  tuneOut(ear: Ear, name: string) {
+    this.ears = this.ears.filter((x) => x !== ear)
+    this.once.delete(ear)
+    return `${name.trim()}: ${this.ears.length + this.once.size}`
+  }
+  dropFirst(ear: Ear) { this.ears.splice(this.ears.indexOf(ear), 1); return this.ears.length + this.once.size }
+  tellAll(what: string) { for (const ear of [...this.ears]) ear(what.trim()); return `told ${this.ears.length + this.once.size}` }
+  leaveRadio(ear: Ear) { this.ears = this.ears.filter((x) => x !== ear); return `${this.ears.length} are still here` }
+}
+export class Siren {
+  private ears: Ear[] = []
+  private once = new Set<Ear>()
+  addEar(ear: Ear) { this.ears.push(ear); this.once.add(ear) }
+  // Forgets the other list.
+  tuneAway(ear: Ear, name: string) {
+    this.ears = this.ears.filter((x) => x !== ear)
+    return `${name.trim()}: ${this.ears.length + this.once.size}`
+  }
+  dropLast(ear: Ear) { this.ears.splice(this.ears.lastIndexOf(ear), 1); return this.ears.length + this.once.size }
+  // Passes over the next one when somebody leaves.
+  tellEach(what: string) { for (const ear of this.ears) ear(what.trim()); return `told ${this.ears.length + this.once.size}` }
+  leaveSiren(ear: Ear) {
+    const left: Ear[] = []
+    for (const x of this.ears) if (x !== ear) left.push(x)
+    this.ears = left
+    return left.length + ' are still here'
+  }
+}

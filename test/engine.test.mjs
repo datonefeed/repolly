@@ -147,14 +147,14 @@ test('waits for async functions, and only puts them with each other', () => {
   assert.equal(verdict('shoutedLater', 'shoutedThenable'), 'no', 'a thenable is not a promise')
 })
 test('is not certain about whoever waits for something that is no promise', () => {
-  assert.equal(verdict('reserved', 'reservedNearly'), 'maybe', 'a promise nobody waits for always means yes')
-  assert.equal(verdict('askedInTurn', 'askedAtOnce'), 'maybe', 'one after the other, or all at once')
-  assert.equal(verdict('logsParams', 'logsParamsLater'), 'maybe', 'one logs the promise')
+  assert.equal(verdict('reserved', 'reservedNearly'), 'no', 'a promise nobody waits for always means yes')
+  assert.equal(verdict('askedInTurn', 'askedAtOnce'), 'no', 'one after the other, or all at once')
+  assert.equal(verdict('logsParams', 'logsParamsLater'), 'no', 'one logs the promise')
   assert.equal(verdict('putAway', 'putAside'), 'certain', 'written the same, letter for letter')
   assert.equal(verdict('shoutedNames', 'loudNames'), 'certain', 'neither of them waits')
   assert.equal(
     verdict('answeredOrNot', 'answeredOrNone'),
-    'maybe',
+    'no',
     'only one of them catches what comes later',
   )
   assert.equal(verdict('wrappedId', 'idWrapped'), 'maybe', 'the promise is around the id, or in it')
@@ -685,6 +685,16 @@ test('asks methods as if the object they belong to were one more thing they take
   assert.equal(verdict('mailOpen', 'mailShut'), 'no', 'what another function does with it')
   assert.equal(verdict('sendOpen', 'sendShut'), 'maybe', 'the last line fails every time')
   assert.ok(!ran.has('Basket.mailAll'), 'another function gets all of it')
+})
+test('puts the very same thing in two places', () => {
+  assert.equal(verdict('Radio.tuneOut', 'Siren.tuneAway'), 'no', 'still in the other list')
+  assert.equal(verdict('Radio.dropFirst', 'Siren.dropLast'), 'no', 'only for one that is in there twice')
+  assert.equal(
+    verdict('Radio.tellAll', 'Siren.tellEach'),
+    'no',
+    'only when somebody leaves in the middle of it',
+  )
+  assert.equal(verdict('Radio.leaveRadio', 'Siren.leaveSiren'), 'certain', 'x !== ear has to say no as well')
 })
 test('makes up instances of the classes in the repo', () => {
   assert.equal(verdict('shelfPrice', 'shelfWorth'), 'certain')

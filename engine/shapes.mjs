@@ -248,6 +248,7 @@ const MARK = {
 // Not a list, and not a note like { $date: 0 }, which stands for something else.
 const isPlain = (v) => typeof v === 'object' && !Array.isArray(v) && !Object.keys(v)[0]?.startsWith('$')
 export function fits(s, v) {
+  if (v?.$same) return fits(s, v.is)
   const open = s.t === 'unknown' || s.t === 'none' || s.t === 'hole'
   if (v === undefined || v?.$u || v?.$omit) return open || Boolean(s.o)
   if (v === null) return open || Boolean(s.z)
@@ -264,6 +265,7 @@ export function fits(s, v) {
     case 'union':
       return s.of.some((x) => fits(x, v))
     case 'array':
+      if (Array.isArray(v?.$many)) return v.$many.slice(1).every((x) => fits(s.of, x))
       return Array.isArray(v) && v.every((x) => fits(s.of, x))
     case 'tuple':
       return Array.isArray(v) && s.of.every((x, i) => fits(x, v[i]))
@@ -682,6 +684,24 @@ function twins(need, more) {
   need.forEach((s, i) => look(s, [i]))
   return spots.slice(0, 2).flatMap(([path, s]) => twinsAt(path, s, need, more))
 }
+const GLUED = {
+  nn: [
+    [1, 11],
+    [11, 1],
+  ],
+  ss: [
+    ['ab', 'c'],
+    ['a', 'bc'],
+  ],
+  ns: [
+    [1, '1a'],
+    [11, 'a'],
+  ],
+  sn: [
+    ['a1', 1],
+    ['a', 11],
+  ],
+}
 function twinsAt(path, list, need, more) {
   const sizes = (more.edges ?? []).filter((n) => Number.isInteger(n) && n > 1 && n <= 60).slice(0, 3)
   const parts = Object.entries(list.of.p).slice(0, 12)
@@ -706,6 +726,19 @@ function twinsAt(path, list, need, more) {
               Array.from({ length: size }, (_, i) => ({ ...item(i), [k]: w })),
             ),
           )
+  // `${x}${y}` as the name for something: 1 and 11 look like 11 and 1, and "ab" and "c" like "a" and "bc".
+  const open = parts.filter(([, s]) => s.t === 'number' || isOpen(s)).slice(0, 5)
+  for (const [a, s] of open)
+    for (const [b, t] of open)
+      if (a !== b) {
+        const [one, two] = GLUED[(s.t === 'number' ? 'n' : 's') + (t.t === 'number' ? 'n' : 's')]
+        out.push(
+          put(base, path, [
+            { ...item(1), [a]: one[0], [b]: one[1] },
+            { ...item(2), [a]: two[0], [b]: two[1] },
+          ]),
+        )
+      }
   for (const [k, s] of parts) {
     // Two that differ in this one alone, and two that share nothing else.
     if (isOpen(s) || /^(number|lit|union)$/.test(s.t)) {
@@ -930,6 +963,203 @@ function kept(need, more) {
   )
 }
 
+// What a callback hands back is as good as a parameter: files.size(path) > 10 * 1024 * 1024 needs exactly 10 MB from there,
+// and new URLSearchParams(query()).get(name) the same name twice. So we ask as if it were one, and put it back in there.
+// more.unfold has the same questions as a function of that kind would get for its words: [the way to the callback, questions].
+function replying(need, more) {
+  if (more.inner) return []
+  const spots = []
+  const look = (s, path) => {
+    if (s.t === 'fn' && s.r && !/^(none|hole|unknown|fn)$/.test(s.r.t)) spots.push([path, s.r])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const base = need.map((s) => values(s, 1, more)[0])
+  const own = made
+  const out = spots.slice(0, 3).flatMap(([path, { o, z, l, ...r }]) => {
+    const says = (v) => ({ $cb: { r, k: 0, a: [v] } })
+    const known = more.unfold?.find(([p]) => p.join('.') === path.join('.'))
+    // files.size(path): a number and a text.
+    if (known)
+      return known[1].map((q) =>
+        q.map((v, i) =>
+          i !== path[0] ? v : path.length > 1 ? put(base[i], path.slice(1), says(v)) : says(v),
+        ),
+      )
+    const said = more[{ string: 'texts', number: 'sums' }[r.t]] ?? []
+    const inner = { ...more, inner: true }
+    const alone = /^(object|array|union)$/.test(r.t) ? questions({ need: [r] }, 501, inner) : []
+    const all = questions({ need: put(need, inShape(path), r) }, 501, inner)
+    return [
+      ...[...take(said, 600), ...take(alone, 600).flat()].map((v) => put(base, path, says(v))),
+      ...take(all, 600).flatMap((q) => {
+        const v = path.reduce((x, k) => x?.[k], q)
+        return v === undefined || v?.$u || v?.$omit ? [] : [put(q, path, says(v))]
+      }),
+    ]
+  })
+  made = own
+  return out
+}
+// The way to a part of a value, as the way to its shape.
+const inShape = ([i, ...rest]) => [i, ...rest.flatMap((k) => ['p', k])]
+// Batches of 500 or of 1,000, the last 5,000 lines of a log, no more than 999 rows: nobody sees that on a short list. So lists
+// are also as long as the numbers in the code say. Whoever has a larger one and takes a list, see CROWD in lib/cross.mjs.
+const CROWD = 10_000
+function crowded(need, more) {
+  const sizes = [...new Set([...(more.edges ?? []), ...(more.numbers ?? [])])]
+    .filter((n) => Number.isInteger(n) && n > 60 && n < CROWD)
+    .slice(0, 8)
+  if (!sizes.length) return []
+  const spots = []
+  const look = (s, path) => {
+    if (/^(array|set|map)$/.test(s.t)) spots.push([path, s])
+    else if (s.t === 'union') s.of.forEach((x) => /^(array|set|map)$/.test(x.t) && look(x, path))
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const base = need.map((s) => values(s, 1, more)[0])
+  const lengths = [...new Set(sizes.flatMap((n) => [n - 1, n, n + 1]))]
+  return spots.slice(0, 3).flatMap(([path, s]) => {
+    const some =
+      s.t === 'map' ? [[values(s.k, 1, more)[0], values(s.v, 1, more)[0]]] : values(s.of, 3, more).slice(0, 3)
+    const as = !['a1', 1].some((v) => fits(s.t === 'map' ? s.k : s.of, v)) // one of a few words
+    const full = (n, of) => {
+      const many = { $many: [n, ...of], ...(as && { as }) }
+      return put(base, path, s.t === 'set' ? { $set: many } : s.t === 'map' ? { $map: many } : many)
+    }
+    // One of them without a name may be enough for NaN.
+    return lengths.flatMap((n, i) => [full(n, some), ...(i % 3 === 2 ? some.map((v) => full(n, [v])) : [])])
+  })
+}
+// '{a} and {b}' with { a: '{b}', b: 'x' }: what the first one has put in there looks like a place for the second one.
+const PLACES = [
+  ['{', '}'],
+  ['{{', '}}'],
+  ['${', '}'],
+  ['%', '%'],
+  [':', ''],
+  ['$', ''],
+  ['<', '>'],
+  ['[', ']'],
+]
+function filledIn(need, more) {
+  const text = need.findIndex((s) => s.t === 'string')
+  const table = need.findIndex((s) => s.t === 'dict' && fits(s.of, 'x'))
+  if (text < 0 || table < 0) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  return PLACES.flatMap(([from, to]) => {
+    const [a, b, c] = ['a', 'b', 'c'].map((k) => from + k + to)
+    return [
+      { a: b, b: 'x' },
+      { b: 'x', a: b },
+      { b: a, a: 'x' },
+      { a: '$&', b: '$$' },
+      { a: '' },
+      { [a]: 'x', a: 'y' },
+    ].map((v) => base.with(text, `${a} ${b}, ${c}`).with(table, v))
+  })
+}
+
+// off(fn) { this.listeners.delete(fn) }, items.indexOf(item) and x !== item: all of these look for the very same thing, and one
+// that only looks like it will not do. So whatever a list has in it also comes in as a parameter, or sits in another field:
+// the first, the last, one that is in there twice, and one that is only alike.
+const mayBeThing = (s) => /^(object|fn|record|unknown)$/.test(s.t)
+// An object that nobody else looks like.
+const another = (s, n, props) => {
+  if (s.t !== 'object') return Object.fromEntries(['id', 'name', ...props].map((k) => [k, k + n]))
+  const parts = Object.entries(s.p).map(([k, x]) => [
+    k,
+    isOpen(x) ? k + n : x.t === 'number' ? n : values(x, 1, { name: k })[0],
+  ])
+  const isAlone = parts.some(([, v]) => v === n || typeof v === 'string')
+  return Object.fromEntries([...parts.filter(([, v]) => v?.$omit !== 1), ...(isAlone ? [] : [['nr', n]])])
+}
+// Three things that are allowed in both of these places: objects, or callbacks.
+const threeOf = (a, b, { props = [] }) => {
+  const f = [a, b].find((s) => s.t === 'fn') ?? { t: 'fn', r: { t: 'unknown' } }
+  const [call] = values(f, 1)
+  return [
+    [1, 2, 3].map((n) => ({ ...another(a, n, props), ...another(b, n, props) })),
+    [call, call, call],
+  ].filter((all) => all.every((v) => fits(a, v) && fits(b, v)))
+}
+function itself(need, more, rest) {
+  // make: such a list out of three things. one: where the i-th of them is then. isList: one can be in there twice.
+  const lists = []
+  const spots = []
+  const named = (l) => l.map((x, i) => ['k' + (i + 1), x])
+  const within = (s, path) => {
+    // handlers.get(name), and then it is about those. Every text is the name then, see below.
+    const deeper = (t, k, put) =>
+      within(t, [...path, ...k]).map((x) => ({ ...x, path, make: (l) => put(x.make(l)) }))
+    if (s.t === 'array' && mayBeThing(s.of))
+      return [{ path, of: s.of, make: (l) => l, one: (i) => [...path, i], isList: true }]
+    if (s.t === 'set' && mayBeThing(s.of))
+      return [{ path, of: s.of, make: (l) => ({ $set: l }), one: (i) => [...path, i] }]
+    if (s.t === 'dict')
+      return [
+        { path, of: s.of, make: (l) => Object.fromEntries(named(l)), one: (i) => [...path, 'k' + (i + 1)] },
+        ...deeper(s.of, ['k1'], (x) => ({ k1: x })),
+      ].filter((x) => mayBeThing(x.of))
+    if (s.t !== 'map') return []
+    const [v] = values(s.v, 1, more)
+    return [
+      { path, of: s.k, make: (l) => ({ $map: l.map((x) => [x, v]) }), one: (i) => [...path, i, 0] },
+      ...(fits(s.k, 'k1')
+        ? [
+            { path, of: s.v, make: (l) => ({ $map: named(l) }), one: (i) => [...path, i, 1] },
+            ...deeper(s.v, [0, 1], (x) => ({ $map: [['k1', x]] })),
+          ]
+        : []),
+    ].filter((x) => mayBeThing(x.of))
+  }
+  const look = (s, path) => {
+    if (mayBeThing(s)) spots.push([path, s])
+    if (s.t === 'array' && mayBeThing(s.of)) spots.push([[...path, 0], s.of])
+    if (s.t !== 'object') lists.push(...within(s, path))
+    else if (path.length < 3) for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  const isIn = (path, to) => path.every((k, i) => k === to[i])
+  // Everything else is as usual, and once all of it says no.
+  const bases = [(s) => values(s, 1, more)[0], (s) => toned(s, false, '', null)].map((as) =>
+    need.map((s) => (s.t === 'string' ? 'k1' : as(s))),
+  )
+  const out = []
+  for (const { path, of, make, one, isList } of lists.slice(0, 4)) {
+    for (const [to, s] of spots.filter(([to]) => !isIn(path, to)).slice(0, 4))
+      for (const all of threeOf(of, s, more)) {
+        const same = (i) => ({ $same: one(i), is: all[i] })
+        for (const [list, x] of [
+          [all, same(0)],
+          [all, same(2)],
+          [all.slice(0, 1), same(0)],
+          ...(isList ? [[[all[0], all[1], same(0)], same(0)]] : []),
+          [all, all[0]],
+        ])
+          for (const base of bases) out.push(put(put(base, path, make(list)), to, x))
+      }
+    // A listener that takes itself off the list.
+    for (const [f] of isList ? threeOf(of, of, more).filter(([f]) => f.$cb) : [])
+      for (const base of bases)
+        for (const k of [0, 1])
+          out.push(put(base, path, make([f, f, f].with(k, { ...f, $off: one(0).slice(0, -1) }))))
+  }
+  // this.selected === item, and there is no list at all.
+  const alone = spots.filter(([to]) => !lists.some(({ path }) => isIn(path, to))).slice(0, 4)
+  for (const [i, [a, s]] of alone.entries())
+    for (const [b, t] of alone.slice(i + 1).filter(([b]) => !isIn(a, b)))
+      for (const [v] of threeOf(s, t, more))
+        for (const base of bases)
+          for (const x of [{ $same: a, is: v }, v]) out.push(put(put(base, a, v), b, x))
+  // What the last list has in it is spread out over the arguments, and then it is not where it was.
+  const isSpread = (q) => rest && JSON.stringify(q).includes(`"$same":[${need.length - 1}`)
+  return out.filter((q) => q.every((v, i) => fits(need[i], v)) && !isSpread(q))
+}
+
 // on || items.length > 10, or role === 'admin' && !done && tries >= 3: whatever is just at the edge only matters while
 // everything else says no, or yes, or all but one of them do.
 function toned(s, yes, name, right) {
@@ -1029,6 +1259,8 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
       out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more), ...ways(need, more))
       out.push(...kept(need, more), ...atTheEdge(need, more), ...hollow(need, more))
+      out.push(...itself(need, more, rest), ...crowded(need, more), ...filledIn(need, more))
+      out.push(...replying(need, more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }
