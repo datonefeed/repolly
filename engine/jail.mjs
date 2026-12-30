@@ -491,8 +491,16 @@ globalThis.__repollyImport = () => {
 // the same number of rounds on every computer.
 globalThis.__repollyTick = () => {
   work++
-  if (S.armed && ++S.steps > ROUNDS * patience) tire()
+  if (S.armed) {
+    if (++S.steps > ROUNDS * patience) tire()
+  } else if (++rounds > AT_HOME) {
+    rounds = 0
+    throw new Error('This loop never comes to an end')
+  }
 }
+// A script that asks for one page after the other until there are no more goes on forever here, while the file loads.
+const AT_HOME = 5_000_000
+let rounds = 0
 globalThis.__repollyBase = (f) => {
   try {
     const base = f()
@@ -500,14 +508,19 @@ globalThis.__repollyBase = (f) => {
   } catch {}
   return hole()
 }
+// Some files are only loaded in the middle of a question, by the first one who needs them. What happens then is not what
+// was asked.
 globalThis.__repollyTry = (f) => {
+  const { armed } = S
+  S.armed = false
   try {
     return f()
   } catch {
     return hole()
+  } finally {
+    S.armed = armed
   }
 }
-
 globalThis.__repollySome = (f) => globalThis.__repollyTry(f) ?? hole()
 // Puts the functions of a CommonJS file among the things it hands out. When that is a stand-in, everybody else has the
 // same one, so it gets something in front of it instead.
@@ -792,7 +805,14 @@ Buffer.from = function from(x, ...rest) {
 Buffer.concat = function concat(...args) {
   return apart(Reflect.apply(bufferConcat, Buffer, args))
 }
+// Whether there is room for two billion bytes depends on the computer.
+const roomFor = (n) => S.armed && n > 1e8 && tire()
+Buffer.alloc = function alloc(n, ...rest) {
+  roomFor(n)
+  return Reflect.apply(bufferAlloc, Buffer, [n, ...rest])
+}
 Buffer.allocUnsafe = function allocUnsafe(n) {
+  roomFor(n)
   return apart(Reflect.apply(bufferAlloc, Buffer, [n]))
 }
 
@@ -841,21 +861,41 @@ const setGlobal = (k, d) => {
   if (!(d ? defineProperty : deleteProperty)(globalThis, k, d))
     usual.set(k, getOwnPropertyDescriptor(globalThis, k))
 }
+// The same goes for process.env.DEBUG = '1'.
+const { env } = process
+const ENV = { ...env }
+const envs = new Map() // file -> what is in there for its functions
+let envHere = ENV
+const setEnv = (to) => {
+  envHere = to
+  for (const k of ownKeys(env)) if (!Object.hasOwn(to, k)) delete env[k]
+  Object.assign(env, to)
+}
+const isEnv = () =>
+  process.env === env &&
+  ownKeys(env).length === ownKeys(envHere).length &&
+  ownKeys(env).every((k) => env[k] === envHere[k])
 function visit(url) {
   if (home === url) return
   for (const k of here.keys()) setGlobal(k, usual.get(k))
   here = brought.get(url) ?? new Map()
   for (const [k, d] of here) setGlobal(k, d)
+  setEnv(envs.get(url) ?? ENV)
   home = url
 }
 export function mendGlobals() {
+  const other = !isEnv()
+  if (other) {
+    process.env = env
+    setEnv(envHere)
+  }
   const now = ownKeys(globalThis)
   const should = (k) => here.get(k) ?? usual.get(k)
   const odd = now.filter((k) => !should(k) || !isAs(globalThis, k, should(k)))
   if (now.length !== new Set([...usual.keys(), ...here.keys()]).size)
     for (const all of [usual, here]) for (const k of all.keys()) if (!now.includes(k)) odd.push(k)
   for (const k of odd) setGlobal(k, should(k))
-  return odd.length > 0
+  return other || odd.length > 0
 }
 // Says whether there was anything to put back.
 export function mend() {
@@ -895,6 +935,7 @@ export async function load(dir, out) {
   usual ??= new Map(ownKeys(globalThis).map((k) => [k, getOwnPropertyDescriptor(globalThis, k)]))
   if (!loaded.has(url)) {
     visit()
+    rounds = 0
     try {
       loaded.set(url, await import(url))
       await quiet()
@@ -902,6 +943,8 @@ export async function load(dir, out) {
       const added = ownKeys(globalThis).filter((k) => !usual.has(k) || !isAs(globalThis, k, usual.get(k)))
       here = new Map(added.map((k) => [k, getOwnPropertyDescriptor(globalThis, k)]))
       brought.set(url, here)
+      envHere = { ...env }
+      envs.set(url, envHere)
       home = url
     }
     remember()

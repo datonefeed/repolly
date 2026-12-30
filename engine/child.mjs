@@ -550,8 +550,9 @@ async function interview(p, list, at, common, numbers) {
     if (a instanceof Later) a = await a
     if (spare || (!a && wasTired())) {
       p.tired.add(i)
+      // Whoever has answered it before, when there was more time, does not have to do it again.
       if (question.later) p.late.add(i + ' ' + idOf(question))
-      else p.weary.add(idOf(question))
+      else if (!p.answered.has(idOf(question))) p.weary.add(idOf(question))
     }
     if (!a && !spare && wasTired()) hurry(++often)
     if (!a) {
@@ -564,6 +565,7 @@ async function interview(p, list, at, common, numbers) {
     // What the clock says is nothing that a function knows, and it takes more than a few hours to see it from all sides.
     if (question.later) continue
     p.answered.add(idOf(question))
+    p.weary.delete(idOf(question))
     for (const place of cameUp()) remember(p, place, question.q)
     if (question.instead) tick(p, question.instead)
     if (!common(i)) continue

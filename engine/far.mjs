@@ -34,7 +34,7 @@ function runners({ source, flags }) {
   let choice = false
   let leads = false
   const forget = () => (first = { what: '' })
-  for (let i = 0; i < source.length; ) {
+  for (let i = 0; i < source.length;) {
     if (source[i] === '|') {
       if (!open.length) choice = true
       if (!first || first.groups?.some((g) => open.includes(g))) forget()
@@ -87,6 +87,14 @@ const count = (rx, text) => {
 export function distance(rx, text) {
   const { all, first, leads } = runners(rx)
   if (!all.length) return 0
+  try {
+    return measure(rx, text, all, first, leads)
+  } catch {
+    // A piece of a pattern is not always a pattern: \1 needs the group it is about.
+    return text.length ** 2
+  }
+}
+function measure(rx, text, all, first, leads) {
   const flags = rx.flags.replace(/[gyd]/g, '')
   const starts = first ? count(new RegExp(first, flags + 'g'), text) + 1 : text.length
   let most = 0
@@ -97,7 +105,7 @@ export function distance(rx, text) {
       const run = new RegExp(`(?:${what})+`, flags + 'g')
       // When the first try gets there, no other is needed.
       const once = leads && new RegExp(rx.source, flags + 'y')
-      for (let m; (m = Reflect.apply(exec, run, [text])) && m[0]; ) {
+      for (let m; (m = Reflect.apply(exec, run, [text])) && m[0];) {
         if (once) once.lastIndex = m.index
         const n = m[0].length
         sum += once && n > 1000 && Reflect.apply(exec, once, [text]) ? n : n * Math.min(starts, n)

@@ -36,6 +36,23 @@ export function listOf(prefix: string) {
 }
 `
 
+// A script that asks for one page after the other. Here there is no server, and it never gets to the last one.
+const SCRIPT = `
+import { fetchPage } from 'not-installed'
+export const slug = (title: string) => title.trim().toLowerCase().replaceAll(' ', '-')
+export function toSlug(name: string) {
+  const text = name.trim()
+  return text.toLowerCase().replaceAll(' ', '-')
+}
+const pages = []
+while (true) {
+  const page = await fetchPage(pages.length)
+  if (page.isLast === true) break
+  pages.push(page)
+}
+console.log(pages.length)
+`
+
 test('nobody goes missing because a child has died', async () => {
   const root = mkdtempSync(join(tmpdir(), 'repolly-alive-'))
   process.env.REPOLLY_CACHE = join(root, 'cache')
@@ -43,6 +60,7 @@ test('nobody goes missing because a child has died', async () => {
   try {
     writeFileSync(join(root, 'package.json'), '{ "name": "alive", "type": "module" }')
     writeFileSync(join(root, 'heavy.ts'), CODE)
+    writeFileSync(join(root, 'script.ts'), SCRIPT)
     const ix = await build(root)
     const at = new Map(ix.fns.map((f) => [f.name, f.i]))
     const flock = (name) =>
@@ -50,6 +68,7 @@ test('nobody goes missing because a child has died', async () => {
     assert.deepEqual(flock('lastPart'), ['behindTheMark', 'lastPart'])
     assert.deepEqual(flock('unpack'), ['open', 'unpack'])
     assert.deepEqual(flock('rows'), ['listOf', 'rows'])
+    assert.deepEqual(flock('slug'), ['slug', 'toSlug'])
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

@@ -31,6 +31,9 @@ The same result every time:
 - What a file starts while it loads no longer gets in the way of the first question, and what it leaves on the global object is only there for its own functions.
 - A buffer no longer has the texts of others next to it. `Buffer.from('a').buffer` said something else depending on who was asked before.
 - `navigator` says the same on every computer.
+- Nobody sees what time it is. `new Intl.DateTimeFormat().format()`, `performance.mark()`, `new Event('x').timeStamp`, `new File([], 'x').lastModified` and `process.threadCpuUsage()` still had the real clock.
+- A pattern that would take seconds on a long text no longer ends the child on a slow computer, and with it the answers of a function. How far it may run is counted like any other work.
+- A function with very long answers, or with a part of its own called `$map`, no longer goes missing.
 
 Where it used to say nothing:
 

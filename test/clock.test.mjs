@@ -53,32 +53,63 @@ const looks = {
 `
 const NAMES = [...LOOKS.matchAll(/^ {2}(\w+): \(\) =>/gm)].map((m) => m[1])
 
-test('nobody can see what time it is, or which computer this is', async () => {
+// What the functions in one file say, in this order or in the opposite one.
+async function asking(code, then) {
   const root = mkdtempSync(join(tmpdir(), 'repolly-clock-'))
+  let n = 0
   try {
     writeFileSync(join(root, 'package.json'), '{ "name": "clock", "type": "module" }')
-    writeFileSync(
-      join(root, 'looks.js'),
-      LOOKS + NAMES.map((n) => `export function ${n}Too(text) { return text + looks.${n}() }\n`).join(''),
-    )
-    const run = async (name) => {
-      const dir = join(root, name)
+    writeFileSync(join(root, 'all.js'), code)
+    await then(async (turn = (fns) => fns) => {
+      const dir = join(root, 'run' + n++)
       mkdirSync(dir)
-      const s = scanner(root)
-      const x = await collect(s, dir, { slot: 'main', only: ['looks.js'] })
-      await question(x.fns, dir, { lonely: () => false })
+      const x = await collect(scanner(root), dir, { slot: 'main', only: ['all.js'] })
+      await question(turn(x.fns), dir, { lonely: () => false })
       return new Map(x.fns.map((f) => [f.name, f.skip ? 'outside' : f.forms.map((p) => p.fp).join()]))
-    }
-    const first = await run('first')
-    await new Promise((r) => setTimeout(r, 1100))
-    const second = await run('second')
-    assert.equal(first.size, NAMES.length)
-    const other = [...first].filter(([name, said]) => second.get(name) !== said).map(([name]) => name)
-    assert.deepEqual(other, [], 'these say something else a second later')
-    // Most of them can be asked. A date is nothing to be afraid of.
-    for (const n of ['now', 'date', 'performance', 'mark', 'measure', 'format', 'madeBefore', 'event', 'file', 'uuid'])
-      assert.notEqual(first.get(n + 'Too'), 'outside', n)
+    })
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
-})
+}
+
+test('nobody can see what time it is, or which computer this is', () =>
+  asking(
+    LOOKS + NAMES.map((n) => `export function ${n}Too(text) { return text + looks.${n}() }\n`).join(''),
+    async (run) => {
+      const first = await run()
+      await new Promise((r) => setTimeout(r, 1100))
+      const second = await run()
+      assert.equal(first.size, NAMES.length)
+      const other = [...first].filter(([name, said]) => second.get(name) !== said).map(([name]) => name)
+      assert.deepEqual(other, [], 'these say something else a second later')
+      // Most of them can be asked. A date is nothing to be afraid of.
+      for (const n of [
+        'now',
+        'date',
+        'performance',
+        'mark',
+        'measure',
+        'format',
+        'madeBefore',
+        'event',
+        'file',
+        'uuid',
+      ])
+        assert.notEqual(first.get(n + 'Too'), 'outside', n)
+    },
+  ))
+
+test('nobody sees what somebody else has left behind', () =>
+  asking(
+    `
+    export const mode = (text) => text + process.env.MODE
+    export function setMode(text) { process.env.MODE = text; return text }
+    export const env = (text) => text + Object.keys(process.env).length
+    export function noEnv(text) { process.env = {}; return text }
+    export const shared = (text) => text + globalThis.shared
+    export function share(text) { globalThis.shared = text; return text }
+    export const has = (text) => text + [].has
+    export function addHas(text) { Array.prototype.has = text; return text }
+    `,
+    async (run) => assert.deepEqual(await run(), await run((fns) => fns.toReversed())),
+  ))
