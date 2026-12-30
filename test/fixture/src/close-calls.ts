@@ -2,6 +2,7 @@ import { isUtf8 } from 'node:buffer'
 // Pairs whose answers differ in a way that is hard to see.
 
 // Only texts of more than 2,000 characters tell them apart.
+import type { PageOptions } from 'nowhere-to-be-found'
 export const tidy = (s: string) => s.trim().toLowerCase()
 export const tidyShort = (s: string) => s.trim().toLowerCase().slice(0, 2000)
 
@@ -1385,3 +1386,34 @@ export function inMarks(text: string): string {
   return out + '|'
 }
 export const markedText = (text: string): string => between(text, '|')
+
+// Half of that type is in a package that is not here. The code still says what it hopes to find in there.
+interface PageSetup extends PageOptions { id?: string }
+export const langOf = (o: PageSetup) => [o.id ?? 'none', o.locale ? 'lang ' + o.locale : '']
+export const langIn = (o: PageSetup) => [o.id ?? 'none', o.locale ? 'language ' + o.locale : '']
+export function langToo({ id, locale }: PageSetup) {
+  const out = [id ?? 'none', '']
+  if (locale) out[1] = `lang ${locale}`
+  return out
+}
+// A pattern with a quote in it.
+export const patternText = (re: RegExp) => String(re).replace(/"/g, '\\"')
+export const patternPlain = (re: RegExp) => String(re)
+// A function may have a then() as well, and an error may have any message.
+export const waitsFor = (x: unknown) => typeof x === 'object' && x !== null && typeof (x as { then?: unknown }).then === 'function'
+export const waitsForAny = (x: unknown) =>
+  x !== null && (typeof x === 'object' || typeof x === 'function') && typeof (x as { then?: unknown }).then === 'function'
+export function saidBy(error: unknown) {
+  if (error instanceof Error) return error.message
+  const { message } = (typeof error === 'object' && error ? error : {}) as { message?: unknown }
+  return typeof message === 'string' ? message : undefined
+}
+export function saidFor(value: unknown) {
+  if (typeof value !== 'object' || value === null) return undefined
+  const { message } = value as { message?: unknown }
+  return typeof message === 'string' ? message : undefined
+}
+// They only part where the distance is nearly the largest one allowed.
+const EPS = 1e-6
+export const isNear = (a: number, b: number) => Math.abs(a - b) <= EPS * Math.max(1, Math.abs(b))
+export const isNearBoth = (a: number, b: number) => Math.abs(a - b) <= EPS * Math.max(1, Math.abs(a), Math.abs(b))

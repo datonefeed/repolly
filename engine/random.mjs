@@ -1,6 +1,6 @@
 // The final exam: random questions built from the words, numbers and property names in a group's own code.
 // Same group, same questions, every time.
-import { fits, numbersIn, textFor, WHEN } from './shapes.mjs'
+import { fits, numbersIn, textFor, WHEN, plainly } from './shapes.mjs'
 import { ANY_OBJECT, isHost, isOurTime, MIDDLES, NOW, ODD_NUMSTR, PATTERNS } from './values.mjs'
 
 // Questions are plain JSON, and for those this is five times as fast as structuredClone().
@@ -509,7 +509,7 @@ export function dreamer(
   const dressed = (v) => {
     const plain = v && typeof v === 'object' && !Array.isArray(v) && !Object.keys(v)[0]?.startsWith('$')
     if (!plain || !chance(12)) return v
-    return pick([{ $err: { message: 'x', ...v } }, { $foo: v }, { $bare: v }])
+    return pick([{ $err: { message: 'x', ...v } }, { $foo: v }, { $bare: v }, { $call: v }])
   }
   // flat(3): only a list that goes deeper than that shows it. Below ten levels nobody can look into a question any
   // more (deep in child.mjs), so nobody is certain about flat(8), see DEEP in lib/mine.mjs.
@@ -625,7 +625,9 @@ export function dreamer(
       case 'url':
         return { $url: [address(), 'https://example.com/a'].find((s) => URL.canParse(s)) }
       case 'regexp':
-        return pick(PATTERNS)
+        return words.length && chance(60)
+          ? { $re: [plainly(String(word())), pick(['', 'g', 'i', 'u'])] }
+          : pick(PATTERNS)
       case 'bytes':
         // Files from Windows often start with a byte order mark.
         return {

@@ -71,7 +71,14 @@ export const code = (fn) =>
     .replace(/__repolly(Table|Key)\(\d+, \d+, \d, |, "repolly:\d+:\d+"\)/g, '')
 // Two classes can share their name and what is in them, and still not do the same: { x: 1 }.double() is 2 for the one
 // and 3 for the other. So their methods have to be written the same.
-const doing = new WeakMap() // prototype -> [names of its methods, what they say in short], or null
+let doing = new WeakMap() // prototype -> [names of its methods, what they say in short], or null
+// Before and after an edit it is another bundle, and what was called isRecord in the one may be isRecord2 in the other.
+let asBefore = false
+export function editedVersions(yes) {
+  if (yes !== asBefore) doing = new WeakMap()
+  asBefore = yes
+}
+const NUMBERED = /(?<![\w$.'"`-])([A-Za-z_$][\w$]*?)\d+(?![\w$'"`-])/g
 function methodsOf(proto) {
   if (doing.has(proto)) return doing.get(proto)
   const names = new Set()
@@ -81,7 +88,7 @@ function methodsOf(proto) {
       for (const f of k === 'constructor' ? [] : Object.values(Object.getOwnPropertyDescriptor(p, k)))
         if (typeof f === 'function' && !isKnown(f)) {
           names.add(String(k))
-          text += String(k) + code(f)
+          text += String(k) + (asBefore ? code(f).replace(NUMBERED, '$1') : code(f))
         }
   doing.set(proto, text ? [[...names].slice(0, 3).join(), md5(text)] : null)
   return doing.get(proto)

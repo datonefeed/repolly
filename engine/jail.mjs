@@ -2,7 +2,7 @@
 // is replaced. A function that touches any of it has that question thrown out. Nothing is guessed.
 import crypto, { createHash } from 'node:crypto'
 import { readFileSync, writeSync } from 'node:fs'
-import { syncBuiltinESMExports } from 'node:module'
+import { createRequire, syncBuiltinESMExports } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
 import { promiseHooks } from 'node:v8'
@@ -533,6 +533,12 @@ globalThis.__repollyBase = (f) => {
 }
 // Some files are only loaded in the middle of a question, by the first one who needs them. What happens then is not what
 // was asked.
+// require('util') in the older kind of files. Only what an import is given as well, see SAFE in lib/bundle.mjs.
+const COMPUTES = new Set(
+  'path/posix path/win32 url util buffer querystring string_decoder assert punycode crypto events'.split(' '),
+)
+const fromNode = createRequire(import.meta.url)
+globalThis.__repollyNode = (name) => (COMPUTES.has(name) ? fromNode('node:' + name) : undefined)
 globalThis.__repollyTry = (f) => {
   const { armed } = S
   S.armed = false

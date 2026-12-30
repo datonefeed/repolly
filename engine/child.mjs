@@ -33,7 +33,17 @@ import {
   workedHard,
 } from './jail.mjs'
 import { bells, calledWith, calls, hush, owes, wasCalled, whoRang } from './live.mjs'
-import { aside, blindSpots, cannotSee, code, nameOfError, restOfError, sawStandIn, ser } from './ser.mjs'
+import {
+  aside,
+  blindSpots,
+  cannotSee,
+  code,
+  editedVersions,
+  nameOfError,
+  restOfError,
+  sawStandIn,
+  ser,
+} from './ser.mjs'
 import { dreamer, nudger } from './random.mjs'
 import { fits, meet, numbersIn, questions, take } from './shapes.mjs'
 import { strs } from './simple.mjs'
@@ -884,6 +894,7 @@ const effort = (text) => (job.exam + text.length * 4) * (/\b(for|while)\b|\.redu
 // Whoever answers differently leaves. The rest go on until everybody's own questions have been put to all of
 // them, and then sit an exam of random questions.
 async function cross(group, at) {
+  editedVersions(Boolean(group.any))
   const everybody = await gather(group, at)
   if (!everybody.length) return // none of them could be loaded
   const sig = JSON.stringify({ need: group.need, ...(group.rest && { rest: 1 }) })

@@ -291,6 +291,12 @@ const plainKind = (s) =>
 // Values for one shape, the most ordinary one first. A dozen places down there want them, for the same shape and with the
 // same words from the code, so they are only made once for every list of questions.
 const NONE = []
+// The pattern for a text. An escaped quote stays one, because that is what people write.
+export const plainly = (text) =>
+  text
+    .slice(0, 40)
+    .replace(/[.*+?^${}()|[\]]/g, '\\$&')
+    .replace(/\\(?![.*+?^${}()|[\]"'`\\])/g, '\\\\')
 const lists = new WeakMap()
 const listed = (list) => lists.get(list) ?? lists.set(list, (listed.n = (listed.n ?? 0) + 1)).get(list)
 let made = new WeakMap()
@@ -356,7 +362,13 @@ function make(s, max, name, more) {
       ].map((v) => ({ $url: v }))
       break
     case 'regexp':
-      out = PATTERNS
+      // Quotes and slashes in there matter to whoever writes a pattern down.
+      out = [
+        ...PATTERNS,
+        ...[...take(words, 24), '"', "'", '`', '\\"', '/', 'a>>b'].map((w) => ({
+          $re: [plainly(String(w)), ''],
+        })),
+      ]
       break
     case 'bytes':
       out = [

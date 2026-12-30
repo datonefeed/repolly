@@ -49,6 +49,18 @@ test('reads types that are made from other types', () => {
   assert.equal(verdict('clickIn', 'pressIn'), 'certain')
   assert.equal(verdict('clickIn', 'clickOver'), 'no')
 })
+test('does not fall again for what four readers found in 367 flocks', () => {
+  assert.equal(
+    verdict('langOf', 'langIn'),
+    'no',
+    'a part that the type does not have, as far as we can read it',
+  )
+  assert.equal(verdict('langOf', 'langToo'), 'certain')
+  assert.equal(verdict('patternText', 'patternPlain'), 'no', 'a pattern with a quote')
+  assert.equal(verdict('waitsFor', 'waitsForAny'), 'no', 'a function with a then()')
+  assert.equal(verdict('saidBy', 'saidFor'), 'no', 'an error with a number for a message')
+  assert.equal(verdict('isNear', 'isNearBoth'), 'no', 'nearly too far apart')
+})
 test('reads what zod knows about a type', () => {
   assert.equal(verdict('longLoans', 'topLoans'), 'certain')
   assert.equal(verdict('longLoans', 'lowLoans'), 'no')
@@ -521,6 +533,8 @@ test('knows a copy from the thing itself, but does not call them drifted', () =>
 })
 test('is not fooled by files that fail to load', () => {
   assert.equal(verdict('packagePath', 'rootPath'), 'no', 'both know which folder they are in')
+  assert.equal(verdict('askedFor', 'askedForToo'), 'certain', "require('querystring') is the real one")
+  assert.equal(verdict('lookAt', 'lookAtKeys'), 'no', 'and so is util')
   assert.ok(!ran.has('brokenPath') && !ran.has('brokenToo'), 'both need settings that are not there')
   assert.ok(ran.has('stillHere'), 'one bad line does not cost the whole file')
 })

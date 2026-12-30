@@ -71,6 +71,8 @@ export const whoRang = (bells) => {
   return { text, names: [...new Set([...rung, ...plain])].flatMap((n) => names[n] ?? []).slice(0, 3) }
 }
 
+const own = (x, k, value, enumerable = true) =>
+  Object.defineProperty(x, k, { value, enumerable, writable: true, configurable: true })
 export function makeLive(FakeDate, hole, reply, listen) {
   const PLAIN = {}
   const live = (x) => {
@@ -90,8 +92,7 @@ export function makeLive(FakeDate, hole, reply, listen) {
       const n = made
       const y = live(x[k])
       if (typeof y === 'function' && made === n + 1) names[n] = k
-      if (k === '__proto__')
-        Object.defineProperty(o, k, { value: y, writable: true, enumerable: true, configurable: true })
+      if (k === '__proto__') own(o, k, y)
       else o[k] = y
     }
     return o
@@ -111,6 +112,7 @@ export function makeLive(FakeDate, hole, reply, listen) {
       const Kind = name === 'TypeError' ? TypeError : Error
       const e = cause ? new Kind(text, { cause: live(cause) }) : new Kind(text)
       e.stack = 'Error: ' + e.message
+      if (typeof message !== 'string') own(e, 'message', live(message), false)
       if (name && name !== 'TypeError') e.name = String(name)
       try {
         Object.assign(e, live(rest))
@@ -137,6 +139,12 @@ export function makeLive(FakeDate, hole, reply, listen) {
         before = args
         return 1
       })
+    }
+    // A function that has parts of its own, and may pass for a promise or for a row of a table.
+    if (x.$call !== undefined) {
+      const f = give(() => 1)
+      for (const [k, v] of Object.entries(live(x.$call) ?? {})) own(f, k, v)
+      return f
     }
     if (x.$cb) {
       const n = made++

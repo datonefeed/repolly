@@ -27,5 +27,12 @@ jobs:
           node -e "import('./bench/repos.mjs').then((m) => m.fetchRepo(m.chosen(['vscode'])[0]))"
       - run: NODE_OPTIONS=--max-old-space-size=8000 node bench/loads.mjs "$PWD" $P > loads.txt 2>&1 || true
       - run: grep -E "^collected|^asked|^\{" loads.txt || true
-      - run: grep -vE "^collected|^asked|^\{" loads.txt | cut -c1-320 | sort | uniq -c | sort -rn | head -60 || true
-      - run: head -c 6000 /tmp/loads-failed.json || true
+      - run: grep -E "^bundle|^scan" loads.txt | cut -c1-400 | head -60 || true
+      - run: grep -E "unhandled|Error" loads.txt | cut -c1-200 | sed -E 's/p[0-9]+.e[0-9]+.mjs|e[0-9]+.mjs/FILE/' | sort | uniq -c | sort -rn | head -40 || true
+      - name: Where it is called without a net
+        run: |
+          cd /tmp/loads-dir/main
+          grep -rlE "registerSchema\(" --include=*.mjs . | head -20
+          for f in $(grep -rlE "^[a-zA-Z_$0-9.]*registerSchema\(" --include=*.mjs . | head -6); do echo "== $f"; grep -nE -B12 -A2 "^[a-zA-Z_$0-9.]*registerSchema\(" $f | cut -c1-260 | head -60; done
+          grep -rnE "^// src/vs/platform/(theme/common/(iconRegistry|sizeUtils|tokenClassificationRegistry)|jsonschemas/common/jsonContributionRegistry).ts" --include=*.mjs . | head
+          node -e "const j=JSON.parse(require('fs').readFileSync('spots.json'));console.log('plain',j.plain)"
