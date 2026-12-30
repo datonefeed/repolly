@@ -90,3 +90,7 @@ export const v24_D_b = (bytes: Uint8Array) => Buffer.from(bytes).toString('hex')
 
 export const v25_D_a = (url: URL) => (LOOPBACK.test(url.hostname) ? 'home' : url.host)
 export const v25_D_b = (url: URL) => (url.hostname === 'localhost' ? 'home' : url.host)
+
+// An empty list says 0 to one of them, and no to the other.
+export const v26_D_a = (users: User[]) => users.length && users.every((u) => u.team)
+export const v26_D_b = (users: User[]) => users.length > 0 && users.every((u) => u.team)
