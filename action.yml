@@ -40,4 +40,5 @@ runs:
       run: |
         repolly() { node "$GITHUB_ACTION_PATH/bin/repolly.mjs" "$@" ${SINCE:+--since "$SINCE"}; }
         repolly diff || echo "repolly diff did not work this time."
-        repolly check || [ "$FAIL" = false ]
+        # On main there is nobody left to stop. It only remembers what everybody said, so that pull requests are quick.
+        repolly check || [ "$FAIL" = false ] || [ "$GITHUB_EVENT_NAME" = push ]

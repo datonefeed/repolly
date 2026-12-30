@@ -68,10 +68,26 @@ const byName = (table, name) => (name && table.find(([re]) => re.test(name))?.[1
 export const textFor = (name) => byName(TEXT_BY_NAME, name)
 const OMIT = { $omit: 1 }
 const key = (v) => JSON.stringify(v) + (Object.is(v, -0) ? '-' : '')
+// A question about a whole session has three hundred parts, and nearly all of them are the very same objects as in the one
+// before. So what has been written down once gets a number, and is not written down again.
+let written = new Map()
+let numbered = new WeakMap()
+const brief = (v) => {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v)
+  if (!numbered.has(v)) {
+    const text = Array.isArray(v)
+      ? `[${v.map(brief)}]`
+      : `{${Object.entries(v).map(([k, x]) => JSON.stringify(k) + ':' + brief(x))}}`
+    if (!written.has(text)) written.set(text, '#' + written.size)
+    numbered.set(v, written.get(text))
+  }
+  return numbered.get(v)
+}
 const uniq = (list) => {
+  if (written.size > 300_000) [written, numbered] = [new Map(), new WeakMap()]
   const seen = new Set()
   return list.filter((v) => {
-    const k = typeof v === 'object' ? JSON.stringify(v) : Object.is(v, -0) ? '-0' : v
+    const k = typeof v === 'object' ? brief(v) : Object.is(v, -0) ? '-0' : v
     return !seen.has(k) && seen.add(k)
   })
 }
@@ -130,8 +146,8 @@ const met = new Map()
 const places = new WeakMap()
 export function once(s) {
   if (places.has(s)) return s
-  const x = { ...s }
-  const key = { ...s }
+  const { c: _, ...x } = s // whether a class made it is nothing we ask about
+  const key = { ...x }
   const add = (name, part) => {
     x[name] = part
     key[name] = Array.isArray(part) ? part.map((y) => places.get(y)) : places.get(part)
@@ -272,9 +288,20 @@ export function fits(s, v) {
 const plainKind = (s) =>
   s.t === 'array' && /^(string|number|unknown)$/.test(s.of.t) ? `array<${s.of.t}>` : P[s.t] ? s.t : null
 
-// Values for one shape, the most ordinary one first.
-export function values(s, max, { name, words = [], numbers = [], times = [], edges = [] } = {}) {
-  const more = { words, numbers, times, edges }
+// Values for one shape, the most ordinary one first. A dozen places down there want them, for the same shape and with the
+// same words from the code, so they are only made once for every list of questions.
+const NONE = []
+const lists = new WeakMap()
+const listed = (list) => lists.get(list) ?? lists.set(list, (listed.n = (listed.n ?? 0) + 1)).get(list)
+let made = new WeakMap()
+export function values(s, max, { name, words = NONE, numbers = NONE, times = NONE, edges = NONE } = {}) {
+  const id = [max, name, ...[words, numbers, times, edges].map(listed)].join()
+  const there = made.get(s) ?? made.set(s, new Map()).get(s)
+  if (!there.has(id)) there.set(id, make(s, max, name, { words, numbers, times, edges }))
+  return there.get(id)
+}
+function make(s, max, name, more) {
+  const { words, numbers, times, edges } = more
   const when = name && WHEN.test(name) ? times : times.slice(0, 5)
   let out
   switch (s.t) {
@@ -943,6 +970,7 @@ function atTheEdge(need, more) {
 // The questions for a function that needs `need`. With `extra`, only questions that also give optional
 // parameters. With `rest`, the last list is spread out over the arguments.
 export function questions({ need, extra = [], rest }, max, more = {}) {
+  made = new WeakMap()
   const kinds = need.map(plainKind)
   if (!extra.length) {
     let out

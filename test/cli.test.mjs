@@ -172,6 +172,78 @@ test('check finds the copy in what somebody just wrote, and leaves new things al
   assert.equal(one.data.copies[0].certain, true)
   assert.equal(one.data.copies[0].function.name, 'cutLabel')
 })
+test('check fails for a new copy, and not for an old one that somebody tidied up', () => {
+  const file = join(repo, 'src', 'text.ts')
+  const was = readFileSync(file, 'utf8')
+  const name = was.match(/export function (slugify)\(/)[1]
+  try {
+    writeFileSync(file, was.replace(`export function ${name}(`, `/* tidied up */ export function ${name}(`))
+    const r = run(['check', 'src/text.ts'])
+    assert.match(r.out, /slugify \(src\/text\.ts:\d+\) still does the same as/)
+    assert.equal(r.code, 0)
+    const { data } = json('check', 'src/text.ts')
+    assert.ok(data.copies.length && data.copies.every((c) => !c.new))
+  } finally {
+    writeFileSync(file, was)
+  }
+})
+test('a comment above a function that says why keeps it out, and one that does not say why does not', () => {
+  const file = join(repo, 'src', 'on-purpose.ts')
+  const twin = (note) =>
+    `${note}\nexport const cutTitle = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)\n`
+  try {
+    writeFileSync(file, twin('// repolly-ignore: the page must not load the code of the server'))
+    const quiet = run(['check'])
+    assert.equal(quiet.code, 0, quiet.out)
+    assert.match(quiet.out, /1 function was left out, because of a comment above it/)
+    writeFileSync(file, twin('/** repolly-ignore */'))
+    const loud = run(['check'])
+    assert.equal(loud.code, 1)
+    assert.match(loud.out, /repolly-ignore in src\/on-purpose\.ts:1 does not say why, so it does not count/)
+  } finally {
+    rmSync(file)
+  }
+})
+test('on GitHub it leaves a note at the line, and a page for the whole run', () => {
+  const file = join(repo, 'src', 'new-file.ts')
+  const text = join(repo, 'src', 'text.ts')
+  const was = readFileSync(text, 'utf8')
+  const page = join(temp, 'page.md')
+  writeFileSync(page, '')
+  const env = {
+    GITHUB_ACTIONS: 'true',
+    GITHUB_WORKSPACE: temp,
+    GITHUB_STEP_SUMMARY: page,
+    GITHUB_REPOSITORY: 'me/shop',
+    GITHUB_SHA: 'abc',
+    GITHUB_SERVER_URL: 'https://github.com',
+  }
+  try {
+    writeFileSync(file, readFileSync(join(temp, 'new-file.ts'), 'utf8'))
+    const r = run(['check'], { env })
+    assert.equal(r.code, 1)
+    const notes = r.out.split('\n').filter((l) => l.startsWith('::'))
+    assert.ok(notes.length)
+    assert.match(
+      notes[0],
+      /^::error file=shop\/src\/new-file\.ts,line=\d+,endLine=\d+,title=This function already exists::/,
+    )
+    writeFileSync(text, was.replace("replace(/^-+|-+$/g, '')", "replace(/^-+/g, '')"))
+    assert.notEqual(readFileSync(text, 'utf8'), was)
+    const d = run(['diff'], { env })
+    assert.match(
+      d.out,
+      /^::notice file=shop\/src\/text\.ts,line=\d+.*title=This gives another answer now::.*%0Abefore: .*%0Anow: /m,
+    )
+    const said = readFileSync(page, 'utf8')
+    assert.match(said, /\| New \| Does the same as \| Questions \|/)
+    assert.match(said, /\(https:\/\/github\.com\/me\/shop\/blob\/abc\/shop\/src\/new-file\.ts#L\d+\)/)
+    assert.match(said, /```diff\n {2}\w+\(/)
+  } finally {
+    rmSync(file)
+    writeFileSync(text, was)
+  }
+})
 test('the hook speaks up once, and only when there is something to say', () => {
   const call = (file) =>
     run(['hook'], {
