@@ -22,11 +22,15 @@ export class Basket {
   }
   noteAdded(name: string, value: number) { this.journal?.write('metric', { from: this.owner, kind: 'added', name, value }) }
   noteTaken(name: string, value: number) { this.journal?.write('metric', { from: this.owner, kind: 'taken', name, value }) }
-  // What is handed on has no such part, so nobody ever sees how this ends.
+  // What stamp() needs is written there, and not here.
+  mailOpen(to: string) { if (to.length > 3) stamp(this, 'open ' + to) }
+  mailShut(to: string) { if (to.length > 3) stamp(this, 'shut ' + to) }
+  // Nobody can know which part that is, so nobody ever sees how this ends.
   sendOpen(to: string) { this.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(this, 'open ' + to) }
   sendShut(to: string) { this.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(this, 'shut ' + to) }
 }
-const deliver = (who: any, what: string) => who.postOffice.stamp(what)
+const stamp = (who: any, what: string) => who.postOffice.stamp(what)
+const deliver = (who: any, what: string) => who['office' + what.length].stamp(what)
 export class Invoice {
   #rows: Row[] = []
   private round(n: number) { return Math.floor(n) }

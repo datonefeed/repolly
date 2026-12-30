@@ -75,9 +75,9 @@ let numbered = new WeakMap()
 const brief = (v) => {
   if (v === null || typeof v !== 'object') return JSON.stringify(v)
   if (!numbered.has(v)) {
-    const text = Array.isArray(v)
-      ? `[${v.map(brief)}]`
-      : `{${Object.entries(v).map(([k, x]) => JSON.stringify(k) + ':' + brief(x))}}`
+    const isList = Array.isArray(v)
+    let text = isList ? '[' : '{'
+    for (const k of Object.keys(v)) text += (isList ? '' : k + ':') + brief(v[k]) + ','
     if (!written.has(text)) written.set(text, '#' + written.size)
     numbered.set(v, written.get(text))
   }
@@ -295,7 +295,7 @@ const lists = new WeakMap()
 const listed = (list) => lists.get(list) ?? lists.set(list, (listed.n = (listed.n ?? 0) + 1)).get(list)
 let made = new WeakMap()
 export function values(s, max, { name, words = NONE, numbers = NONE, times = NONE, edges = NONE } = {}) {
-  const id = [max, name, ...[words, numbers, times, edges].map(listed)].join()
+  const id = `${max} ${listed(words)} ${listed(numbers)} ${listed(times)} ${listed(edges)} ${name}`
   const there = made.get(s) ?? made.set(s, new Map()).get(s)
   if (!there.has(id)) there.set(id, make(s, max, name, { words, numbers, times, edges }))
   return there.get(id)

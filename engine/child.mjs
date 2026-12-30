@@ -80,18 +80,27 @@ const ready = (q) => ({
   things: q.some(isThing),
   large: q.some((v) => largest(v) > LARGE) && q.map((v) => (largest(v) > LARGE ? 'L' : '-')).join(''),
 })
-// Some types are huge, and so are the questions about them. A list stops after three million letters. That depends on
-// the questions alone, so it is the same on every computer.
-const LETTERS = 3_000_000
+// Some types are huge, and so are the questions about them. Two million letters are enough for one list. That depends on the
+// questions alone, so it is the same on every computer. What is left out is spread over the whole list, because the
+// questions about the words and numbers of the code come last in there. Every eighth one is weighed.
+const LETTERS = 2_000_000
+const letters = (v) => {
+  if (typeof v === 'string') return v.length + 2
+  if (v === null || typeof v !== 'object') return 5
+  let n = 2
+  for (const k of Object.keys(v)) n += k.length + 4 + letters(v[k])
+  return n
+}
 function affordable(list) {
+  const isList = Array.isArray(list)
   const out = []
   let n = 0
   for (const q of list) {
-    if (n > LETTERS && out.length > 60) break
-    n += JSON.stringify(q).length
+    if (!isList && n > LETTERS && out.length > 60) break
+    if (out.length % 8 === 0) n += 8 * letters(q)
     out.push(q)
   }
-  return out
+  return !isList || n <= LETTERS ? out : take(out, Math.max(60, Math.floor((out.length * LETTERS) / n)))
 }
 const deep = (v, levels = 10) =>
   isThing(v) && (levels < 0 || Object.values(v).some((x) => deep(x, levels - 1)))

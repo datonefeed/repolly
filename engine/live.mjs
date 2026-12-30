@@ -4,12 +4,22 @@ class Foo {
     this.a = 1
   }
 }
-// Things we handed in ourselves. Seeing one come back in an answer is not a mystery.
-export const given = new WeakSet([Foo]) // box[key], and the key is "constructor"
-const give = (x) => {
-  given.add(x)
-  return x
+// Things we handed in ourselves. Seeing one come back in an answer is not a mystery. They carry a private field, which only
+// we can see. A WeakSet would do as well, but a type with a hundred methods takes a hundred new callbacks for every single
+// question, and then most of the time went into keeping that set.
+class Itself {
+  constructor(x) {
+    return x
+  }
 }
+export class Given extends Itself {
+  #ours = 1
+  static has(x) {
+    return #ours in x
+  }
+}
+const give = (x) => new Given(x)
+give(Foo) // box[key], and the key is "constructor"
 // Every call a function makes to a callback we gave it, in order.
 export const calls = []
 // And what was in there at that moment. onStep(state), state.n++ and state.n++, onStep(state) look the same afterwards.
@@ -66,20 +76,25 @@ export function makeLive(FakeDate, hole, reply, listen) {
   const live = (x) => {
     if (!x || typeof x !== 'object') return x
     if (Array.isArray(x)) return x.map(live)
-    try {
-      const y = special(x)
-      if (y !== PLAIN) return y
-    } catch {
-      // { $map: 'x' }: somebody has a part of his own that is called like one of our marks.
+    const keys = Object.keys(x)
+    // The mark always comes first.
+    if (keys.length && keys[0].charCodeAt(0) === 36)
+      try {
+        const y = special(x)
+        if (y !== PLAIN) return y
+      } catch {
+        // { $map: 'x' }: somebody has a part of his own that is called like one of our marks.
+      }
+    const o = {}
+    for (const k of keys) {
+      const n = made
+      const y = live(x[k])
+      if (typeof y === 'function' && made === n + 1) names[n] = k
+      if (k === '__proto__')
+        Object.defineProperty(o, k, { value: y, writable: true, enumerable: true, configurable: true })
+      else o[k] = y
     }
-    return Object.fromEntries(
-      Object.entries(x).map(([k, v]) => {
-        const n = made
-        const y = live(v)
-        if (typeof y === 'function' && made === n + 1) names[n] = k
-        return [k, y]
-      }),
-    )
+    return o
   }
   const special = (x) => {
     if (x.$u || x.$omit) return undefined

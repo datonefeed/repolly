@@ -909,6 +909,9 @@ const isAs = (x, k, was) => {
   const d = getOwnPropertyDescriptor(x, k)
   return Boolean(d) && Object.is(d.value, was.value) && d.get === was.get && d.set === was.set
 }
+// To look is ten times as fast as to ask for all there is to know about a property. A getter only gets there with
+// Object.defineProperty, and then we do ask.
+const holds = (x, k, was) => ('value' in was ? Object.is(x[k], was.value) : isAs(x, k, was))
 // global.app = app is there for everybody who comes later. Who that is depends on the order, so what a file adds to the
 // global object while it loads is only there for the functions in that file.
 let usual // name -> what it is before anything has loaded
@@ -961,7 +964,11 @@ export function mend() {
   let hurt = false
   for (const [x, was] of before) {
     const keys = ownKeys(x)
-    if (keys.length === was.length && was.every(([k, d]) => isAs(x, k, d))) continue
+    if (
+      keys.length === was.length &&
+      was.every(S.defined ? ([k, d]) => isAs(x, k, d) : ([k, d]) => holds(x, k, d))
+    )
+      continue
     hurt = true
     const known = new Set(was.map(([k]) => k))
     for (const k of keys) if (!known.has(k)) deleteProperty(x, k)

@@ -623,6 +623,7 @@ test('asks methods as if the object they belong to were one more thing they take
   assert.equal(verdict('Basket.basketTotal', 'Invoice.invoiceTotal'), 'no', 'another round() next to it')
   assert.equal(verdict('Basket.basketIsFull', 'isPacked'), 'certain', 'a getter')
   assert.equal(verdict('Basket.noteAdded', 'Basket.noteTaken'), 'no', '{ from: this.owner, kind }')
+  assert.equal(verdict('Basket.mailOpen', 'Basket.mailShut'), 'no', 'what another function does with it')
   assert.equal(verdict('Basket.sendOpen', 'Basket.sendShut'), 'maybe', 'the last line fails every time')
 })
 test('makes up instances of the classes in the repo', () => {

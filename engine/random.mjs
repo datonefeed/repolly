@@ -3,6 +3,23 @@
 import { fits, numbersIn, textFor, WHEN } from './shapes.mjs'
 import { ANY_OBJECT, isHost, isOurTime, MIDDLES, NOW, ODD_NUMSTR, PATTERNS } from './values.mjs'
 
+// Questions are plain JSON, and for those this is five times as fast as structuredClone().
+const copyOf = (v) => {
+  if (v === null || typeof v !== 'object') return v
+  if (Array.isArray(v)) return v.map(copyOf)
+  const o = {}
+  for (const k of Object.keys(v))
+    if (k === '__proto__')
+      Object.defineProperty(o, k, {
+        value: copyOf(v[k]),
+        writable: true,
+        enumerable: true,
+        configurable: true,
+      })
+    else o[k] = copyOf(v[k])
+  return o
+}
+
 const BITS =
   'a|b|x|A|Z|é|đ|1|0|7|42|2026| |  |-|_|.|..|/|//|\\|:|::|,|;|=|&|&&|?|#|@|"|\'|`|```|(|)|[|]|{|}|<|>|$|+|*|%|!|~|^|hello|World|foo-bar|Foo_Bar|🎉|ß|李|index.ts|src/|https://|example.com|user@example.com|12:30|1.2.3'
     .split('|')
@@ -123,7 +140,7 @@ export function nudger(words, small, start, strange) {
     return out
   }
   return (question) => {
-    const q = structuredClone(question)
+    const q = copyOf(question)
     const all = q.flatMap((v, i) => places(v, (y) => (q[i] = y), []))
     if (!all.length) return q
     for (let n = 1 + roll(2); n; n--) {
@@ -137,7 +154,7 @@ export function nudger(words, small, start, strange) {
         const copy = v.slice()
         const kind = roll(4)
         if (kind === 0) copy.splice(at, 1)
-        else if (kind === 1) copy.splice(at, 0, structuredClone(v[at]))
+        else if (kind === 1) copy.splice(at, 0, copyOf(v[at]))
         else if (kind === 2) copy.push(copy.splice(at, 1)[0])
         else copy.reverse()
         set(copy)
@@ -480,7 +497,7 @@ export function dreamer(
     // Any text and any number would do there, see ORDINARY in lib/expects.mjs.
     if (v === 'x' && chance(60)) return text(name)
     if (v === 5 && chance(60)) return number(name)
-    if (!v || typeof v !== 'object' || Object.keys(v)[0]?.startsWith('$')) return structuredClone(v)
+    if (!v || typeof v !== 'object' || Object.keys(v)[0]?.startsWith('$')) return copyOf(v)
     // As many keys, but one of them has another name, or nothing in it: { a: undefined } is not { b: undefined }.
     return Object.fromEntries(
       Object.entries(v)
@@ -703,7 +720,7 @@ export function dreamer(
     // Whoever compares two things has to see two that are the same, and two that nearly are.
     if (alike.length && chance(18)) {
       const [a, b] = pick(alike)
-      const twin = chance(50) ? structuredClone(out[a]) : almost(out[a])
+      const twin = chance(50) ? copyOf(out[a]) : almost(out[a])
       if (suits(need[b], twin)) out[b] = twin
     }
     // hasCode(error, 'ENOENT'): exactly what is in there.
@@ -729,7 +746,7 @@ export function dreamer(
       if (i !== j && keys.length && fits(need[j], v)) {
         out[j] = v
         // And now and then there is hardly anything to be found.
-        const box = structuredClone(out[i])
+        const box = copyOf(out[i])
         const at = keys.slice(0, -1).reduce((x, k) => x[k], box)
         if (typeof at[keys.at(-1)] === 'string' && chance(40)) {
           at[keys.at(-1)] = pick([' ', '', '\n', ' x '])

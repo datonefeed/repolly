@@ -1,7 +1,7 @@
 // Turns an answer into something that can be compared. Anything we cannot look inside (a function, an object
 // with private fields) counts as a blind spot, and a flock with a blind spot is never called certain.
 import { createHash } from 'node:crypto'
-import { given } from './live.mjs'
+import { Given } from './live.mjs'
 
 const MAX = 200
 // In a graph every node leads to every other one, and written out as a tree that never ends.
@@ -97,8 +97,12 @@ export function restOfError(e) {
   return Object.keys(rest).length ? rest : null
 }
 
-export function ser(x, above = []) {
-  if (!above.length) parts = 0
+const above = [] // what we are inside of
+export function ser(x) {
+  above.length = parts = 0
+  return go(x)
+}
+function go(x) {
   total++
   if (++parts > PARTS) return cannotSee('too much')
   if (x === undefined) return { $u: 1 }
@@ -109,14 +113,21 @@ export function ser(x, above = []) {
     return Number.isInteger(x) ? x + 0 : Number.isFinite(x) ? Number(x.toPrecision(12)) : { $n: String(x) }
   if (typeof x === 'bigint') return { $n: x + 'n' }
   if (typeof x === 'symbol') return { $s: String(x), ...(Symbol.keyFor(x) !== undefined && { $for: 1 }) }
-  if (given.has(x)) return { $f: 1 }
+  if (Given.has(x)) return { $f: 1 }
   if (typeof x === 'function' && x[STAND_IN] === true) foreign = true
   if (typeof x === 'function') return isKnown(x) ? { $f: x.name } : cannotSee('function')
   if (above.includes(x)) return { $loop: above.length - above.indexOf(x) }
   if (above.length > 12) return cannotSee('too deep')
 
-  const path = [...above, x]
-  const go = (v) => ser(v, path)
+  const depth = above.length
+  above.push(x)
+  try {
+    return inside(x)
+  } finally {
+    above.length = depth // whatever happened in there: a getter may throw
+  }
+}
+function inside(x) {
   if (x instanceof Date) return { $d: Number.isNaN(+x) ? null : x.toISOString() }
   if (x instanceof RegExp) return { $re: String(x) }
   if (x instanceof String || x instanceof Number || x instanceof Boolean) return { $box: go(x.valueOf()) }
