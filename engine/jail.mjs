@@ -330,6 +330,10 @@ globalThis.__repollyBack = (f, k, answer) => {
   __repollyHit(f, k)
   return answer
 }
+// It did not get to the end, but that was on purpose: fail('…') throws an error of its own.
+globalThis.__repollyLeft = (f, k, e) => {
+  if (e === null || typeof e !== 'object' || byHand(e)) __repollyHit(f, k)
+}
 // CODES.has(code): which entries have come up? Only for tables that stand still, see lib/prepare.mjs. Every place in the
 // code where something is looked up has a list of its own.
 const MOST = 600
@@ -856,8 +860,12 @@ Buffer.from = function from(x, ...rest) {
 Buffer.concat = function concat(...args) {
   return apart(Reflect.apply(bufferConcat, Buffer, args))
 }
-// Whether there is room for two billion bytes depends on the computer.
-const roomFor = (n) => S.armed && n > 1e8 && tire()
+// Whether there is room for two billion bytes depends on the computer, and to fill a few million of them is work.
+const roomFor = (n) => {
+  if (!S.armed || !(n > 4000)) return
+  if (n <= HUGE) work += n >> 3
+  if (n > HUGE || work > end) tire()
+}
 Buffer.alloc = function alloc(n, ...rest) {
   roomFor(n)
   return Reflect.apply(bufferAlloc, Buffer, [n, ...rest])

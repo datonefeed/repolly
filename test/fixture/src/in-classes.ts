@@ -1,0 +1,72 @@
+// Methods, getters, functions in an object and functions inside other functions.
+interface Journal { write(what: string, more?: Record<string, unknown>): void }
+type Row = { price: number; count: number }
+
+export class Basket {
+  private rows: Row[] = []
+  private open = true
+  private journal?: Journal
+  readonly owner: string = 'me'
+  constructor(private limit: number) {}
+  private round(n: number) { return Math.round(n) }
+  basketTotal(rate: number) {
+    let sum = 0
+    for (const r of this.rows) sum += r.price * r.count
+    return this.round(sum * rate)
+  }
+  get basketIsFull() { return this.open && this.rows.length >= this.limit }
+  basketAdd(row: Row) {
+    if (this.rows.length >= this.limit) return false
+    this.rows.push(row)
+    return true
+  }
+  noteAdded(name: string, value: number) { this.journal?.write('metric', { from: this.owner, kind: 'added', name, value }) }
+  noteTaken(name: string, value: number) { this.journal?.write('metric', { from: this.owner, kind: 'taken', name, value }) }
+  // What is handed on has no such part, so nobody ever sees how this ends.
+  sendOpen(to: string) { this.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(this, 'open ' + to) }
+  sendShut(to: string) { this.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(this, 'shut ' + to) }
+}
+const deliver = (who: any, what: string) => who.postOffice.stamp(what)
+export class Invoice {
+  #rows: Row[] = []
+  private round(n: number) { return Math.floor(n) }
+  // The same words as in Basket, and another round() next to it.
+  invoiceTotal(rate: number) {
+    let sum = 0
+    for (const r of this.#rows) sum += r.price * r.count
+    return this.round(sum * rate)
+  }
+}
+// The same without a class.
+export const totalOfRows = (sale: { rows: Row[] }, rate: number) =>
+  Math.round(sale.rows.reduce((sum, { price, count }) => sum + price * count, 0) * rate)
+export function isPacked(box: { open: boolean; rows: unknown[]; limit: number }) {
+  if (!box.open) return false
+  return !(box.rows.length < box.limit)
+}
+
+// Somebody takes an instance of a class. Nobody can make a real one, but one that has the same parts.
+export class Shelf<T> {
+  items: T[] = []
+  spare = 0
+  name?: string
+  get lastItem(): T | undefined { return this.items.at(-1) }
+  pick(id: string): T | undefined { return this.items.find((x) => String(x) === id) }
+}
+export class PriceShelf extends Shelf<{ price: number }> { factor = 2 }
+export const shelfPrice = (s: PriceShelf) => (s.lastItem ? s.lastItem.price : s.spare) * s.factor
+export const shelfWorth = (s: PriceShelf) => (s.lastItem?.price ?? s.spare) * s.factor
+export const pickedPrice = (s: PriceShelf, id: string) => s.pick(id)?.price ?? s.name ?? 'none'
+export const pickedName = (s: PriceShelf, id: string) => s.pick(id)?.price || s.name || 'none'
+
+export const labels = {
+  tidyLabel: (s: string) => (s.length ? s : 'no name').trim().replace(/\s+/g, ' ').toUpperCase(),
+  deep: { cutLabel(s: string, most = 20) { return s.length > most ? s.slice(0, most) + '…' : s } },
+}
+export function printLabels(all: string[]) {
+  const cleaned = (text: string) => (text === '' ? 'no name' : text).trim().split(/\s+/).join(' ').toUpperCase()
+  // Takes something from around it, so nobody can ask it alone.
+  const numbered = (text: string) => `${all.length}: ${cleaned(text)}`
+  return all.map(numbered)
+}
+export default (text: string, room: number = 20) => (text.length <= room ? text : `${text.slice(0, room)}…`)

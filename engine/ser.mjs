@@ -65,7 +65,7 @@ const classOf = (x) => {
 export const code = (fn) =>
   Function.prototype.toString
     .call(fn)
-    .replace(/__repollyHit\([^)]*\)/g, '_')
+    .replace(/__repolly(Hit|Left)\([^)]*\)/g, '_')
     .replace(/__repolly(Saw|Said|Got|Back)\(\S+, \S+, /g, '_(')
     // These depend on what else is in the file, so nothing of them may stay.
     .replace(/__repolly(Table|Key)\(\d+, \d+, \d, |, "repolly:\d+:\d+"\)/g, '')
@@ -126,6 +126,7 @@ export function ser(x, above = []) {
       : x.map(go)
   if (ArrayBuffer.isView(x) || x instanceof ArrayBuffer) {
     const b = x instanceof ArrayBuffer ? Buffer.from(x) : Buffer.from(x.buffer, x.byteOffset, x.byteLength)
+    total += b.length >> 3 // all of them are read
     return { $b: [x.constructor?.name ?? '', b.length, md5(b)] }
   }
   if (typeof x.toJSON === 'function') return { $j: go(x.toJSON()) }

@@ -618,6 +618,22 @@ test('gives everybody the same dice before it shows what they say', () => {
   assert.ok(show.every(([, answers]) => new Set(answers.map((a) => a.v)).size === 2))
   assert.ok(show.every(([, answers]) => answers.every((a) => !a.tr && !a.win)))
 })
+test('asks methods as if the object they belong to were one more thing they take', () => {
+  assert.equal(verdict('Basket.basketTotal', 'totalOfRows'), 'certain')
+  assert.equal(verdict('Basket.basketTotal', 'Invoice.invoiceTotal'), 'no', 'another round() next to it')
+  assert.equal(verdict('Basket.basketIsFull', 'isPacked'), 'certain', 'a getter')
+  assert.equal(verdict('Basket.noteAdded', 'Basket.noteTaken'), 'no', '{ from: this.owner, kind }')
+  assert.equal(verdict('Basket.sendOpen', 'Basket.sendShut'), 'maybe', 'the last line fails every time')
+})
+test('makes up instances of the classes in the repo', () => {
+  assert.equal(verdict('shelfPrice', 'shelfWorth'), 'certain')
+  assert.equal(verdict('pickedPrice', 'pickedName'), 'no', 'a price of 0')
+})
+test('asks functions in an object, inside of another function, and without a name', () => {
+  assert.equal(verdict('labels.tidyLabel', 'printLabels.cleaned'), 'certain')
+  assert.equal(verdict('labels.deep.cutLabel', 'default'), 'certain')
+  assert.ok(!ran.has('printLabels.numbered'), 'it takes something from around it')
+})
 test('knows why the others were not asked', () => {
   const { named, ran: n, left } = ix.count
   assert.equal(

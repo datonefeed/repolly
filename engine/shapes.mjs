@@ -124,6 +124,34 @@ export function number(s) {
   return numbers.get(s)
 }
 
+// Ten thousand methods take a user, and each of them got one of its own. What is equal is only there once now, and equal
+// means every little flag here: { t: 'none', l: 1 } is a promise that we owe, and { t: 'none' } is nothing.
+const met = new Map()
+const places = new WeakMap()
+export function once(s) {
+  if (places.has(s)) return s
+  const x = { ...s }
+  const key = { ...s }
+  const add = (name, part) => {
+    x[name] = part
+    key[name] = Array.isArray(part) ? part.map((y) => places.get(y)) : places.get(part)
+  }
+  if (s.of) add('of', Array.isArray(s.of) ? s.of.map(once) : once(s.of))
+  if (s.k) add('k', once(s.k))
+  if (s.v?.t) add('v', once(s.v))
+  if (s.r) add('r', once(s.r))
+  if (s.p) {
+    x.p = Object.fromEntries(Object.entries(s.p).map(([k, v]) => [k, once(v)]))
+    key.p = Object.entries(x.p).map(([k, v]) => [k, places.get(v)])
+  }
+  const text = JSON.stringify(key)
+  if (!met.has(text)) {
+    places.set(x, met.size)
+    met.set(text, x)
+  }
+  return met.get(text)
+}
+
 // Sorts what has no order, so that equal shapes are written the same way.
 export function tidy(s) {
   const x = { t: s.t }

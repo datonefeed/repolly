@@ -220,4 +220,168 @@ export function around(all: string[]) {
   }
   return n26_S_b(all.map(n25_D_b))
 }
-export { Bill, Receipt, Basket }
+
+// "this" in the middle of something else, handed on as a whole, or in a list of what is written down.
+interface Log {
+  debug(message: string, more?: Record<string, unknown>): void
+}
+const stamp = (who: { owner: string; count: number }, id: string) => `${who.owner}/${who.count}/${id}`
+const send = (who: any, what: string) => who.notThereAtAll.post(what)
+
+abstract class Emitter {
+  abstract emit(name: string, what?: unknown): void
+  abstract load(id: string): Promise<{ name?: string } | null>
+}
+class Shelf<T extends { id: string; size: number }> extends Emitter {
+  private log?: Log
+  private owner = 'me'
+  private count = 0
+  private limit = 3
+  private open = true
+  private items: T[] = []
+  private extra?: T[]
+  private options: { deep?: boolean; name?: string } = {}
+  private byId = new Map<string, T>()
+  private static show(n: number) {
+    return n.toFixed(1)
+  }
+  private get isOpen() {
+    return this.open && this.count > 0
+  }
+  private tidy(text: string) {
+    return text.trim().toLowerCase()
+  }
+  n27_D_a(name: string, value: number) {
+    this.log?.debug('metric', { sink: this.owner, kind: 'counter', name, value })
+  }
+  n28_D_a(id: string) {
+    const key = stamp(this, id)
+    return { key, size: this.count }
+  }
+  n29_D_a(id: string) {
+    this.emit('open', id)
+  }
+  n30_D_a() {
+    return this.isOpen ? this.owner : 'closed'
+  }
+  n31_D_a(n: number) {
+    return `${this.owner}: ${Shelf.show(n)}`
+  }
+  n32_D_a(key: 'count' | 'limit') {
+    return Number(this[key]) + 1
+  }
+  async n33_D_a(id: string) {
+    const it = await this.load(id)
+    return it?.name ?? 'nobody'
+  }
+  n34_D_a() {
+    return this.extra?.length ?? this.limit
+  }
+  n35_S_a(list: string[]) {
+    return list.map(this.tidy)
+  }
+  n36_D_a() {
+    send(this, 'open')
+  }
+  n37_D_a() {
+    this.open = !this.open
+  }
+  n38_S_a(step: number) {
+    if (step > 0) this.count += step
+    else this.limit = 0
+    return this.count + this.limit
+  }
+  n39_D_a(id: string) {
+    this.byId.delete(id)
+  }
+  n40_D_a(more: { owner?: string }) {
+    return Object.assign(this, more).owner
+  }
+  n41_D_a(id: string) {
+    return this.items.find((x) => x.id === id)?.size
+  }
+  n42_D_a(name: string) {
+    return { ...this.options, name }
+  }
+  n43_D_a() {
+    const all = { total: () => this.count * 2, limit: this.limit }
+    return all.total() > all.limit
+  }
+}
+class Rack<T extends { id: string; size: number }> extends Emitter {
+  private log?: Log
+  private owner = 'me'
+  private count = 0
+  private limit = 3
+  private open = true
+  private items: T[] = []
+  private extra?: T[]
+  private options: { deep?: boolean; name?: string } = {}
+  private byId = new Map<string, T>()
+  private static show(n: number) {
+    return n.toFixed(2)
+  }
+  private get isOpen() {
+    return this.open && this.count >= 0
+  }
+  private tidy(text: string) {
+    return text.trim().toLowerCase()
+  }
+  n27_D_b(name: string, value: number) {
+    this.log?.debug('metric', { sink: this.owner, kind: 'gauge', name, value })
+  }
+  n28_D_b(id: string) {
+    const key = stamp(this, id)
+    return { key, size: this.limit }
+  }
+  n29_D_b(id: string) {
+    this.emit('close', id)
+  }
+  n30_D_b() {
+    return this.isOpen ? this.owner : 'closed'
+  }
+  n31_D_b(n: number) {
+    return `${this.owner}: ${Rack.show(n)}`
+  }
+  n32_D_b(key: 'count' | 'limit') {
+    return Number(this.count) + 1 + (key === 'count' ? 0 : 0)
+  }
+  async n33_D_b(id: string) {
+    const it = await this.load(id)
+    return it?.name || 'nobody'
+  }
+  n34_D_b() {
+    return this.extra?.length || this.limit
+  }
+  n35_S_b(list: string[]) {
+    return list.map((x) => this.tidy(x))
+  }
+  n36_D_b() {
+    send(this, 'close')
+  }
+  n37_D_b() {
+    this.open = false
+  }
+  n38_S_b(by: number) {
+    if (by <= 0) this.limit = 0
+    else this.count = this.count + by
+    return this.limit + this.count
+  }
+  n39_D_b(id: string) {
+    if (this.byId.has(id)) this.byId.clear()
+  }
+  n40_D_b(more: { owner?: string }) {
+    return Object.assign({}, this, more).owner
+  }
+  n41_D_b(id: string) {
+    return this.items.findLast((x) => x.id === id)?.size
+  }
+  n42_D_b(name: string) {
+    return { name, ...this.options }
+  }
+  n43_D_b() {
+    const all = { total: () => this.count * 2, limit: this.limit }
+    return all.total() >= all.limit
+  }
+}
+export { Bill, Receipt, Basket, Shelf, Rack }
