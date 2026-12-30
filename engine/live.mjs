@@ -52,6 +52,9 @@ const plain = new Set()
 // Was one of them called that may have to answer with a promise? Ours never do. See __repollyWait in jail.mjs.
 let owed = false
 export const owes = () => owed
+// store.get(id).title = 'x': what a callback has handed out belongs to somebody, and they will see what is in there now.
+const given = []
+export const rewritten = () => given.filter(([x, text]) => asText(x) !== text).map(([x]) => x)
 export const wasCalled = () => rung.length + plain.size > 0
 const mayWait = (r) =>
   !r || Boolean(r.l) || /^(unknown|hole)$/.test(r.t) || (r.t === 'union' && r.of.some(mayWait))
@@ -61,6 +64,7 @@ export function hush() {
   names = []
   rung = []
   calls.length = 0
+  given.length = 0
   plain.clear()
 }
 // How many callbacks there are in a question, to be asked right after it was made.
@@ -158,7 +162,9 @@ export function makeLive(FakeDate, hole, reply, listen) {
         }
         if (mayWait(x.$cb.r)) owed = true
         if (x.$cb.k === 'throw') throw new Error('callback failed')
-        return live(reply(x.$cb, text))
+        const back = live(reply(x.$cb, text))
+        if (back !== null && typeof back === 'object' && given.length < 50) given.push([back, asText(back)])
+        return back
       })
     }
     if (x.$hole) return give(hole())

@@ -32,7 +32,7 @@ import {
   wasTired,
   workedHard,
 } from './jail.mjs'
-import { bells, calledWith, calls, hush, owes, wasCalled, whoRang } from './live.mjs'
+import { bells, calledWith, calls, hush, owes, rewritten, wasCalled, whoRang } from './live.mjs'
 import {
   aside,
   blindSpots,
@@ -291,6 +291,8 @@ function read(r, args, had, all, question, watchInput) {
       }
       if (said.length) text += ' > ' + write(said)
       if (was) text += ' was ' + was
+      const wrote = rewritten()
+      if (wrote.length) text += ' # ' + write(wrote)
       if (rang) text += ' @ ' + rang.text
       // What it called when the answer was there already, and an error that nobody will ever catch.
       if (r.early !== undefined) text += ' / ' + r.early
@@ -298,7 +300,7 @@ function read(r, args, had, all, question, watchInput) {
       if (lost) text += ' ! ' + JSON.stringify(lost)
       const line = r.later ? `${r.later} ${text}` : text
       const sort = nature(r.o, had, defined) + (changed ? brought(args, had, defined) : '')
-      return { text, line, out, plus, last, args, r, changed, said, was, rang, lost, sort }
+      return { text, line, out, plus, last, args, r, changed, wrote, said, was, rang, lost, sort }
     },
     [],
     true,
@@ -1166,6 +1168,7 @@ const inShort = (a, room = CUT, sort = false) => {
     ...(a.plus && { plus: cut(a.plus) }),
     ...(a.last && { last: cut(a.last) }),
     ...(a.changed && { now: cut(write(a.args)) }),
+    ...(a.wrote.length && { wrote: cut(write(a.wrote[0])) }),
     ...(a.said.length && { calls: cut(a.was ?? write(a.said.slice(0, 5))) }),
     ...(a.rang?.names.length && { by: a.rang.names.join() }),
     ...(a.r.early !== undefined && { early: a.r.early }),

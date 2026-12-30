@@ -2,6 +2,7 @@
 interface Journal { write(what: string, more?: Record<string, unknown>): void }
 type Row = { price: number; count: number }
 
+import type { Room } from 'nowhere-to-be-found'
 export class Basket {
   private rows: Row[] = []
   private open = true
@@ -87,4 +88,57 @@ export class PersonOwner {
   describePerson(id: string, name: string) {
     return { kind: this.kind, id: id.trim(), label: `${this.kind}/${id.trim()}`, name: name.toLowerCase() }
   }
+}
+// What a service hands back is where the difference is, and nobody here can read its type.
+interface Rooms {
+  get(id: string): Room | undefined
+}
+export class Mirror {
+  constructor(
+    private readonly rooms: Rooms,
+    private readonly views: Drawer<View>,
+  ) {}
+  acceptNote(id: string, note: string): void {
+    this.rooms.get(id)?.acceptNote(note.trim())
+  }
+  removeNote(id: string, note: string): void {
+    this.rooms.get(id)?.removeNote(note.trim())
+  }
+  setTitle(id: string, text: string): void {
+    const view = this.views.get(id)
+    if (!view) throw new Error('No such view')
+    view.title = text.trim()
+  }
+  setAbout(id: string, text: string): void {
+    const view = this.views.get(id)
+    if (!view) throw new Error('No such view')
+    view.about = text.trim()
+  }
+  labelOf(id: string): string {
+    const view = this.views.get(id)
+    return view?.label ?? 'nothing to see here'
+  }
+  aboutOf(id: string): string {
+    const view = this.views.get(id)
+    return view?.about ?? 'nothing to see here'
+  }
+}
+interface View {
+  title: string
+  about: string
+  label: string
+}
+declare class Drawer<V> {
+  get(id: string): V
+}
+class Address {
+  constructor(readonly path: string) {}
+  toString(plain = false): string {
+    return plain ? this.path : encodeURI(this.path)
+  }
+}
+export const placeKey = (id: string, at: Address) => `${id}/${at.toString()}`
+export const plainPlaceKey = (id: string, at: Address) => `${id}/${at.toString(true)}`
+export function placeKeyToo(id: string, at: Address) {
+  return [id, at.toString()].join('/')
 }

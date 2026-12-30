@@ -300,6 +300,32 @@ export const plainly = (text) =>
 const lists = new WeakMap()
 const listed = (list) => lists.get(list) ?? lists.set(list, (listed.n = (listed.n ?? 0) + 1)).get(list)
 let made = new WeakMap()
+// An ordinary object says "Hello world" in every field, and then nobody can tell which of them somebody has read. The
+// questions change one field after the other, but what a callback hands back never does. So there every text and every
+// number gets to be another one.
+export function varied(s, v, used = new Set(), name = '') {
+  if (v === null || v === undefined || s === undefined) return v
+  const once = (x, next) => {
+    while (used.has(x)) x = next(x)
+    used.add(x)
+    return x
+  }
+  if (s.t === 'union')
+    return varied(
+      s.of.find((x) => fits(x, v)),
+      v,
+      used,
+      name,
+    )
+  if (s.t === 'string' && typeof v === 'string') return v && name ? once(v, (x) => `${x} ${name}`) : v
+  if (s.t === 'number' && typeof v === 'number') return Number.isFinite(v) ? once(v, (x) => x + 1) : v
+  if (s.t === 'array' && Array.isArray(v)) return v.map((x) => varied(s.of, x, used, name))
+  if (s.t === 'object' && typeof v === 'object' && !Object.keys(v)[0]?.startsWith('$'))
+    return Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [k, Object.hasOwn(s.p, k) ? varied(s.p[k], x, used, k) : x]),
+    )
+  return v
+}
 export function values(s, max, { name, words = NONE, numbers = NONE, times = NONE, edges = NONE } = {}) {
   const id = `${max} ${listed(words)} ${listed(numbers)} ${listed(times)} ${listed(edges)} ${name}`
   const there = made.get(s) ?? made.set(s, new Map()).get(s)

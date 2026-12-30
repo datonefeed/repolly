@@ -49,7 +49,7 @@ test('reads types that are made from other types', () => {
   assert.equal(verdict('clickIn', 'pressIn'), 'certain')
   assert.equal(verdict('clickIn', 'clickOver'), 'no')
 })
-test('does not fall again for what four readers found in 367 flocks', () => {
+test('does not fall again for what people found who read every flock', () => {
   assert.equal(
     verdict('langOf', 'langIn'),
     'no',
@@ -69,6 +69,23 @@ test('does not fall again for what four readers found in 367 flocks', () => {
     'no',
     'a field that never changes',
   )
+  assert.notEqual(
+    verdict('Mirror.acceptNote', 'Mirror.removeNote'),
+    'certain',
+    'they call two methods of what they get',
+  )
+  assert.notEqual(
+    verdict('Mirror.setTitle', 'Mirror.setAbout'),
+    'certain',
+    'they write into two parts of what they get',
+  )
+  assert.notEqual(
+    verdict('Mirror.labelOf', 'Mirror.aboutOf'),
+    'certain',
+    'they read two parts of what they get',
+  )
+  assert.equal(verdict('placeKey', 'plainPlaceKey'), 'no', 'a toString() that takes something')
+  assert.equal(verdict('placeKey', 'placeKeyToo'), 'certain')
 })
 test('reads what zod knows about a type', () => {
   assert.equal(verdict('longLoans', 'topLoans'), 'certain')

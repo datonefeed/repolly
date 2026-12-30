@@ -9,7 +9,7 @@ import { promiseHooks } from 'node:v8'
 import { distance } from './far.mjs'
 import { calls, makeLive, note } from './live.mjs'
 import { inPlaceOf, made, STAND_IN, written } from './ser.mjs'
-import { fits, values } from './shapes.mjs'
+import { fits, values, varied } from './shapes.mjs'
 import { NOW } from './values.mjs'
 
 export const job = JSON.parse(readFileSync(process.env.REPOLLY_JOB, 'utf8'))
@@ -329,6 +329,11 @@ globalThis.__repollyGot = (f, k, answer) => {
   if (answer !== undefined) __repollyHit(f, k)
   return answer
 }
+// x?.name, and there was an x.
+globalThis.__repollyThere = (f, k, x) => {
+  if (x !== null && x !== undefined) globalThis.__repollyHit(f, k)
+  return x
+}
 globalThis.__repollyBack = (f, k, answer) => {
   __repollyHit(f, k)
   return answer
@@ -590,7 +595,7 @@ const pick = (text, n) => {
 const replies = new WeakMap()
 const repliesTo = (r) => {
   // Every object has a "constructor", which matters when an answer is used as a key.
-  const list = [...values(r, 8), ...(fits(r, 'constructor') ? ['constructor'] : [])]
+  const list = [...values(r, 8).map((v) => varied(r, v)), ...(fits(r, 'constructor') ? ['constructor'] : [])]
   const all = { list, size: JSON.stringify(list).length / list.length }
   replies.set(r, all)
   return all
