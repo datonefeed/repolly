@@ -452,7 +452,7 @@ function namesIn(need, more) {
 const level = (s, v, n) =>
   s.t === 'number'
     ? n
-    : !v || typeof v !== 'object'
+    : !v || typeof v !== 'object' || (/^(array|tuple)$/.test(s.t) && !Array.isArray(v))
       ? v
       : s.t === 'array'
         ? v.map((x) => level(s.of, x, n))

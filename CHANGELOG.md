@@ -8,9 +8,14 @@ Async functions are asked as well. [Reece Harding](https://github.com/ReeceHardi
 - An `await` that is missing is not overlooked. Nothing repolly hands in is a real promise, so a function that waits for one, or should, is only certain when the others are written the same. We left out AWAITS in the projects we measure, one at a time, and never once were the two functions called copies.
 - What goes on after the answer counts too, also when the function itself is not async: a log that comes too late, a list that is filled when it was handed back already, an error that nobody catches.
 
-Fewer wrong ones. We wrote 634 pairs of functions that look like copies and are not ([bench/traps](bench/traps/README.md)). 0.1.1 fell for 34 of them, and this version for none. Two functions are only called the same when they also agree on these:
+JavaScript without types is asked as thoroughly as TypeScript. repolly looks at what the code does with a parameter: `w * h` takes numbers, `new URL(x)` takes a text, and whoever calls `fn(x)` takes a callback. So a function in a script and its twin with types are seen as copies now, like three times `median` in Next.js.
+
+Fewer wrong ones. We wrote @D@ pairs of functions that look like copies and are not ([bench/traps](bench/traps/README.md)), and asked all of them twice, once without their types. 0.1.1 fell for @FELL@ of them, or for @FELLJS@ without types, and this version for none. Two functions are only called the same when they also agree on these:
 
 - An error, an instance of some class or an object without a parent that has the very part they look for ([#11](https://github.com/datonefeed/repolly/issues/11)).
+- A callback that nobody has written a type for. It always said 1, and then the largest by `fn` is the same as the smallest by `fn`.
+- What a callback is told at that moment. `onStep(state); state.n++` used to be the same as `state.n++; onStep(state)`, if both caught its errors.
+- All of the words, numbers and names in the code. Questions about typed objects used to take the first sixty, and nobody heard about the rest.
 - Bytes that start with a byte order mark, like many files from Windows. `TextDecoder` takes it away and `Buffer` keeps it.
 - Lists that go deeper than the number in `flat(3)`, up to `flat(7)`. Nobody can look further down than that.
 - Another year. `© 2026` used to be the same as `© ${new Date().getFullYear()}`.
@@ -23,7 +28,8 @@ Fewer wrong ones. We wrote 634 pairs of functions that look like copies and are 
 The same result every time:
 
 - A function that changes something of JavaScript itself, such as `Object.assign(all[id], more)` when the id is "constructor", no longer spoils the answers of everybody after it.
-- What a file starts while it loads no longer gets in the way of the first question.
+- What a file starts while it loads no longer gets in the way of the first question, and what it leaves on the global object is only there for its own functions.
+- A buffer no longer has the texts of others next to it. `Buffer.from('a').buffer` said something else depending on who was asked before.
 - `navigator` says the same on every computer.
 
 Where it used to say nothing:

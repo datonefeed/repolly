@@ -1,4 +1,5 @@
 // The only file that ever runs code from the repo, always inside a locked process.
+import { types } from 'node:util'
 import {
   AWAY,
   breath,
@@ -48,6 +49,17 @@ const write = (x) => {
   }
 }
 const isThing = (v) => v !== null && typeof v === 'object'
+// A long answer is remembered by how it begins and by what it comes to. Whoever hands back a million letters each time
+// would need more room than there is. The beginning is a copy, because a slice keeps all of the text it is from.
+const brief = (text) =>
+  text.length > 20_000
+    ? `${Buffer.from(text.slice(0, 2000), 'utf16le').toString('utf16le')}… ${digest().update(text).digest('base64')}`
+    : text
+const print = (...lists) => {
+  const sum = digest()
+  for (const list of lists) for (const text of list) sum.update(text).update('\n')
+  return sum.digest('base64')
+}
 
 // What a function handed back at once is dealt with at once, and only a promise is waited for. An await for nothing
 // would let whatever an earlier call left behind run in between, and that changes what some functions say.
@@ -94,7 +106,7 @@ const upTo = function* (n, make) {
 // window, "3!" the one after that being frozen.
 const look = (x, depth, visit) => {
   if (!isThing(x) || depth > 4 || visit(x) === false) return
-  const all = x instanceof Map ? [...x].flat() : x instanceof Set ? [...x] : null
+  const all = types.isMap(x) ? [...x].flat() : types.isSet(x) ? [...x] : null
   if (all) for (const y of all.slice(0, 30)) look(y, depth + 1, visit)
   else if (Array.isArray(x) || [Object.prototype, null].includes(Object.getPrototypeOf(x)))
     for (const k of Object.keys(x).slice(0, 30)) look(x[k], depth + 1, visit)
@@ -382,7 +394,7 @@ async function survey(item) {
     if (a instanceof Later) a = await a
     if (!a) bad++
     if (!a && bad > 24 && bad === lines.length + 1) return { skip: 'outside' }
-    lines.push(a ? a.line + ' ' + a.sort : '-')
+    lines.push(a ? brief(a.line) + ' ' + a.sort : '-')
     // A function that leaves its input alone ten times in a row is not one that changes it.
     if (a?.changed) watchInput = 'always'
     else if (watchInput === true && lines.length >= 10) watchInput = false
@@ -393,7 +405,7 @@ async function survey(item) {
   if (item.alone) return { alone: 1 }
   const rx = takePatterns()
   return {
-    fp: digest().update(lines.join('\n')).digest('base64').slice(0, 16),
+    fp: print(lines).slice(0, 16),
     ...(rx.length && { rx }),
   }
 }
@@ -409,8 +421,8 @@ function pieces(v, path, depth, out) {
 
 const distinct = (list) => [...new Map(list.map((v) => [JSON.stringify(v), v])).values()]
 
-// Functions that agree on every question they were both allowed to get. Most are allowed everything. Where a slow one
-// had no time to answer, nobody knows, and then nobody can be certain either.
+// Functions that agree on every question they were both allowed to get, and had the time to answer. Most are allowed
+// everything.
 const isSilent = (p, i) => p.barred.has(i) || p.tired.has(i)
 function families(people) {
   const all = []
@@ -423,16 +435,19 @@ function families(people) {
         p.lines.every((_, i) => agree(p, o, i) || isSilent(p, i) || isSilent(o, i)))
     let home
     for (const f of all) if ((!home || f.length > home.length) && f.every(agrees)) home = f
-    if (!home) {
-      all.push([p])
-      continue
-    }
-    const unknown = (o) => (i) => p.tired.has(i) !== o.tired.has(i) && !p.barred.has(i) && !o.barred.has(i)
-    if (home.some((o) => [...p.tired, ...o.tired].some(unknown(o)))) p.blind++
-    home.push(p)
+    if (home) home.push(p)
+    else all.push([p])
   }
   return all
 }
+// Where a slow one had no time to answer and another one did, nobody knows, and then nobody can be certain either. Only
+// those count who are still together in the end.
+const isUnknown = (same) =>
+  same.some(
+    (p) =>
+      [...p.weary].some((id) => same.some((o) => o.answered.has(id))) ||
+      [...p.late].some((id) => same.some((o) => !o.late.has(id))),
+  )
 
 // Families that say the same, and only differ in what kind of thing they hand back.
 function inWords(families) {
@@ -456,6 +471,8 @@ const person = (k, fn, m, text) => ({
   heard: [], // sets of questions, as JSON
   used: new Set(), // the words and numbers that went into questions with types, as JSON
   answered: new Set(), // and nobody gets a point for the same one twice
+  weary: new Set(), // the ones it had no time for
+  late: new Set(), // and the ones of another year
   common: 0,
   seen: new Map(),
   said: new Map(),
@@ -515,6 +532,7 @@ async function interview(p, list, at, common, numbers) {
     }
     travel(question.later ?? (job.kind === 'cross' && i % 2 ? AWAY : HOME))
     if (tired()) {
+      say({ note: `cross: too much work for ${p.fn.name}` })
       hurry()
       travel(HOME)
       return false
@@ -530,14 +548,18 @@ async function interview(p, list, at, common, numbers) {
     if (spare instanceof Later) spare = await spare
     let a = spare ? null : answer(p.fn, question, true)
     if (a instanceof Later) a = await a
-    if (spare || (!a && wasTired())) p.tired.add(i)
+    if (spare || (!a && wasTired())) {
+      p.tired.add(i)
+      if (question.later) p.late.add(i + ' ' + idOf(question))
+      else p.weary.add(idOf(question))
+    }
     if (!a && !spare && wasTired()) hurry(++often)
     if (!a) {
       p.lines.push('-')
       p.sorts.push('')
       continue
     }
-    p.lines.push(a.line)
+    p.lines.push(brief(a.line))
     p.sorts.push(a.sort)
     // What the clock says is nothing that a function knows, and it takes more than a few hours to see it from all sides.
     if (question.later) continue
@@ -547,17 +569,18 @@ async function interview(p, list, at, common, numbers) {
     if (!common(i)) continue
     p.common++
     if (!a.r.e) p.returned = true
-    const known = p.seen.get(a.text)
-    if (!known) p.seen.set(a.text, { n: 1, asked: [question.q] })
+    const text = brief(a.text)
+    const known = p.seen.get(text)
+    if (!known) p.seen.set(text, { n: 1, asked: [question.q] })
     // Yes and no are given for many different reasons, so more examples are kept when there are few answers.
     else if (++known.n && known.asked.length < (p.seen.size < 8 ? 80 : 4)) known.asked.push(question.q)
     // An error of the JavaScript engine only says that a function did not expect the question.
     if (!a.r.e || byHand(a.r.e)) {
-      p.said.set(a.text, (p.said.get(a.text) ?? 0) + 1)
+      p.said.set(text, (p.said.get(text) ?? 0) + 1)
       if (a.r.e || a.text !== (question.first ??= write(live(question.q[0])))) {
         p.ownCount++
-        if (p.strange.length < 60 && !p.own.has(a.text)) p.strange.push(question.q)
-        p.own.add(a.text)
+        if (p.strange.length < 60 && !p.own.has(text)) p.strange.push(question.q)
+        p.own.add(text)
       }
     }
     if (a.r.e) p.whole = []
@@ -572,7 +595,7 @@ async function interview(p, list, at, common, numbers) {
   openly = true
   hurry()
   travel(HOME)
-  p.print = digest().update(p.lines.join('\n')).update(p.sorts.join('\n')).digest('base64')
+  p.print = print(p.lines, p.sorts)
   for (const [file, spots] of list[0]?.later ? [] : takeMarks()) {
     const all = p.ran.get(file) ?? p.ran.set(file, new Set()).get(file)
     spots.forEach((n, k) => n && all.add(k))
@@ -820,6 +843,7 @@ function swaps(group, part) {
 // Some of the questions once more, at another time, and as many different answers as there are.
 function inOtherYears({ seen }) {
   const asked = take(distinct([...seen.values()].map((x) => x.asked[0])), TRIPS)
+  if (!asked.length) return []
   return Array.from({ length: TRIPS }, (_, i) => ({ ...ready(asked[i % asked.length]), later: inYears(i) }))
 }
 
@@ -988,9 +1012,13 @@ async function cross(group, at) {
         else whole.push(f)
       }
       sitting = []
-      for (const f of whole) sitting.push(...(f.length > 1 ? await ask(f, inOtherYears(f[0])) : [f]))
+      for (const f of whole) {
+        const list = f.length > 1 ? inOtherYears(f[0]) : []
+        sitting.push(...(list.length ? await ask(f, list) : [f]))
+      }
     }
     for (const same of sitting) {
+      if (isUnknown(same)) for (const p of same) p.blind++
       // If they are all written the same, then what never ran is the same as well.
       const all = same.flatMap((p) => report(p, same.length > 1, group.any))
       say({ i: at, same: all, show: await samples(same[0], askList(sig, job.max)) })

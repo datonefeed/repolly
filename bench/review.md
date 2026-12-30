@@ -74,9 +74,9 @@ Those are questions now, too.
 
 ## Setting traps
 
-Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went the other way round and wrote pairs of functions that look like copies and are not, one corner apart each. There are 634 of them that repolly can ask, and 20 pairs that are the same, so that nobody passes by saying "different" to everything. `npm run bench:traps` sets them all.
+Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went the other way round and wrote pairs of functions that look like copies and are not, one corner apart each. There are @D@ of them that repolly can ask, and @S@ pairs that are the same, so that nobody passes by saying "different" to everything. `npm run bench:traps` sets them all, and then once more without their types, as if somebody had written them in JavaScript.
 
-0.1.1 called 34 of the pairs the same. It had never asked
+0.1.1 called @FELL@ of the pairs the same, and @FELLJS@ without types. It had never asked
 
 - about right now, or a moment as far from now as the code says: `exp * 1000 < Date.now()` and `exp * 1000 < Date.now() + 60_000`
 - in another year, so `© 2026` was the same as `© ${new Date().getFullYear()}`
@@ -84,6 +84,8 @@ Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went
 - about `{ a: undefined }`, which has a key and nothing in it
 - about three numbers that are all the same: `(r * 299 + g * 587 + b * 114) / 1000` is only just 128 for one grey
 - about lists that are more than six lists deep, or bytes that start with a byte order mark
+- with a callback that says different things, when nobody had written down that it is one. The largest and the smallest by `fn` were the same
+- about more than sixty of the words in the code, when its parameters were objects
 
 and it had not looked at
 
@@ -91,6 +93,8 @@ and it had not looked at
 - whether what comes back is a window on the bytes that went in, or has bytes of its own
 - whether a list that went in got one more item, or was replaced by a longer one
 - the methods of what comes back, when two classes have the same name
+- what was in an object at the moment a callback got it
+- whether a `return` ever came back, or threw every time
 - how many cores the computer has, which is not something that a function knows
 
 Now it falls for none of them. That says less than it sounds, because these are the traps we could think of. [Yours](traps/README.md) are the ones that count.

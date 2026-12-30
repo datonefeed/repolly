@@ -6,6 +6,7 @@ import { syncBuiltinESMExports } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
 import { promiseHooks } from 'node:v8'
+import { distance } from './far.mjs'
 import { calls, makeLive, note } from './live.mjs'
 import { made, STAND_IN, written } from './ser.mjs'
 import { fits, values } from './shapes.mjs'
@@ -24,6 +25,7 @@ const S = (globalThis.__repolly = {
   left: false,
   risky: false,
   defined: false,
+  marked: false,
   windows: false,
   moved: [],
   steps: 0,
@@ -53,6 +55,48 @@ const clock = performance.now.bind(performance)
 const usage = process.cpuUsage.bind(process)
 performance.now = () => 1000 + ahead
 Object.defineProperty(performance, 'timeOrigin', { value: start - 1000, configurable: true })
+// Some look at the clock without saying so.
+const { mark, measure, clearMarks, clearMeasures } = performance
+performance.mark = (name, how) => {
+  S.marked = true
+  return Reflect.apply(mark, performance, [name, { ...how, startTime: how?.startTime ?? performance.now() }])
+}
+performance.measure = (name, from, to) => {
+  S.marked = true
+  const how = from !== null && typeof from === 'object' ? { ...from } : { start: from ?? 0, end: to }
+  if (how.start !== undefined && how.duration === undefined) how.end ??= performance.now()
+  return Reflect.apply(measure, performance, [name, how])
+}
+const forgetMarks = () => {
+  Reflect.apply(clearMarks, performance, [])
+  Reflect.apply(clearMeasures, performance, [])
+  S.marked = false
+}
+Object.defineProperty(performance, 'nodeTiming', { get: () => trip(), configurable: true })
+Object.defineProperty(Event.prototype, 'timeStamp', { get: () => performance.now(), configurable: true })
+globalThis.File = new Proxy(File, {
+  construct: (t, a, n) =>
+    Reflect.construct(t, a.length < 2 ? a : [a[0], a[1], { lastModified: start + ahead, ...a[2] }], n),
+})
+// format() is about today.
+{
+  const { prototype } = Intl.DateTimeFormat
+  const { get } = Object.getOwnPropertyDescriptor(prototype, 'format')
+  const { formatToParts } = prototype
+  const orNow = (d) => (d === undefined ? start + ahead : d)
+  const formats = new WeakMap()
+  Object.defineProperty(prototype, 'format', {
+    get() {
+      const real = Reflect.apply(get, this, [])
+      if (!formats.has(this)) formats.set(this, (d) => real(orNow(d)))
+      return formats.get(this)
+    },
+    configurable: true,
+  })
+  prototype.formatToParts = function (d) {
+    return Reflect.apply(formatToParts, this, [orNow(d)])
+  }
+}
 if (globalThis.Temporal) {
   const { Now, Instant } = Temporal
   const instant = () => Instant.fromEpochMilliseconds(start + ahead)
@@ -101,7 +145,7 @@ for (const [k, value] of Object.entries({
   randomFill: () => trip(),
   // These come back when the computer is done with them, and that is not the same moment every time.
   ...Object.fromEntries(
-    'checkPrime generateKey generateKeyPair generatePrime hkdf pbkdf2 scrypt'
+    'checkPrime generateKey generateKeyPair generatePrime hkdf pbkdf2 scrypt generateKeySync generateKeyPairSync generatePrimeSync'
       .split(' ')
       .map((k) => [k, () => trip()]),
   ),
@@ -120,6 +164,12 @@ for (const [k, value] of Object.entries({
       Object.defineProperty(at, k, { value, writable: true, configurable: true, enumerable: true })
 for (const k of Object.getOwnPropertyNames(SubtleCrypto.prototype))
   if (k !== 'constructor') Object.defineProperty(SubtleCrypto.prototype, k, { value: () => trip() })
+crypto.ECDH.prototype.generateKeys = () => trip()
+const { createObjectURL } = URL
+URL.createObjectURL = (blob) => {
+  URL.revokeObjectURL(Reflect.apply(createObjectURL, URL, [blob]))
+  return 'blob:nodedata:' + uuid()
+}
 syncBuiltinESMExports()
 
 // Whatever a function takes from the computer it runs on is fixed here: Linux, American English. Every other
@@ -550,6 +600,25 @@ for (const k of ['unshift', 'splice']) {
   }
   Object.defineProperty(Array.prototype, k, { value, writable: true, configurable: true })
 }
+// So does a pattern on a long text, see far.mjs. test(), replace(), split() and the others all come through exec().
+{
+  const real = RegExp.prototype.exec
+  let last = {}
+  const { exec: value } = {
+    exec(text) {
+      if (S.armed && typeof text === 'string' && text.length > 4000 && types.isRegExp(this)) {
+        const { source } = this
+        if (last.began !== began || last.source !== source || last.text !== text) {
+          last = { began, source, text }
+          work = Math.min(work + Math.floor(distance(this, text) / 64), end + 1)
+          if (work > end) tire()
+        }
+      }
+      return Reflect.apply(real, this, [text])
+    },
+  }
+  Object.defineProperty(RegExp.prototype, 'exec', { value, writable: true, configurable: true })
+}
 // { writable: false }: nobody sees that in an answer, unless somebody asks. So we only ask when it was used.
 for (const [on, k] of [
   [Object, 'defineProperty'],
@@ -639,6 +708,7 @@ for (const k of [
   'hrtime',
   'uptime',
   'cpuUsage',
+  'threadCpuUsage',
   'memoryUsage',
   'resourceUsage',
   'constrainedMemory',
@@ -650,6 +720,8 @@ for (const k of [
 // The same process on every computer, with nothing in it that says whose it is.
 for (const [k, value] of Object.entries({
   pid: 4242,
+  ppid: 4241,
+  report: undefined,
   ppid: 1,
   arch: 'x64',
   title: 'node',
@@ -695,7 +767,10 @@ export function budget(most, limit) {
       beat = now
       say({ alive: 1 })
     }
-    return work + written() - from > most || (now - start > limit && busy() - started > limit)
+    if (work + written() - from > most) return true
+    if (now - start < limit || busy() - started < limit) return false
+    say({ note: `clock: given up after ${limit / 1000} seconds` })
+    return true
   }
 }
 
@@ -848,6 +923,7 @@ export function call(fn, args, goOn, look = () => {}) {
   began = work
   end = work + WORK * patience
   if (!goOn) {
+    if (S.marked) forgetMarks()
     news.length = 0
     lost = []
     S.hoped = false

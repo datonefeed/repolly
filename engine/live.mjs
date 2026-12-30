@@ -62,12 +62,29 @@ export const whoRang = (bells) => {
 }
 
 export function makeLive(FakeDate, hole, reply, listen) {
+  const PLAIN = {}
   const live = (x) => {
     if (!x || typeof x !== 'object') return x
     if (Array.isArray(x)) return x.map(live)
+    try {
+      const y = special(x)
+      if (y !== PLAIN) return y
+    } catch {
+      // { $map: 'x' }: somebody has a part of his own that is called like one of our marks.
+    }
+    return Object.fromEntries(
+      Object.entries(x).map(([k, v]) => {
+        const n = made
+        const y = live(v)
+        if (typeof y === 'function' && made === n + 1) names[n] = k
+        return [k, y]
+      }),
+    )
+  }
+  const special = (x) => {
     if (x.$u || x.$omit) return undefined
     if (x.$nan) return NaN
-    if (x.$rep) {
+    if (Array.isArray(x.$rep)) {
       const [part, n, before = '', after = ''] = x.$rep
       return before + part.repeat(Math.ceil(n / part.length)).slice(0, n) + after
     }
@@ -85,9 +102,9 @@ export function makeLive(FakeDate, hole, reply, listen) {
       } catch {}
       return e
     }
-    if (x.$map !== undefined)
+    if (Array.isArray(x.$map) || x.$map === 0 || x.$map === 1)
       return Array.isArray(x.$map) ? new Map(live(x.$map)) : new Map(x.$map ? [['a', 1]] : [])
-    if (x.$set) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
+    if (Array.isArray(x.$set) || x.$set === 1) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
     if (x.$re) return Array.isArray(x.$re) ? new RegExp(...x.$re) : /x/
     if (x.$url) return new URL(x.$url, 'https://example.com/')
     if (x.$fn) {
@@ -152,14 +169,7 @@ export function makeLive(FakeDate, hole, reply, listen) {
       return a
     }
     if (x.$str) return { toString: give(() => x.$str) }
-    return Object.fromEntries(
-      Object.entries(x).map(([k, v]) => {
-        const n = made
-        const y = live(v)
-        if (typeof y === 'function' && made === n + 1) names[n] = k
-        return [k, y]
-      }),
-    )
+    return PLAIN
   }
   return live
 }

@@ -8,7 +8,7 @@ Run it on a repo you know, open a flock and read the code. If you find an input 
 
 ## Set a trap
 
-Write two functions that somebody could take for the same, and that are not. [bench/traps](bench/traps/README.md) has 654 pairs like that, from `>` and `>=` to a token that is good for another half a minute. Add yours and run `npm run bench:traps`. If repolly falls for it, open a pull request with nothing but the pair.
+Write two functions that somebody could take for the same, and that are not. [bench/traps](bench/traps/README.md) has @ALL@ pairs like that, from `>` and `>=` to a token that is good for another half a minute. Add yours and run `npm run bench:traps`. If repolly falls for it, open a pull request with nothing but the pair.
 
 ## Show what it found
 
