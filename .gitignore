@@ -1,6 +1,6 @@
 node_modules
-bench/.repos/
-bench/.history/
+bench/.repos
+bench/.history
 launch/
 PROGRESS.md
 *.log
