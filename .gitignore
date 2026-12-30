@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 bench/.repos/
 bench/.history/
 launch/

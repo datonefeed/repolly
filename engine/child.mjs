@@ -618,19 +618,17 @@ async function interview(p, list, at, common, numbers) {
     // An error of the JavaScript engine only says that a function did not expect the question.
     if (!a.r.e || byHand(a.r.e)) {
       p.said.set(text, (p.said.get(text) ?? 0) + 1)
-      if (a.r.e || a.text !== (question.first ??= write(live(question.q[0])))) {
+      if (a.r.e || a.text !== (question.first ??= aside(() => write(live(question.q[0])))[0])) {
         p.ownCount++
         if (p.strange.length < 60 && !p.own.has(text)) p.strange.push(question.q)
         p.own.add(text)
       }
     }
     if (a.r.e) p.whole = []
-    else if (p.whole === null) {
+    else if (!p.whole || p.whole.length) {
       const fresh = question.q.map(live)
-      p.whole = pieces(fresh, [], 0, []).filter((path) => path.length && write(reach(fresh, path)) === a.text)
-    } else if (p.whole.length) {
-      const fresh = question.q.map(live)
-      p.whole = p.whole.filter((path) => write(reach(fresh, path)) === a.text)
+      const isIt = (path) => path.length && aside(() => write(reach(fresh, path)))[0] === a.text
+      p.whole = (p.whole ?? pieces(fresh, [], 0, [])).filter(isIt)
     }
   }
   openly = true

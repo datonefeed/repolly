@@ -88,7 +88,7 @@ for (const r of list) {
     writeFileSync(join(out, r.id + '.patch'), patch(ix.root, it.texts))
   }
 }
-if (!args.some((a) => a.startsWith('--patch='))) writeFileSync(RESULTS, JSON.stringify(all, null, 2) + '\n')
+if (list.length) writeFileSync(out ? join(out, 'fixes.json') : RESULTS, JSON.stringify(all, null, 2) + '\n')
 const sum = (k) => list.reduce((n, r) => n + all[r.id][k], 0)
 console.log(
   `\n${n(sum('gone'))} of ${n(sum('copies'))} copies gone, and ${n(sum('lines'))} lines with them. ${n(sum('questions'))} questions before and after, and nobody gave another answer.`,

@@ -95,8 +95,8 @@ export const whoRang = (bells) => {
   return { text, names: [...new Set([...rung, ...plain])].flatMap((n) => names[n] ?? []).slice(0, 3) }
 }
 
-const own = (x, k, value, enumerable = true) =>
-  Object.defineProperty(x, k, { value, enumerable, writable: true, configurable: true })
+const own = (x, k, value) =>
+  Object.defineProperty(x, k, { value, enumerable: true, writable: true, configurable: true })
 export function makeLive(FakeDate, hole, reply, listen) {
   const PLAIN = {}
   const live = (x) => {
@@ -132,11 +132,11 @@ export function makeLive(FakeDate, hole, reply, listen) {
     if (x.$date !== undefined) return new FakeDate(x.$date ?? NaN)
     if (x.$err) {
       const { message = 'boom', name, cause, ...rest } = x.$err
+      // Somebody could put anything in there afterwards, but nobody does.
       const text = typeof message === 'string' ? message : 'boom'
       const Kind = name === 'TypeError' ? TypeError : Error
       const e = cause ? new Kind(text, { cause: live(cause) }) : new Kind(text)
       e.stack = 'Error: ' + e.message
-      if (typeof message !== 'string') own(e, 'message', live(message), false)
       if (name && name !== 'TypeError') e.name = String(name)
       try {
         Object.assign(e, live(rest))

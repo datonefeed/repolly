@@ -45,6 +45,7 @@
     "bench:refactors": "node bench/refactors.mjs",
     "bench:mutants": "node bench/mutants.mjs",
     "bench:merges": "node bench/merges.mjs",
+    "bench:fix": "node bench/fix.mjs",
     "bench:marks": "node bench/marks.mjs",
     "bench:traps": "node bench/traps.mjs",
     "bench:order": "node bench/order.mjs",
