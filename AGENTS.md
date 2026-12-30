@@ -5,7 +5,7 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
 ## Commands
 
     npm install
-    npm test                          # about two minutes, on test/fixture
+    npm test                          # about four minutes, on test/fixture
     npm run test:luck                 # the engine tests again and again, each time with other random questions
     npm run bench -- excalidraw       # measure a real repo again and compare with bench/expected
     npm run bench                     # all of them, about an hour on two cores
@@ -14,7 +14,7 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
     npm run bench:mutants -- cline    # change one small thing in every function, and see whether repolly notices
     npm run bench:merges              # copies that people merged by hand, and whether repolly saw them before
     npm run bench:marks               # whether the marks we write into the code ever break it
-    npm run bench:traps               # @ALL@ pairs that look alike, and whether repolly falls for one. Two minutes
+    npm run bench:traps               # 1,000 pairs that look alike, and whether repolly falls for one. Two minutes
     npm run bench:order -- n8n        # ask everybody again in the opposite order, and see who says something else
     npm run bench:reach               # which copy the hook would point to, and whether the file could import it
     npm run film                      # the film for the README, from the measurement of VS Code

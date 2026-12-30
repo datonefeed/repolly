@@ -10,7 +10,7 @@ Async functions are asked as well. [Reece Harding](https://github.com/ReeceHardi
 
 JavaScript without types is asked as thoroughly as TypeScript. repolly looks at what the code does with a parameter: `w * h` takes numbers, `new URL(x)` takes a text, `list[i].price` takes a list of things with a price, and whoever calls `fn(x)` takes a callback. Nobody has promised that any of it is there, so once one function asks whether it is, all of them are asked without it. A function in a script and its twin with types are seen as copies now, like three times `median` in Next.js.
 
-Fewer wrong ones. We wrote @D@ pairs of functions that look like copies and are not ([bench/traps](bench/traps/README.md)), and asked all of them twice, once without their types. 0.1.1 fell for @FELL@ of them, or for @FELLJS@ without types, and this version for none. Two functions are only called the same when they also agree on these:
+Fewer wrong ones. We wrote 953 pairs of functions that look like copies and are not ([bench/traps](bench/traps/README.md)), and asked all of them twice, once without their types. 0.1.1 fell for 77 of them, or for 88 without types, and this version for none. Two functions are only called the same when they also agree on these:
 
 - An error, an instance of some class or an object without a parent that has the very part they look for ([#11](https://github.com/datonefeed/repolly/issues/11)).
 - A callback that nobody has written a type for. It always said 1, and then the largest by `fn` is the same as the smallest by `fn`.

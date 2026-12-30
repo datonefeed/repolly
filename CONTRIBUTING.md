@@ -8,7 +8,7 @@ Run it on a repo you know, open a flock and read the code. If you find an input 
 
 ## Set a trap
 
-Write two functions that somebody could take for the same, and that are not. [bench/traps](bench/traps/README.md) has @ALL@ pairs like that, from `>` and `>=` to a token that is good for another half a minute. Add yours and run `npm run bench:traps`. If repolly falls for it, open a pull request with nothing but the pair.
+Write two functions that somebody could take for the same, and that are not. [bench/traps](bench/traps/README.md) has 1,000 pairs like that, from `>` and `>=` to a token that is good for another half a minute. Add yours and run `npm run bench:traps`. If repolly falls for it, open a pull request with nothing but the pair.
 
 ## Show what it found
 
@@ -25,7 +25,7 @@ The issues with the label [good first issue](https://github.com/datonefeed/repol
 ## Working on the code
 
     npm install
-    npm test                         # about two minutes
+    npm test                         # about four minutes
     npm run bench -- excalidraw      # a real repository, compared with the expected result
 
 [AGENTS.md](AGENTS.md) explains how a run goes from file to file, the rules that must hold, and the traps we fell into. It is written for people as much as for coding agents. Code from an agent is welcome, as long as you have read it and can answer questions about it.

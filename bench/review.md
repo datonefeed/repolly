@@ -74,9 +74,9 @@ Those are questions now, too.
 
 ## Setting traps
 
-Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went the other way round and wrote pairs of functions that look like copies and are not, one corner apart each. There are @D@ of them that repolly can ask, and @S@ pairs that are the same, so that nobody passes by saying "different" to everything. `npm run bench:traps` sets them all, and then once more without their types, as if somebody had written them in JavaScript.
+Reading only finds what is wrong in the projects one reads. So for 0.2.0 we went the other way round and wrote pairs of functions that look like copies and are not, one corner apart each. There are 953 of them that repolly can ask, and 28 pairs that are the same, so that nobody passes by saying "different" to everything. `npm run bench:traps` sets them all, and then once more without their types, as if somebody had written them in JavaScript.
 
-0.1.1 called @FELL@ of the pairs the same, and @FELLJS@ without types. It had never asked
+0.1.1 called 77 of the pairs the same, and 88 without types. It had never asked
 
 - about right now, or a moment as far from now as the code says: `exp * 1000 < Date.now()` and `exp * 1000 < Date.now() + 60_000`
 - in another year, so `© 2026` was the same as `© ${new Date().getFullYear()}`
