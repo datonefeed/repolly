@@ -620,7 +620,7 @@ const least = (s, name, more) =>
 // filter.operator === 'equals', and then it is about the rest of it. So what the code compares a part with is in there, and
 // everywhere else every word has its turn. Once with everything else there is, and once with nothing else.
 function settled(need, more) {
-  const { pairs = {}, words = [] } = more
+  const { pairs = {}, words = [], props = [] } = more
   const right = []
   const open = []
   const look = (s, path, name) => {
@@ -630,6 +630,8 @@ function settled(need, more) {
     if (path.length > 3) return
     if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k], k)
     if (s.t === 'array' && s.of.t === 'object') look(s.of, [...path, 0])
+    // headers.connection, and the type only says that every one of them is a text.
+    if (s.t === 'dict') for (const k of props) look(s.of, [...path, k], k)
   }
   need.forEach((s, i) => look(s, [i]))
   if (!right.length) return []

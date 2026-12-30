@@ -641,6 +641,7 @@ const theirs = (part) => ({
   numbers: oddFirst(part, 'nums', 40),
   times: oddFirst(part, 'times', 20),
   edges: oddFirst(part, 'numbers', 10),
+  props: oddFirst(part, 'props', 8),
   pairs: pairsOf(part),
 })
 // Sixty words are what goes into one list of questions. None of the others may be left out either, so there is another
