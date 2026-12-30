@@ -60,6 +60,8 @@ About the lock
 
 About the same result every time
 
+- **An await for nothing is not nothing.** It lets whatever an earlier call left behind run right there. One function of Cline starts something once and remembers that it did; with an `await` after every question it was forgotten again in between, and every question reached outside. So only a promise is waited for (`once` in `child.mjs`).
+- **Real work comes back when it likes.** `crypto.subtle`, `scrypt` or a `CompressionStream` may be done after one turn or after a hundred, so whoever touches them is outside.
 - **Work is counted, not timed.** A loop is cut after 200,000 rounds and a question after five million steps, and a function that needs 60 million of them for its first questions is dropped. Every mark in the code is a step, and so is every part of an answer (`budget` in `jail.mjs`). There used to be a stopwatch, and Mermaid ran seven functions less because a film was being drawn on the same computer. It is still there, for work that nobody counts, but far behind: 20 seconds for a function, 3 seconds of silence for a question. Nothing should ever run into it.
 - **Some children die of something else.** One segmentation fault in ten runs, and a flock was gone. Whatever was being asked at that moment gets a second chance in a fresh child (`pool` in `lock.mjs`).
 - **Some children run out of memory without having used much.** Every `Response` has a `WeakRef` in it, and what those point at is kept until Node gets to do something else. We never let it, and 38 functions that make a `Response` brought down their child 38 times, once for each of them (`breath` in `jail.mjs`). A stand-in that passes for a key crashes Node as well.
@@ -168,6 +170,6 @@ About loading
 
 ## What is missing
 
-Async functions, classes, functions inside other functions, types that come from packages. Python and other languages.
+Async generators, classes, functions inside other functions, types that come from packages. Python and other languages.
 
 The page under `docs/` shows code from the projects we measure, and runs 50 functions from Cline. `site/build.mjs` only copies code that is under MIT or Apache 2.0, and puts the licences next to it. Keep it that way.

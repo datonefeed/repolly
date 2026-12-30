@@ -80,6 +80,12 @@ for (const [k, value] of Object.entries({
     return shuffle(randomFillSync(view, ...where), ...where.map((n) => n * unit))
   },
   randomFill: () => trip(),
+  // These come back when the computer is done with them, and that is not the same moment every time.
+  ...Object.fromEntries(
+    'checkPrime generateKey generateKeyPair generatePrime hkdf pbkdf2 scrypt'
+      .split(' ')
+      .map((k) => [k, () => trip()]),
+  ),
   pseudoRandomBytes: (n) => shuffle(randomBytes(n)),
   randomInt: (a, b, then) => {
     if (typeof b === 'function' || then) return trip()
@@ -93,6 +99,8 @@ for (const [k, value] of Object.entries({
   for (const at of [crypto, Crypto.prototype])
     if (Object.getOwnPropertyDescriptor(at, k)?.configurable)
       Object.defineProperty(at, k, { value, writable: true, configurable: true, enumerable: true })
+for (const k of Object.getOwnPropertyNames(SubtleCrypto.prototype))
+  if (k !== 'constructor') Object.defineProperty(SubtleCrypto.prototype, k, { value: () => trip() })
 syncBuiltinESMExports()
 
 // Whatever a function takes from the computer it runs on is fixed here: Linux, American English. Every other
@@ -450,7 +458,7 @@ for (const k of [
 export const byHand = (e) => e !== null && typeof e === 'object' && made.has(e)
 
 const BROWSER =
-  'window document localStorage sessionStorage location history fetch WebSocket EventSource BroadcastChannel XMLHttpRequest HTMLElement Element Node Image Bun Deno indexedDB requestAnimationFrame cancelAnimationFrame matchMedia getComputedStyle ResizeObserver MutationObserver IntersectionObserver customElements DOMParser CSS self React'
+  'window document localStorage sessionStorage location history fetch WebSocket EventSource BroadcastChannel XMLHttpRequest HTMLElement Element Node Image Bun Deno indexedDB requestAnimationFrame cancelAnimationFrame matchMedia getComputedStyle MessageChannel CompressionStream DecompressionStream ResizeObserver MutationObserver IntersectionObserver customElements DOMParser CSS self React'
 for (const k of BROWSER.split(' '))
   Object.defineProperty(globalThis, k, { value: hole(), writable: true, configurable: true })
 for (const k of ['setTimeout', 'setInterval', 'setImmediate', 'queueMicrotask'])
@@ -547,7 +555,8 @@ export async function load(dir, out) {
 }
 
 // Asks one question. Returns null if the function reached outside, or { o } or { e }. goOn: this still belongs to the
-// question before.
+// question before. A function that hands back a promise is waited for, and then this returns a promise of the same,
+// with later: 'promise', or 'thenable' for what only passes for one.
 export function call(fn, args, goOn) {
   S.touched = false
   S.tired = false
@@ -559,12 +568,37 @@ export function call(fn, args, goOn) {
     news.length = 0
     forget()
   }
-  let o, e
+  let o, e, later
   try {
     o = fn(...args)
+    later =
+      o !== null &&
+      typeof o === 'object' &&
+      typeof o.then === 'function' &&
+      (isPlain(o) ? 'promise' : 'thenable')
   } catch (x) {
     e = x ?? new Error('null')
   }
+  return later ? wait(o, later) : heard({ o, e })
+}
+// Nothing but a promise: no class of its own, and nothing hung on it that whoever awaits it would never see.
+const isPlain = (o) =>
+  types.isPromise(o) && Object.getPrototypeOf(o) === Promise.prototype && !Reflect.ownKeys(o).length
+// Everything stays replaced while we wait, so what the function does afterwards is part of its answer. One turn is
+// enough for everything that is only waiting for another promise, and for what was started and not waited for. What
+// has not come after a hundred turns never will.
+const TURNS = 100
+async function wait(thenable, later) {
+  let got
+  new Promise((resolve) => resolve(thenable)).then(
+    (o) => (got = { o }),
+    (x) => (got = { e: x ?? new Error('null') }),
+  )
+  for (let i = 0; i < TURNS && !got; i++) await breath()
+  if (!got) S.touched = true
+  return heard({ ...got, later })
+}
+function heard({ o, e, later }) {
   S.armed = false
   end = Infinity
   const outside =
@@ -573,7 +607,7 @@ export function call(fn, args, goOn) {
     e?.message === 'stub' ||
     (e?.name === 'ReferenceError' && / is not defined$/.test(e.message)) ||
     e?.code === 'ERR_ACCESS_DENIED'
-  if (!outside) return { o, e }
+  if (!outside) return { o, e, ...(later && { later }) }
   throwOut()
   return null
 }

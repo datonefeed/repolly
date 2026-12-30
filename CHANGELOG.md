@@ -2,6 +2,8 @@
 
 ## Not released yet
 
+- Async functions are asked as well. A rejection counts like an error that was thrown, and a function that hands back a promise is only ever compared as the same as others that do.
+
 Where it used to say nothing:
 
 - The hook says once when it has nothing to compare with: before the first run in a repo, and after an update of repolly or of Node. It used to say nothing, which looked just like "no copy".

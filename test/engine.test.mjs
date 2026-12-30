@@ -75,6 +75,22 @@ test('asks about an option again without the crowd that has none', () => {
 test('runs functions in files that hand out something with export =', () => {
   assert.equal(verdict('queryTexts', 'givenTexts'), 'certain')
 })
+test('waits for async functions, and only puts them with each other', () => {
+  assert.equal(verdict('oddLater', 'twiceAndOne'), 'certain')
+  assert.equal(verdict('oddLater', 'oddNow'), 'no', 'f(x) is not await f(x)')
+  assert.equal(verdict('trimmedLater', 'trimmedPromise'), 'certain')
+  assert.equal(verdict('trimmedLater', 'trimmedEarly'), 'no', 'one rejects where the other throws')
+  assert.equal(verdict('shoutedLater', 'shoutedPromise'), 'certain')
+  assert.equal(verdict('shoutedLater', 'shoutedThenable'), 'no', 'a thenable is not a promise')
+})
+test('drops whoever never gets to an answer, or needs a clock for it', () => {
+  for (const n of ['neverOdd', 'alwaysWaiting', 'oddAfterSleep', 'hashedFirst', 'countedUp'])
+    assert.ok(!ran.has(n), `${n} should not count as run`)
+})
+test('keeps what a call leaves running with that call', () => {
+  assert.equal(verdict('measuredLogsLater', 'measuredLogsNow'), 'certain')
+  assert.equal(verdict('measuredLogsLater', 'measuredQuietly'), 'no')
+})
 test('loads files that need a missing package, and finds a copy in another package', () => {
   assert.equal(verdict('formatVnd', 'toMoney'), 'certain')
 })
@@ -552,6 +568,6 @@ test('knows why the others were not asked', () => {
     Object.values(left).reduce((a, b) => a + b, n),
     named,
   )
-  assert.ok(left.async > 0 && left.outside > 0 && left.nothing > 0)
+  assert.ok(left.outside > 0 && left.nothing > 0)
   assert.ok(left.other >= 0)
 })
