@@ -18,6 +18,14 @@
    "messageOf code/lib/cli-storybook/src/automigrate/fix-files.ts:21"
   ],
   [
+   "features code/addons/mcp/src/preset.ts:9",
+   "features code/frameworks/angular-vite/src/preset.ts:40",
+   "features code/renderers/react/src/preset.ts:61",
+   "features code/renderers/svelte/src/preset.ts:16",
+   "features code/renderers/vue3/src/preset.ts:17",
+   "features code/renderers/web-components/src/preset.ts:12"
+  ],
+  [
    "escapePatternForRegex code/core/src/common/js-package-manager/util.ts:27",
    "escapeRegExp code/addons/a11y/src/withVisionSimulator.ts:9",
    "escapeRegExp scripts/ci/utils/workspace.ts:11",
@@ -350,6 +358,10 @@
    "toError scripts/eval/run-batch.ts:828"
   ],
   [
+   "typescript code/frameworks/angular-vite/src/preset.ts:646",
+   "typescript code/frameworks/angular/src/preset.ts:40"
+  ],
+  [
    "uniqueArray code/frameworks/angular-vite/src/client/renderer/utils/PropertyExtractor.ts:21",
    "uniqueArray code/frameworks/angular/src/client/angular-beta/utils/PropertyExtractor.ts:21"
   ],
@@ -385,8 +397,12 @@
    "escapeAttribute code/renderers/web-components/src/snippet-values.ts:15"
   ],
   [
-   "extractEnumValues code/lib/angular-cm/src/extract-arg-types.ts:195",
-   "extractEnumValues code/lib/angular-compodoc/src/extract-arg-types.ts:200"
+   "experimental_manifests code/renderers/svelte/src/docgen/preset.ts:26",
+   "experimental_manifests code/renderers/vue3/src/docgen/preset.ts:34"
+  ],
+  [
+   "groupBy code/core/src/common/utils/utils.ts:2",
+   "groupBy code/renderers/react/src/componentManifest/utils.ts:12"
   ],
   [
    "isObject code/core/src/common/presets.ts:33",

@@ -28,15 +28,6 @@
    "declareProviderOptions packages/xai/src/xai-model-catalog.ts:564"
   ],
   [
-   "mapAlibabaFinishReason packages/alibaba/src/map-alibaba-finish-reason.ts:3",
-   "mapGroqFinishReason packages/groq/src/map-groq-finish-reason.ts:3",
-   "mapMoonshotAIFinishReason packages/moonshotai/src/map-moonshotai-finish-reason.ts:3",
-   "mapOpenAICompatibleFinishReason packages/openai-compatible/src/chat/map-openai-compatible-finish-reason.ts:3",
-   "mapOpenAICompatibleFinishReason packages/openai-compatible/src/completion/map-openai-compatible-finish-reason.ts:3",
-   "mapOpenAIFinishReason packages/openai/src/completion/map-openai-finish-reason.ts:3",
-   "mapXaiFinishReason packages/xai/src/map-xai-finish-reason.ts:3"
-  ],
-  [
    "errorMessage packages/workflow-harness/src/run-harness-agent.ts:808",
    "getErrorMessage packages/code-mode/src/utils/serialization.ts:69",
    "getErrorMessage packages/harness-fx/src/fx-drive.ts:383",
@@ -51,6 +42,14 @@
    "getFirstFrameImage packages/google/src/google-video-model.ts:45",
    "getFirstFrameImage packages/klingai/src/klingai-video-model.ts:95",
    "getFirstFrameImage packages/xai/src/xai-video-model.ts:58"
+  ],
+  [
+   "mapAlibabaFinishReason packages/alibaba/src/map-alibaba-finish-reason.ts:3",
+   "mapGroqFinishReason packages/groq/src/map-groq-finish-reason.ts:3",
+   "mapMoonshotAIFinishReason packages/moonshotai/src/map-moonshotai-finish-reason.ts:3",
+   "mapOpenAICompatibleFinishReason packages/openai-compatible/src/completion/map-openai-compatible-finish-reason.ts:3",
+   "mapOpenAIFinishReason packages/openai/src/completion/map-openai-finish-reason.ts:3",
+   "mapXaiFinishReason packages/xai/src/map-xai-finish-reason.ts:3"
   ],
   [
    "asError packages/ai/src/realtime/connect-realtime.ts:268",
@@ -173,6 +172,11 @@
    "nonImageFrameMediaType packages/minimax/src/minimax-video-model.ts:121"
   ],
   [
+   "parseClaudeCredentialRecord packages/harness-claude-code/src/claude-code-auth.ts:111",
+   "parseJsonRecord packages/harness-codex/src/codex-auth.ts:157",
+   "parseJsonRecord packages/harness-fx/src/fx-auth.ts:151"
+  ],
+  [
    "parseDurationSeconds packages/google-vertex/src/google-vertex-transcription-model.ts:44",
    "parseOffsetSeconds packages/google-vertex/src/gemini-transcription/google-vertex-gemini-transcription-model.ts:796",
    "parseOffsetSeconds packages/google/src/transcription/google-transcription-model.ts:748"
@@ -181,6 +185,11 @@
    "toJSONValue packages/harness-claude-code/src/to-json-value.ts:16",
    "toJSONValue packages/harness-pi/src/to-json-value.ts:19",
    "toPiJsonValue packages/harness-pi/src/to-json-value.ts:52"
+  ],
+  [
+   "waitFor tools/durable-harness-e2e/test-mcp-context7.mts:99",
+   "waitFor tools/durable-harness-e2e/test-skill.mts:97",
+   "waitFor tools/durable-harness-e2e/test-structured-output.mts:110"
   ],
   [
    "base64url packages/google-vertex/src/edge/google-vertex-auth-edge.ts:63",
@@ -225,6 +234,10 @@
   [
    "encodeHarnessPathSegment packages/harness/src/utils/harness-state-directory-path.ts:34",
    "encodeHarnessPathSegment packages/harness/src/utils/v2/harness-state-directory.ts:17"
+  ],
+  [
+   "fileToBlob packages/deepinfra/src/deepinfra-image-model.ts:228",
+   "fileToBlob packages/openai-compatible/src/image/openai-compatible-image-model.ts:326"
   ],
   [
    "formatFileUrl packages/alibaba/src/convert-to-alibaba-chat-messages.ts:14",
@@ -433,6 +446,11 @@
  ],
  "drifted": [
   [
+   "serializeToolCallArguments packages/openai-compatible/src/chat/convert-to-openai-compatible-chat-messages.ts:199",
+   "serializeToolCallArguments packages/openai/src/chat/convert-to-openai-chat-messages.ts:20",
+   "serializeToolCallArguments packages/openai/src/responses/convert-to-openai-responses-input.ts:85"
+  ],
+  [
    "canonicalJSON packages/ai/src/util/canonical-hash.ts:10",
    "canonicalJSON packages/mcp/src/tool/mcp-app-fingerprint.ts:16"
   ],
@@ -465,10 +483,6 @@
    "isFileNotFoundError packages/sandbox-just-bash/src/utils.ts:118"
   ],
   [
-   "isWarning packages/provider-utils/src/speech-stream-envelope.ts:378",
-   "isWarning packages/provider-utils/src/transcription-stream-envelope.ts:328"
-  ],
-  [
    "prepareTools packages/alibaba/src/alibaba-prepare-tools.ts:11",
    "prepareTools packages/mistral/src/mistral-prepare-tools.ts:8"
   ],
@@ -491,6 +505,10 @@
   [
    "tokenize packages/ai/src/tool-search/prepare-tool-search.ts:215",
    "tokenize packages/harness-pi/src/pi-tool-search.ts:106"
+  ],
+  [
+   "waitFor tools/durable-harness-e2e/test-bad-tool.mts:130",
+   "waitFor tools/durable-harness-e2e/test-coding.mts:97"
   ]
  ]
 }

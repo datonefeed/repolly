@@ -510,6 +510,10 @@
    "isMcpTimeoutConfigured sdk/packages/shared/src/mcp.ts:14"
   ],
   [
+   "isInsidePath apps/cline-hub/src/server/marketplace.ts:470",
+   "isInsidePath sdk/packages/core/src/services/plugin-uninstall.ts:92"
+  ],
+  [
    "isLocalBindHost apps/cline-hub/src/options.ts:64",
    "isLoopbackHost apps/vscode/scripts/test-hostbridge-server.ts:183"
   ],
@@ -544,6 +548,10 @@
   [
    "mayReason sdk/packages/llms/src/providers/routing/portable-reasoning.ts:123",
    "shouldEmitAnthropicReasoning sdk/packages/llms/src/providers/routing/anthropic-compatible.ts:319"
+  ],
+  [
+   "messageText sdk/packages/core/src/services/telemetry/run-health.ts:24",
+   "textFromMessage sdk/packages/agents/src/agent-runtime.ts:500"
   ],
   [
    "metadataBoolean apps/vscode/src/sdk/SdkController.ts:144",
@@ -823,10 +831,6 @@
    "parseEditorInput sdk/packages/ui/components/agent-chat/tool-summary/parsers.ts:128"
   ],
   [
-   "parseRunCommandsInput apps/cli/src/tui/utils/tool-parsing.ts:104",
-   "parseRunCommandsInput sdk/packages/ui/components/agent-chat/tool-summary/parsers.ts:84"
-  ],
-  [
    "parseSearchInput apps/cli/src/tui/utils/tool-parsing.ts:153",
    "parseSearchInput sdk/packages/ui/components/agent-chat/tool-summary/parsers.ts:150"
   ],
@@ -861,10 +865,6 @@
   [
    "toErrorMessage apps/cli/src/wizards/mcp/oauth.ts:8",
    "toErrorMessage sdk/packages/core/src/extensions/mcp/client.ts:89"
-  ],
-  [
-   "truncateEnd apps/cli/src/tui/components/autocomplete-dropdown.tsx:108",
-   "truncateEnd apps/cli/src/tui/components/status-bar.tsx:138"
   ]
  ]
 }

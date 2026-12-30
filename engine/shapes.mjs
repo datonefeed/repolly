@@ -756,6 +756,37 @@ function ways(need, more) {
     )
 }
 
+// names.get(name) ?? 'nobody': the one that is asked for is in there, and what it holds may be nothing. Or it is not the
+// only one, or not there at all.
+const EMPTY = ['', 0, false, null, { $u: 1 }]
+function kept(need, more) {
+  const [things, keys] = [[], []]
+  const look = (s, path) => {
+    if (/^(map|set|dict)$/.test(s.t)) things.push([path, s])
+    else if (/^(string|unknown|number)$/.test(s.t)) keys.push([path, s.t === 'number' ? 1 : 'k1'])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (!things.length || !keys.length) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  return things.slice(0, 2).flatMap(([at, s]) =>
+    keys.slice(0, 2).flatMap(([to, key]) => {
+      const other = key === 1 ? 2 : 'k2'
+      const holds = s.t === 'set' ? [] : [...EMPTY, ...values(s.t === 'map' ? s.v : s.of, 3, more)]
+      const all =
+        s.t === 'set'
+          ? [[key], [other, key], [other], []].map((list) => ({ $set: list }))
+          : holds.flatMap((v) =>
+              s.t === 'map'
+                ? [{ $map: [[key, v]] }, { $map: [[other, 'x'], [key, v]] }] // prettier-ignore
+                : [{ [key]: v }, { [other]: 'x', [key]: v }],
+            )
+      return all.filter((v) => fits(s, v)).map((v) => put(put(base, at, v), to, key))
+    }),
+  )
+}
+
 // The questions for a function that needs `need`. With `extra`, only questions that also give optional
 // parameters. With `rest`, the last list is spread out over the arguments.
 export function questions({ need, extra = [], rest }, max, more = {}) {
@@ -776,6 +807,7 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
       out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
       out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more), ...ways(need, more))
+      out.push(...kept(need, more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }

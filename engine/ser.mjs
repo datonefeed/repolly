@@ -43,6 +43,10 @@ const builtin = (f) =>
   !f.name.startsWith('bound ') &&
   /\{\s*\[native code\]\s*\}$/.test(Function.prototype.toString.call(f))
 
+// The clock and a few others are not the real ones, but they stand for them.
+export const inPlaceOf = new WeakSet()
+const isKnown = (f) => inPlaceOf.has(f) || builtin(f)
+
 // What Object.keys passes over: symbols, whatever was defined as not enumerable, and the cause of an error.
 const hidden = (x, keys) => {
   const all = Reflect.ownKeys(x)
@@ -75,7 +79,7 @@ function methodsOf(proto) {
   for (let p = proto; p && p !== Object.prototype; p = Object.getPrototypeOf(p))
     for (const k of Reflect.ownKeys(p))
       for (const f of k === 'constructor' ? [] : Object.values(Object.getOwnPropertyDescriptor(p, k)))
-        if (typeof f === 'function' && !builtin(f)) {
+        if (typeof f === 'function' && !isKnown(f)) {
           names.add(String(k))
           text += String(k) + code(f)
         }
@@ -107,7 +111,7 @@ export function ser(x, above = []) {
   if (typeof x === 'symbol') return { $s: String(x), ...(Symbol.keyFor(x) !== undefined && { $for: 1 }) }
   if (given.has(x)) return { $f: 1 }
   if (typeof x === 'function' && x[STAND_IN] === true) foreign = true
-  if (typeof x === 'function') return builtin(x) ? { $f: x.name } : cannotSee('function')
+  if (typeof x === 'function') return isKnown(x) ? { $f: x.name } : cannotSee('function')
   if (above.includes(x)) return { $loop: above.length - above.indexOf(x) }
   if (above.length > 12) return cannotSee('too deep')
 

@@ -11,6 +11,14 @@
   [
    "parseAdminRuleListValue packages/lib/utils/admin-rules.ts:45",
    "parseTsaEnv packages/ee/server-only/signing/csc/tsa-resolver.ts:96"
+  ],
+  [
+   "toPercentX packages/app-tests/constants/content-alignment-pdf.ts:60",
+   "toPercentX scripts/generate-content-alignment-test-pdf.mjs:36"
+  ],
+  [
+   "toPointsY packages/app-tests/constants/content-alignment-pdf.ts:59",
+   "toPointsY scripts/generate-content-alignment-test-pdf.mjs:35"
   ]
  ],
  "drifted": []

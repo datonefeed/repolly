@@ -1,7 +1,7 @@
 // The same repo gives the same result today and tomorrow. So nobody may see what time it is, or whose computer this is.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { scanner } from '../lib/scan.mjs'
@@ -55,7 +55,7 @@ const NAMES = [...LOOKS.matchAll(/^ {2}(\w+): \(\) =>/gm)].map((m) => m[1])
 
 // What the functions in one file say, in this order or in the opposite one.
 async function asking(code, then) {
-  const root = mkdtempSync(join(tmpdir(), 'repolly-clock-'))
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'repolly-clock-'))) // on a Mac it is behind a symlink
   let n = 0
   try {
     writeFileSync(join(root, 'package.json'), '{ "name": "clock", "type": "module" }')

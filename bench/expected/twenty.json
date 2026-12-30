@@ -40,6 +40,20 @@
    "escapeRegularExpression packages/twenty-server/src/engine/twenty-orm/sql/utils/escape-regular-expression.util.ts:1"
   ],
   [
+   "findInstagramMessageByExternalId packages/twenty-apps/public/instagram/src/logic-functions/utils/find-instagram-message-by-external-id.util.ts:4",
+   "findLinkedinMessageByExternalId packages/twenty-apps/public/linkedin/src/logic-functions/utils/find-linkedin-message-by-external-id.util.ts:4",
+   "findMessengerMessageByExternalId packages/twenty-apps/public/messenger/src/logic-functions/utils/find-messenger-message-by-external-id.util.ts:4",
+   "findTelegramMessageByExternalId packages/twenty-apps/public/telegram/src/logic-functions/utils/find-telegram-message-by-external-id.util.ts:4",
+   "findWhatsappMessageByExternalId packages/twenty-apps/public/whatsapp/src/logic-functions/utils/find-whatsapp-message-by-external-id.util.ts:4"
+  ],
+  [
+   "findPersonIdsWithoutAvatar packages/twenty-apps/public/instagram/src/logic-functions/utils/set-missing-instagram-person-avatars.util.ts:26",
+   "findPersonIdsWithoutAvatar packages/twenty-apps/public/linkedin/src/logic-functions/utils/set-missing-linkedin-person-avatars.util.ts:23",
+   "findPersonIdsWithoutAvatar packages/twenty-apps/public/messenger/src/logic-functions/utils/set-missing-messenger-person-avatars.util.ts:26",
+   "findPersonIdsWithoutAvatar packages/twenty-apps/public/telegram/src/logic-functions/utils/set-missing-telegram-person-avatars.util.ts:28",
+   "findPersonIdsWithoutAvatar packages/twenty-apps/public/whatsapp/src/logic-functions/utils/set-missing-whatsapp-person-avatars.util.ts:23"
+  ],
+  [
    "getEmailRecipientKey packages/twenty-front/src/modules/activities/emails/recipients/utils/getEmailRecipientKey.ts:1",
    "normalize packages/twenty-apps/public/companion/src/logic-functions/flows/utils/getRecordingParticipants.ts:44",
    "normalizeCampaignRecipientEmailAddress packages/twenty-server/src/modules/emailing/utils/normalize-campaign-recipient-email-address.util.ts:1",
@@ -156,6 +170,12 @@
    "filterWhatsappChatsByName packages/twenty-apps/public/whatsapp/src/front-components/utils/filter-whatsapp-chats-by-name.util.ts:1"
   ],
   [
+   "hasInstagramImportSettingChanged packages/twenty-apps/public/instagram/src/logic-functions/utils/has-instagram-import-setting-changed.util.ts:16",
+   "hasMessengerImportSettingChanged packages/twenty-apps/public/messenger/src/logic-functions/utils/has-messenger-import-setting-changed.util.ts:16",
+   "hasTelegramImportSettingChanged packages/twenty-apps/public/telegram/src/logic-functions/utils/has-telegram-import-setting-changed.util.ts:16",
+   "hasWhatsappImportSettingChanged packages/twenty-apps/public/whatsapp/src/logic-functions/utils/has-whatsapp-import-setting-changed.util.ts:16"
+  ],
+  [
    "isCanvasTheme packages/twenty-shared/src/utils/tiptap/is-canvas-theme.ts:3",
    "isPlainObject packages/twenty-shared/src/utils/typeguard/isPlainObject.ts:1",
    "isPlainObject packages/twenty-zapier/src/utils/handleQueryParams.ts:7",
@@ -184,6 +204,18 @@
    "normalizeMessageWhitespace packages/twenty-sdk/src/sdk/front-component/translations/message/normalize-message-whitespace.ts:2",
    "normalizeWhitespace packages/twenty-front/src/utils/cron-to-human/utils/normalizeWhitespace.ts:1",
    "trimAndRemoveDuplicatedWhitespacesFromString packages/twenty-shared/src/utils/trim-and-remove-duplicated-whitespaces-from-string.ts:3"
+  ],
+  [
+   "parseJson packages/twenty-apps/public/call-recorder/src/logic-functions/domain/parse-follow-up-planner-response.util.ts:22",
+   "parseJsonOrUndefined packages/twenty-apps/public/allo/src/logic-functions/utils/parse-allo-webhook-event.util.ts:19",
+   "parseJsonOrUndefined packages/twenty-apps/public/granola/src/logic-functions/utils/parse-json-or-undefined.util.ts:1",
+   "parseResult packages/twenty-cli/scripts/check-publish-readiness.mjs:153"
+  ],
+  [
+   "softDeleteInstagramMessage packages/twenty-apps/public/instagram/src/logic-functions/utils/soft-delete-instagram-message.util.ts:4",
+   "softDeleteLinkedinMessage packages/twenty-apps/public/linkedin/src/logic-functions/utils/soft-delete-linkedin-message.util.ts:4",
+   "softDeleteMessengerMessage packages/twenty-apps/public/messenger/src/logic-functions/utils/soft-delete-messenger-message.util.ts:4",
+   "softDeleteWhatsappMessage packages/twenty-apps/public/whatsapp/src/logic-functions/utils/soft-delete-whatsapp-message.util.ts:4"
   ],
   [
    "toSelectedChats packages/twenty-apps/public/instagram/src/front-components/components/InstagramChatPicker.tsx:55",
@@ -266,11 +298,6 @@
    "orderSelectedInstagramChatsByRecency packages/twenty-apps/public/instagram/src/logic-functions/utils/order-selected-instagram-chats-by-recency.util.ts:4",
    "orderSelectedMessengerChatsByRecency packages/twenty-apps/public/messenger/src/logic-functions/utils/order-selected-messenger-chats-by-recency.util.ts:4",
    "orderSelectedWhatsappChatsByRecency packages/twenty-apps/public/whatsapp/src/logic-functions/utils/order-selected-whatsapp-chats-by-recency.util.ts:4"
-  ],
-  [
-   "parseJson packages/twenty-apps/public/call-recorder/src/logic-functions/domain/parse-follow-up-planner-response.util.ts:22",
-   "parseJsonOrUndefined packages/twenty-apps/public/allo/src/logic-functions/utils/parse-allo-webhook-event.util.ts:19",
-   "parseJsonOrUndefined packages/twenty-apps/public/granola/src/logic-functions/utils/parse-json-or-undefined.util.ts:1"
   ],
   [
    "parseVersion packages/twenty-apps/public/call-recorder/src/logic-functions/utils/is-version-lower-than.util.ts:1",
@@ -484,6 +511,10 @@
    "getMaxDistance packages/twenty-shared/src/workflow/validation/utils/get-closest-candidates.util.ts:6"
   ],
   [
+   "getMedian packages/twenty-server/jest-integration-sequencer.cts:44",
+   "median packages/twenty-website/scripts/lcp-report.mjs:43"
+  ],
+  [
    "getRecallWebhookFailureReason packages/twenty-apps/public/call-recorder/src/logic-functions/flows/handle-recall-webhook.util.ts:340",
    "getRecallWebhookFailureReason packages/twenty-apps/public/companion/src/logic-functions/flows/utils/handleRecallWebhook.ts:363"
   ],
@@ -682,6 +713,10 @@
   [
    "toRecord packages/twenty-server/src/engine/core-modules/application/application-manifest/converters/from-workflow-action-to-workflow-step-manifest.util.ts:27",
    "toRecord packages/twenty-server/src/modules/match-participant/person-handle-field/utils/get-canonical-person-handles.util.ts:21"
+  ],
+  [
+   "waitForUploadResponseOrPipelineFailure packages/twenty-apps/public/call-recorder/src/logic-functions/flows/put-media-download-body-to-upload-target.util.ts:138",
+   "waitForUploadResponseOrPipelineFailure packages/twenty-apps/public/companion/src/logic-functions/flows/utils/putMediaDownloadBodyToUploadTarget.ts:122"
   ]
  ],
  "drifted": [

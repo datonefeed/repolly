@@ -8,7 +8,7 @@ import { types } from 'node:util'
 import { promiseHooks } from 'node:v8'
 import { distance } from './far.mjs'
 import { calls, makeLive, note } from './live.mjs'
-import { made, STAND_IN, written } from './ser.mjs'
+import { inPlaceOf, made, STAND_IN, written } from './ser.mjs'
 import { fits, values } from './shapes.mjs'
 import { NOW } from './values.mjs'
 
@@ -29,11 +29,13 @@ const S = (globalThis.__repolly = {
   windows: false,
   moved: [],
   steps: 0,
+  home: 0,
   mark: STAND_IN,
 })
 class Trip extends Error {}
+const TALK = 10
 const trip = () => {
-  if (!S.armed) return
+  if (!S.armed) return void (S.home += TALK)
   S.touched = true
   throw new Trip('outside')
 }
@@ -50,7 +52,9 @@ class FakeDate extends Date {
     return start + ahead
   }
 }
+Object.defineProperty(FakeDate, 'name', { value: 'Date' })
 globalThis.Date = FakeDate
+inPlaceOf.add(FakeDate)
 const clock = performance.now.bind(performance)
 const usage = process.cpuUsage.bind(process)
 performance.now = () => 1000 + ahead
@@ -500,14 +504,14 @@ globalThis.__repollyTick = () => {
   work++
   if (S.armed) {
     if (++S.steps > ROUNDS * patience) tire()
-  } else if (++rounds > AT_HOME) {
-    rounds = 0
+  } else if (++S.home > AT_HOME) {
+    S.home = 0
     throw new Error('This loop never comes to an end')
   }
 }
 // A script that asks for one page after the other until there are no more goes on forever here, while the file loads.
+// It talks to stand-ins all the time, and that takes longer than a round of a loop that fills a table.
 const AT_HOME = 5_000_000
-let rounds = 0
 globalThis.__repollyBase = (f) => {
   try {
     const base = f()
@@ -942,7 +946,7 @@ export async function load(dir, out) {
   usual ??= new Map(ownKeys(globalThis).map((k) => [k, getOwnPropertyDescriptor(globalThis, k)]))
   if (!loaded.has(url)) {
     visit()
-    rounds = 0
+    S.home = 0
     try {
       loaded.set(url, await import(url))
       await quiet()

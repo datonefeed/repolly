@@ -379,7 +379,9 @@ async function survey(item) {
   const spared = modest(fn)
   const lines = []
   let bad = 0
+  let often = 0
   let watchInput = true
+  hurry()
   takePatterns()
   sameDice()
   for (const question of list) {
@@ -393,12 +395,14 @@ async function survey(item) {
     let a = answer(fn, question, watchInput)
     if (a instanceof Later) a = await a
     if (!a) bad++
+    if (!a && wasTired()) hurry(++often)
     if (!a && bad > 24 && bad === lines.length + 1) return { skip: 'outside' }
     lines.push(a ? brief(a.line) + ' ' + a.sort : '-')
     // A function that leaves its input alone ten times in a row is not one that changes it.
     if (a?.changed) watchInput = 'always'
     else if (watchInput === true && lines.length >= 10) watchInput = false
   }
+  hurry()
   mend()
   mendGlobals()
   if (bad > lines.length * 0.4) return { skip: 'outside' }

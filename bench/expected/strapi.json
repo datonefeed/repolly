@@ -79,6 +79,11 @@
    "getFileExtension packages/core/upload/admin/src/utils/files.ts:43"
   ],
   [
+   "hasSuperAdminRole packages/core/admin/server/src/domain/user.ts:24",
+   "isSuperAdmin packages/core/admin/server/src/controllers/admin-token.ts:34",
+   "isSuperAdmin packages/core/admin/server/src/services/api-token.ts:78"
+  ],
+  [
    "joinDateTimeFilterValue packages/core/admin/admin/src/utils/dateTimeFilters.ts:63",
    "joinScheduleFilterValue packages/core/content-releases/admin/src/utils/scheduleFilters.ts:55",
    "toKey packages/core/upload/admin/src/pages/Assets/components/DateRangeCalendar.tsx:47"
@@ -150,6 +155,10 @@
    "parseCalendarDate packages/core/upload/admin/src/pages/Assets/utils/buildAssetFilters.ts:92"
   ],
   [
+   "getAdminService packages/core/review-workflows/server/src/utils/index.ts:3",
+   "getService packages/core/admin/ee/server/src/utils/index.ts:3"
+  ],
+  [
    "getDynamicZoneBlockUid packages/core/content-manager/admin/src/pages/EditView/components/FormInputs/Component/utils/componentCopy.ts:57",
    "ownerComponentUid packages/core/core/src/services/document-service/utils/clone-relations.ts:534"
   ],
@@ -214,10 +223,6 @@
    "isPrimitiveType packages/core/email/admin/src/utils/getYupInnerErrors.ts:8"
   ],
   [
-   "isSuperAdmin packages/core/admin/server/src/controllers/admin-token.ts:34",
-   "isSuperAdmin packages/core/admin/server/src/services/api-token.ts:78"
-  ],
-  [
    "jsonClean packages/core/admin/server/src/services/api-token.ts:440",
    "jsonClean packages/core/admin/server/src/services/role.ts:55"
   ],
@@ -236,6 +241,10 @@
   [
    "ok packages/core/content-manager/server/src/mcp/utils.ts:64",
    "ok packages/core/upload/server/src/mcp/utils.ts:4"
+  ],
+  [
+   "parallelWithOrderedErrors packages/core/utils/src/traverse-entity.ts:10",
+   "runParallelWithOrderedErrors packages/core/core/src/services/document-service/utils/ordered-parallel.ts:4"
   ],
   [
    "relationOperationList packages/core/core/src/services/document-service/utils/clone-relations.ts:812",
@@ -331,6 +340,10 @@
   [
    "isRecord packages/core/admin/admin/src/components/PluginFormFields.tsx:30",
    "isRecord packages/core/content-manager/admin/src/layout.tsx:212"
+  ],
+  [
+   "isValidEmail packages/core/email/shared/email-address-parser.ts:319",
+   "isValidEmail packages/providers/email-nodemailer/src/utils/email-address.ts:381"
   ],
   [
    "pad packages/core/admin/admin/src/utils/dateTimeFilters.ts:27",

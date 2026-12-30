@@ -30,6 +30,11 @@
    "escapeSlotName packages/renderers/svelte/src/escape.ts:4"
   ],
   [
+   "getModuleForRoute packages/astro/src/container/environment.ts:39",
+   "getModuleForRoute packages/astro/src/core/environment/dev-nonrunnable.ts:30",
+   "getModuleForRoute packages/astro/src/vite-plugin-app/environment.ts:68"
+  ],
+  [
    "needsHydration packages/renderers/react/src/server.ts:102",
    "needsHydration packages/renderers/svelte/src/server.ts:18",
    "shouldHydrate packages/renderers/preact/src/server.ts:99"

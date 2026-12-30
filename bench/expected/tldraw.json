@@ -138,6 +138,10 @@
  ],
  "drifted": [
   [
+   "chunk packages/sync-core/src/lib/chunk.ts:61",
+   "chunk skills/translate/scripts/run.mjs:204"
+  ],
+  [
    "convertSimpleIdToTldrawId apps/mcp-app/src/widget/focused/format.ts:184",
    "convertSimpleIdToTldrawId templates/agent/shared/format/convertFocusedShapeToTldrawShape.ts:99"
   ],

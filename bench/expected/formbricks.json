@@ -434,6 +434,10 @@
    "bankPageTime packages/sdk-core/src/web/visit-store.ts:100"
   ],
   [
+   "bounded apps/web/modules/survey/import/qsf/read-qsf.ts:149",
+   "cut apps/web/modules/survey/import/lib/skipped-questions-store.ts:106"
+  ],
+  [
    "buildDirectoryContactWhereClause apps/web/modules/ee/contacts/lib/contacts.ts:181",
    "whereAttributeKeysOfDirectory apps/web/lib/contacts/attribute-key-scope.ts:36"
   ],
@@ -560,10 +564,6 @@
   [
    "escapeLikePattern apps/web/lib/utils/like-pattern.ts:6",
    "escapeLikePattern apps/web/modules/ee/creatives/lib/repository.ts:157"
-  ],
-  [
-   "expandAnswerRule charts/formbricks/cube/cube.js:528",
-   "expandAnswerRule docker/cube/cube.js:528"
   ],
   [
    "extractFileExtension apps/web/modules/storage/utils.ts:82",
@@ -1063,7 +1063,15 @@
    "clip apps/web/modules/survey/multi-language-surveys/lib/translations-display.ts:20"
   ],
   [
+   "countLines apps/web/modules/custom-css/components/lib/code-field.ts:32",
+   "countLines apps/web/modules/ee/creatives/lib/panel-summaries.ts:131"
+  ],
+  [
    "cut apps/web/modules/ee/analysis/lib/ai-schema-context.ts:63",
+   "cut apps/web/modules/survey/import/lib/skipped-questions-store.ts:106"
+  ],
+  [
+   "cut apps/web/modules/survey/import/document/prompt.ts:31",
    "cut apps/web/modules/survey/import/lib/skipped-questions-store.ts:106"
   ],
   [
@@ -1073,10 +1081,6 @@
   [
    "getLanguageCode apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/lib/surveySummary.ts:346",
    "getLanguageCode apps/web/lib/i18n/utils.ts:91"
-  ],
-  [
-   "getLocalizedValue apps/web/lib/i18n/utils.ts:69",
-   "getLocalizedValue packages/surveys/src/lib/i18n.ts:15"
   ],
   [
    "getOriginalFileNameFromUrl apps/web/modules/storage/url-helpers.ts:12",
@@ -1115,10 +1119,6 @@
    "normalizeKey apps/web/modules/ee/contacts/lib/attribute-key-policy.ts:19"
   ],
   [
-   "pad packages/survey-ui/src/lib/date-parts.ts:25",
-   "pad packages/workflows/src/schedule/time-zone.ts:112"
-  ],
-  [
    "parseNumber apps/web/app/api/v3/contacts/lib/parse-v3-contacts-list-query.ts:267",
    "parseNumber apps/web/modules/survey/link/lib/prefill/parsers.ts:22"
   ],
@@ -1137,10 +1137,6 @@
   [
    "toText apps/web/lib/analysis-export/row-builder.ts:137",
    "toText packages/types/surveys/expression-evaluation.ts:72"
-  ],
-  [
-   "truncate apps/web/lib/utils/strings.ts:2",
-   "truncate apps/web/modules/ee/unify-feedback/sources/components/mapping-field.tsx:344"
   ]
  ]
 }
