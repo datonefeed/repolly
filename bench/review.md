@@ -1,6 +1,6 @@
 # Read one by one
 
-`npm run bench:doubt` asks every flock 20,000 more questions. @DOUBTS@ Of the 3,146 that 0.1.0 had found three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not.
+`npm run bench:doubt` asks every flock 20,000 more questions. None of the 3,276 flocks of 0.2.0 fell apart. One of them only differs in the last digits, and one took too long to finish. Of the 3,146 that 0.1.0 had found three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not.
 
 That finds a wrong flock only if some question can find it, so it says little about the kinds of question that nobody thought of. Reading does.
 
@@ -141,15 +141,34 @@ The rules for what is shown and in which order were made while reading VS Code, 
 
 `npm run bench:mutants` goes the other way round. It changes one small thing in a function, a `<` into a `<=` or a 5 into a 6, and looks whether repolly still calls it the same as before. For 0.2.0 we did that in all 30 projects.
 
-@TABLE@
+| What was changed | times | noticed | not sure | missed |
+|---|--:|--:|--:|--:|
+| a text gets one letter more | 10,555 | 81% | 18% | 1% |
+| `x.price` becomes a part that is not there | 8,205 | 71% | 28% | 0.3% |
+| `===` becomes `!==` | 6,833 | 88% | 12% | 0.04% |
+| `&&` becomes `\|\|`, or `??` becomes `\|\|` | 5,820 | 78% | 17% | 5% |
+| a number becomes the next one | 5,363 | 84% | 15% | 2% |
+| an early `return` is left out | 4,369 | 77% | 20% | 3% |
+| `trim` becomes `trimEnd`, `find` becomes `findLast` | 3,944 | 74% | 16% | 9% |
+| a `!` is left out | 2,759 | 83% | 17% | 0.04% |
+| `+` becomes `-`, `*` becomes `/` | 2,419 | 88% | 12% | 1% |
+| `null` becomes `undefined` | 1,895 | 77% | 19% | 4% |
+| `true` becomes `false` | 1,822 | 76% | 23% | 0.4% |
+| `<` becomes `<=` | 1,668 | 73% | 19% | 8% |
+| a pattern gets looser | 1,303 | 87% | 8% | 5% |
+| `?.` becomes `.` | 1,253 | 76% | 18% | 6% |
+| a `trim()` or a `toLowerCase()` is left out | 778 | 88% | 9% | 2% |
+| `[...list]` becomes `list` | 377 | 79% | 16% | 6% |
+| an `await` is left out | 321 | 14% | 86% | 0% |
+| **Together** | **59,684** | **79%** | **18%** | **2%** |
 
 "Not sure" means that it would say "seems to do the same", mostly because part of the code never ran, or because it waits for something that only comes from a server.
 
-We took a hundred of the missed ones by chance and read them. Ninety change nothing: `list ?? []` and `list || []` are the same, because a list is never false, and `i <= text.length` only goes one round further to find nothing there. The other ten do change something, but only for a stream with two events in it, for a name in front of a mail address that is empty, or for a changelog where `Minor Changes` count before version 1.0.0 and not after it. So repolly would have called about one change in five hundred the same although it is not.
+We took a hundred of the missed ones by chance and read them. Ninety change nothing: `list ?? []` and `list || []` are the same, because a list is never false, and `i <= text.length` only goes one round further to find nothing there. The other ten do change something, but only for a stream with two events in it, for a name in front of a mail address that is empty, or for a changelog where `Minor Changes` count before version 1.0.0 and not after it. So repolly would have called about one change in four hundred the same although it is not.
 
 ## In the opposite order
 
-`npm run bench:order` asks everybody twice, the second time in the opposite order. Then nobody should say something else, because who was asked before is none of their business. @ORDER@
+`npm run bench:order` asks everybody twice, the second time in the opposite order. Then nobody should say something else, because who was asked before is none of their business. In the last measurement 480 of 186,143 functions did. Nearly all of them remember something themselves, like a cache or a counter, and repolly knows that and calls none of them certain. 29 more remember something further away, in another part of the same repo.
 
 ## What we let pass
 

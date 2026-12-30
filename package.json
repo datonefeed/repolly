@@ -1,6 +1,6 @@
 {
   "name": "repolly",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Finds duplicate functions in JavaScript and TypeScript by running them and comparing their answers. Also shows which answers your last change really changed.",
   "keywords": [
     "duplicate code",

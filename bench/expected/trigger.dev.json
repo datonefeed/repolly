@@ -679,10 +679,6 @@
    "shiftDate apps/webapp/app/v3/scheduleUpcoming.server.ts:138"
   ],
   [
-   "shouldRevalidate apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables.key.$keyParam/route.tsx:117",
-   "shouldRevalidate apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx:213"
-  ],
-  [
    "titleCase apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.webhooks.samples.ts:41",
    "titleCase apps/webapp/app/utils.ts:74"
   ],

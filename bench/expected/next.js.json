@@ -66,10 +66,6 @@
    "callback packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/async-api-01.output.tsx:8"
   ],
   [
-   "collectFailureMessages scripts/pr-ci-comment.mjs:673",
-   "collectFailureMessages scripts/pr-status.js:146"
-  ],
-  [
    "createOnHeadersCallback packages/next/src/server/app-render/stream-ops.node.ts:1150",
    "createOnHeadersCallback packages/next/src/server/app-render/stream-ops.web.ts:225"
   ],

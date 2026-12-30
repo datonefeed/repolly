@@ -847,10 +847,6 @@
    "previewText apps/cline-hub/src/webview/src/components/views/settings/extensions-view.tsx:263"
   ],
   [
-   "readAttribute sdk/packages/shared/src/prompt/format.ts:109",
-   "readAttribute sdk/packages/ui/components/mermaid-diagram.ts:1021"
-  ],
-  [
    "readPositiveInteger apps/vscode/src/sdk/model-catalog/effective-config.ts:162",
    "readPositiveInteger sdk/packages/core/src/services/llms/handler-factory.ts:97"
   ],

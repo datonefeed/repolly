@@ -1,11 +1,11 @@
 # Changelog
 
-## Not released yet
+## 0.2.0
 
 Async functions are asked as well. [Reece Harding](https://github.com/ReeceHarding) wrote that, and it is the first part of repolly by somebody else.
 
 - A rejection counts like an error that was thrown, and a function that hands back a promise is only ever the same as others that do.
-- An `await` that is missing is not overlooked. Nothing repolly hands in is a real promise, so a function that waits for one, or should, is only certain when the others are written the same. We left out AWAITS in the projects we measure, one at a time, and never once were the two functions called copies.
+- An `await` that is missing is not overlooked. Nothing repolly hands in is a real promise, so a function that waits for one, or should, is only certain when the others are written the same. We left out 7,024 of them in the projects we measure, one at a time. repolly called the two the same only once, and they are: `return await x` as the very last thing, and `return x`.
 - What goes on after the answer counts too, also when the function itself is not async: a log that comes too late, a list that is filled when it was handed back already, an error that nobody catches.
 
 JavaScript without types is asked as thoroughly as TypeScript. repolly looks at what the code does with a parameter: `w * h` takes numbers, `new URL(x)` takes a text, `list[i].price` takes a list of things with a price, and whoever calls `fn(x)` takes a callback. Nobody has promised that any of it is there, so once one function asks whether it is, all of them are asked without it. A function in a script and its twin with types are seen as copies now, like three times `median` in Next.js.
@@ -47,7 +47,7 @@ Where it used to say nothing:
 
 Better advice in repos with many packages:
 
-- The hook and `repolly check` point to a copy that the file can use: one in the same package, or one that another package hands out, if a `package.json` above the file asks for that package. They used to name the best one in the whole repo. In the projects we measure, REACH of those could not be imported from where the copy was.
+- The hook and `repolly check` point to a copy that the file can use: one in the same package, or one that another package hands out, if a `package.json` above the file asks for that package. They used to name the best one in the whole repo. In the projects we measure, almost half of those (4,225 of 8,965) could not be imported from where the copy was.
 - The hook says what to import it from, such as `"@n8n/utils/is-record"`.
 - When no copy is within reach, the hook says nothing, because there is nothing to import. `repolly check` still lists them and says so. In the data that is `withinReach`.
 

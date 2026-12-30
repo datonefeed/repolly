@@ -13,7 +13,7 @@ It works in JavaScript and TypeScript repos and needs Node 22.13 or newer.
 
 ## What it runs, sends and stores
 
-- Both of them run `npx -y repolly@0.1.1`. The first time, npx downloads that version of [the npm package](https://www.npmjs.com/package/repolly) and the two packages it is built on, esbuild and typescript, from registry.npmjs.org. After that nothing goes over the network.
+- Both of them run `npx -y repolly@0.2.0`. The first time, npx downloads that version of [the npm package](https://www.npmjs.com/package/repolly) and the two packages it is built on, esbuild and typescript, from registry.npmjs.org. After that nothing goes over the network.
 - repolly runs functions from your repo, in a locked process that cannot write files or start programs. [SECURITY.md](https://github.com/datonefeed/repolly/blob/main/SECURITY.md) says how the lock works. Do not use it on a repo whose tests you would not run.
 - Your code, the questions and the answers stay on your computer. No account, no telemetry, no AI calls of its own. The results are kept in a cache folder of your user account, outside the repo.
 

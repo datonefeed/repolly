@@ -1,126 +1,2592 @@
 {
-  "excalidraw": {
-    "number": {
-      "noticed": 398,
-      "unsure": 38,
-      "missed": 2
+  "ai": {
+    "and, or": {
+      "noticed": 170,
+      "unsure": 43,
+      "missed": 10
+    },
+    "text": {
+      "noticed": 397,
+      "unsure": 82,
+      "missed": 10
     },
     "method": {
-      "noticed": 129,
-      "unsure": 19,
-      "missed": 13
+      "noticed": 76,
+      "unsure": 15,
+      "missed": 9
     },
-    "sums": {
-      "noticed": 345,
+    "guard left out": {
+      "noticed": 135,
+      "unsure": 25,
+      "missed": 4
+    },
+    "nothing": {
+      "noticed": 59,
+      "unsure": 7,
+      "missed": 3
+    },
+    "?.": {
+      "noticed": 43,
+      "unsure": 7,
+      "missed": 2
+    },
+    "pattern": {
+      "noticed": 34,
+      "unsure": 8,
+      "missed": 2
+    },
+    "copy left out": {
+      "noticed": 12,
+      "unsure": 2,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 104,
       "unsure": 18,
       "missed": 1
     },
-    "?.": {
-      "noticed": 20,
-      "unsure": 3,
-      "missed": 5
+    "step left out": {
+      "noticed": 15,
+      "unsure": 4,
+      "missed": 1
     },
-    "text": {
-      "noticed": 189,
-      "unsure": 30,
-      "missed": 4
+    "another part": {
+      "noticed": 286,
+      "unsure": 65,
+      "missed": 1
     },
-    "and, or": {
-      "noticed": 173,
-      "unsure": 33,
-      "missed": 2
+    "sums": {
+      "noticed": 27,
+      "unsure": 5,
+      "missed": 1
+    },
+    "one off": {
+      "noticed": 28,
+      "unsure": 9,
+      "missed": 1
     },
     "equal or not": {
-      "noticed": 197,
+      "noticed": 305,
+      "unsure": 28,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 84,
       "unsure": 20,
       "missed": 0
     },
+    "await left out": {
+      "noticed": 1,
+      "unsure": 5,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 48,
+      "unsure": 8,
+      "missed": 0
+    }
+  },
+  "assistant-ui": {
+    "and, or": {
+      "noticed": 209,
+      "unsure": 46,
+      "missed": 18
+    },
+    "method": {
+      "noticed": 124,
+      "unsure": 21,
+      "missed": 13
+    },
+    "nothing": {
+      "noticed": 66,
+      "unsure": 18,
+      "missed": 7
+    },
+    "text": {
+      "noticed": 354,
+      "unsure": 74,
+      "missed": 6
+    },
     "one off": {
-      "noticed": 108,
-      "unsure": 19,
-      "missed": 12
+      "noticed": 58,
+      "unsure": 16,
+      "missed": 4
     },
     "pattern": {
-      "noticed": 27,
+      "noticed": 37,
+      "unsure": 8,
+      "missed": 3
+    },
+    "?.": {
+      "noticed": 38,
+      "unsure": 6,
+      "missed": 3
+    },
+    "guard left out": {
+      "noticed": 120,
+      "unsure": 41,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 155,
+      "unsure": 32,
+      "missed": 2
+    },
+    "sums": {
+      "noticed": 67,
+      "unsure": 12,
+      "missed": 1
+    },
+    "yes or no": {
+      "noticed": 44,
+      "unsure": 17,
+      "missed": 1
+    },
+    "copy left out": {
+      "noticed": 14,
+      "unsure": 5,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 309,
+      "unsure": 42,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 15,
+      "unsure": 5,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 93,
+      "unsure": 19,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 208,
+      "unsure": 82,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 1,
+      "unsure": 6,
+      "missed": 0
+    }
+  },
+  "astro": {
+    "method": {
+      "noticed": 94,
+      "unsure": 23,
+      "missed": 17
+    },
+    "guard left out": {
+      "noticed": 113,
+      "unsure": 41,
+      "missed": 9
+    },
+    "and, or": {
+      "noticed": 102,
+      "unsure": 37,
+      "missed": 6
+    },
+    "nothing": {
+      "noticed": 28,
+      "unsure": 10,
+      "missed": 2
+    },
+    "one off": {
+      "noticed": 13,
       "unsure": 4,
       "missed": 2
     },
-    "guard left out": {
-      "noticed": 110,
-      "unsure": 24,
-      "missed": 5
+    "text": {
+      "noticed": 311,
+      "unsure": 97,
+      "missed": 1
+    },
+    "number": {
+      "noticed": 93,
+      "unsure": 22,
+      "missed": 1
+    },
+    "pattern": {
+      "noticed": 40,
+      "unsure": 2,
+      "missed": 1
+    },
+    "step left out": {
+      "noticed": 17,
+      "unsure": 4,
+      "missed": 1
+    },
+    "?.": {
+      "noticed": 32,
+      "unsure": 14,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 162,
+      "unsure": 41,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 182,
+      "unsure": 107,
+      "missed": 0
     },
     "not": {
-      "noticed": 70,
-      "unsure": 11,
+      "noticed": 68,
+      "unsure": 19,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 57,
+      "unsure": 27,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 28,
+      "unsure": 9,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 9,
+      "unsure": 4,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 16,
+      "missed": 0
+    }
+  },
+  "backstage": {
+    "method": {
+      "noticed": 68,
+      "unsure": 37,
+      "missed": 14
+    },
+    "and, or": {
+      "noticed": 138,
+      "unsure": 33,
+      "missed": 9
+    },
+    "guard left out": {
+      "noticed": 155,
+      "unsure": 43,
+      "missed": 8
+    },
+    "?.": {
+      "noticed": 28,
+      "unsure": 15,
+      "missed": 6
+    },
+    "text": {
+      "noticed": 357,
+      "unsure": 90,
+      "missed": 5
+    },
+    "pattern": {
+      "noticed": 61,
+      "unsure": 7,
+      "missed": 4
+    },
+    "nothing": {
+      "noticed": 46,
+      "unsure": 19,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 97,
+      "unsure": 23,
+      "missed": 1
+    },
+    "one off": {
+      "noticed": 24,
+      "unsure": 4,
+      "missed": 1
+    },
+    "copy left out": {
+      "noticed": 7,
+      "unsure": 4,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 248,
+      "unsure": 116,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 115,
+      "unsure": 30,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 184,
+      "unsure": 26,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 47,
+      "unsure": 19,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 2,
+      "unsure": 15,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 27,
+      "unsure": 6,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 19,
+      "unsure": 7,
+      "missed": 0
+    }
+  },
+  "better-auth": {
+    "method": {
+      "noticed": 80,
+      "unsure": 21,
+      "missed": 18
+    },
+    "and, or": {
+      "noticed": 123,
+      "unsure": 44,
+      "missed": 13
+    },
+    "guard left out": {
+      "noticed": 136,
+      "unsure": 41,
+      "missed": 6
+    },
+    "one off": {
+      "noticed": 18,
+      "unsure": 7,
+      "missed": 5
+    },
+    "nothing": {
+      "noticed": 39,
+      "unsure": 15,
+      "missed": 3
+    },
+    "text": {
+      "noticed": 236,
+      "unsure": 88,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 81,
+      "unsure": 18,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 135,
+      "unsure": 87,
+      "missed": 1
+    },
+    "step left out": {
+      "noticed": 36,
+      "unsure": 5,
+      "missed": 1
+    },
+    "not": {
+      "noticed": 79,
+      "unsure": 13,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 172,
+      "unsure": 23,
+      "missed": 0
+    },
+    "pattern": {
+      "noticed": 25,
+      "unsure": 4,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 54,
+      "unsure": 16,
+      "missed": 0
+    },
+    "?.": {
+      "noticed": 33,
+      "unsure": 14,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 23,
+      "unsure": 4,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 5,
+      "unsure": 0,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 1,
+      "unsure": 12,
+      "missed": 0
+    }
+  },
+  "cline": {
+    "and, or": {
+      "noticed": 171,
+      "unsure": 24,
+      "missed": 18
+    },
+    "method": {
+      "noticed": 137,
+      "unsure": 22,
+      "missed": 11
+    },
+    "nothing": {
+      "noticed": 82,
+      "unsure": 5,
+      "missed": 4
+    },
+    "guard left out": {
+      "noticed": 159,
+      "unsure": 22,
+      "missed": 3
+    },
+    "one off": {
+      "noticed": 39,
+      "unsure": 9,
+      "missed": 3
+    },
+    "pattern": {
+      "noticed": 48,
+      "unsure": 2,
+      "missed": 3
+    },
+    "text": {
+      "noticed": 307,
+      "unsure": 39,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 143,
+      "unsure": 15,
+      "missed": 1
+    },
+    "step left out": {
+      "noticed": 71,
+      "unsure": 10,
+      "missed": 1
+    },
+    "?.": {
+      "noticed": 59,
+      "unsure": 4,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 205,
+      "unsure": 53,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 36,
+      "unsure": 8,
+      "missed": 1
+    },
+    "not": {
+      "noticed": 104,
+      "unsure": 12,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 213,
+      "unsure": 14,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 38,
+      "unsure": 9,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 12,
+      "unsure": 2,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 5,
+      "missed": 0
+    }
+  },
+  "documenso": {
+    "method": {
+      "noticed": 65,
+      "unsure": 13,
+      "missed": 6
+    },
+    "and, or": {
+      "noticed": 45,
+      "unsure": 3,
+      "missed": 4
+    },
+    "guard left out": {
+      "noticed": 49,
+      "unsure": 14,
+      "missed": 3
+    },
+    "number": {
+      "noticed": 112,
+      "unsure": 8,
+      "missed": 2
+    },
+    "one off": {
+      "noticed": 24,
+      "unsure": 4,
+      "missed": 2
+    },
+    "sums": {
+      "noticed": 76,
+      "unsure": 2,
+      "missed": 2
+    },
+    "another part": {
+      "noticed": 119,
+      "unsure": 36,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 69,
+      "unsure": 12,
+      "missed": 1
+    },
+    "step left out": {
+      "noticed": 22,
+      "unsure": 0,
+      "missed": 1
+    },
+    "text": {
+      "noticed": 104,
+      "unsure": 12,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 25,
+      "unsure": 4,
+      "missed": 0
+    },
+    "nothing": {
+      "noticed": 13,
+      "unsure": 7,
+      "missed": 0
+    },
+    "pattern": {
+      "noticed": 18,
+      "unsure": 2,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 16,
+      "unsure": 6,
+      "missed": 0
+    },
+    "?.": {
+      "noticed": 8,
+      "unsure": 0,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 9,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 4,
+      "unsure": 0,
+      "missed": 0
+    }
+  },
+  "excalidraw": {
+    "one off": {
+      "noticed": 106,
+      "unsure": 13,
+      "missed": 10
+    },
+    "method": {
+      "noticed": 122,
+      "unsure": 18,
+      "missed": 9
+    },
+    "guard left out": {
+      "noticed": 95,
+      "unsure": 21,
+      "missed": 6
+    },
+    "and, or": {
+      "noticed": 154,
+      "unsure": 24,
+      "missed": 3
+    },
+    "?.": {
+      "noticed": 15,
+      "unsure": 1,
+      "missed": 3
+    },
+    "number": {
+      "noticed": 372,
+      "unsure": 34,
+      "missed": 2
+    },
+    "sums": {
+      "noticed": 308,
+      "unsure": 14,
+      "missed": 2
+    },
+    "text": {
+      "noticed": 160,
+      "unsure": 28,
+      "missed": 2
+    },
+    "pattern": {
+      "noticed": 25,
+      "unsure": 3,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 32,
+      "unsure": 12,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 154,
+      "unsure": 32,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 162,
+      "unsure": 9,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 56,
+      "unsure": 10,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 8,
+      "unsure": 0,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 43,
+      "unsure": 3,
       "missed": 0
     },
     "step left out": {
       "noticed": 10,
       "unsure": 1,
       "missed": 0
+    },
+    "await left out": {
+      "noticed": 2,
+      "unsure": 3,
+      "missed": 0
     }
   },
-  "cline": {
-    "number": {
-      "noticed": 183,
-      "unsure": 21,
-      "missed": 2
-    },
+  "formbricks": {
     "and, or": {
-      "noticed": 233,
-      "unsure": 42,
-      "missed": 25
+      "noticed": 172,
+      "unsure": 27,
+      "missed": 15
     },
-    "not": {
-      "noticed": 151,
-      "unsure": 19,
-      "missed": 0
+    "method": {
+      "noticed": 89,
+      "unsure": 22,
+      "missed": 14
     },
     "text": {
-      "noticed": 406,
-      "unsure": 54,
-      "missed": 2
+      "noticed": 314,
+      "unsure": 84,
+      "missed": 5
     },
-    "guard left out": {
-      "noticed": 213,
-      "unsure": 32,
+    "nothing": {
+      "noticed": 96,
+      "unsure": 10,
+      "missed": 4
+    },
+    "number": {
+      "noticed": 138,
+      "unsure": 33,
+      "missed": 4
+    },
+    "?.": {
+      "noticed": 43,
+      "unsure": 6,
       "missed": 4
     },
     "one off": {
-      "noticed": 49,
-      "unsure": 12,
-      "missed": 4
-    },
-    "method": {
-      "noticed": 157,
-      "unsure": 33,
-      "missed": 15
-    },
-    "step left out": {
-      "noticed": 88,
+      "noticed": 36,
       "unsure": 15,
       "missed": 2
     },
-    "?.": {
-      "noticed": 91,
-      "unsure": 6,
-      "missed": 2
+    "another part": {
+      "noticed": 220,
+      "unsure": 86,
+      "missed": 1
     },
-    "pattern": {
-      "noticed": 55,
-      "unsure": 4,
-      "missed": 4
+    "copy left out": {
+      "noticed": 16,
+      "unsure": 3,
+      "missed": 1
+    },
+    "not": {
+      "noticed": 103,
+      "unsure": 21,
+      "missed": 0
+    },
+    "guard left out": {
+      "noticed": 146,
+      "unsure": 33,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 7,
+      "unsure": 16,
+      "missed": 0
     },
     "equal or not": {
-      "noticed": 294,
+      "noticed": 249,
+      "unsure": 25,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 52,
       "unsure": 23,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 57,
+      "unsure": 8,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 26,
+      "unsure": 0,
+      "missed": 0
+    },
+    "pattern": {
+      "noticed": 16,
+      "unsure": 0,
+      "missed": 0
+    }
+  },
+  "goose": {
+    "method": {
+      "noticed": 64,
+      "unsure": 11,
+      "missed": 10
+    },
+    "and, or": {
+      "noticed": 73,
+      "unsure": 7,
+      "missed": 5
+    },
+    "text": {
+      "noticed": 166,
+      "unsure": 62,
+      "missed": 3
+    },
+    "nothing": {
+      "noticed": 29,
+      "unsure": 6,
+      "missed": 3
+    },
+    "one off": {
+      "noticed": 21,
+      "unsure": 8,
+      "missed": 2
+    },
+    "copy left out": {
+      "noticed": 4,
+      "unsure": 0,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 64,
+      "unsure": 10,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 121,
+      "unsure": 32,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 15,
+      "unsure": 10,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 34,
+      "unsure": 6,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 26,
+      "unsure": 6,
+      "missed": 0
+    },
+    "pattern": {
+      "noticed": 34,
+      "unsure": 4,
+      "missed": 0
+    },
+    "guard left out": {
+      "noticed": 55,
+      "unsure": 11,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 22,
+      "unsure": 0,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 86,
+      "unsure": 13,
+      "missed": 0
+    },
+    "?.": {
+      "noticed": 15,
+      "unsure": 2,
+      "missed": 0
+    }
+  },
+  "grafana": {
+    "?.": {
+      "noticed": 58,
+      "unsure": 5,
+      "missed": 14
+    },
+    "and, or": {
+      "noticed": 165,
+      "unsure": 29,
+      "missed": 10
+    },
+    "method": {
+      "noticed": 96,
+      "unsure": 15,
+      "missed": 10
+    },
+    "guard left out": {
+      "noticed": 107,
+      "unsure": 24,
+      "missed": 6
+    },
+    "text": {
+      "noticed": 287,
+      "unsure": 82,
+      "missed": 3
+    },
+    "nothing": {
+      "noticed": 44,
+      "unsure": 4,
+      "missed": 2
+    },
+    "another part": {
+      "noticed": 289,
+      "unsure": 83,
+      "missed": 1
+    },
+    "one off": {
+      "noticed": 40,
+      "unsure": 8,
+      "missed": 1
+    },
+    "yes or no": {
+      "noticed": 63,
+      "unsure": 13,
+      "missed": 1
+    },
+    "number": {
+      "noticed": 154,
+      "unsure": 16,
+      "missed": 1
+    },
+    "pattern": {
+      "noticed": 22,
+      "unsure": 4,
+      "missed": 1
+    },
+    "copy left out": {
+      "noticed": 12,
+      "unsure": 6,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 210,
+      "unsure": 22,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 101,
+      "unsure": 14,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 1,
+      "unsure": 17,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 72,
+      "unsure": 13,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 11,
+      "unsure": 1,
+      "missed": 0
+    }
+  },
+  "inbox-zero": {
+    "and, or": {
+      "noticed": 152,
+      "unsure": 17,
+      "missed": 14
+    },
+    "method": {
+      "noticed": 126,
+      "unsure": 15,
+      "missed": 11
+    },
+    "guard left out": {
+      "noticed": 162,
+      "unsure": 40,
+      "missed": 7
+    },
+    "one off": {
+      "noticed": 34,
+      "unsure": 15,
+      "missed": 6
+    },
+    "pattern": {
+      "noticed": 60,
+      "unsure": 3,
+      "missed": 4
+    },
+    "?.": {
+      "noticed": 28,
+      "unsure": 8,
+      "missed": 4
+    },
+    "number": {
+      "noticed": 135,
+      "unsure": 14,
+      "missed": 3
+    },
+    "step left out": {
+      "noticed": 56,
+      "unsure": 1,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 63,
+      "unsure": 10,
+      "missed": 2
+    },
+    "text": {
+      "noticed": 280,
+      "unsure": 30,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 169,
+      "unsure": 41,
       "missed": 1
     },
     "sums": {
-      "noticed": 47,
+      "noticed": 55,
       "unsure": 9,
       "missed": 1
+    },
+    "equal or not": {
+      "noticed": 155,
+      "unsure": 25,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 111,
+      "unsure": 14,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 45,
+      "unsure": 11,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 9,
+      "unsure": 1,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 2,
+      "unsure": 3,
+      "missed": 0
+    }
+  },
+  "langfuse": {
+    "method": {
+      "noticed": 118,
+      "unsure": 19,
+      "missed": 15
+    },
+    "guard left out": {
+      "noticed": 145,
+      "unsure": 24,
+      "missed": 8
+    },
+    "and, or": {
+      "noticed": 169,
+      "unsure": 24,
+      "missed": 8
+    },
+    "number": {
+      "noticed": 173,
+      "unsure": 18,
+      "missed": 6
+    },
+    "one off": {
+      "noticed": 49,
+      "unsure": 16,
+      "missed": 5
+    },
+    "nothing": {
+      "noticed": 87,
+      "unsure": 6,
+      "missed": 4
+    },
+    "pattern": {
+      "noticed": 31,
+      "unsure": 0,
+      "missed": 4
+    },
+    "copy left out": {
+      "noticed": 14,
+      "unsure": 3,
+      "missed": 3
+    },
+    "text": {
+      "noticed": 335,
+      "unsure": 48,
+      "missed": 2
+    },
+    "sums": {
+      "noticed": 80,
+      "unsure": 6,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 229,
+      "unsure": 73,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 75,
+      "unsure": 8,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 209,
+      "unsure": 31,
+      "missed": 0
+    },
+    "?.": {
+      "noticed": 38,
+      "unsure": 1,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 52,
+      "unsure": 3,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 31,
+      "unsure": 0,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 1,
+      "unsure": 2,
+      "missed": 0
+    }
+  },
+  "lobe-chat": {
+    "and, or": {
+      "noticed": 175,
+      "unsure": 36,
+      "missed": 21
+    },
+    "method": {
+      "noticed": 127,
+      "unsure": 18,
+      "missed": 18
+    },
+    "pattern": {
+      "noticed": 42,
+      "unsure": 2,
+      "missed": 6
+    },
+    "nothing": {
+      "noticed": 56,
+      "unsure": 24,
+      "missed": 6
+    },
+    "text": {
+      "noticed": 334,
+      "unsure": 53,
+      "missed": 5
+    },
+    "guard left out": {
+      "noticed": 122,
+      "unsure": 31,
+      "missed": 5
+    },
+    "?.": {
+      "noticed": 60,
+      "unsure": 15,
+      "missed": 4
+    },
+    "number": {
+      "noticed": 132,
+      "unsure": 21,
+      "missed": 4
+    },
+    "one off": {
+      "noticed": 43,
+      "unsure": 6,
+      "missed": 4
+    },
+    "another part": {
+      "noticed": 218,
+      "unsure": 99,
+      "missed": 3
+    },
+    "sums": {
+      "noticed": 59,
+      "unsure": 5,
+      "missed": 1
+    },
+    "step left out": {
+      "noticed": 37,
+      "unsure": 3,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 218,
+      "unsure": 27,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 27,
+      "unsure": 13,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 122,
+      "unsure": 22,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 19,
+      "unsure": 1,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 3,
+      "unsure": 23,
+      "missed": 0
+    }
+  },
+  "mermaid": {
+    "and, or": {
+      "noticed": 183,
+      "unsure": 35,
+      "missed": 14
+    },
+    "method": {
+      "noticed": 144,
+      "unsure": 28,
+      "missed": 10
+    },
+    "one off": {
+      "noticed": 92,
+      "unsure": 29,
+      "missed": 9
+    },
+    "number": {
+      "noticed": 280,
+      "unsure": 40,
+      "missed": 4
+    },
+    "guard left out": {
+      "noticed": 96,
+      "unsure": 17,
+      "missed": 3
+    },
+    "pattern": {
+      "noticed": 24,
+      "unsure": 5,
+      "missed": 3
+    },
+    "copy left out": {
+      "noticed": 16,
+      "unsure": 4,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 41,
+      "unsure": 6,
+      "missed": 2
+    },
+    "?.": {
+      "noticed": 33,
+      "unsure": 2,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 230,
+      "unsure": 17,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 242,
+      "unsure": 25,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 322,
+      "unsure": 54,
+      "missed": 0
+    },
+    "text": {
+      "noticed": 229,
+      "unsure": 30,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 13,
+      "unsure": 2,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 65,
+      "unsure": 9,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 37,
+      "unsure": 5,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 1,
+      "unsure": 0,
+      "missed": 0
+    }
+  },
+  "n8n": {
+    "and, or": {
+      "noticed": 213,
+      "unsure": 28,
+      "missed": 12
+    },
+    "method": {
+      "noticed": 104,
+      "unsure": 19,
+      "missed": 11
+    },
+    "text": {
+      "noticed": 350,
+      "unsure": 60,
+      "missed": 4
+    },
+    "guard left out": {
+      "noticed": 137,
+      "unsure": 27,
+      "missed": 4
+    },
+    "one off": {
+      "noticed": 47,
+      "unsure": 9,
+      "missed": 3
+    },
+    "?.": {
+      "noticed": 35,
+      "unsure": 7,
+      "missed": 2
+    },
+    "pattern": {
+      "noticed": 41,
+      "unsure": 1,
+      "missed": 2
+    },
+    "step left out": {
+      "noticed": 29,
+      "unsure": 2,
+      "missed": 2
+    },
+    "yes or no": {
+      "noticed": 60,
+      "unsure": 10,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 238,
+      "unsure": 59,
+      "missed": 1
+    },
+    "nothing": {
+      "noticed": 61,
+      "unsure": 11,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 43,
+      "unsure": 9,
+      "missed": 0
+    },
+    "number": {
+      "noticed": 151,
+      "unsure": 16,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 267,
+      "unsure": 26,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 84,
+      "unsure": 12,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 24,
+      "unsure": 3,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 5,
+      "missed": 0
+    }
+  },
+  "next.js": {
+    "method": {
+      "noticed": 80,
+      "unsure": 28,
+      "missed": 12
+    },
+    "text": {
+      "noticed": 264,
+      "unsure": 96,
+      "missed": 7
+    },
+    "number": {
+      "noticed": 154,
+      "unsure": 32,
+      "missed": 3
+    },
+    "pattern": {
+      "noticed": 35,
+      "unsure": 7,
+      "missed": 3
+    },
+    "nothing": {
+      "noticed": 47,
+      "unsure": 13,
+      "missed": 3
+    },
+    "one off": {
+      "noticed": 31,
+      "unsure": 8,
+      "missed": 3
+    },
+    "and, or": {
+      "noticed": 145,
+      "unsure": 26,
+      "missed": 2
+    },
+    "?.": {
+      "noticed": 13,
+      "unsure": 12,
+      "missed": 1
+    },
+    "guard left out": {
+      "noticed": 96,
+      "unsure": 47,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 59,
+      "unsure": 7,
+      "missed": 1
+    },
+    "not": {
+      "noticed": 68,
+      "unsure": 14,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 191,
+      "unsure": 92,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 184,
+      "unsure": 32,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 8,
+      "unsure": 2,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 42,
+      "unsure": 22,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 3,
+      "unsure": 1,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 8,
+      "unsure": 2,
+      "missed": 0
+    }
+  },
+  "opencode": {
+    "method": {
+      "noticed": 137,
+      "unsure": 17,
+      "missed": 16
+    },
+    "one off": {
+      "noticed": 56,
+      "unsure": 13,
+      "missed": 12
+    },
+    "text": {
+      "noticed": 346,
+      "unsure": 51,
+      "missed": 8
+    },
+    "guard left out": {
+      "noticed": 134,
+      "unsure": 29,
+      "missed": 6
+    },
+    "number": {
+      "noticed": 260,
+      "unsure": 43,
+      "missed": 5
+    },
+    "and, or": {
+      "noticed": 161,
+      "unsure": 37,
+      "missed": 5
+    },
+    "pattern": {
+      "noticed": 57,
+      "unsure": 3,
+      "missed": 4
+    },
+    "another part": {
+      "noticed": 203,
+      "unsure": 92,
+      "missed": 1
+    },
+    "?.": {
+      "noticed": 22,
+      "unsure": 2,
+      "missed": 1
+    },
+    "nothing": {
+      "noticed": 40,
+      "unsure": 14,
+      "missed": 1
+    },
+    "copy left out": {
+      "noticed": 11,
+      "unsure": 3,
+      "missed": 1
+    },
+    "step left out": {
+      "noticed": 22,
+      "unsure": 1,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 135,
+      "unsure": 19,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 236,
+      "unsure": 34,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 79,
+      "unsure": 13,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 39,
+      "unsure": 13,
+      "missed": 0
+    }
+  },
+  "payload": {
+    "method": {
+      "noticed": 74,
+      "unsure": 19,
+      "missed": 14
+    },
+    "?.": {
+      "noticed": 53,
+      "unsure": 29,
+      "missed": 5
+    },
+    "guard left out": {
+      "noticed": 108,
+      "unsure": 42,
+      "missed": 4
+    },
+    "one off": {
+      "noticed": 31,
+      "unsure": 10,
+      "missed": 4
+    },
+    "and, or": {
+      "noticed": 210,
+      "unsure": 62,
+      "missed": 3
+    },
+    "text": {
+      "noticed": 299,
+      "unsure": 88,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 92,
+      "unsure": 50,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 39,
+      "unsure": 37,
+      "missed": 1
+    },
+    "pattern": {
+      "noticed": 33,
+      "unsure": 3,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 37,
+      "unsure": 18,
+      "missed": 1
+    },
+    "copy left out": {
+      "noticed": 11,
+      "unsure": 3,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 215,
+      "unsure": 46,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 83,
+      "unsure": 43,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 192,
+      "unsure": 180,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 89,
+      "unsure": 21,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 13,
+      "unsure": 0,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 12,
+      "unsure": 51,
+      "missed": 0
+    }
+  },
+  "playwright": {
+    "method": {
+      "noticed": 112,
+      "unsure": 23,
+      "missed": 12
+    },
+    "guard left out": {
+      "noticed": 153,
+      "unsure": 23,
+      "missed": 9
+    },
+    "pattern": {
+      "noticed": 58,
+      "unsure": 2,
+      "missed": 5
+    },
+    "text": {
+      "noticed": 362,
+      "unsure": 68,
+      "missed": 5
+    },
+    "one off": {
+      "noticed": 41,
+      "unsure": 3,
+      "missed": 5
+    },
+    "and, or": {
+      "noticed": 111,
+      "unsure": 33,
+      "missed": 4
+    },
+    "another part": {
+      "noticed": 198,
+      "unsure": 60,
+      "missed": 3
+    },
+    "number": {
+      "noticed": 216,
+      "unsure": 30,
+      "missed": 2
+    },
+    "equal or not": {
+      "noticed": 190,
+      "unsure": 17,
+      "missed": 2
+    },
+    "?.": {
+      "noticed": 18,
+      "unsure": 3,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 28,
+      "unsure": 14,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 85,
+      "unsure": 16,
+      "missed": 1
+    },
+    "step left out": {
+      "noticed": 29,
+      "unsure": 4,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 40,
+      "unsure": 16,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 9,
+      "unsure": 0,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 100,
+      "unsure": 14,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 1,
+      "missed": 0
+    }
+  },
+  "prettier": {
+    "method": {
+      "noticed": 50,
+      "unsure": 50,
+      "missed": 3
+    },
+    "number": {
+      "noticed": 69,
+      "unsure": 53,
+      "missed": 2
+    },
+    "and, or": {
+      "noticed": 182,
+      "unsure": 63,
+      "missed": 1
+    },
+    "one off": {
+      "noticed": 17,
+      "unsure": 11,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 193,
+      "unsure": 66,
+      "missed": 0
+    },
+    "text": {
+      "noticed": 323,
+      "unsure": 124,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 36,
+      "unsure": 64,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 53,
+      "unsure": 30,
+      "missed": 0
+    },
+    "pattern": {
+      "noticed": 16,
+      "unsure": 8,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 54,
+      "unsure": 20,
+      "missed": 0
+    },
+    "?.": {
+      "noticed": 35,
+      "unsure": 10,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 5,
+      "unsure": 3,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 15,
+      "unsure": 12,
+      "missed": 0
+    },
+    "guard left out": {
+      "noticed": 46,
+      "unsure": 30,
+      "missed": 0
+    },
+    "nothing": {
+      "noticed": 8,
+      "unsure": 2,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 2,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 2,
+      "unsure": 1,
+      "missed": 0
+    }
+  },
+  "storybook": {
+    "method": {
+      "noticed": 123,
+      "unsure": 24,
+      "missed": 10
+    },
+    "and, or": {
+      "noticed": 164,
+      "unsure": 39,
+      "missed": 9
+    },
+    "?.": {
+      "noticed": 37,
+      "unsure": 8,
+      "missed": 5
+    },
+    "pattern": {
+      "noticed": 70,
+      "unsure": 6,
+      "missed": 5
+    },
+    "text": {
+      "noticed": 331,
+      "unsure": 78,
+      "missed": 3
+    },
+    "guard left out": {
+      "noticed": 93,
+      "unsure": 28,
+      "missed": 3
+    },
+    "nothing": {
+      "noticed": 48,
+      "unsure": 10,
+      "missed": 3
+    },
+    "copy left out": {
+      "noticed": 19,
+      "unsure": 1,
+      "missed": 3
+    },
+    "another part": {
+      "noticed": 204,
+      "unsure": 82,
+      "missed": 2
+    },
+    "number": {
+      "noticed": 151,
+      "unsure": 22,
+      "missed": 2
+    },
+    "one off": {
+      "noticed": 35,
+      "unsure": 8,
+      "missed": 2
+    },
+    "yes or no": {
+      "noticed": 34,
+      "unsure": 16,
+      "missed": 2
+    },
+    "sums": {
+      "noticed": 48,
+      "unsure": 4,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 213,
+      "unsure": 25,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 72,
+      "unsure": 27,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 18,
+      "unsure": 3,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 4,
+      "unsure": 13,
+      "missed": 0
+    }
+  },
+  "strapi": {
+    "method": {
+      "noticed": 112,
+      "unsure": 34,
+      "missed": 8
+    },
+    "text": {
+      "noticed": 322,
+      "unsure": 84,
+      "missed": 6
+    },
+    "guard left out": {
+      "noticed": 136,
+      "unsure": 42,
+      "missed": 6
+    },
+    "and, or": {
+      "noticed": 191,
+      "unsure": 49,
+      "missed": 4
+    },
+    "one off": {
+      "noticed": 24,
+      "unsure": 12,
+      "missed": 4
+    },
+    "number": {
+      "noticed": 89,
+      "unsure": 35,
+      "missed": 3
+    },
+    "?.": {
+      "noticed": 24,
+      "unsure": 16,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 49,
+      "unsure": 12,
+      "missed": 2
+    },
+    "step left out": {
+      "noticed": 19,
+      "unsure": 3,
+      "missed": 2
+    },
+    "another part": {
+      "noticed": 204,
+      "unsure": 141,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 33,
+      "unsure": 16,
+      "missed": 1
+    },
+    "pattern": {
+      "noticed": 25,
+      "unsure": 4,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 258,
+      "unsure": 48,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 53,
+      "unsure": 20,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 98,
+      "unsure": 28,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 2,
+      "unsure": 22,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 4,
+      "unsure": 2,
+      "missed": 0
+    }
+  },
+  "supabase": {
+    "method": {
+      "noticed": 143,
+      "unsure": 19,
+      "missed": 19
+    },
+    "and, or": {
+      "noticed": 152,
+      "unsure": 27,
+      "missed": 18
+    },
+    "pattern": {
+      "noticed": 64,
+      "unsure": 1,
+      "missed": 8
+    },
+    "number": {
+      "noticed": 173,
+      "unsure": 14,
+      "missed": 7
+    },
+    "?.": {
+      "noticed": 31,
+      "unsure": 4,
+      "missed": 5
+    },
+    "one off": {
+      "noticed": 53,
+      "unsure": 7,
+      "missed": 5
+    },
+    "nothing": {
+      "noticed": 66,
+      "unsure": 6,
+      "missed": 5
+    },
+    "step left out": {
+      "noticed": 54,
+      "unsure": 2,
+      "missed": 3
+    },
+    "guard left out": {
+      "noticed": 152,
+      "unsure": 19,
+      "missed": 3
+    },
+    "text": {
+      "noticed": 396,
+      "unsure": 50,
+      "missed": 2
+    },
+    "copy left out": {
+      "noticed": 4,
+      "unsure": 2,
+      "missed": 2
+    },
+    "another part": {
+      "noticed": 197,
+      "unsure": 62,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 240,
+      "unsure": 21,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 89,
+      "unsure": 3,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 66,
+      "unsure": 3,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 54,
+      "unsure": 3,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 4,
+      "missed": 0
+    }
+  },
+  "tldraw": {
+    "one off": {
+      "noticed": 69,
+      "unsure": 12,
+      "missed": 11
+    },
+    "method": {
+      "noticed": 110,
+      "unsure": 22,
+      "missed": 9
+    },
+    "number": {
+      "noticed": 216,
+      "unsure": 41,
+      "missed": 5
+    },
+    "guard left out": {
+      "noticed": 106,
+      "unsure": 32,
+      "missed": 4
+    },
+    "nothing": {
+      "noticed": 35,
+      "unsure": 12,
+      "missed": 3
+    },
+    "and, or": {
+      "noticed": 143,
+      "unsure": 30,
+      "missed": 3
+    },
+    "text": {
+      "noticed": 249,
+      "unsure": 57,
+      "missed": 3
+    },
+    "pattern": {
+      "noticed": 59,
+      "unsure": 1,
+      "missed": 2
+    },
+    "another part": {
+      "noticed": 251,
+      "unsure": 72,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 122,
+      "unsure": 10,
+      "missed": 1
+    },
+    "?.": {
+      "noticed": 24,
+      "unsure": 2,
+      "missed": 1
+    },
+    "not": {
+      "noticed": 81,
+      "unsure": 15,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 158,
+      "unsure": 25,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 53,
+      "unsure": 13,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 11,
+      "unsure": 2,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 22,
+      "unsure": 1,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 2,
+      "missed": 0
+    }
+  },
+  "trigger.dev": {
+    "method": {
+      "noticed": 90,
+      "unsure": 15,
+      "missed": 18
+    },
+    "and, or": {
+      "noticed": 150,
+      "unsure": 33,
+      "missed": 11
+    },
+    "text": {
+      "noticed": 347,
+      "unsure": 58,
+      "missed": 6
+    },
+    "number": {
+      "noticed": 172,
+      "unsure": 24,
+      "missed": 5
+    },
+    "one off": {
+      "noticed": 47,
+      "unsure": 14,
+      "missed": 3
+    },
+    "guard left out": {
+      "noticed": 119,
+      "unsure": 32,
+      "missed": 2
+    },
+    "pattern": {
+      "noticed": 23,
+      "unsure": 1,
+      "missed": 2
+    },
+    "?.": {
+      "noticed": 41,
+      "unsure": 9,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 67,
+      "unsure": 14,
+      "missed": 1
+    },
+    "copy left out": {
+      "noticed": 4,
+      "unsure": 0,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 200,
+      "unsure": 33,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 94,
+      "unsure": 4,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 83,
+      "unsure": 15,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 191,
+      "unsure": 79,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 41,
+      "unsure": 12,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 7,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 15,
+      "unsure": 2,
+      "missed": 0
+    }
+  },
+  "twenty": {
+    "and, or": {
+      "noticed": 115,
+      "unsure": 65,
+      "missed": 14
+    },
+    "method": {
+      "noticed": 91,
+      "unsure": 26,
+      "missed": 13
+    },
+    "one off": {
+      "noticed": 27,
+      "unsure": 13,
+      "missed": 6
+    },
+    "text": {
+      "noticed": 252,
+      "unsure": 63,
+      "missed": 3
+    },
+    "number": {
+      "noticed": 142,
+      "unsure": 29,
+      "missed": 2
+    },
+    "step left out": {
+      "noticed": 18,
+      "unsure": 4,
+      "missed": 1
+    },
+    "yes or no": {
+      "noticed": 63,
+      "unsure": 20,
+      "missed": 1
+    },
+    "guard left out": {
+      "noticed": 98,
+      "unsure": 43,
+      "missed": 1
+    },
+    "?.": {
+      "noticed": 32,
+      "unsure": 8,
+      "missed": 1
+    },
+    "sums": {
+      "noticed": 68,
+      "unsure": 10,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 50,
+      "unsure": 26,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 234,
+      "unsure": 142,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 199,
+      "unsure": 38,
+      "missed": 0
+    },
+    "pattern": {
+      "noticed": 32,
+      "unsure": 0,
+      "missed": 0
+    },
+    "nothing": {
+      "noticed": 45,
+      "unsure": 25,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 14,
+      "unsure": 2,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 2,
+      "unsure": 26,
+      "missed": 0
+    }
+  },
+  "typescript-sdk": {
+    "method": {
+      "noticed": 32,
+      "unsure": 9,
+      "missed": 10
+    },
+    "and, or": {
+      "noticed": 105,
+      "unsure": 22,
+      "missed": 3
+    },
+    "guard left out": {
+      "noticed": 63,
+      "unsure": 19,
+      "missed": 3
+    },
+    "number": {
+      "noticed": 58,
+      "unsure": 14,
+      "missed": 3
+    },
+    "one off": {
+      "noticed": 17,
+      "unsure": 5,
+      "missed": 2
+    },
+    "nothing": {
+      "noticed": 37,
+      "unsure": 11,
+      "missed": 1
+    },
+    "text": {
+      "noticed": 144,
+      "unsure": 37,
+      "missed": 1
+    },
+    "pattern": {
+      "noticed": 13,
+      "unsure": 3,
+      "missed": 1
+    },
+    "?.": {
+      "noticed": 15,
+      "unsure": 5,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 141,
+      "unsure": 20,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 36,
+      "unsure": 8,
+      "missed": 0
+    },
+    "yes or no": {
+      "noticed": 22,
+      "unsure": 6,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 87,
+      "unsure": 54,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 18,
+      "unsure": 1,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 0,
+      "unsure": 6,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 4,
+      "unsure": 1,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 2,
+      "unsure": 0,
+      "missed": 0
+    }
+  },
+  "vscode": {
+    "and, or": {
+      "noticed": 203,
+      "unsure": 37,
+      "missed": 12
+    },
+    "method": {
+      "noticed": 105,
+      "unsure": 24,
+      "missed": 10
+    },
+    "guard left out": {
+      "noticed": 98,
+      "unsure": 23,
+      "missed": 7
+    },
+    "text": {
+      "noticed": 263,
+      "unsure": 86,
+      "missed": 5
+    },
+    "nothing": {
+      "noticed": 97,
+      "unsure": 21,
+      "missed": 5
+    },
+    "one off": {
+      "noticed": 50,
+      "unsure": 9,
+      "missed": 4
+    },
+    "number": {
+      "noticed": 152,
+      "unsure": 32,
+      "missed": 3
+    },
+    "pattern": {
+      "noticed": 52,
+      "unsure": 2,
+      "missed": 2
+    },
+    "?.": {
+      "noticed": 45,
+      "unsure": 9,
+      "missed": 2
+    },
+    "step left out": {
+      "noticed": 24,
+      "unsure": 2,
+      "missed": 1
+    },
+    "another part": {
+      "noticed": 300,
+      "unsure": 102,
+      "missed": 1
+    },
+    "yes or no": {
+      "noticed": 53,
+      "unsure": 14,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 67,
+      "unsure": 10,
+      "missed": 0
+    },
+    "equal or not": {
+      "noticed": 247,
+      "unsure": 25,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 100,
+      "unsure": 18,
+      "missed": 0
+    },
+    "await left out": {
+      "noticed": 1,
+      "unsure": 3,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 10,
+      "unsure": 1,
+      "missed": 0
+    }
+  },
+  "webpack": {
+    "method": {
+      "noticed": 43,
+      "unsure": 16,
+      "missed": 15
+    },
+    "one off": {
+      "noticed": 48,
+      "unsure": 19,
+      "missed": 12
+    },
+    "number": {
+      "noticed": 162,
+      "unsure": 31,
+      "missed": 7
+    },
+    "pattern": {
+      "noticed": 39,
+      "unsure": 2,
+      "missed": 2
+    },
+    "text": {
+      "noticed": 119,
+      "unsure": 14,
+      "missed": 2
+    },
+    "yes or no": {
+      "noticed": 24,
+      "unsure": 3,
+      "missed": 1
+    },
+    "equal or not": {
+      "noticed": 117,
+      "unsure": 8,
+      "missed": 0
+    },
+    "and, or": {
+      "noticed": 113,
+      "unsure": 12,
+      "missed": 0
+    },
+    "guard left out": {
+      "noticed": 35,
+      "unsure": 13,
+      "missed": 0
+    },
+    "step left out": {
+      "noticed": 9,
+      "unsure": 0,
+      "missed": 0
+    },
+    "sums": {
+      "noticed": 53,
+      "unsure": 17,
+      "missed": 0
+    },
+    "nothing": {
+      "noticed": 13,
+      "unsure": 1,
+      "missed": 0
+    },
+    "not": {
+      "noticed": 29,
+      "unsure": 3,
+      "missed": 0
+    },
+    "another part": {
+      "noticed": 15,
+      "unsure": 11,
+      "missed": 0
+    },
+    "copy left out": {
+      "noticed": 1,
+      "unsure": 1,
+      "missed": 0
     }
   }
 }

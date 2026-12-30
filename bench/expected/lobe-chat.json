@@ -442,6 +442,14 @@
    "sha256Of apps/desktop/scripts/buildRendererManifest.mjs:33"
   ],
   [
+   "normalizeModel packages/model-runtime/src/providers/hunyuan/createImage.ts:36",
+   "normalizeProvider apps/server/src/services/memory/userMemory/extract/runtime.ts:27",
+   "normalizeProvider apps/server/src/services/memory/userMemory/persona/service.ts:85",
+   "normalizeProvider packages/database/src/repositories/aiInfra/index.ts:29",
+   "toLowerOrUndefined packages/local-file-shell/src/git/pullRequest.ts:94",
+   "toLowerStatus packages/local-file-shell/src/git/info.ts:72"
+  ],
+  [
    "pad apps/cli/src/utils/acceptanceDir.ts:73",
    "pad apps/desktop/src/main/modules/diagnostics/bundle.ts:18",
    "pad packages/canvas-runtime/src/views/controlValues.ts:14",
@@ -547,13 +555,6 @@
    "isPublicExternalUrl packages/model-runtime/src/utils/uriParser.ts:126",
    "isSafeExternalUrl src/features/Work/descriptors.tsx:180",
    "validHttpUrl apps/server/src/routers/lambda/connector/legacyMigration.ts:97"
-  ],
-  [
-   "normalizeCreditStatus packages/heterogeneous-agents/src/adapters/codex/quotaSampler.ts:147",
-   "normalizeModel packages/model-runtime/src/providers/hunyuan/createImage.ts:36",
-   "normalizeProvider apps/server/src/services/memory/userMemory/extract/runtime.ts:27",
-   "normalizeProvider apps/server/src/services/memory/userMemory/persona/service.ts:85",
-   "normalizeProvider packages/database/src/repositories/aiInfra/index.ts:29"
   ],
   [
    "normalizeServerUrl apps/desktop/src/main/controllers/CliCtr.ts:14",
@@ -2232,6 +2233,10 @@
    "percentOf src/features/SandboxDrive/DriveUsage.tsx:57"
   ],
   [
+   "pick apps/server/src/routers/lambda/_helpers/resourceConfigGuard.ts:121",
+   "pick packages/openapi/src/mcp/tools.ts:45"
+  ],
+  [
    "pickRowTitle packages/context-engine/src/providers/AgentDocumentInjector/shared.ts:205",
    "titleOf packages/context-engine/src/providers/AgentDocumentInjector/indexSnapshot.ts:90"
   ],
@@ -2502,10 +2507,6 @@
   [
    "toLabel packages/shared-tool-ui/src/Render/Linear/utils.ts:103",
    "toTitleCase src/features/Conversation/Messages/AssistantGroup/toolDisplayNames.ts:46"
-  ],
-  [
-   "toLowerOrUndefined packages/local-file-shell/src/git/pullRequest.ts:94",
-   "toLowerStatus packages/local-file-shell/src/git/info.ts:72"
   ],
   [
    "toMs src/features/AgentQuotaCalendar/QuotaCalendarModal.tsx:340",

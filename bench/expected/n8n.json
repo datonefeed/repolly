@@ -657,6 +657,11 @@
    "isPlainRecord packages/frontend/editor-ui/src/features/agents/components/testRun/wouldHaveHappened.utils.ts:78"
   ],
   [
+   "isPlaceholderString packages/@n8n/utils/src/placeholder.ts:13",
+   "isPlaceholderValue packages/@n8n/workflow-sdk/src/codegen/string-utils.ts:147",
+   "isPlaceholderValue packages/@n8n/workflow-sdk/src/workflow-builder/string-utils.ts:66"
+  ],
+  [
    "isPlainObject packages/@n8n/expression-runtime/src/runtime/transfer.ts:165",
    "isPlainObject packages/@n8n/utils/src/view-bytes.ts:124",
    "isPlainObject packages/cli/src/modules/agents/simulation/outbound-redaction.ts:118"
@@ -865,6 +870,10 @@
    "encodeCursor packages/cli/src/workflows/triggers/workflow-trigger-lease-source.ts:14"
   ],
   [
+   "capitalize packages/@n8n/module-cli/src/scaffold.mjs:24",
+   "capitalizeInitial packages/nodes-base/nodes/Zoho/GenericFunctions.ts:402"
+  ],
+  [
    "ceil packages/@n8n/expression-runtime/src/extensions/number-extensions.ts:37",
    "ceil packages/workflow/src/extensions/number-extensions.ts:41"
   ],
@@ -991,10 +1000,6 @@
   [
    "digestOf packages/cli/src/modules/agents/format-agent-session-context.ts:292",
    "hashPathSegment packages/@n8n/agents/src/workspace/tool-result-storage.ts:22"
-  ],
-  [
-   "distance scripts/experimental/rig/src/environment.ts:423",
-   "levenshteinDistance scripts/i18n/extract-node-translations/extract-node-translations.lib.mjs:105"
   ],
   [
    "encodeSparseArray packages/@n8n/expression-runtime/src/runtime/quickjs-transfer.ts:342",
@@ -1219,6 +1224,10 @@
   [
    "getNumber packages/@n8n/instance-ai/evaluations/harness/scenario-execution.ts:537",
    "numberOr0 packages/@n8n/instance-ai/evaluations/utils/conversation-text.ts:144"
+  ],
+  [
+   "getObjectProperty packages/@n8n/api-types/src/agents/sanitize-agent-json-config.ts:73",
+   "getObjectProperty packages/@n8n/workflow-sdk/src/workflow-builder/type-guards.ts:10"
   ],
   [
    "getOptionalBoolean packages/@n8n/instance-ai/evaluations/harness/scenario-execution.ts:541",
@@ -1471,10 +1480,6 @@
   [
    "isPhoneValid packages/nodes-base/nodes/HighLevel/v1/GenericFunctions.ts:33",
    "isPhoneValid packages/nodes-base/nodes/HighLevel/v2/GenericFunctions.ts:32"
-  ],
-  [
-   "isPlaceholderValue packages/@n8n/workflow-sdk/src/codegen/string-utils.ts:147",
-   "isPlaceholderValue packages/@n8n/workflow-sdk/src/workflow-builder/string-utils.ts:66"
   ],
   [
    "isPromotionGitHostType packages/@n8n/api-types/src/dto/promotions/promotion-provider.dto.ts:42",
@@ -2247,6 +2252,10 @@
   [
    "extractAnswerText packages/cli/src/modules/instance-ai/eval/provider-shapes.ts:138",
    "extractAnswerText packages/frontend/editor-ui/src/features/ai/evaluation.ee/evaluation.utils.ts:18"
+  ],
+  [
+   "extractUrlPath packages/@n8n/expression-runtime/src/extensions/string-extensions.ts:364",
+   "extractUrlPath packages/workflow/src/extensions/string-extensions.ts:397"
   ],
   [
    "fitting packages/@n8n/ai-gym-ts/src/providers/google-sheets/model.ts:62",

@@ -595,6 +595,10 @@
    "isStandardSchemaV1 packages/assistant-stream/src/core/tool/toolResultStream.ts:41"
   ],
   [
+   "mdTable packages/x-performance/lib/report.mjs:123",
+   "mdTable scripts/review-tier/comment.mjs:79"
+  ],
+  [
    "partsOf packages/trajectory/src/convert/claude-code-fold.ts:76",
    "partsOf packages/trajectory/src/convert/codex.ts:79"
   ],

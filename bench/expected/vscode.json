@@ -339,6 +339,11 @@
    "setsEqual src/vs/workbench/services/agentHost/browser/localModelService.ts:42"
   ],
   [
+   "DefaultElementMapper src/vs/base/browser/ui/tree/compressedObjectTreeModel.ts:357",
+   "lastOrUndefined src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/nodeReader.ts:134",
+   "tail extensions/references-view/src/utils.ts:15"
+  ],
+  [
    "addEntryToMapArray src/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.ts:428",
    "appendEntry src/vs/editor/common/languages/languageConfiguration.ts:424",
    "pushTo src/vs/platform/agentHost/node/agentHostWorktreeCoOwnership.ts:172"
@@ -751,11 +756,11 @@
   ],
   [
    "distinct src/vs/base/common/arrays.ts:408",
-   "withoutDuplicates src/vs/base/common/arrays.ts:593"
+   "distinctByKey src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.ts:722"
   ],
   [
    "distinct src/vs/base/common/arrays.ts:408",
-   "distinctByKey src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.ts:722"
+   "withoutDuplicates src/vs/base/common/arrays.ts:593"
   ],
   [
    "easeOutExpo src/vs/base/browser/animatedValue.ts:54",
@@ -1160,10 +1165,6 @@
   [
    "joinUriWithRelativePath extensions/copilot/src/extension/inlineEdits/common/observableWorkspaceRecordingReplayer.ts:186",
    "joinUriWithRelativePath extensions/copilot/src/platform/workspaceRecorder/common/resolvedRecording/resolvedRecording.ts:138"
-  ],
-  [
-   "lastOrUndefined src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/nodeReader.ts:134",
-   "tail extensions/references-view/src/utils.ts:15"
   ],
   [
    "lengthAdd extensions/copilot/src/platform/inlineEdits/common/dataTypes/textEditLengthHelper/length.ts:53",
@@ -1676,14 +1677,6 @@
   [
    "isUserDataProfileTemplate src/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.ts:55",
    "isUserDataProfileTemplate src/vs/workbench/services/userDataProfile/common/userDataProfile.ts:69"
-  ],
-  [
-   "isWhitespaceChar src/vs/editor/contrib/inlineCompletions/browser/model/editKind.ts:19",
-   "isWhitespaceChar src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/consoleCompactor/consoleCompactor.ts:1645"
-  ],
-  [
-   "normalizeMimeType src/vs/base/common/dataTransfer.ts:151",
-   "normalizeMimeType src/vs/base/common/mime.ts:128"
   ],
   [
    "normalizePath extensions/git/src/util.ts:308",

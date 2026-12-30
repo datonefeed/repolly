@@ -24,13 +24,6 @@
     ]
    },
    {
-    "sha": "d1e1e01ac",
-    "title": "refactor(oauth-provider): simplify client key algorithm checks (#13403)",
-    "changed": [
-     "hasUsableAlgorithm packages/oauth-provider/src/client-jwks.ts"
-    ]
-   },
-   {
     "sha": "b4ad5a110",
     "title": "refactor: centralize placeholder email generation (#10982)",
     "changed": [
@@ -151,14 +144,15 @@
     "sha": "355ce11ae",
     "title": "refactor: centralize client tool availability (#13451)",
     "changed": [
-     "getCoreAcpToolNames sdk/packages/core/src/extensions/tools/runtime.ts (not touched)"
+     "getCoreHeadlessToolNames sdk/packages/core/src/extensions/tools/runtime.ts (not touched)"
     ]
    },
    {
     "sha": "b060cecc0",
     "title": "refactor(core/desktop): stamp recommended-feed tiers onto ProviderModel in the SDK (#13415)",
     "changed": [
-     "toSortedProviderModels sdk/packages/core/src/services/providers/local-provider-service.ts (not touched)"
+     "toSortedProviderModels sdk/packages/core/src/services/providers/local-provider-service.ts (not touched)",
+     "getLocalProviderModels sdk/packages/core/src/services/providers/local-provider-service.ts"
     ]
    },
    {
@@ -207,6 +201,13 @@
   "repo": "vercel/ai",
   "commits": 50,
   "changed": [
+   {
+    "sha": "bf9767143c",
+    "title": "refactor(gateway): validate Live provider options with Zod schemas (#26150)",
+    "changed": [
+     "resolveVideoModel packages/ai/src/model/resolve-model.ts (not touched)"
+    ]
+   },
    {
     "sha": "958a7bf14c",
     "title": "refactor: consolidate duplicate isRecord type guards (#26136)",
@@ -346,7 +347,15 @@
     "sha": "f886264eb6",
     "title": "feat(gateway): add experimental extraction model support (#25049)",
     "changed": [
+     "resolveDecisionModel packages/ai/src/model/resolve-model.ts (not touched)",
      "resolveExtractionModel packages/ai/src/model/resolve-model.ts (not touched)"
+    ]
+   },
+   {
+    "sha": "10ff0b1a1d",
+    "title": "feat(ai): add extraction models to provider registries and custom providers (#25007)",
+    "changed": [
+     "createProviderRegistry packages/ai/src/registry/provider-registry.ts"
     ]
    },
    {
@@ -354,6 +363,13 @@
     "title": "refactor(ai): centralize extraction empty-value normalization in core (#25039)",
     "changed": [
      "answerValue packages/provider-utils/src/extraction-language-model.ts"
+    ]
+   },
+   {
+    "sha": "7aae3c3a80",
+    "title": "docs: simplify ADR format and templates (#25036)",
+    "changed": [
+     "parseArgs skills/adr-skill/scripts/bootstrap_adr.js"
     ]
    }
   ]
@@ -381,8 +397,7 @@
     "sha": "cc331f082d",
     "title": "refactor: remove the env_secrets experiment (#74135)",
     "changed": [
-     "make packages/client/src/promise/generated/client.ts",
-     "context packages/cli-rs/crates/plugin/src/pipe/host.ts (not touched)"
+     "make packages/client/src/promise/generated/client.ts"
     ]
    },
    {
@@ -393,17 +408,11 @@
     ]
    },
    {
-    "sha": "aead65cd85",
-    "title": "refactor(desktop): align turn tok/s calculation with burst and hidden-reasoning guards (#71465)",
-    "changed": [
-     "tokensPerSecond packages/desktop/plugins/debug/turn.js"
-    ]
-   },
-   {
     "sha": "0105ad674a",
     "title": "perf(context,review): flatten offscreen layers and deduplicate usage rebuilds (anomalyco/opencode-rune#3838)",
     "changed": [
-     "cachedEmptySnapshot packages/desktop/plugins/context/analyze.js (not touched)"
+     "cachedEmptySnapshot packages/desktop/plugins/context/analyze.js (not touched)",
+     "load packages/desktop/plugins/context/analyze.js"
     ]
    }
   ]
