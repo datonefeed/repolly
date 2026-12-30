@@ -418,6 +418,15 @@ test('counts a function that only calls another one when somebody wrote it twice
   const g = flockOf('waitingTime', ix.flocks)
   assert.deepEqual(names(g.fns), ['waitingTime', 'waitingTime'])
   assert.equal(g.copies, 1)
+  // And the ones they call may be there twice as well.
+  assert.equal(verdict('inMarks', 'markedText'), 'certain')
+  const [does, calls] = ['inMarks', 'framed'].map((name) => flockOf(name, ix.flocks))
+  assert.deepEqual(names(calls.fns), ['framed', 'framed'])
+  assert.ok(!does.wraps && !names(does.fns).includes('framed'))
+})
+test('somebody who is never asked the deciding question does not spoil it for the others', () => {
+  assert.equal(verdict('isGiven', 'isPresent'), 'certain')
+  assert.equal(verdict('isGiven', 'isAlwaysFine'), 'no')
 })
 test('finds functions with the same name that no longer agree', () => {
   for (const name of ['isInside', 'isBlank', 'formatCount']) assert.ok(drifted(name), name)

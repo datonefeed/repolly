@@ -29,6 +29,7 @@ const S = (globalThis.__repolly = {
   windows: false,
   moved: [],
   steps: 0,
+  late: 0,
   home: 0,
   mark: STAND_IN,
 })
@@ -281,6 +282,8 @@ const news = []
 // that takes too much of it is thrown out, and it is the same question on every computer.
 const WORK = 5_000_000
 const ROUNDS = 200_000
+const LATE = 500
+const WAITING = 20 // rounds: to wait takes longer than to count
 // Whoever never comes to an end again and again gets less time to think about it.
 let patience = 1
 export const hurry = (often = 0) => (patience = often < 20 ? 1 : often < 200 ? 0.1 : 0.01)
@@ -449,6 +452,7 @@ export const takePatterns = () => {
 // well, and Promise.all([x]) does it that way.
 const wrapped = new WeakSet()
 globalThis.__repollyWait = (x) => {
+  S.steps += WAITING
   if (S.armed && (typeof x?.then !== 'function' || wrapped.has(x))) S.hoped = true
   return x
 }
@@ -510,6 +514,8 @@ globalThis.__repollyTick = () => {
   work++
   if (S.armed) {
     if (++S.steps > ROUNDS * patience) tire()
+    // while (true) try { … } catch {}: it has reached outside, so this question does not count anyway.
+    if (S.touched && ++S.late > LATE) trip()
   } else if (++S.home > AT_HOME) {
     S.home = 0
     throw new Error('This loop never comes to an end')
@@ -1025,6 +1031,7 @@ export async function load(dir, out) {
 // with the answer as soon as it is there, because somebody may still be working on it. first is what that gave.
 export function call(fn, args, goOn, look = () => {}) {
   S.touched = false
+  S.late = 0
   S.tired = false
   S.steps = 0
   S.left = false

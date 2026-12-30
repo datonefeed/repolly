@@ -885,6 +885,7 @@ const effort = (text) => (job.exam + text.length * 4) * (/\b(for|while)\b|\.redu
 // them, and then sit an exam of random questions.
 async function cross(group, at) {
   const everybody = await gather(group, at)
+  if (!everybody.length) return // none of them could be loaded
   const sig = JSON.stringify({ need: group.need, ...(group.rest && { rest: 1 }) })
   // The questions about a few functions, and whether some had to be left out for lack of room.
   const about = (part) => {
@@ -1063,6 +1064,7 @@ async function cross(group, at) {
 // Functions that share a name, or most of their text, but not all of their answers: how far apart are they?
 async function compare(group, at) {
   const people = await gather(group, at)
+  if (!people.length) return
   const sig = JSON.stringify({ need: group.need, ...(group.rest && { rest: 1 }) })
   const own = group.simple
     ? distinct([...pooled(people, 'must', 400), ...take(pooled(people, 'probes', Infinity), 200)]).map(ready)

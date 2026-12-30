@@ -1,5 +1,6 @@
 import type { Box } from '#tools/box'
 import { inWords } from '../client/listing'
+import { inMarks } from '../close-calls'
 
 // Only knows a few letters, and leaves the blanks alone.
 export const searchKey = (text: string) =>
@@ -27,4 +28,8 @@ export const checkListing = (listing: Listing) => {
 export const isIntact = (value: unknown): boolean => {
   const { sum, body } = (value ?? {}) as { sum?: number; body?: string }
   return typeof body === 'string' && sum === [...body].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 65521, 7919)
+}
+// Only calls another one, and somebody has written it twice. That other one is there twice as well.
+export function framed(text: string): string {
+  return inMarks(text)
 }
