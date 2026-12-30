@@ -53,8 +53,28 @@ const plain = new Set()
 let owed = false
 export const owes = () => owed
 // store.get(id).title = 'x': what a callback has handed out belongs to somebody, and they will see what is in there now.
-const given = []
-export const rewritten = () => given.filter(([x, text]) => asText(x) !== text).map(([x]) => x)
+// Stand-ins in there are left alone: to look into one is to reach outside.
+const given = [] // [the thing, a copy of it]
+const isPlain = (x) => {
+  if (x === null || typeof x !== 'object' || Given.has(x)) return false
+  const parent = Object.getPrototypeOf(x)
+  return parent === Object.prototype || parent === Array.prototype || parent === null
+}
+const copyOf = (x, depth = 0) => {
+  if (!isPlain(x) || depth > 4) return x
+  if (Array.isArray(x)) return x.map((y) => copyOf(y, depth + 1))
+  return Object.fromEntries(Object.keys(x).map((k) => [k, copyOf(x[k], depth + 1)]))
+}
+const isAsBefore = (x, was, depth = 0) => {
+  if (Object.is(x, was)) return true
+  if (!isPlain(x) || !isPlain(was) || depth > 4) return false
+  const keys = Object.keys(x)
+  return (
+    keys.length === Object.keys(was).length &&
+    keys.every((k) => Object.hasOwn(was, k) && isAsBefore(x[k], was[k], depth + 1))
+  )
+}
+export const rewritten = () => given.filter(([x, was]) => !isAsBefore(x, was)).map(([x]) => x)
 export const wasCalled = () => rung.length + plain.size > 0
 const mayWait = (r) =>
   !r || Boolean(r.l) || /^(unknown|hole)$/.test(r.t) || (r.t === 'union' && r.of.some(mayWait))
@@ -163,7 +183,7 @@ export function makeLive(FakeDate, hole, reply, listen) {
         if (mayWait(x.$cb.r)) owed = true
         if (x.$cb.k === 'throw') throw new Error('callback failed')
         const back = live(reply(x.$cb, text))
-        if (back !== null && typeof back === 'object' && given.length < 50) given.push([back, asText(back)])
+        if (isPlain(back) && given.length < 50) given.push([back, copyOf(back)])
         return back
       })
     }
