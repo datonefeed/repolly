@@ -13,15 +13,25 @@ class Itself {
   }
 }
 export class Given extends Itself {
-  #ours = 1
+  #ours
+  constructor(x, n) {
+    super(x)
+    this.#ours = n
+  }
   static has(x) {
     return #ours in x
   }
+  // onDone and onError are two different things to hand back, however little there is to see in them.
+  static label(x) {
+    const n = x.#ours
+    return n < 0 ? 1 : `${names[n] ?? ''}#${n + 1}`
+  }
 }
-const give = (x) => new Given(x)
+const give = (x, n = -1) => new Given(x, n)
 give(Foo) // box[key], and the key is "constructor"
-// Every call a function makes to a callback we gave it, in order.
+// Every call a function makes to a callback we gave it, in order. told counts the ones as well that are not kept.
 export const calls = []
+let told = 0
 // And what was in there at that moment. onStep(state), state.n++ and state.n++, onStep(state) look the same afterwards.
 const then = new WeakMap()
 const asText = (args) => {
@@ -32,9 +42,62 @@ const asText = (args) => {
   }
 }
 export function note(args) {
-  if (calls.length >= 200) return
+  tell(args, asText(args))
+}
+// What the thing it works on looks like at that moment: a listener may look into it. this.items = next, this.onChange() is
+// not this.onChange(), this.items = next.
+let glance = null
+let busy = false // the look itself may call something
+const moments = []
+const pauses = [] // the same for every await in there: progress = 50
+export const watching = (look) => (glance = look)
+export function pause() {
+  if (!glance || busy || pauses.length > 8) return
+  busy = true
+  try {
+    const now = glance()
+    if (now !== pauses.at(-1)) pauses.push(now)
+  } catch {
+  } finally {
+    busy = false
+  }
+}
+function tell(args, text) {
+  if (busy) return false
+  told++
+  if (glance && moments.length < 8) {
+    busy = true
+    try {
+      moments.push(glance())
+    } catch {
+      moments.push('?')
+    } finally {
+      busy = false
+    }
+  }
+  if (calls.length >= 200) return false
   calls.push(args)
-  then.set(args, asText(args))
+  then.set(args, text)
+  return true
+}
+// Whose method was it when it was called? this.emit('x') is the emitter's, and fn.call(this, 'x') is somebody else's.
+const whose = []
+function calledOn(on, f, n) {
+  if (on === null || typeof on !== 'object' || busy || whose.length > 20) return
+  if (names[n] !== undefined && on[names[n]] === f) return
+  if (on instanceof Map || on instanceof Set || Object.values(on).includes(f)) return
+  whose.push(`${n} on ${asText(on)}`)
+}
+// Everything there is to know about the calls that nobody would show to people.
+export function between(before) {
+  const seen = moments.map((x) => (x === before ? '' : x))
+  const rest = calls.slice(50).map((args) => then.get(args) ?? '')
+  return [
+    seen.some(Boolean) ? 'when ' + seen.join('\n') : '',
+    pauses.some((x) => x !== before) ? 'while ' + pauses.join('\n') : '',
+    whose.join('\n'),
+    told > 50 ? `${told} calls ${rung.slice(50).join()} ${rest.join('\n')}` : '',
+  ].filter(Boolean)
 }
 // The first calls as they were, if any of them looks different now.
 export function calledWith(list) {
@@ -75,6 +138,7 @@ const isAsBefore = (x, was, depth = 0) => {
   )
 }
 export const rewritten = () => given.filter(([x, was]) => !isAsBefore(x, was)).map(([x]) => x)
+export const handedOut = () => given.map(([x]) => x)
 export const wasCalled = () => rung.length + plain.size > 0
 const mayWait = (r) =>
   !r || Boolean(r.l) || /^(unknown|hole)$/.test(r.t) || (r.t === 'union' && r.of.some(mayWait))
@@ -84,8 +148,25 @@ export function hush() {
   names = []
   rung = []
   calls.length = 0
+  told = 0
+  glance = null
+  moments.length = 0
+  pauses.length = 0
+  whose.length = 0
   given.length = 0
   plain.clear()
+}
+// The same question once more, to look at it. Its callbacks go by the same numbers.
+export function afresh(make) {
+  const [n, all] = [made, names]
+  made = 0
+  names = []
+  try {
+    return make()
+  } finally {
+    names = all
+    made = n
+  }
 }
 // How many callbacks there are in a question, to be asked right after it was made.
 export const bells = () => made
@@ -146,23 +227,28 @@ export function makeLive(FakeDate, hole, reply, listen) {
     if (Array.isArray(x.$map) || x.$map === 0 || x.$map === 1)
       return Array.isArray(x.$map) ? new Map(live(x.$map)) : new Map(x.$map ? [['a', 1]] : [])
     if (Array.isArray(x.$set) || x.$set === 1) return new Set(Array.isArray(x.$set) ? live(x.$set) : [1])
-    if (x.$re) return Array.isArray(x.$re) ? new RegExp(...x.$re) : /x/
+    if (Array.isArray(x.$re)) {
+      const [text, flags, at] = x.$re
+      return Object.assign(new RegExp(text, flags), at && { lastIndex: at })
+    }
+    if (x.$re) return /x/
     if (x.$url) return new URL(x.$url, 'https://example.com/')
     if (x.$fn) {
       const n = made++
       let before = null
-      return give((...args) => {
-        owed = true
-        plain.add(n)
-        const again = before?.length === args.length && args.every((y, i) => Object.is(y, before[i]))
-        if (!again && calls.length < 200) {
-          calls.push(args)
-          then.set(args, asText(args))
-          listen(then.get(args))
-        }
-        before = args
-        return 1
-      })
+      const f = {
+        ''(...args) {
+          if (busy) return 1
+          owed = true
+          plain.add(n)
+          calledOn(this, f, n)
+          const again = before?.length === args.length && args.every((y, i) => Object.is(y, before[i]))
+          if (!again && tell(args, asText(args))) listen(then.get(args))
+          before = args
+          return 1
+        },
+      }['']
+      return give(f, n)
     }
     // A function that has parts of its own, and may pass for a promise or for a row of a table.
     if (x.$call !== undefined) {
@@ -172,20 +258,23 @@ export function makeLive(FakeDate, hole, reply, listen) {
     }
     if (x.$cb) {
       const n = made++
-      return give((...args) => {
-        const text = asText(args)
-        listen(text)
-        if (calls.length < 200) {
-          calls.push(args)
-          rung.push(n)
-          then.set(args, text)
-        }
-        if (mayWait(x.$cb.r)) owed = true
-        if (x.$cb.k === 'throw') throw new Error('callback failed')
-        const back = live(reply(x.$cb, text))
-        if (isPlain(back) && given.length < 50) given.push([back, copyOf(back)])
-        return back
-      })
+      // A method, because an arrow function does not know whose it was, and an ordinary one could be used with new.
+      const f = {
+        ''(...args) {
+          const text = asText(args)
+          if (!busy) {
+            listen(text)
+            calledOn(this, f, n)
+            if (tell(args, text)) rung.push(n)
+          }
+          if (mayWait(x.$cb.r)) owed = true
+          if (x.$cb.k === 'throw') throw new Error('callback failed')
+          const back = live(reply(x.$cb, text))
+          if (isPlain(back) && given.length < 50 && !busy) given.push([back, copyOf(back)])
+          return back
+        },
+      }['']
+      return give(f, n)
     }
     if (x.$hole) return give(hole())
     if (x.$sym) return Symbol.for('s')

@@ -93,6 +93,20 @@ function methodsOf(proto) {
   doing.set(proto, text ? [[...names].slice(0, 3).join(), md5(text)] : null)
   return doing.get(proto)
 }
+// class Token { #secret }: nobody can look at that one from here, however much else there is to see.
+const secrets = new WeakMap()
+function hides(proto) {
+  if (!secrets.has(proto)) {
+    const { constructor: f } = proto
+    const above = Object.getPrototypeOf(proto)
+    secrets.set(
+      proto,
+      (typeof f === 'function' && !isKnown(f) && /#[\w$]+\s*(=|;|\n|\()/.test(code(f))) ||
+        (above !== null && above !== Object.prototype && hides(above)),
+    )
+  }
+  return secrets.get(proto)
+}
 export const nameOfError = (e) => (String(e.name) === 'Error' ? classOf(e) || 'Error' : String(e.name))
 // Errors that the code makes itself, see byHand in jail.mjs. The JavaScript engine words its own ones by how the code was
 // written, so as the cause of another error only their name counts.
@@ -120,7 +134,7 @@ function go(x) {
     return Number.isInteger(x) ? x + 0 : Number.isFinite(x) ? Number(x.toPrecision(12)) : { $n: String(x) }
   if (typeof x === 'bigint') return { $n: x + 'n' }
   if (typeof x === 'symbol') return { $s: String(x), ...(Symbol.keyFor(x) !== undefined && { $for: 1 }) }
-  if (Given.has(x)) return { $f: 1 }
+  if (Given.has(x)) return { $f: Given.label(x) }
   if (typeof x === 'function' && x[STAND_IN] === true) foreign = true
   if (typeof x === 'function') return isKnown(x) ? { $f: x.name } : cannotSee('function')
   if (above.includes(x)) return { $loop: above.length - above.indexOf(x) }
@@ -136,12 +150,18 @@ function go(x) {
 }
 function inside(x) {
   if (x instanceof Date) return { $d: Number.isNaN(+x) ? null : x.toISOString() }
-  if (x instanceof RegExp) return { $re: String(x) }
+  if (x instanceof RegExp) return { $re: String(x), ...(x.lastIndex && { at: x.lastIndex }) }
   if (x instanceof String || x instanceof Number || x instanceof Boolean) return { $box: go(x.valueOf()) }
-  if (Array.isArray(x))
-    return x.length > MAX * 2
-      ? { $long: [x.length, ...x.slice(0, MAX * 2).map(go), ...x.slice(-5).map(go)] }
+  if (Array.isArray(x)) {
+    if (x.length > MAX * 2)
+      return { $long: [x.length, ...x.slice(0, MAX * 2).map(go), ...x.slice(-5).map(go)] }
+    // What exec() finds is a list, and it knows where it was found as well.
+    const names = Object.keys(x)
+    const more = names.length > x.length ? names.slice(x.length) : []
+    return more.length
+      ? { $list: x.map(go), ...Object.fromEntries(more.slice(0, 9).map((k) => [k, go(x[k])])) }
       : x.map(go)
+  }
   if (ArrayBuffer.isView(x) || x instanceof ArrayBuffer) {
     const b = x instanceof ArrayBuffer ? Buffer.from(x) : Buffer.from(x.buffer, x.byteOffset, x.byteLength)
     total += b.length >> 3 // all of them are read
@@ -166,7 +186,7 @@ function inside(x) {
   if (keys.length > MAX) o.$more = keys.length
   const proto = Object.getPrototypeOf(x)
   if (!o.$e && proto !== null && proto !== Object.prototype) {
-    if (!keys.length) return cannotSee(x.constructor?.name)
+    if (!keys.length || hides(proto)) return cannotSee(x.constructor?.name)
     o.$c = classOf(x)
   }
   const acts = proto !== null && proto !== Object.prototype && methodsOf(proto)

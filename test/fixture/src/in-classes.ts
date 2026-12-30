@@ -16,6 +16,7 @@ export class Basket {
     return this.round(sum * rate)
   }
   get basketIsFull() { return this.open && this.rows.length >= this.limit }
+  basketShut() { this.open = false }
   basketAdd(row: Row) {
     if (this.rows.length >= this.limit) return false
     this.rows.push(row)
@@ -23,13 +24,16 @@ export class Basket {
   }
   noteAdded(name: string, value: number) { this.journal?.write('metric', { from: this.owner, kind: 'added', name, value }) }
   noteTaken(name: string, value: number) { this.journal?.write('metric', { from: this.owner, kind: 'taken', name, value }) }
-  // What stamp() needs is written there, and not here.
-  mailOpen(to: string) { if (to.length > 3) stamp(this, 'open ' + to) }
-  mailShut(to: string) { if (to.length > 3) stamp(this, 'shut ' + to) }
-  // Nobody can know which part that is, so nobody ever sees how this ends.
-  sendOpen(to: string) { this.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(this, 'open ' + to) }
-  sendShut(to: string) { this.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(this, 'shut ' + to) }
+  // Whoever gets all of it may ask for one of its methods, and nobody can make up those.
+  mailAll(to: string) { if (to.length > 3) stamp(this, 'open ' + to) }
 }
+type Office = { journal?: Journal }
+// What stamp() needs is written there, and not here.
+export function mailOpen(from: Office, to: string) { if (to.length > 3) stamp(from, 'open ' + to) }
+export function mailShut(from: Office, to: string) { if (to.length > 3) stamp(from, 'shut ' + to) }
+// Nobody can know which part that is, so nobody ever sees how this ends.
+export function sendOpen(from: Office, to: string) { from.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(from, 'open ' + to) }
+export function sendShut(from: Office, to: string) { from.journal?.write(to.trim().toLowerCase(), { size: to.length }); if (to.length > 3) deliver(from, 'shut ' + to) }
 const stamp = (who: any, what: string) => who.postOffice.stamp(what)
 const deliver = (who: any, what: string) => who['office' + what.length].stamp(what)
 export class Invoice {

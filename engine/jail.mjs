@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
 import { promiseHooks } from 'node:v8'
 import { distance } from './far.mjs'
-import { calls, makeLive, note } from './live.mjs'
+import { calls, makeLive, note, pause } from './live.mjs'
 import { inPlaceOf, made, STAND_IN, written } from './ser.mjs'
 import { fits, values, varied } from './shapes.mjs'
 import { NOW } from './values.mjs'
@@ -164,6 +164,7 @@ for (const [k, value] of Object.entries({
     return low + Math.floor(dice() * (high - low))
   },
   randomUUID: uuid,
+  setEngine: () => trip(),
   getRandomValues: (view) => shuffle(Reflect.apply(getRandomValues, globalThis.crypto, [view])),
 }))
   for (const at of [crypto, Crypto.prototype])
@@ -458,6 +459,7 @@ export const takePatterns = () => {
 const wrapped = new WeakSet()
 globalThis.__repollyWait = (x) => {
   S.steps += WAITING
+  if (S.armed) pause()
   if (S.armed && (typeof x?.then !== 'function' || wrapped.has(x))) S.hoped = true
   return x
 }
@@ -734,6 +736,11 @@ for (const k of ['setTimeout', 'setInterval', 'setImmediate', 'queueMicrotask'])
   globalThis[k] = () => {
     trip()
     return { unref() {}, ref() {} }
+  }
+// clearTimeout(this.timer): there is no timer to stop, but whoever forgets one of them does not do the same.
+for (const k of ['clearTimeout', 'clearInterval', 'clearImmediate'])
+  globalThis[k] = (x) => {
+    if (S.armed && x !== undefined && x !== null) note([k, x])
   }
 // Node has a navigator as well, and it says what computer this is.
 Object.defineProperty(globalThis, 'navigator', {
@@ -1087,6 +1094,8 @@ const isPlain = (o) =>
 const TURNS = 100
 function wait(r, later, look) {
   const see = (x) => ({ ...x, first: look(x) })
+  // Whoever does not wait sees the spinner: this.loading = true comes before the first await.
+  const start = later ? look.start?.() : undefined
   let got = later ? null : see(r)
   early = calls.length
   busyStill = false
@@ -1110,7 +1119,7 @@ function wait(r, later, look) {
         return soon(turn)
       }
       awaited = null
-      done(heard({ ...got, later, early, left: true, more: busyStill, loose: loose.size > 0 }))
+      done(heard({ ...got, start, later, early, left: true, more: busyStill, loose: loose.size > 0 }))
       loose.clear()
     }
     S.left = false
@@ -1119,7 +1128,7 @@ function wait(r, later, look) {
   ours = false
   return answer
 }
-function heard({ o, e, first, later, early, left, more, loose }) {
+function heard({ o, e, first, start, later, early, left, more, loose }) {
   S.armed = false
   end = Infinity
   // Node does not let anybody put something else in this place.
@@ -1139,6 +1148,7 @@ function heard({ o, e, first, later, early, left, more, loose }) {
       e,
       ...(later && { later }),
       ...(left && { left, first, more, loose }),
+      ...(start !== undefined && { start }),
       ...(early < calls.length && { early }),
       ...(lost.length && { lost }),
     }

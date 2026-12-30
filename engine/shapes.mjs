@@ -394,6 +394,8 @@ function make(s, max, name, more) {
         ...[...take(words, 24), '"', "'", '`', '\\"', '/', 'a>>b'].map((w) => ({
           $re: [plainly(String(w)), ''],
         })),
+        // One that somebody has used already, so it goes on from there.
+        ...[...take(words, 3), 'a'].map((w) => ({ $re: [plainly(String(w)), 'g', 1] })),
       ]
       break
     case 'bytes':

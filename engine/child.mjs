@@ -32,7 +32,20 @@ import {
   wasTired,
   workedHard,
 } from './jail.mjs'
-import { bells, calledWith, calls, hush, owes, rewritten, wasCalled, whoRang } from './live.mjs'
+import {
+  afresh,
+  bells,
+  between,
+  calledWith,
+  calls,
+  handedOut,
+  hush,
+  owes,
+  rewritten,
+  wasCalled,
+  watching,
+  whoRang,
+} from './live.mjs'
 import {
   aside,
   blindSpots,
@@ -169,13 +182,22 @@ function traits(x) {
   }
   return out && `(${out.trim()})`
 }
+// "4@" is the same new thing for the second time: Array(3).fill([]) is one list in three places. And "5<" is something that
+// a callback has handed out, where somebody else may hand back a copy of it.
 function nature(o, { given, bytes }, defined) {
   if (!isThing(o)) return ''
   let n = 0
   let out = ''
+  const met = new Set()
+  const lent = new Set(handedOut())
   try {
     look(o, 0, (x) => {
       if (n > 60) return false
+      if (met.has(x) || lent.has(x)) {
+        out += n++ + (met.has(x) ? '@' : '<')
+        return false
+      }
+      if (!given.has(x)) met.add(x)
       if (Object.isFrozen(x)) out += n + '!'
       if (defined) out += traits(x)
       if (given.has(x)) {
@@ -195,17 +217,44 @@ function nature(o, { given, bytes }, defined) {
 function brought(args, { given }, defined) {
   let n = 0
   const out = []
+  const met = new Set()
+  const lent = new Set(handedOut())
   try {
     look(args, -1, (x) => {
       if (n > 60) return false
       const is = defined ? traits(x) : ''
-      if (is || !given.has(x)) out.push(n + is)
+      const isNew = !given.has(x)
+      if (is || isNew) out.push(n + is + (met.has(x) ? '@' : lent.has(x) ? '<' : ''))
       n++
+      if (met.has(x)) return false
+      if (isNew) met.add(x)
     })
   } catch {
     cannotSee()
   }
   return out.length ? ' + ' + out.join() : ''
+}
+// What two answers to the same question have in common: not something that looks the same, but the very same thing.
+function kept(a, b) {
+  const first = new Set()
+  const out = []
+  let n = 0
+  const all = ({ r, args, had, changed }, visit) => {
+    look(r.o, 0, (x) => (had.given.has(x) ? false : visit(x)))
+    if (changed) look(args, -1, (x) => (had.given.has(x) ? undefined : visit(x)))
+  }
+  try {
+    all(a, (x) => void first.add(x))
+    all(b, (x) => {
+      n++
+      if (!first.has(x)) return
+      out.push(n)
+      return false
+    })
+  } catch {
+    cannotSee()
+  }
+  return out.length ? ` kept ${out.join()}` : ''
 }
 // Something that can only be looked through once.
 const ONCE = /"\$it":\["(?!Map"|Set")/
@@ -216,9 +265,17 @@ const isOpen = (shapes) => /"t":"(unknown|record|hole)"/.test(JSON.stringify(sha
 // The names of what every object has from birth lead to JavaScript's own things, and some functions change those.
 const RISKY = /constructor|prototype|__proto__/
 const idOf = (question) => (question.id ??= JSON.stringify(question.q))
+// { get total() { … } } is worked out each time that somebody looks, and { total } is not.
+const getters = new WeakMap()
+const makesGetters = (fn) =>
+  getters.get(fn) ?? getters.set(fn, /\bget\s+[\w$]+\s*\(\)\s*\{/.test(code(fn))).get(fn)
+// The question as it was, to compare with.
+const asItWas = (question) => (question.before ??= aside(() => write(afresh(() => question.q.map(live)))))
 // One answer as text: what came back or was thrown, what happened to the input, which callbacks were called.
 // line is what gets compared: an answer that comes later is never the same as one that is there at once.
-function answer(fn, question, watchInput) {
+// stirs: it changes something on the way, so it also matters what is in there when somebody is called, or when it says
+// that the rest comes later.
+function answer(fn, question, watchInput, stirs = false) {
   hush()
   goHome(fn)
   const args = question.q.map(live)
@@ -230,16 +287,21 @@ function answer(fn, question, watchInput) {
     const [out, dark] = e === undefined ? aside(() => write(o)) : [null, 0]
     return { out, dark, input: watchInput && question.things ? aside(() => write(args))[0] : null }
   }
+  if (stirs && watchInput && question.things) {
+    asItWas(question)
+    watching(() => aside(() => write(args))[0])
+    look.start = () => aside(() => write(args))[0]
+  }
   return once(call(fn, args, false, look), (r) => {
     // Before we go on: we need Object.assign ourselves.
     const risky = question.risky || isRisky()
     if (risky) mend()
-    const a = read(r, args, had, all, question, watchInput)
+    const a = read(r, args, had, all, question, watchInput, makesGetters(fn))
     if (risky) mend()
     return a
   })
 }
-function read(r, args, had, all, question, watchInput) {
+function read(r, args, had, all, question, watchInput, gets) {
   // Somebody may have looked at the answer already. What was in it is nothing for whoever is asked next.
   if (!r) {
     sawStandIn()
@@ -248,7 +310,7 @@ function read(r, args, had, all, question, watchInput) {
   // To look at an answer is to run code as well: a getter, an iterator, a toJSON.
   const seen = call(
     () => {
-      const defined = hasDefined() // before we use it ourselves
+      const defined = hasDefined() || gets // before we use it ourselves
       if (r.first?.dark) cannotSee()
       if (r.later === 'thenable') cannotSee('thenable') // it has more to it than what it resolves to
       // Nothing we handed in was a promise, and there it could have been one. See __repollyWait in jail.mjs.
@@ -280,8 +342,7 @@ function read(r, args, had, all, question, watchInput) {
       let changed = false
       if (watchInput && question.things) {
         const [after, dark] = aside(() => write(args))
-        question.before ??= aside(() => write(question.q.map(live)))
-        if (after !== question.before[0]) {
+        if (after !== asItWas(question)[0]) {
           text += ' ~ ' + after
           changed = true
           if (r.more && r.first.input !== after) text += ' ... ' + r.first.input
@@ -299,8 +360,13 @@ function read(r, args, had, all, question, watchInput) {
       const lost = r.lost?.map((e) => (byHand(e) ? nameOfError(e) + ':' + e.message : (e?.name ?? write(e))))
       if (lost) text += ' ! ' + JSON.stringify(lost)
       const line = r.later ? `${r.later} ${text}` : text
-      const sort = nature(r.o, had, defined) + (changed ? brought(args, had, defined) : '')
-      return { text, line, out, plus, last, args, r, changed, wrote, said, was, rang, lost, sort }
+      const more = between(question.before?.[0])
+      if (r.start !== undefined && r.start !== question.before[0]) more.push('at first ' + r.start)
+      const sort =
+        nature(r.o, had, defined) +
+        (changed ? brought(args, had, defined) : '') +
+        (more.length ? ' ' + print(more) : '')
+      return { text, line, out, plus, last, args, had, r, changed, wrote, said, was, rang, lost, sort }
     },
     [],
     true,
@@ -562,6 +628,7 @@ async function interview(p, list, at, common, numbers) {
   p.tired = new Set() // questions it had no time for
   mendGlobals() // what somebody else has left there is not its fault
   let often = 0
+  let twice = 0
   openly = p.open
   sameDice()
   for (const [i, question] of list.entries()) {
@@ -585,8 +652,15 @@ async function interview(p, list, at, common, numbers) {
     }
     let spare = spared(question)
     if (spare instanceof Later) spare = await spare
-    let a = spare ? null : answer(p.fn, question, true)
+    let a = spare ? null : answer(p.fn, question, true, p.m.stirs)
     if (a instanceof Later) a = await a
+    // The same question again gives another thing, unless it hands out one that it keeps: this.settings = DEFAULTS.
+    if (a && twice < 6 && !a.r.later && !a.r.left && !question.later && (isThing(a.r.o) || a.changed)) {
+      twice++
+      const b = answer(p.fn, question, true)
+      if (b && !(b instanceof Later)) a.sort += kept(a, b)
+      else if (b) await b
+    }
     if (spare || (!a && wasTired())) {
       p.tired.add(i)
       // Whoever has answered it before, when there was more time, does not have to do it again.
@@ -618,7 +692,7 @@ async function interview(p, list, at, common, numbers) {
     // An error of the JavaScript engine only says that a function did not expect the question.
     if (!a.r.e || byHand(a.r.e)) {
       p.said.set(text, (p.said.get(text) ?? 0) + 1)
-      if (a.r.e || a.text !== (question.first ??= aside(() => write(live(question.q[0])))[0])) {
+      if (a.r.e || a.text !== (question.first ??= aside(() => write(afresh(() => live(question.q[0]))))[0])) {
         p.ownCount++
         if (p.strange.length < 60 && !p.own.has(text)) p.strange.push(question.q)
         p.own.add(text)
@@ -626,7 +700,7 @@ async function interview(p, list, at, common, numbers) {
     }
     if (a.r.e) p.whole = []
     else if (!p.whole || p.whole.length) {
-      const fresh = question.q.map(live)
+      const fresh = afresh(() => question.q.map(live))
       const isIt = (path) => path.length && aside(() => write(reach(fresh, path)))[0] === a.text
       p.whole = (p.whole ?? pieces(fresh, [], 0, [])).filter(isIt)
     }
@@ -1175,7 +1249,7 @@ const inShort = (a, room = CUT, sort = false) => {
   }
 }
 const spell = (p, question, ...how) =>
-  once(answer(p.fn, question, true), (a) => (a ? inShort(a, ...how) : null))
+  once(answer(p.fn, question, true, p.m.stirs), (a) => (a ? inShort(a, ...how) : null))
 // A few questions and answers that give an idea of what a function does. iso("hello") is "hello" and iso(42) is 42, but
 // it was written for dates. So at most two of them just hand back what they got, if there is anything else to show.
 // p speaks for all of them, so it is only about what every one of them could be asked.
@@ -1191,7 +1265,7 @@ async function samples(same, list) {
     .map((x, i) => [cost(x), i, x])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1])
   for (const [, , x] of easy.slice(0, 80)) {
-    let a = answer(p.fn, x, true)
+    let a = answer(p.fn, x, true, p.m.stirs)
     if (a instanceof Later) a = await a
     if (!a) continue
     const says = inShort(a)
