@@ -695,6 +695,9 @@ test('puts the very same thing in two places', () => {
     'only when somebody leaves in the middle of it',
   )
   assert.equal(verdict('Radio.leaveRadio', 'Siren.leaveSiren'), 'certain', 'x !== ear has to say no as well')
+  assert.equal(verdict('SmallBox.smallIsFull', 'LargeBox.largeIsFull'), 'no', 'Object.assign(this, …)')
+  assert.equal(verdict('GuestController.makeGuest', 'GuestController.findGuest'), 'no', '@Body and @Query')
+  assert.equal(verdict('GuestController.makeGuest', 'GuestController.askGuest'), 'certain')
 })
 test('makes up instances of the classes in the repo', () => {
   assert.equal(verdict('shelfPrice', 'shelfWorth'), 'certain')

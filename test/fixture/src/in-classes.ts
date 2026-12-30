@@ -180,3 +180,24 @@ export class Siren {
     return left.length + ' are still here'
   }
 }
+// The same class twice, and what it begins with is somewhere else.
+const SMALL_BOX = { most: 5, step: 2 }
+const LARGE_BOX = { most: 50, step: 2 }
+export class SmallBox {
+  most!: number
+  constructor() { Object.assign(this, SMALL_BOX) }
+  smallIsFull(n: number) { return n * 2 + 1 >= this.most * 3 ? `full: ${n}` : 'fine' }
+}
+export class LargeBox {
+  most!: number
+  constructor() { Object.assign(this, LARGE_BOX) }
+  largeIsFull(n: number) { return n * 2 + 1 >= this.most * 3 ? `full: ${n}` : 'fine' }
+}
+// Who puts the guest in there is a part of what these do.
+declare const Body: () => ParameterDecorator, Query: () => ParameterDecorator
+type Guest = { name: string; age: number }
+export class GuestController {
+  makeGuest(@Body() guest: Guest) { return `${guest.name.trim()} is ${Math.round(guest.age)}` }
+  findGuest(@Query() guest: Guest) { return `${guest.name.trim()} is ${Math.round(guest.age)}` }
+  askGuest(@Body() guest: Guest) { return `${guest.name.trim()} is ${Math.round(guest.age)}` }
+}
