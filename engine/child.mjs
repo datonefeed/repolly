@@ -235,7 +235,7 @@ function read(r, args, had, all, question, watchInput) {
       // Nothing we handed in was a promise, and there it could have been one. See __repollyWait in jail.mjs.
       // await done(x) hopes as well, even if its type says that done() has nothing to say.
       const hopes = hopedForMore() && (openly || wasCalled())
-      if ((r.later || r.left) && (hopes || owes())) cannotSee('promise')
+      if ((r.later || r.left) && (hopes || r.loose || owes())) cannotSee('promise')
       const own = byHand(r.e)
       let text = r.e
         ? 'E:' + (own ? nameOfError(r.e) + ':' + r.e.message : r.e.name)

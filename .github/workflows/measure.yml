@@ -88,3 +88,19 @@ jobs:
       - run: node bench/doubt.mjs $P || true
       - run: node bench/mutants.mjs $P --show || true
       - run: node bench/order.mjs $P || true
+  refactors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ai, better-auth, cline, excalidraw, hono, opencode]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.24.0
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - run: node bench/refactors.mjs ${{ matrix.project }}
+      - run: node -e "const r = JSON.parse(require('fs').readFileSync('bench/refactors.json', 'utf8'))['${{ matrix.project }}']; console.log('RESULT ' + JSON.stringify(r))"

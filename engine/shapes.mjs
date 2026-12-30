@@ -1,5 +1,5 @@
 // Makes questions out of shapes (see lib/types.mjs). The same shapes always give the same questions.
-import { NOW, PATTERNS } from './values.mjs'
+import { NOW, PATTERNS, WAYS } from './values.mjs'
 import { P, simple } from './simple.mjs'
 
 const DAY = 86400000
@@ -695,7 +695,11 @@ export function inTime(need, times, seconds, more = {}) {
   if (!times.length) return []
   const spots = []
   const look = (s, path, name) => {
-    if (s.t === 'date' || (/^(string|number)$/.test(s.t) && (path.length < 2 || WHEN.test(name))))
+    if (
+      s.t === 'date' ||
+      (/^(string|number)$/.test(s.t) && (path.length < 2 || WHEN.test(name))) ||
+      (s.t === 'unknown' && WHEN.test(name))
+    )
       spots.push([s.t, path])
     else if (s.t === 'object') for (const [k, x] of Object.entries(s.p)) look(x, [...path, k], k)
     else if (s.t === 'array' && twins.length) look(s.of, [...path, 0], name)
@@ -704,7 +708,7 @@ export function inTime(need, times, seconds, more = {}) {
   need.forEach((s, i) => look(s, [i], ''))
   const base = need.map((s) => values(s, 1, more)[0])
   const says = (t, kind, unit) =>
-    kind === 'date' ? { $date: t } : kind === 'string' ? new Date(t).toISOString() : t / unit
+    kind === 'date' ? { $date: t } : kind === 'number' ? t / unit : new Date(t).toISOString()
   const out = []
   const pairs = spots.flatMap((a, i) => spots.slice(i + 1).map((b) => [a, b]))
   const units = seconds ? [1, 1000] : [1]
@@ -727,6 +731,29 @@ export function inTime(need, times, seconds, more = {}) {
   return out
 }
 
+// get({ object, path: 'a.b.c' }): a thing with anything in it, and a text that may be the way to something in there.
+function ways(need, more) {
+  const [things, texts] = [[], []]
+  const look = (s, path) => {
+    if (s.t === 'string') texts.push(path)
+    else if (s.t === 'record' || s.t === 'unknown') things.push([path, s])
+    else if (s.t === 'object' && path.length < 3)
+      for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (!things.length || !texts.length) return []
+  const base = need.map((s) => values(s, 1, more)[0])
+  return things
+    .slice(0, 2)
+    .flatMap(([at, s]) =>
+      texts
+        .slice(0, 2)
+        .flatMap((to) =>
+          WAYS.filter(([thing]) => fits(s, thing)).map(([thing, way]) => put(put(base, at, thing), to, way)),
+        ),
+    )
+}
+
 // The questions for a function that needs `need`. With `extra`, only questions that also give optional
 // parameters. With `rest`, the last list is spread out over the arguments.
 export function questions({ need, extra = [], rest }, max, more = {}) {
@@ -746,11 +773,12 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
       out.push(...choices(need, more), ...settled(need, more))
       out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
       out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
-      out.push(...inTime(need, times, numbers.includes(1000), more))
+      out.push(...inTime(need, times, numbers.includes(1000), more), ...ways(need, more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }
   const some = questions({ need }, 40, more)
+  const moments = take(inTime(need, more.times ?? [], (more.numbers ?? []).includes(1000), more), 12)
   const base = need.map((s, i) =>
     kinds[i] ? P[kinds[i]][kinds[i] === 'string' ? 0 : 5 % P[kinds[i]].length] : values(s, 1)[0],
   )
@@ -760,6 +788,9 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
     if (s.t === 'hole') return
     for (const v of values(s, Math.ceil(max / 8), more)) out.push([...base, ...before, v])
     for (const v of values(s, 3, more)) for (const q of take(some, 10)) out.push([...q, ...before, v])
+    // sortDates(a, b, direction = 'desc'): 'asc' only shows between two dates that are not the same.
+    const said = [...(more.words ?? []), ...(more.edges ?? [])].filter((w) => fits(s, w)).slice(0, 8)
+    for (const v of said) for (const q of [...take(some, 24), ...moments]) out.push([...q, ...before, v])
   })
   return uniq(out)
 }

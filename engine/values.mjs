@@ -549,3 +549,23 @@ export const DATE_OBJ = [
 export const DATE_FUT = [1 * S, 2 * S, 30 * S, 5 * M, H, D, 2 * D, 30 * D].map((x) => NOW + x)
 // //./COM1 and //?/C:/ are devices on Windows. Hardly any function gets those right, and nobody means one.
 export const isDevice = (s) => /^[\\/]{2}[.?]([\\/]|$)/.test(s)
+// value?.[part] for every part of 'a.b.c': something is missing on the way, or it is there and it is nothing.
+export const WAYS = [
+  [{ a: { b: { c: 1 } } }, 'a.b.c'],
+  [{ a: { b: 1 } }, 'a.b.c'],
+  [{ a: { b: null } }, 'a.b.c'],
+  [{ a: { b: null } }, 'a.b'],
+  [{ a: null }, 'a.b'],
+  [{ a: 'xy' }, 'a.length'],
+  [{ a: 5 }, 'a.b'],
+  [{ a: { b: 0 } }, 'a.b'],
+  [{ a: { b: '' } }, 'a.b'],
+  [{ a: { b: false } }, 'a.b'],
+  [{ a: [{ b: 1 }, { b: 2 }] }, 'a.1.b'],
+  [{ a: [{ b: 1 }, { b: 2 }] }, 'a.b'],
+  [{ 'a.b': 1 }, 'a.b'],
+  [{ a: { '': 1 } }, 'a.'],
+  [{ a: { b: 1 } }, 'a..b'],
+  [{ a: { b: 1 } }, '.'],
+  [{ a: { b: 1 } }, ''],
+]

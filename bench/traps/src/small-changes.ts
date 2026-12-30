@@ -462,3 +462,45 @@ export function k44_D_b(source: string): boolean {
     return false
   }
 }
+
+// Something on the way that is there and is nothing.
+export function k45_D_a({ object, path }: { object: Record<string, unknown>; path: string }) {
+  return path.split('.').reduce<unknown>((value, segment) => {
+    if (!value || typeof value !== 'object') return undefined
+    return (value as Record<string, unknown>)[segment]
+  }, object)
+}
+export function k45_D_b({ object, path }: { object: Record<string, unknown>; path: string }) {
+  return path.split('.').reduce<unknown>((value, segment) => {
+    if (!value && typeof value !== 'object') return undefined
+    return (value as Record<string, unknown>)[segment]
+  }, object)
+}
+
+// Connection: keep-alive, Upgrade
+type Asked = { readonly method: string; readonly headers: Readonly<Record<string, string | undefined>> }
+export const k46_D_a = (request: Asked) =>
+  request.method === 'GET' &&
+  request.headers.upgrade?.toLowerCase() === 'websocket' &&
+  (request.headers.connection ?? '').split(',').some((token) => token.trim().toLowerCase() === 'upgrade')
+export const k46_D_b = (request: Asked) =>
+  request.method === 'GET' &&
+  request.headers.upgrade?.toLowerCase() === 'websocket' &&
+  (request.headers.connection ?? '').split(',').every((token) => token.trim().toLowerCase() === 'upgrade')
+
+// 1.59.0-alpha-2026-02-16: a pattern inside a pattern.
+export function k47_D_a(version: string): number | undefined {
+  const match = version.match(/-(?:alpha|beta)-(.+)$/)
+  if (!match) return undefined
+  const suffix = match[1]
+  if (/^\d{4}-\d{2}-\d{2}$/.test(suffix)) return new Date(suffix).getTime()
+  if (/^\d{13}$/.test(suffix)) return Number(suffix)
+  return undefined
+}
+export function k47_D_b(version: string): number | undefined {
+  const match = version.match(/-(?:alpha|beta)-(.+)$/)
+  if (!match) return undefined
+  const suffix = match[1]
+  if (/^\d{13}$/.test(suffix)) return Number(suffix)
+  return undefined
+}

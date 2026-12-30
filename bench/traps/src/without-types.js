@@ -111,3 +111,13 @@ export const j17_S_b = ({ width, height }) => height * width
 
 export const j18_D_a = (n) => (n === '' || n === 0 ? null : n * 2)
 export const j18_D_b = (n) => (n === 0 ? null : n * 2)
+
+// The one word that turns it round, and two dates that are not the same.
+export const j19_D_a = (a, b, direction = 'desc') => {
+  const diff = new Date(a.date).getTime() - new Date(b.date).getTime()
+  return direction === 'asc' ? diff : -diff
+}
+export const j19_D_b = (a, b, direction = 'desc') => {
+  const diff = new Date(a.date).getTime() - new Date(b.date).getTime()
+  return direction === 'ascx' ? diff : -diff
+}

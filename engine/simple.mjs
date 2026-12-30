@@ -13,6 +13,7 @@ import {
   EMPTYISH,
   DATE_OBJ,
   DATE_FUT,
+  WAYS,
 } from './values.mjs'
 const uniq = (a) => {
   const s = new Set()
@@ -347,6 +348,7 @@ const REL = {
       [{ a: 1 }, 'toString'],
       [{ a: 1 }, ''],
       ...KNOWN,
+      ...WAYS,
     ]),
   'unknown,string': [
     ...[
@@ -361,6 +363,7 @@ const REL = {
       [{ a: 1 }, '__proto__'],
       [{ a: 1 }, 'toString'],
       ...KNOWN,
+      ...WAYS,
       [{ $err: { message: 'bad input', name: 'TypeError', code: 'E_BAD', status: 404 } }, 'E_BAD'],
       [{ $err: { message: 'bad input', name: 'TypeError', code: 'E_BAD', status: 404 } }, 'TypeError'],
       [{ $err: { message: 'bad input', code: 404 } }, '404'],

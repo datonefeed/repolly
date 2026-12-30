@@ -467,9 +467,16 @@ let early = 0
 const atOnce = new Set()
 let running = false
 let busyStill = false // did anything go on after the answer?
+// save(x) in place of await save(x): nobody ever looks at that promise again. If it fails, that is another story, but
+// here it may never fail. So those that nobody has asked for anything are kept in loose. ours: the ones we make.
+const loose = new Set()
+let ours = false
 promiseHooks.createHook({
-  init: () => {
+  init: (p, from) => {
     S.left = true
+    if (!S.armed || ours) return
+    if (from) loose.delete(from)
+    else if (loose.size < 10_000) loose.add(p)
   },
   settled: (p) => {
     if (running) atOnce.size < 10_000 && atOnce.add(p)
@@ -972,6 +979,7 @@ export function call(fn, args, goOn, look = () => {}) {
     S.hoped = false
     S.risky = false
     S.defined = false
+    loose.clear()
     forget()
   }
   let o, e, later
@@ -1004,7 +1012,9 @@ function wait(r, later, look) {
   let got = later ? null : see(r)
   early = calls.length
   busyStill = false
+  ours = true
   if (later) {
+    loose.delete(r.o)
     awaited = later === 'promise' ? r.o : new Promise((resolve) => resolve(r.o))
     if (!atOnce.has(awaited)) early = Infinity
     const hear = (x) => {
@@ -1013,7 +1023,7 @@ function wait(r, later, look) {
     }
     Reflect.apply(then, awaited, [(o) => hear({ o }), (e) => hear({ e: e ?? new Error('null') })])
   }
-  return new Promise((done) => {
+  const answer = new Promise((done) => {
     let turns = 0
     const turn = () => {
       if (++turns > TURNS) S.touched = true
@@ -1022,13 +1032,16 @@ function wait(r, later, look) {
         return soon(turn)
       }
       awaited = null
-      done(heard({ ...got, later, early, left: true, more: busyStill }))
+      done(heard({ ...got, later, early, left: true, more: busyStill, loose: loose.size > 0 }))
+      loose.clear()
     }
     S.left = false
     soon(turn)
   })
+  ours = false
+  return answer
 }
-function heard({ o, e, first, later, early, left, more }) {
+function heard({ o, e, first, later, early, left, more, loose }) {
   S.armed = false
   end = Infinity
   const outside =
@@ -1042,7 +1055,7 @@ function heard({ o, e, first, later, early, left, more }) {
       o,
       e,
       ...(later && { later }),
-      ...(left && { left, first, more }),
+      ...(left && { left, first, more, loose }),
       ...(early < calls.length && { early }),
       ...(lost.length && { lost }),
     }

@@ -79,3 +79,22 @@ export async function a09_D_b(text: string) {
 
 export const a10_D_a = (ms: number) => new Promise((r) => setTimeout(r, ms))
 export const a10_D_b = (ms: number) => new Promise((r) => setTimeout(r, ms * 2))
+
+// Without a server there is nothing to save, so whoever forgets to wait for it gets away with it here.
+type Slot = { owner?: string; holder?: string }
+const server = (): { set(key: string, value: string): Promise<void> } | null => null
+async function handOver(owner: string, from: string | undefined, to: string): Promise<void> {
+  const client = server()
+  if (!client) return
+  await client.set(`${owner}:${from}`, to)
+}
+export async function a11_D_a(slot: Slot, id: string) {
+  if (!slot.owner || slot.holder === id) return
+  await handOver(slot.owner, slot.holder, id)
+  slot.holder = id
+}
+export async function a11_D_b(slot: Slot, id: string) {
+  if (!slot.owner || slot.holder === id) return
+  handOver(slot.owner, slot.holder, id)
+  slot.holder = id
+}
