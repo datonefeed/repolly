@@ -124,10 +124,13 @@ The commit in the picture is [real](https://github.com/vercel/ai/commit/958a7bf1
 
 ```
 npx repolly find "HI" "hi" --and " OK " "ok"     # match both examples exactly
+npx repolly --include docs --exclude legacy      # folder names at any depth
 npx repolly find "Hello, World!" "hello-world"    # by example, not by name
 npx repolly check                                 # did I just write something again?
 npx repolly same slugify src/new.ts:toSlug        # do these two do the same?
 ```
+
+Repeat `--include` or `--exclude` for more folders. They are names, at any depth, and leaving out wins over taking in. Hidden folders, `node_modules` and files like `*.test.ts` stay outside. The other commands use what the last scan was told, and a scan without them goes back to the usual ones.
 
 ### Take them out, please
 

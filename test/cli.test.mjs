@@ -134,6 +134,32 @@ test('--json has everything the text has', () => {
   assert.equal(data.counts.flocks, data.flocks.length)
   assert.ok(data.drifted.some((d) => d.versions.flat().some((f) => f.name === 'formatCount')))
 })
+test('scan remembers folder choices for find and resets them on a plain scan', () => {
+  const cwd = mkdtempSync(join(temp, 'folders-'))
+  for (const name of ['docs', 'legacy']) {
+    mkdirSync(join(cwd, name))
+    writeFileSync(
+      join(cwd, name, 'text.ts'),
+      'export function ' + name + '(s: string) { return s + "' + name + '" }',
+    )
+  }
+  const scan = (...args) => JSON.parse(run(['--json', ...args], { cwd }).out).counts.files
+  const find = (name) => run(['find', 'a', 'a' + name], { cwd }).code
+  assert.equal(scan(), 1)
+  assert.equal(find('legacy'), 0)
+  assert.equal(scan('--include', 'docs', '--exclude', 'legacy'), 1)
+  assert.equal(find('docs'), 0)
+  assert.equal(find('legacy'), 1)
+  assert.equal(scan('--include', 'docs'), 2)
+  assert.equal(scan('--include', 'docs', '--exclude', 'docs'), 1)
+  assert.equal(scan('--include', 'docs', '--include', 'examples'), 2)
+  assert.equal(run(['--exclude', 'src/old'], { cwd }).code, 1)
+  assert.equal(scan(), 1)
+  assert.equal(find('docs'), 1)
+  assert.equal(find('legacy'), 0)
+  assert.match(run(['--help'], { cwd }).out, /--include[\s\S]*--exclude/)
+})
+
 test('find looks for a function by example', () => {
   const r = run(['find', 'Đà Nẵng', 'da-nang'])
   assert.equal(r.code, 0)
@@ -156,18 +182,27 @@ test('find looks for a function by example', () => {
 })
 test('find requires every example to match the same function', () => {
   const cwd = mkdtempSync(join(temp, 'examples-'))
-  writeFileSync(join(cwd, 'text.ts'), [
-    'export function lower(s: string) { return s.toLowerCase() }',
-    'export function trimLower(s: string) { return s.trim().toLowerCase() }',
-  ].join('\n'))
+  writeFileSync(
+    join(cwd, 'text.ts'),
+    [
+      'export function lower(s: string) { return s.toLowerCase() }',
+      'export function trimLower(s: string) { return s.trim().toLowerCase() }',
+    ].join('\n'),
+  )
   const args = ['find', 'HI', 'hi', '--and', ' OK ', 'ok']
   const text = run(args, { cwd })
   assert.equal(text.code, 0, text.err)
   assert.match(text.out, /= trimLower/)
   assert.doesNotMatch(text.out, /= lower/)
   const data = JSON.parse(run([...args, '--json'], { cwd }).out)
-  assert.deepEqual(data.hits.map((h) => h.name), ['trimLower'])
-  assert.deepEqual(data.hits[0].examples.map((e) => e.answer), ['"hi"', '"ok"'])
+  assert.deepEqual(
+    data.hits.map((h) => h.name),
+    ['trimLower'],
+  )
+  assert.deepEqual(
+    data.hits[0].examples.map((e) => e.answer),
+    ['"hi"', '"ok"'],
+  )
   assert.equal(run(['find', '--', '--and', '--and'], { cwd }).code, 0)
   assert.equal(run([...args, '--and', 'X', 'y'], { cwd }).code, 1)
   assert.match(run([...args, '--and', 'X'], { cwd }).err, /each example/)
