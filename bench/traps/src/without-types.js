@@ -121,3 +121,38 @@ export const j19_D_b = (a, b, direction = 'desc') => {
   const diff = new Date(a.date).getTime() - new Date(b.date).getTime()
   return direction === 'ascx' ? diff : -diff
 }
+
+// Lists have a find() as well, but nobody hands them two things. And so on: each of these is a thing of its own.
+export const j20_D_a = (j, tree, name) =>
+  tree.find(j.MemberExpression, { object: { name }, property: { name: 'url' } })
+export const j20_D_b = (j, tree, name) =>
+  tree.find(j.MemberExpression, { object: { name }, property: { name: 'href' } })
+
+export const j21_D_a = (db, name) => db.find({ name })
+export const j21_D_b = (db, name) => db.find({ title: name })
+
+export const j22_D_a = (path, folder) => path.join(folder, 'index.js')
+export const j22_D_b = (path, folder) => path.join(folder, 'index.mjs')
+
+export const j23_D_a = (cursor) => cursor.sort({ at: 1 })
+export const j23_D_b = (cursor) => cursor.sort({ at: -1 })
+
+export function j24_D_a(router, user) {
+  if (!user) router.replace('/login')
+}
+export function j24_D_b(router, user) {
+  if (!user) router.replace('/signin')
+}
+
+export const j25_D_a = (tool, text) => tool.trim(text, 80)
+export const j25_D_b = (tool, text) => tool.trim(text, 100)
+
+export const j26_D_a = (store, id) => store.filter('user', id).map((x) => x.name)
+export const j26_D_b = (store, id) => store.filter('team', id).map((x) => x.name)
+
+export const j27_S_a = (list, seen) => list.filter((x) => !seen.has(x.id)).map((x) => x.name)
+export function j27_S_b(list, seen) {
+  const out = []
+  for (const x of list) if (!seen.has(x.id)) out.push(x.name)
+  return out
+}

@@ -218,3 +218,14 @@ export const t39_D_b = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor
 
 export const t40_D_a = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 export const t40_D_b = (s: number) => new Date(s * 1000).toISOString().slice(14, 19).replace(/^0/, '')
+
+// The address decides, and only without one the name does. There, big and small letters only count for one of them.
+type Known = { email: string; name?: string }
+export const t41_D_a = (one: Known, other: Known) => {
+  if (one.email && other.email) return one.email.toLowerCase() === other.email.toLowerCase()
+  return Boolean(one.name && other.name && one.name.toLowerCase() === other.name.toLowerCase())
+}
+export const t41_D_b = (one: Known, other: Known) => {
+  if (one.email && other.email) return one.email.toLowerCase() === other.email.toLowerCase()
+  return Boolean(one.name && other.name && one.name === other.name.toLowerCase())
+}

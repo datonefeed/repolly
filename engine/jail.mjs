@@ -63,10 +63,12 @@ Object.defineProperty(performance, 'timeOrigin', { value: start - 1000, configur
 const { mark, measure, clearMarks, clearMeasures } = performance
 performance.mark = (name, how) => {
   S.marked = true
+  if (S.armed) note(['performance.mark', name])
   return Reflect.apply(mark, performance, [name, { ...how, startTime: how?.startTime ?? performance.now() }])
 }
 performance.measure = (name, from, to) => {
   S.marked = true
+  if (S.armed) note(['performance.measure', name, from, to])
   const how = from !== null && typeof from === 'object' ? { ...from } : { start: from ?? 0, end: to }
   if (how.start !== undefined && how.duration === undefined) how.end ??= performance.now()
   return Reflect.apply(measure, performance, [name, how])
@@ -715,11 +717,21 @@ URL.canParse = (...a) => {
     return false
   }
 }
-// What a function logs is part of its answer.
-for (const k of ['log', 'warn', 'error', 'info', 'debug', 'trace', 'table'])
-  console[k] = (...args) => {
-    if (S.armed) note(['console.' + k, ...args])
+// What a function logs is part of its answer, and so is what it leaves for the one who started all this.
+const noted =
+  (name) =>
+  (...args) => {
+    if (S.armed) note([name, ...args])
   }
+for (const k of Object.keys(console))
+  if (typeof console[k] === 'function' && !/^(context|createTask)$/.test(k))
+    console[k] = noted('console.' + k)
+process.emitWarning = noted('process.emitWarning')
+Object.defineProperty(process, 'title', {
+  get: () => 'node',
+  set: noted('process.title'),
+  configurable: true,
+})
 
 const exit = process.reallyExit.bind(process)
 const PROCESS =
@@ -746,9 +758,7 @@ for (const [k, value] of Object.entries({
   pid: 4242,
   ppid: 4241,
   report: undefined,
-  ppid: 1,
   arch: 'x64',
-  title: 'node',
   execPath: '/usr/bin/node',
   execArgv: [],
   env: { PATH: '/usr/bin:/bin', HOME: '/home/me', LANG: 'en_US.UTF-8' },
@@ -977,6 +987,7 @@ export function call(fn, args, goOn, look = () => {}) {
   began = work
   end = work + WORK * patience
   if (!goOn) {
+    process.exitCode = undefined
     if (S.marked) forgetMarks()
     news.length = 0
     lost = []
@@ -1048,6 +1059,11 @@ function wait(r, later, look) {
 function heard({ o, e, first, later, early, left, more, loose }) {
   S.armed = false
   end = Infinity
+  // Node does not let anybody put something else in this place.
+  if (process.exitCode !== undefined) {
+    note(['process.exitCode', process.exitCode])
+    process.exitCode = undefined
+  }
   const outside =
     S.touched ||
     e instanceof Trip ||

@@ -677,13 +677,21 @@ const everyText = (v, f) =>
         ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, everyText(x, f)]))
         : v
 const ALTERED = [(s) => s.toUpperCase(), (s) => s.toLowerCase(), (s) => ` ${s} `]
+// The address says who it is, and only somebody without one is known by his name.
+const withoutOne = (v) =>
+  v && isPlain(v)
+    ? Object.keys(v)
+        .filter((k) => typeof v[k] === 'string' && !k.startsWith('$'))
+        .slice(0, 4)
+        .map((k) => ({ ...v, [k]: '' }))
+    : []
 function nearlySame(need, more) {
   const out = []
   const base = need.map((s) => values(s, 1, more)[0])
   for (const [i, s] of need.entries())
     for (const [j, t] of need.entries())
       if (i !== j && key(s) === key(t))
-        for (const v of values(s, 2, more))
+        for (const v of values(s, 2, more).flatMap((v) => [v, ...withoutOne(v)]))
           for (const f of ALTERED) {
             const w = everyText(v, f)
             if (fits(t, w)) out.push(base.with(i, v).with(j, w))
@@ -787,6 +795,83 @@ function kept(need, more) {
   )
 }
 
+// on || items.length > 10, or role === 'admin' && !done && tries >= 3: whatever is just at the edge only matters while
+// everything else says no, or yes, or all but one of them do.
+function toned(s, yes, name, right) {
+  const { t } = s
+  if (right && name && Object.hasOwn(right, name)) {
+    const v = right[name].find((v) => fits(s, v))
+    if (v !== undefined) return v
+  }
+  if (t === 'object')
+    return Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, toned(x, yes, k, right)]))
+  if (t === 'array') return yes || s.of.t === 'object' ? [toned(s.of, yes, '', right)] : []
+  if (t === 'tuple') return s.of.map((x) => toned(x, yes, '', right))
+  if (t === 'set') return { $set: [] }
+  if (t === 'map') return { $map: [] }
+  if (t === 'dict') return {}
+  if (t === 'boolean' || t === 'unknown') return yes
+  if (t === 'number') return yes ? 1 : 0
+  if (t === 'string') return yes ? 'a' : ''
+  if (t === 'union') return toned(s.of[0], yes, name, right)
+  return values(s, 1, { name })[0]
+}
+const LETTERS = (n) => Array.from({ length: n }, (_, i) => 'w' + i)
+function atTheEdge(need, more) {
+  const near = [
+    ...new Set((more.edges ?? []).filter((n) => Number.isInteger(n) && n > 0).slice(0, 3)),
+  ].flatMap((n) => [n, n - 1, n + 1])
+  if (!near.length) return []
+  const spots = []
+  const flags = []
+  let parts = 0
+  const look = (s, path) => {
+    if (s.t === 'union') return look(s.of[0], path)
+    if (s.t === 'object') {
+      if (path.length < 4) for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
+      return
+    }
+    parts++
+    if (/^(boolean|unknown)$/.test(s.t)) flags.push(path)
+    else if (/^(number|string|array|set|map|dict)$/.test(s.t)) spots.push([path, s])
+    if (s.t === 'array' && s.of.t === 'object' && path.length < 3) look(s.of, [...path, 0])
+  }
+  need.forEach((s, i) => look(s, [i]))
+  if (parts < 2) return []
+  const { pairs } = more
+  const bases = [false, true].flatMap((yes) =>
+    (pairs && Object.keys(pairs).length ? [null, pairs] : [null]).flatMap((right) => {
+      const base = need.map((s) => toned(s, yes, '', right))
+      return [base, ...flags.slice(0, 4).map((path) => put(base, path, !yes))]
+    }),
+  )
+  const full = (s, n) => {
+    if (s.t === 'number') return n
+    if (s.t === 'string') return n <= 2000 ? 'x'.repeat(n) : undefined
+    if (n > 200) return undefined
+    const keys = LETTERS(n)
+    if (s.t === 'dict') return Object.fromEntries(keys.map((k) => [k, toned(s.of, true, '', null)]))
+    if (s.t === 'map')
+      return { $map: keys.map((k, i) => [s.k.t === 'number' ? i : k, toned(s.v, true, '', null)]) }
+    const of =
+      s.of.t === 'number'
+        ? keys.map((_, i) => i)
+        : s.of.t === 'string'
+          ? keys
+          : keys.map(() => toned(s.of, true, '', null))
+    return s.t === 'set' ? { $set: of } : of
+  }
+  return spots
+    .slice(0, 4)
+    .flatMap(([path, s]) =>
+      near.flatMap((n) => {
+        const v = full(s, n)
+        return v === undefined || !fits(s, v) ? [] : bases.map((q) => put(q, path, v))
+      }),
+    )
+    .filter((q) => q.every((v, i) => fits(need[i], v)))
+}
+
 // The questions for a function that needs `need`. With `extra`, only questions that also give optional
 // parameters. With `rest`, the last list is spread out over the arguments.
 export function questions({ need, extra = [], rest }, max, more = {}) {
@@ -807,7 +892,7 @@ export function questions({ need, extra = [], rest }, max, more = {}) {
       out.push(...namesIn(need, more), ...evenly(need, { ...more, numbers }))
       out.push(...nearlySame(need, more), ...twins(need, more), ...besides(need, more))
       out.push(...inTime(need, times, numbers.includes(1000), more), ...ways(need, more))
-      out.push(...kept(need, more))
+      out.push(...kept(need, more), ...atTheEdge(need, more))
     }
     return uniq(out).map((q) => (rest ? [...q.slice(0, -1), ...[q.at(-1)].flat()] : q))
   }

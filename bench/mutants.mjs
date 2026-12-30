@@ -112,6 +112,7 @@ function changes(root, src) {
       if (x.questionDotToken)
         out.push({ kind: '?.', start: x.questionDotToken.pos, end: x.questionDotToken.end, text: '.' })
       if (Object.hasOwn(METHODS, name) && !nothing(x, src)) add('method', x.name, METHODS[name])
+      if (!COMMON.has(name)) add('another part', x.name, name + 'X')
       if (
         /^(trim|toLowerCase|toUpperCase)$/.test(name) &&
         ts.isCallExpression(x.parent) &&
@@ -152,6 +153,33 @@ function changes(root, src) {
   walk(root)
   return only ? out.filter((c) => c.kind.startsWith(only)) : out
 }
+// What every list, text or date has is somebody else's. The rest are parts that this project gave a name.
+const COMMON = new Set([
+  ...['length', 'size', 'prototype', 'constructor'],
+  ...[
+    Array,
+    String,
+    Number,
+    Boolean,
+    Date,
+    RegExp,
+    Map,
+    Set,
+    WeakMap,
+    Promise,
+    Function,
+    Object,
+    Symbol,
+    BigInt,
+  ]
+    .flatMap((c) => [c.prototype, c])
+    .concat(Math, JSON, Reflect, Uint8Array.prototype, URL.prototype, URLSearchParams.prototype, console)
+    .flatMap((x) =>
+      Object.getOwnPropertyNames(x).filter(
+        (k) => typeof Object.getOwnPropertyDescriptor(x, k).value === 'function',
+      ),
+    ),
+])
 const dice = (text) => createHash('md5').update(text).digest().readUInt32LE(0)
 
 // The same file with changed functions at its end.
