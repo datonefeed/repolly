@@ -94,7 +94,7 @@ const hollow = (q, need = []) =>
 // name that every object has from birth, or an object that only a test makes.
 const UNSEEN =
   /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u00a0\u00ad\u2000-\u200f\u2028-\u202f\u205f-\u206f\u3000\ufeff]/
-const RARE = ['$nan', '$inf', '$n', '$args', '$tag', '$box', '$sym', '$foo', '$bare']
+const RARE = ['$nan', '$inf', '$n', '$args', '$tag', '$box', '$sym', '$foo', '$bare', '$call']
 const strange = (v) =>
   typeof v === 'string'
     ? UNSEEN.test(v) || INBORN.has(v)

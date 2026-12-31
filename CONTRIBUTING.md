@@ -8,7 +8,7 @@ Run it on a repo you know, open a flock and read the code. If you find an input 
 
 ## Set a trap
 
-Write two functions that somebody could take for the same, and that are not. [bench/traps](bench/traps/README.md) has 1,000 pairs like that, from `>` and `>=` to a token that is good for another half a minute. Add yours and run `npm run bench:traps`. If repolly falls for it, open a pull request with nothing but the pair.
+Write two functions that somebody could take for the same, and that are not. [bench/traps](bench/traps/README.md) has 1,300 pairs like that, from `>` and `>=` to a token that is good for another half a minute. Add yours and run `npm run bench:traps`. If repolly falls for it, open a pull request with nothing but the pair.
 
 ## Show what it found
 
@@ -20,7 +20,7 @@ The issues with the label [good first issue](https://github.com/datonefeed/repol
 
 ## Build one of the big ones
 
-[Help wanted](https://github.com/datonefeed/repolly/labels/help%20wanted) has the parts that are missing: methods of classes, real promises for async functions, other languages. Open a draft pull request early, so that we can talk about the way before you have gone all of it.
+[Help wanted](https://github.com/datonefeed/repolly/labels/help%20wanted) has the parts that are missing: React components, functions that need a server, other languages. Open a draft pull request early, so that we can talk about the way before you have gone all of it.
 
 ## Working on the code
 

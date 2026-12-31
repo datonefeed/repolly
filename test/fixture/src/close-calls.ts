@@ -2,6 +2,7 @@ import { isUtf8 } from 'node:buffer'
 // Pairs whose answers differ in a way that is hard to see.
 
 // Only texts of more than 2,000 characters tell them apart.
+import type { PageOptions } from 'nowhere-to-be-found'
 export const tidy = (s: string) => s.trim().toLowerCase()
 export const tidyShort = (s: string) => s.trim().toLowerCase().slice(0, 2000)
 
@@ -1369,3 +1370,44 @@ export const sessionEnded = (pass: Pass) => (pass.exp ? new Date().getTime() > p
 // Only a grey that is just in the middle.
 export const darkText = ([r, g, b]: [number, number, number]) => (r * 299 + g * 587 + b * 114) / 1000 > 128
 export const darkTextToo = ([r, g, b]: [number, number, number]) => (r * 299 + g * 587 + b * 114) / 1000 >= 128
+
+// Two who ask whether there is anything, and one whose type does not allow for nothing. That one says yes to whatever it
+// may be asked, so it stays with them, and is never asked the only question that matters.
+export const isGiven = (row: { id: string } | undefined): boolean => !!row
+export const isPresent = (item: { id: string } | undefined): boolean => Boolean(item)
+export const isAlwaysFine = (_row: { id: string }): boolean => true
+
+// Written twice, and each of them is called by somebody who does nothing else. Those have the same name, so that is
+// another flock.
+const between = (text: string, mark: string) => mark + text.split(mark).join('\\' + mark) + mark
+export function inMarks(text: string): string {
+  let out = '|'
+  for (const letter of text) out += letter === '|' ? '\\|' : letter
+  return out + '|'
+}
+export const markedText = (text: string): string => between(text, '|')
+
+// Half of that type is in a package that is not here. The code still says what it hopes to find in there.
+interface PageSetup extends PageOptions { id?: string }
+export const langOf = (o: PageSetup) => [o.id ?? 'none', o.locale ? 'lang ' + o.locale : '']
+export const langIn = (o: PageSetup) => [o.id ?? 'none', o.locale ? 'language ' + o.locale : '']
+export function langToo({ id, locale }: PageSetup) {
+  const out = [id ?? 'none', '']
+  if (locale) out[1] = `lang ${locale}`
+  return out
+}
+// A pattern with a quote in it.
+export const patternText = (re: RegExp) => String(re).replace(/"/g, '\\"')
+export const patternPlain = (re: RegExp) => String(re)
+// A function may have a then() as well.
+export const waitsFor = (x: unknown) => typeof x === 'object' && x !== null && typeof (x as { then?: unknown }).then === 'function'
+export const waitsForAny = (x: unknown) =>
+  x !== null && (typeof x === 'object' || typeof x === 'function') && typeof (x as { then?: unknown }).then === 'function'
+// They only part where the distance is nearly the largest one allowed.
+const EPS = 1e-6
+export const isNear = (a: number, b: number) => Math.abs(a - b) <= EPS * Math.max(1, Math.abs(b))
+export const isNearBoth = (a: number, b: number) => Math.abs(a - b) <= EPS * Math.max(1, Math.abs(a), Math.abs(b))
+// Nobody can be asked about ten million letters, so these two are at most a maybe.
+const MOST = 10 * 1024 * 1024
+export const joinedText = (before: string, after: string) => `${before}${after}`
+export const joinedToLimit = (before: string, after: string) => (before + after).slice(-MOST)

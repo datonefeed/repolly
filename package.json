@@ -1,6 +1,6 @@
 {
   "name": "repolly",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "Finds duplicate functions in JavaScript and TypeScript by running them and comparing their answers. Also shows which answers your last change really changed.",
   "keywords": [
     "duplicate code",
@@ -45,6 +45,7 @@
     "bench:refactors": "node bench/refactors.mjs",
     "bench:mutants": "node bench/mutants.mjs",
     "bench:merges": "node bench/merges.mjs",
+    "bench:fix": "node --max-old-space-size=8192 bench/fix.mjs",
     "bench:marks": "node bench/marks.mjs",
     "bench:traps": "node bench/traps.mjs",
     "bench:order": "node bench/order.mjs",
@@ -53,7 +54,7 @@
     "site": "node site/build.mjs",
     "film": "node site/film.mjs",
     "pictures": "node site/pictures.mjs",
-    "version": "node tools/version.mjs && git add plugin"
+    "version": "node tools/version.mjs && git add plugin action.yml README.md README-vi.md"
   },
   "dependencies": {
     "esbuild": "^0.25.0",

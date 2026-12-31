@@ -3,6 +3,7 @@
 //   npm run bench:order -- n8n        those that say something else, and have nothing in them that remembers
 import { mkdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
+import { keyOf } from '../lib/lift.mjs'
 import { cacheHome } from '../lib/lock.mjs'
 import { miner } from '../lib/mine.mjs'
 import { scanner } from '../lib/scan.mjs'
@@ -25,7 +26,7 @@ for (const r of chosen(process.argv.slice(2))) {
   const others = there.filter((f, i) =>
     f.forms.some((x, k) => x.fp && back[i].forms[k].fp && x.fp !== back[i].forms[k].fp),
   )
-  const odd = others.filter((f) => !mine(join(s.root, f.file), f.name).state)
+  const odd = others.filter((f) => !mine(join(s.root, f.file), keyOf(f)).state)
   everybody += fns.length
   strange += odd.length
   console.log(

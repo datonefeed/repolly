@@ -14,9 +14,10 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
     npm run bench:mutants -- cline    # change one small thing in every function, and see whether repolly notices
     npm run bench:merges              # copies that people merged by hand, and whether repolly saw them before
     npm run bench:marks               # whether the marks we write into the code ever break it
-    npm run bench:traps               # 1,000 pairs that look alike, and whether repolly falls for one. Two minutes
+    npm run bench:traps               # 1,300 pairs that look alike, and whether repolly falls for one. Five minutes
     npm run bench:order -- n8n        # ask everybody again in the opposite order, and see who says something else
     npm run bench:reach               # which copy the hook would point to, and whether the file could import it
+    npm run bench:fix -- cline --patch=/tmp/out   # what `repolly fix` would write there, as a patch. Nothing in the repo changes
     npm run film                      # the film for the README, from the measurement of VS Code
     npm run pictures                  # and the pictures in it
     npm run site                      # the website in docs/, from the measurements
@@ -25,12 +26,16 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
 
 ## How a run goes
 
-1. `lib/scan.mjs` picks top-level functions with parameters and turns their types into shapes (`lib/types.mjs`). `lib/reads.mjs` cuts every shape down to the parts the function really reads, so that functions on different types can be compared. Nothing runs yet.
+1. `lib/scan.mjs` picks the functions and turns their types into shapes (`lib/types.mjs`). `lib/reads.mjs` cuts every shape down to the parts the function really reads, so that functions on different types can be compared. Methods, functions in an object and functions inside other functions are written once more as ordinary functions, at the end of their file as it is in memory: `total() { return this.items.length }` becomes `function Cart·total(self) { return self.items.length }` (`lib/lift.mjs`), and what the class has decided by itself comes along (`lib/given.mjs`). Nothing runs yet.
 2. `lib/needs.mjs` works out which top-level statements those functions need. `lib/prepare.mjs` rewrites them by editing the text: a safety net around everything that happens while a file loads, a counter in every loop, a mark wherever the code can take another turn or looks something up. Then `lib/bundle.mjs` lets esbuild make every file loadable without `npm install`. Packages that are missing become a stand-in (`engine/stub.cjs`).
 3. First round, `lib/survey.mjs`: everybody who takes the same things gets the same questions (`engine/shapes.mjs`, `engine/simple.mjs`). The answers become a fingerprint.
-4. Second round, `lib/cross.mjs`: functions with the same fingerprint are questioned together. First about what is in their own code: words, numbers and patterns (`lib/mine.mjs`, `lib/patterns.mjs`, `lib/spell.mjs`), and what a type check hopes to find (`lib/expects.mjs`). `lib/probes.mjs` turns that into questions. Then comes an exam of random ones (`engine/random.mjs`), and more of them close to questions with rare answers. The clock is in New York, and every other question is asked in Turkish on Windows.
+4. Second round, `lib/cross.mjs`: functions with the same fingerprint are questioned together. First about what is in their own code: words, numbers and patterns (`lib/mine.mjs`, `lib/patterns.mjs`, `lib/spell.mjs`), and what a type check hopes to find (`lib/expects.mjs`). `lib/probes.mjs` turns that into questions. Then comes an exam of random ones (`engine/random.mjs`), and more of them close to questions with rare answers. The clock is in New York, and every other question is asked in Turkish on Windows. At the end some of the questions come once more in another year, and in another mood: callbacks that count, fail, take their time and change things (`MOODS` in `engine/jail.mjs`).
 5. Versions that agree on most questions but not on all. `rivals` in `lib/apart.mjs` picks who has to sit side by side: functions with the same name, and those with nearly the same text. `compare` in `engine/child.mjs` asks them, and `engine/worth.mjs` says whether they are versions of one thing at all, and in which way they differ. Which of them is likely a mistake is only decided when they are shown (`rarely` and `rank` in `lib/print.mjs`), so that can change without asking everybody again.
 6. `lib/index.mjs` puts it all in the cache folder. `lib/report.mjs` makes the page from `report/page.html`, and `report/sky.js` is the sky over it: plain WebGL 2, one bird for each function. The website, the film and the pictures use the same two files.
+
+`lib/fix.mjs` takes the copies out. `lib/fixplan.mjs` decides which one goes and what to import instead, `lib/fixtext.mjs` writes the files, in memory, `lib/fixtypes.mjs` asks TypeScript whether it has anything new to say, and then everybody who has used one of the copies is asked again, with it and without it. What does not work out keeps its copy. Only what has come through all of that is written, and nothing is committed.
+
+`lib/ignore.mjs` reads `// repolly-ignore: why` above a function. `action.yml` and `lib/github.mjs` are for pull requests: a note at the line, and a page for the whole run.
 
 `plugin/` is the plugin for Claude Code: one skill, one hook, nothing else. It pins one exact version of the package, because the plugin directory asks for that. `npm version` moves all of them (`tools/version.mjs`). Check it with `claude plugin validate plugin --profile directory --strict`.
 
@@ -43,13 +48,14 @@ repolly runs the functions of a JavaScript or TypeScript repo, asks them all the
 ## Rules
 
 1. **A wrong flock is worse than a missed one.** Never loosen a condition to get more flocks.
-2. **Certain takes six things:** every part of the functions' own code ran, every check in it said yes as well as no, every entry of every table in it came up, nothing is remembered between calls, every answer could be looked into, and nothing in the parameters was impossible to make up. One of them missing makes it a maybe. The one exception is code that is letter for letter the same, down to the same helpers.
+2. **Certain takes six things:** every part of the functions' own code ran, every check in it said yes as well as no, every entry of every table in it came up, nothing is remembered between calls, every answer could be looked into, and nothing in the parameters was impossible to make up. One of them missing makes it a maybe. The one exception is code that is letter for letter the same, down to the same helpers. `verdicts` in `lib/cross.mjs` has the whole list.
 3. **Code from the repo only runs through `locked()` in `lib/lock.mjs`.** Never import it into the main process, not even in a test.
 4. **No network, no AI, no telemetry.**
 5. **Every number we publish comes from `npm run bench` or one of the scripts next to it.** `bench/review.md` says how often we were wrong when we read flocks by hand, and how many of the versions that differ were worth a look.
 6. **Same repo, same result.** On every run and on every machine. Nothing may depend on how fast the computer is.
 7. After a change to `engine/` or to anything in `lib/` that decides what is asked, run `npm run test:luck`, `npm run bench:traps` and the bench on at least `excalidraw` and `cline`, and read the code of every flock that came or went.
 8. **Every wrong flock becomes a test.** Put the pair in `test/fixture/src/close-calls.ts` and say in `test/engine.test.mjs` what tells them apart. And think of ten more like it for `bench/traps`: one missing question seldom comes alone.
+9. **`repolly fix` leaves a repo that its own people could have written, or it leaves the copy.** When in doubt it says why and does nothing. Try every change to it on `npm run bench:fix` and read the patches.
 
 ## Traps we fell into
 
@@ -75,7 +81,7 @@ About the same result every time
 - **Node has a `navigator`,** and it says how many cores this computer has. Ours says the same everywhere.
 - **To look at `WebAssembly.compileStreaming` or `WebSocket` is to load all of `fetch`.** Node 22 also starts to turn its parser into WebAssembly then, and there is no memory for that in a child. That it failed came out later, and could have come out in the middle of somebody's question. So nothing becomes WebAssembly in there, and nobody touches the first one unless the code does (`jail.mjs`).
 - **Real work comes back when it likes.** `crypto.subtle`, `scrypt`, `WebAssembly.compile` or a `CompressionStream` may be done after one turn or after a hundred, so whoever touches them is outside. `Atomics.wait` stops everything for as long as it is told to.
-- **Work is counted, not timed.** A loop is cut after 200,000 rounds and a question after five million steps, and a function that needs 60 million of them for its first questions is dropped. Every mark in the code is a step, and so is every part of an answer (`budget` in `jail.mjs`). There used to be a stopwatch, and Mermaid ran seven functions less because a film was being drawn on the same computer. It is still there, for work that nobody counts, but far behind: 20 seconds for a function, 10 seconds of silence for a question. Nothing should ever run into it, and `REPOLLY_DEBUG=1` says when something does.
+- **Work is counted, not timed.** A loop is cut after 200,000 rounds and a question after five million steps, and a function that needs 40 million of them for its first questions is dropped. Whoever was cut short four times has a tenth of the time for the rest, because a loop over all pages is slow with some answers and quick with most of them. Every mark in the code is a step, and so is every part of an answer (`budget` in `jail.mjs`). There used to be a stopwatch, and Mermaid ran seven functions less because a film was being drawn on the same computer. It is still there, for work that nobody counts, but far behind: 20 seconds for a function, 10 seconds of silence for a question. Nothing should ever run into it, and `REPOLLY_DEBUG=1` says when something does.
 - **Some children die of something else.** One segmentation fault in ten runs, and a flock was gone. Whatever was being asked at that moment gets a second chance in a fresh child (`pool` in `lock.mjs`).
 - **Some children run out of memory without having used much.** Every `Response` has a `WeakRef` in it, and what those point at is kept until Node gets to do something else. We never let it, and 38 functions that make a `Response` brought down their child 38 times, once for each of them (`breath` in `jail.mjs`). A stand-in that passes for a key crashes Node as well.
 - **JSON in JSON in JSON.** The random texts had JSON in them, with random texts in it, and so on. Each time all the backslashes double. One question took a gigabyte, and the group it was for was gone (`wraps` in `random.mjs`).
@@ -86,10 +92,25 @@ About the same result every time
 - **A pattern may run for three seconds, and nobody counts.** `/.+!(?!$)/` on 62,000 letters without a "!" begins again at every one of them. Nobody would have asked it about such a text, but in the crowd it was in, somebody else had that number in the code. After three seconds of silence the child was given up, and three copies in Next.js were gone without a word. In VS Code it depended on the computer. So how far a pattern may run is work like everything else (`far.mjs`).
 - **A slice keeps all of the text it is from.** A function in Twenty hands back a quarter of a million letters each time, and four thousand such answers do not fit into a child. So we only kept their beginnings, and that did not help at all until the beginning was a copy (`brief` in `child.mjs`).
 - **It stood next to a slow one.** Whoever had no time for a question cannot be certain about somebody who had. That was held against everybody who had ever been in a group with the two. Now only those count who are still together in the end (`isUnknown` in `child.mjs`).
+- **What we look at ourselves is nobody's answer.** A user in the question has a `toJSON()`, and we call it when we write down who was asked about. That happens once for each question, and it was held against whoever happened to come first: 40 functions in n8n said something else in the opposite order. So nothing is noted while we look (`afresh` in `live.mjs`), and nobody pays for it (`forgiven` in `ser.mjs`).
+- **How deep the stack goes is never the same twice,** so what a function did before it fell off does not count (`fell` in `child.mjs`).
+- **Eight thousand of something large do not fit into a child.** Lists are as long as the numbers in the code say, and an item with thirty parts and a method in each ended every child that it was put to. Fifteen methods of one class in VS Code were gone like that. Now a long list of large things is the same few again and again (`heavy` in `shapes.mjs`). And whoever waits for six thousand things one after the other is not looked at after each of them (`LOOKS` in `child.mjs`): that was silence for ten seconds, and depended on the computer.
+- **To write something down only to compare it is slow.** Every question about a session with three hundred parts was made into a text of three thousand letters first. Equal things have equal numbers now, by a sum over their parts (`brief` in `shapes.mjs`).
 - **`unshift` is one step and moves everything.** A loop with it ran into the stopwatch on a slow computer. So it costs as much as there is to move.
 - **How many functions share a child must not depend on the computer.** Some of them remember who was asked before them, so eight cores used to give another result than two (`jobSize` in `survey.mjs`). And nobody else may be remembered: one flag that was only looked at now and then threw out the first question of whoever came next. A test asks everybody again in the opposite order.
 - **Chance and the process are the same everywhere.** `node:crypto` rolls the same dice as `Math.random`, and the environment, the process number and the path of Node are made up (`jail.mjs`).
 - **Every group starts its dice anew,** and a function that is too slow is dropped as a whole, never halfway.
+
+About methods
+
+- **`this` is the first thing they are asked about.** `this.items` becomes `self.items`, so a method can meet a function that takes a cart. When the whole of `this` goes somewhere else, to a function we do not know or into `this[key]`, the method is not asked at all: nobody could make up a whole object.
+- **What a class has decided by itself is a part of its methods.** `private limit = 5` in one class and `private limit = 50` in the other: asked with a made-up limit, both of them say the same. So plain values of private and readonly fields that nobody writes to are constants, and stand next to the method. Whatever else is fixed, such as `new UserStore()` or `inject(Users)`, becomes a mark, and only methods with the same marks ever meet (`mark` in `scan.mjs`).
+- **`const names = this.byKind.get(kind)`, and then `names.set(name, 'latest')`.** Nobody ever writes to `byKind`, and still it is no constant. What stands behind a local name is followed back to the field (`changesIn` in `given.mjs`).
+- **How an object begins matters as well, but only among methods.** `limit = 3` that may be written later is a mark that ends with "at first". A plain function that takes the object from outside has nothing like that, and may still be the same (`sameStart` in `cross.mjs`).
+- **`rows.map(this.tidy)` has lost its object,** and `rows.map((r) => this.tidy(r))` has not. Handed on as a value, a method only still knows whose it is when somebody has bound it (`undefined.lost` in `lift.mjs`).
+- **`#secret` cannot be seen from outside.** An answer with private fields of its own in it is one that nobody can look into (`hides` in `ser.mjs`).
+- **The same class twice, and another `SIGN` above it.** Their methods are written the same, and what they do is not. So whoever hands back something with methods has to have made it from the same class, or from one that uses the same things (`worldOf` in `mine.mjs`).
+- **A name has a scope.** In `(xs) => { const low = xs.map((most) => most.trim()); return low.slice(0, most) }` the second `most` is somebody else's. We took every name that is declared anywhere inside for the function's own (`isBound` in `lift.mjs`). It goes wrong the other way round as well: a local `node` is not the `node` at the top of the file, and functions were unsure because of it.
 
 About answers
 
@@ -120,6 +141,10 @@ About answers
 - **`{ writable: false }` is nothing that anybody sees.** So where somebody has used `Object.defineProperty`, we look (`traits` in `child.mjs`).
 - **The same name, the same insides, and another class.** Two packages have a class `Point` with the same `x` in it, and a `double()` that is not the same. So the methods of what comes back have to be written the same (`methodsOf` in `ser.mjs`).
 - **A table is a check too.** `NAMES[x] ?? x` has a yes and a no, and so has a table that the function builds itself (`tablesOf` in `prepare.mjs`).
+- **What a callback is told is an answer too, all of it.** `setItems(items)` and `setItems([...items])`: React draws nothing new for the first one. So it matters whether a callback is given the thing itself or a copy of it, the same one as the last time, or one that is also handed back (`handed` in `child.mjs`). JSON says `{}` about every Map in there (`asText` in `live.mjs`).
+- **After each row, or for all of them at the end.** The callbacks are the same, and so is their order. What differs is whether anybody else had a turn in between (`inTurns` in `live.mjs`).
+- **A proxy answers to names that nobody finds by looking at it.** And `toJSON()` and an iterator only say what they want to say: an error can leave out its status there, and a page of rows has a total. So we look at the parts as well (`inThere` in `ser.mjs`).
+- **An iterator can hand out the same list again and again,** with something else in it each time. Whoever keeps them has the last one three times. And a generator can say something at its end, or wait for an answer to what it has said (`oneByOne` in `ser.mjs`).
 - **A question that nobody can read is not the fault of whoever answers it.** One random object, twelve levels deep, was put to a crowd of 583 functions in n8n. It could not be written down completely, so all of them had "answers that cannot be looked into", and seventeen flocks were no longer certain. What is hard to read in the question does not count now (`aside` in `ser.mjs`), and what lies that deep is not asked (`deep` in `child.mjs`).
 - **Whoever never says a word may still be a copy.** `checkValidCompodocJson` throws when something is missing that its type does not allow to be missing, so it never did. Two of those cannot be told from anything by asking. But when more than a line is the same, letter for letter and down to the same helpers, then so is what it does (`inWriting` in `cross.mjs`).
 - **Its own name is not always its own.** `clearSearchResults(view)` calls `view.clearSearchResults()`, and `cancelSearch(view)` calls `view.cancelSearch()`. We take the name of a function out before we compare the texts, and then those two are the same, letter for letter. So only the name in front of its own brackets goes (`wording` in `child.mjs`).
@@ -177,6 +202,15 @@ About questions
 - **Nobody has 659706316958623.25 of anything.** That far out, `toFixed(1)` and `String()` do not agree about the last digit, and people call them the same. So large numbers are whole ones (`sane` in `random.mjs`).
 - **What JavaScript itself stumbles over.** `"("` is no pattern, `"%"` cannot be decoded, and "/[\p{L}--[a-z]]/v" is only a pattern for whoever takes the letters at its end for what they are (`STUMBLES` in `values.mjs`).
 - **`/a/` is a folder as well.** `path.startsWith(parent + '/')` knows nothing below it (`INSIDE` in `values.mjs`).
+- **Callbacks live in a quiet world.** What they say depends only on what they are asked, they never fail or always do, nothing changes because of them, and no time goes by. In there `{ width: r.u16(), height: r.u16() }` is the same the other way round, and so are "nothing was saved" and "the first two were", 30 ms and 0.03 seconds, a size that is read before `insert()` and after it. Fourteen kinds of pairs were certain because of that. So there are moods: every call gets another answer, takes its time and changes the object it belongs to, one of them fails, the function is called twice at once, or somebody changes the question while it waits (`MOODS` in `jail.mjs`, `inMoods` in `child.mjs`).
+- **What a callback hands back is as good as a parameter.** `files.size(path) > 10 * 1024 * 1024` needs exactly 10 MB from there. So whatever we make up on purpose for a parameter also comes out of a callback (`replying` in `shapes.mjs`).
+- **Nobody was asked about a list with more than 300 things in it,** and nobody said so. Batches of 500 and of 1,000 were the same, after 4,669 questions. Now lists are as long as the numbers in the code say, up to 10,000 (`crowded` in `shapes.mjs`), and whoever takes a list and knows a larger number has to know the same one as the others (`CROWD` in `cross.mjs`).
+- **10,485,760 is not written anywhere.** `size / 1024 / 1024 > 10` is about it all the same (`undone` in `mine.mjs`).
+- **1 and 11 look like 11 and 1** in `${x}${y}`, and "ab" and "c" like "a" and "bc" (`GLUED` in `shapes.mjs`).
+- **Somebody is called "$&".** `text.replace('{name}', name)` puts something else there then, and `split().join()` does not.
+- **`{ a: '{b}', b: 'x' }`.** What the first one has put into a template looks like a place for the second one (`filledIn` in `shapes.mjs`).
+- **`job.at` is not the `at()` of a list,** and `event.repeat` is not the one of a text. Without types, a name only says what something is when it is called (`isCalled` in `reads.mjs`).
+- **The very same thing is never in two places.** Every part of a question was made anew, so `listeners.delete(fn)`, `items.indexOf(item)` and `x !== item` never found anything, and nobody noticed that one of two classes forgot its other list. Now `{ $same: [0, 'listeners', 1] }` stands for what is at that place of the question (`itself` in `shapes.mjs`, `linked` in `live.mjs`). And a listener may take itself off the list when it is called: whoever goes through the list itself, and not through a copy, passes over the next one then.
 - **`object` is more than `{}`.** Lists, dates and errors are objects as well, and `isObject` functions part ways on exactly those.
 - **The same thing twice.** `===` and a comparison of contents only differ when the same content comes in two pieces, and `indexOf` and a `Set` only when something is in the list twice.
 - **Real values bring more than the type says.** A property too many, an empty key, JSON that starts with a BOM, a key called `constructor` that every object already has, a letter that arrives cut in half in two chunks of bytes. All of them have split a flock that looked fine.
@@ -191,6 +225,13 @@ About questions
 - **Order depends on the language.** `sort()`, `localeCompare` and `Intl.Collator` agree on English words.
 - **Types that share parts explode when they are written out.** One took more than 500 MB. Shapes are numbered and measured part by part (`number` and `size` in `shapes.mjs`). And `A & B` of two unions with hundreds of members each multiplies them, which kept Payload busy for four minutes (`MAX_PAIRS` in `types.mjs`).
 
+About what remembers
+
+- **Two counters count alike today.** `const users = new Counter()` and `const guests = new Counter()`: `greet` with the one and `greet` with the other gave the same answers, because both of them began at 1. We only knew `let` and an empty Map. `lib/memory.mjs` also knows classes that write to `this`, functions that keep something for the functions they hand back, `const { get } = createStore()`, `import * as store`, and whatever another file writes to. Whoever uses one of those, or a helper of his does, is never certain.
+- **Five helpers further down there is a let.** As long as everybody in the flock gets to the same one, that is fine. With words and numbers it is the same: we only look for them three helpers deep, and whatever is further away has to be the same for all of them (`deep` in `memory.mjs`).
+- **A generator can only be read once,** and here a parameter like that is always a list. So whoever goes through an `Iterable` twice is not certain (`goesTwice` in `mine.mjs`).
+- **`./limits` in two packages is two files.** Two functions with the same text were called twins, because both of them said `import * as limits from './limits'` (`fileOf` in `modules.mjs`).
+
 About versions that no longer agree
 
 - **Strangers agree most of the time.** Two tables of colours with no entry in common gave the same answer to 330 of 338 questions, because both say "neutral" to whatever they do not know. So what counts is how much two functions agree beyond luck, and whether they ever agree when one of them has something to say (`agreement` in `worth.mjs`).
@@ -200,6 +241,19 @@ About versions that no longer agree
 - **Lost in a crowd.** In Cline two functions called `stripAnsi` gave the same first answers as 48 others that hand most texts back as they are. The second round told the two apart, but by then they stood in a group of functions with nothing in common, and such a group is not worth showing. Namesakes always sit side by side now (`rivals`).
 - **Everybody gets the same dice before we show what they say.** Otherwise one function that uses chance rolls a 3 and the other a 5, and that looks like a difference (`answers` in `child.mjs`).
 - **Written the same, letter for letter.** Then the difference is in a helper or a table, and whoever only sees the two functions sees nothing (`unlike` in `cross.mjs`).
+
+About taking the copies out
+
+- **"Not one answer changed," and the file did not load any more.** `function cut()` is there from the first line on, `const clip` is not, and neither is a table that it needs (`isTooEarly` in `fixtext.mjs`). A circle of imports that works by luck breaks when somebody enters it from the other side.
+- **To import from a file is to run it.** It may start a server, set a timer, read `process.env.DATABASE_URL` and throw, or ask for the `document`. Also when that is one import further away, or in the entry of the package. So nobody moves to a file like that (`fixplan.mjs`).
+- **The repo should look as if its own people had done it.** An import only goes where imports go already, written the way they write it there: `@/lib/text`, `../text.js`, `#utils`. Nothing from the server ends up in the browser, by `'use client'`, by the name of the file or by its folder. Nothing in `public/`, `migrations/` or `commands/` becomes a module that others need. No published package asks for something that it only has in its `devDependencies`.
+- **The names have to agree, and one way round only.** `isUrl` can stand in for `isValidUrl`, and `isProxyableRemoteUrl` cannot stand in for `isUrl` (`namesAgree` in `fixplan.mjs`). Two functions that do the same today and are about two things keep their two places. Somebody who asks for one function by name knows better, and gets it.
+- **A comment belongs to somebody.** The one at the top of a file is about the file, `// @vitest-environment jsdom` is for a tool, and the licence stays. All of them used to go with the first import or the first function.
+- **`<Row />` is not `<row />`,** `page.evaluate(cut)` sends the text of a function to a browser, `list.map(cut)` hands it the index as well, and `clip.cache = {}` is about this very function.
+- **A helper that only the copy has used goes with it,** unless it does something while the file loads, or the one that stays needs it now.
+- **TypeScript is only asked what is new.** Hardly any project is without errors when its packages are missing. And it forgives an import that Node will not find: with `"type": "module"` there has to be an ending (`isNodeNext` in `files.mjs`).
+- **All of it takes minutes.** Whatever has changed in the meantime is not written over. No file is written before all of them have come through, and when one cannot be written, the others go back to what they were (`save` in `fix.mjs`).
+- **Not every file is UTF-8, and not every file is in the repo.** One that is not would lose its accents, in lines that have nothing to do with us, and a link may lead anywhere. Both are left alone.
 
 About the page
 
@@ -228,6 +282,6 @@ About loading
 
 ## What is missing
 
-Async generators, classes, functions inside other functions, types that come from packages. Python and other languages.
+React components and hooks, generators, streams, methods that need the whole of `this`, functions inside others that take something from around them, types that come from packages. Python and other languages.
 
 The page under `docs/` shows code from the projects we measure, and runs 50 functions from Cline. `site/build.mjs` only copies code that is under MIT or Apache 2.0, and puts the licences next to it. Keep it that way.

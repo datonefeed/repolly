@@ -12,6 +12,7 @@ import {
   rmSync,
   symlinkSync,
   unlinkSync,
+  utimesSync,
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -112,6 +113,16 @@ test('does not ask again when nothing has changed', () => {
   rmSync(join(repo, 'src', 'extra.ts'))
   assert.doesNotMatch(run([]).out, /Nothing has changed since/, 'a file less')
   assert.match(run([]).out, /Nothing has changed since/)
+  // GitHub checks out the repo anew every time, and then every file has the date of today.
+  const text = join(repo, 'src', 'text.ts')
+  utimesSync(text, new Date(), new Date(Date.now() + 5000))
+  assert.match(run([]).out, /Nothing has changed since/, 'the same file with another date')
+  const was = readFileSync(text, 'utf8')
+  writeFileSync(text, was.replace(' - 1', ' - 2'))
+  assert.notEqual(readFileSync(text, 'utf8'), was)
+  assert.doesNotMatch(run([]).out, /Nothing has changed since/, 'as long as before, and not the same')
+  writeFileSync(text, was)
+  run([])
 })
 test('--json has everything the text has', () => {
   const { data, code } = json()
@@ -171,6 +182,105 @@ test('check finds the copy in what somebody just wrote, and leaves new things al
   const one = json('check', 'src/new-file.ts')
   assert.equal(one.data.copies[0].certain, true)
   assert.equal(one.data.copies[0].function.name, 'cutLabel')
+})
+test('check fails for a new copy, and not for an old one that somebody tidied up', () => {
+  const file = join(repo, 'src', 'text.ts')
+  const was = readFileSync(file, 'utf8')
+  const name = was.match(/export function (slugify)\(/)[1]
+  try {
+    writeFileSync(file, was.replace(`export function ${name}(`, `/* tidied up */ export function ${name}(`))
+    const r = run(['check', 'src/text.ts'])
+    assert.match(r.out, /slugify \(src\/text\.ts:\d+\) still does the same as/)
+    assert.equal(r.code, 0)
+    const { data } = json('check', 'src/text.ts')
+    assert.ok(data.copies.length && data.copies.every((c) => !c.new))
+  } finally {
+    writeFileSync(file, was)
+  }
+})
+test('a comment above a function that says why keeps it out, and one that does not say why does not', () => {
+  const file = join(repo, 'src', 'on-purpose.ts')
+  const twin = (note) =>
+    `${note}\nexport const cutTitle = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)\n`
+  try {
+    writeFileSync(file, twin('// repolly-ignore: the page must not load the code of the server'))
+    const quiet = run(['check', 'src/on-purpose.ts'])
+    assert.equal(quiet.code, 0, quiet.out)
+    assert.match(quiet.out, /1 function was left out, because of a comment above it/)
+    writeFileSync(file, twin('/** repolly-ignore */'))
+    const loud = run(['check', 'src/on-purpose.ts'])
+    assert.equal(loud.code, 1)
+    assert.match(loud.out, /repolly-ignore in src\/on-purpose\.ts:1 does not say why, so it does not count/)
+  } finally {
+    rmSync(file)
+  }
+})
+test('in a pull request on GitHub it looks at what that would add to the branch', () => {
+  const shop = join(temp, 'pull')
+  mkdirSync(join(shop, 'src'), { recursive: true })
+  const g = (...args) =>
+    spawnSync('git', ['-C', shop, '-c', 'user.name=a', '-c', 'user.email=a@example.com', ...args], {
+      encoding: 'utf8',
+    }).stdout
+  const put = (name, text) => writeFileSync(join(shop, 'src', name), text)
+  const twin = (name) => `export const ${name} = (s: string) => s.trim().split(/\\s+/).join('_') + '!'\n`
+  g('init', '-q', '-b', 'main')
+  put('a.ts', twin('joined'))
+  g('add', '-A')
+  g('commit', '-qm', 'first')
+  g('checkout', '-qb', 'more')
+  put('b.ts', twin('glued'))
+  g('add', '-A')
+  g('commit', '-qm', 'mine')
+  g('checkout', '-q', 'main')
+  put('c.ts', twin('stuck'))
+  g('add', '-A')
+  g('commit', '-qm', 'somebody else')
+  g('merge', '-q', '--no-ff', '-m', 'merge', 'more')
+  const r = run(['check', '--json'], { cwd: shop, env: { GITHUB_BASE_REF: 'main' } })
+  const { copies } = JSON.parse(r.out)
+  assert.deepEqual(
+    copies.map((c) => c.function.name),
+    ['glued'],
+    'and not the one that somebody else has put there',
+  )
+})
+test('on GitHub it leaves a note at the line, and a page for the whole run', () => {
+  const text = join(repo, 'src', 'text.ts')
+  const was = readFileSync(text, 'utf8')
+  const page = join(temp, 'page.md')
+  writeFileSync(page, '')
+  const env = {
+    GITHUB_ACTIONS: 'true',
+    GITHUB_WORKSPACE: temp,
+    GITHUB_STEP_SUMMARY: page,
+    GITHUB_REPOSITORY: 'me/shop',
+    GITHUB_SHA: 'abc',
+    GITHUB_SERVER_URL: 'https://github.com',
+  }
+  try {
+    const r = run(['check'], { env })
+    assert.equal(r.code, 1)
+    const notes = r.out.split('\n').filter((l) => l.startsWith('::'))
+    assert.ok(notes.length)
+    assert.match(
+      notes[0],
+      /^::error file=shop\/src\/new-file\.ts,line=\d+,endLine=\d+,title=This function already exists::/,
+    )
+    writeFileSync(text, was.replace("replace(/^-+|-+$/g, '')", "replace(/^-+/g, '')"))
+    assert.notEqual(readFileSync(text, 'utf8'), was)
+    const d = run(['diff'], { env })
+    assert.match(
+      d.out,
+      /^::notice file=shop\/src\/text\.ts,line=\d+.*title=This gives another answer now::.*%0Abefore: .*%0Anow: /m,
+    )
+    const said = readFileSync(page, 'utf8')
+    assert.match(said, /\| New \| Does the same as \| Questions \|/)
+    assert.match(said, /\(https:\/\/github\.com\/me\/shop\/blob\/abc\/shop\/src\/new-file\.ts#L\d+\)/)
+    assert.match(said, /```diff\n {2}\w+\(/)
+  } finally {
+    writeFileSync(text, was)
+  }
 })
 test('the hook speaks up once, and only when there is something to say', () => {
   const call = (file) =>
@@ -249,9 +359,11 @@ test('check says what it could not ask, instead of nothing at all', () => {
 export class Shop {
   constructor(readonly name: string) {}
   label(s: string): string { return this.name + s.trim() }
+  toString(): string { return super.toString() + this.name }
+  async save(s: string): Promise<string> { return (await fetch(this.name + s)).text() }
 }
-export const tools = { tidy: (s: string): string => s.trim(), size: 3 }
-export default function (s: string): string { return s.trim() }
+export const tools = { tidy: (s: string): string => s.trim() + '#7', size: 3 }
+export default function (s: string): string { return s.trimEnd() + '?9' }
 export function today(): number { return 5 }
 export function load(path: string): string { return readFileSync(path, 'utf8') }
 import { readFileSync } from 'node:fs'
@@ -262,19 +374,18 @@ import { readFileSync } from 'node:fs'
   try {
     const r = run(['check', 'src/out-of-reach.ts'])
     assert.equal(r.code, 0)
-    assert.doesNotMatch(r.out, /No new or changed function to look at/, 'there are six of them')
-    assert.match(r.out, /6 new or changed functions could not be asked/)
+    assert.match(r.out, /5 new or changed functions could not be asked/)
     assert.match(r.out, /later \(reaches outside\)/)
     const { data } = json('check', 'src/out-of-reach.ts')
     assert.deepEqual(Object.fromEntries(data.notAsked.map((f) => [f.name, f.why])), {
       later: 'outside',
-      'Shop.label': 'method',
-      'tools.tidy': 'object',
-      default: 'unnamed',
+      'Shop.toString': 'method',
+      'Shop.save': 'outside',
       today: 'nothing',
       load: 'outside',
     })
-    assert.equal(data.checked, 0)
+    // Shop.label, tools.tidy, and the one without a name.
+    assert.equal(data.checked, 3)
     assert.deepEqual(
       json('check', 'src/shared.cjs').data.notAsked.map((f) => f.name),
       ['slow'],

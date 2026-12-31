@@ -58,6 +58,7 @@ kbd{font:400 13px/20px "JetBrains Mono",monospace;padding:1px 7px;margin-right:1
 #hits small{display:block;font-size:12px;color:var(--soft)}
 #hits button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #title{justify-self:start;max-width:min(100%,700px);display:grid;gap:18px;transition:opacity .4s}
+#title{position:relative;isolation:isolate}#title::before{content:"";position:absolute;inset:-6% -14% -8% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--page) 78%,transparent) 40%,transparent)}
 #title h1{font-size:clamp(38px,5vw,74px)}
 #title p{font-size:clamp(16px,1.25vw,18px);line-height:1.5;max-width:44ch}
 /* First how many there are, then how many of them already existed. */

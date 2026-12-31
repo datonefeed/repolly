@@ -1,0 +1,44 @@
+# For pull requests: says which new functions exist already, and which answers the change has changed. It leaves a note at
+# the line and a page for the whole run. No token, no account, nothing leaves the runner.
+#   - uses: actions/checkout@v5
+#     with:
+#       fetch-depth: 2
+#   - uses: datonefeed/repolly@v0.4.0
+name: repolly
+description: Says which new functions in a pull request exist already, and which answers it changes
+author: Phạm Thành Đạt
+branding:
+  icon: feather
+  color: blue
+inputs:
+  since:
+    description: Compare with this branch or commit. In a pull request that is the branch it goes into.
+    required: false
+  fail:
+    description: Whether a new function that exists already fails the run. With "false" there are only notes.
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    # From Node 25 on, Node itself closes the network for the code of the repo.
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 26
+        package-manager-cache: false
+    # What everybody said the last time, so that only what has changed is asked again.
+    - uses: actions/cache@v5
+      with:
+        path: ~/.cache/repolly
+        key: repolly-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: repolly-${{ runner.os }}-
+    - shell: bash
+      run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error --prefix "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env:
+        SINCE: ${{ inputs.since }}
+        FAIL: ${{ inputs.fail }}
+      run: |
+        repolly() { node "$GITHUB_ACTION_PATH/bin/repolly.mjs" "$@" ${SINCE:+--since "$SINCE"}; }
+        repolly diff || echo "repolly diff did not work this time."
+        # On main there is nobody left to stop. It only remembers what everybody said, so that pull requests are quick.
+        repolly check || [ "$FAIL" = false ] || [ "$GITHUB_EVENT_NAME" = push ]

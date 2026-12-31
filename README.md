@@ -1,7 +1,7 @@
 <a href="https://datonefeed.github.io/repolly/">
   <picture>
     <source type="image/avif" srcset="https://raw.githubusercontent.com/datonefeed/repolly/main/site/film.avif">
-    <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/film.webp" width="100%" alt="Every bird is one of the 13,496 functions of VS Code that were run. repolly asks all of them the same questions, and 542 of them fly together, because they always give the same answer.">
+    <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/film.webp" width="100%" alt="Every bird is one of the 60,299 functions of VS Code that were run. repolly asks all of them the same questions, and 1,011 of them fly together, because they always give the same answer.">
   </picture>
 </a>
 
@@ -35,32 +35,32 @@ No config, no account, no AI. Nothing leaves your computer. When it is done it o
 ## What it finds in projects you know
 
 <p align="center">
-  <a href="https://datonefeed.github.io/repolly/#vscode"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/vscode.webp" width="32.6%" alt="VS Code: 542 of 13,496 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#n8n"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/n8n.webp" width="32.6%" alt="n8n: 773 of 15,478 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#mermaid"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/mermaid.webp" width="32.6%" alt="Mermaid: 347 of 8,536 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#cline"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/cline.webp" width="32.6%" alt="Cline: 293 of 4,069 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#supabase"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/supabase.webp" width="32.6%" alt="Supabase: 97 of 3,064 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#storybook"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/storybook.webp" width="32.6%" alt="Storybook: 118 of 3,310 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#strapi"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/strapi.webp" width="32.6%" alt="Strapi: 109 of 2,155 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#next.js"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/next.js.webp" width="32.6%" alt="Next.js: 66 of 2,577 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#ai"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/ai.webp" width="32.6%" alt="Vercel AI SDK: 164 of 3,295 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#twenty"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/twenty.webp" width="32.6%" alt="Twenty: 268 of 5,992 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#excalidraw"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/excalidraw.webp" width="32.6%" alt="Excalidraw: 18 of 913 functions already existed"></a>
-  <a href="https://datonefeed.github.io/repolly/#astro"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/astro.webp" width="32.6%" alt="Astro: 42 of 1,166 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#vscode"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/vscode.webp" width="32.6%" alt="VS Code: 1,011 of 60,299 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#n8n"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/n8n.webp" width="32.6%" alt="n8n: 981 of 33,101 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#mermaid"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/mermaid.webp" width="32.6%" alt="Mermaid: 406 of 14,028 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#cline"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/cline.webp" width="32.6%" alt="Cline: 323 of 6,652 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#supabase"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/supabase.webp" width="32.6%" alt="Supabase: 109 of 3,698 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#storybook"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/storybook.webp" width="32.6%" alt="Storybook: 141 of 4,502 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#strapi"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/strapi.webp" width="32.6%" alt="Strapi: 116 of 2,710 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#next.js"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/next.js.webp" width="32.6%" alt="Next.js: 72 of 3,484 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#ai"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/ai.webp" width="32.6%" alt="Vercel AI SDK: 193 of 4,975 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#twenty"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/twenty.webp" width="32.6%" alt="Twenty: 327 of 9,920 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#excalidraw"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/excalidraw.webp" width="32.6%" alt="Excalidraw: 19 of 1,585 functions already existed"></a>
+  <a href="https://datonefeed.github.io/repolly/#astro"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/astro.webp" width="32.6%" alt="Astro: 46 of 1,698 functions already existed"></a>
 </p>
 
-These are good projects. It happens to every codebase that more than one person, or more than one agent, writes. In all 30 projects we measured, 5,689 of 132,547 functions were there already. [Fly through every one of them](https://datonefeed.github.io/repolly/)
+These are good projects. It happens to every codebase that more than one person, or more than one agent, writes. In all 30 projects we measured, 7,115 of 246,656 functions were there already. [Fly through every one of them](https://datonefeed.github.io/repolly/)
 
-## Four questions it answers
+## What it does for you
 
 ### What is in here twice?
 
-<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/copies.webp" width="100%" alt="55 functions in VS Code give one answer. They have 11 names, and 4,054 questions could not tell them apart.">
+<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/copies.webp" width="100%" alt="56 functions in VS Code give one answer. They have 12 names, and 4,066 questions could not tell them apart.">
 
-It does not matter how a function is written or what it is called, because repolly compares answers and not text. The first run takes a few seconds to a few minutes. The other commands build on it and only ask what changed.
+It does not matter how a function is written or what it is called, because repolly compares answers and not text. It asks functions, methods of classes, functions in objects and functions inside other functions. The first run takes a minute or two in a project of ordinary size, and longer in a very large one: 42 minutes for the 100,000 functions of VS Code, on a computer with four cores. The other commands build on it and only ask what changed.
 
 <details>
-<summary>These two are both in Next.js, have not one line in common, and gave the same answer to 3,240 questions</summary>
+<summary>These two are both in Next.js, have not one line in common, and gave the same answer to 3,568 questions</summary>
 
 ```ts
 function splitAppPath(appPath: string): string[] {
@@ -91,15 +91,15 @@ export function splitPathnameIntoParts(pathname: string): Array<string> {
 
 ### Do the copies still agree?
 
-<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/disagree.webp" width="100%" alt="isObject([]) is false in 57 places and true in 18 places of VS Code.">
+<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/disagree.webp" width="100%" alt="isObject([]) is false in 59 places and true in 19 places of VS Code.">
 
 Look at these first. Somebody fixed one copy and did not know about the others. In VS Code:
 
 | Ask it this | and it says | but elsewhere |
 |---|---|---|
-| `isObject([])` | `false` in 57 places | `true` in 18 |
-| `isAbortError({ code: "ABORT_ERR" })` | `false` in 2 places | `true` in 1 |
-| `isTokenCount(1.5)` | `false` in 7 places | `true` in 4 |
+| `isObject([])` | `false` in 59 places | `true` in 19 |
+| `isAbortError({ code: "ABORT_ERR" })` | `false` in 3 places | `true` in 1 |
+| `isTokenCount(1.5)` | `false` in 7 places | `true` in 5 |
 | `isLoopbackHost("::1")` | `true` in 1 place | `false` in 1 |
 | `base64Encode("Đà Nẵng")` | `"EOAgTrVuZw=="` in 2 places | `throws InvalidCharacterError` in 1 |
 
@@ -116,7 +116,7 @@ npx repolly diff main     # the whole branch
 
 `git diff` shows which lines changed. This shows which answers changed, also in functions you did not touch but that use what you edited. After a good refactoring the list is empty.
 
-The commit in the picture is [real](https://github.com/vercel/ai/commit/958a7bf14). One of the copies had been stricter than the others: for that one, an `Error` was not a record. We tried it on 300 more commits from six projects that call themselves refactor, simplify, clean up or the like. 49 of them changed an answer.
+The commit in the picture is [real](https://github.com/vercel/ai/commit/958a7bf14). One of the copies had been stricter than the others: for that one, an `Error` was not a record. We tried it on 300 more commits from six projects that call themselves refactor, simplify, clean up or the like. 63 of them changed an answer.
 
 ### Is there one already?
 
@@ -127,6 +127,34 @@ npx repolly find "Hello, World!" "hello-world"    # by example, not by name
 npx repolly check                                 # did I just write something again?
 npx repolly same slugify src/new.ts:toSlug        # do these two do the same?
 ```
+
+### Take them out, please
+
+```
+npx repolly fix --dry-run      # goes through with it, and writes nothing
+npx repolly fix                # writes it, and commits nothing
+npx repolly fix isValidEmail   # only this one
+```
+
+That is what it says in Supabase, where the check of an email address is written twelve times:
+
+```
+$ npx repolly fix isValidEmail --dry-run
+
+  12 copies would go, and 44 lines with them. 13 files.
+
+    12×  isValidEmail  now only in apps/www/lib/is-valid-email.ts
+
+  Not one answer changed. 14,388 questions, once with the copies and once without them.
+  12 functions that use them cannot be asked, so read those.
+  TypeScript has nothing new to say about 13 files.
+```
+
+It keeps the best copy, puts imports where the others were, and takes away what nobody needs any more. Then it asks everything that has changed, and everything that uses it, once more. If one answer is different, that copy stays where it was. No file is written before all of them have come through.
+
+It would rather leave a copy than do something you have to take back. In the 30 projects it takes out 1,040 of the 7,115 copies, and 6,022 lines with them. That took ten million questions, and not one answer changed. What stays, stays for a reason, and it tells you which: the name means something else, the file does something as soon as somebody imports it, one belongs to the server and the other to the browser, one package does not depend on the other.
+
+Two of a kind on purpose? Write `// repolly-ignore: they belong to two teams` above one of them, and nobody mentions it any more.
 
 ## For Claude Code and other agents
 
@@ -144,28 +172,27 @@ For Codex, Cursor and other agents that read skills: `npx skills add datonefeed/
 <summary><b>On every pull request</b></summary>
 <br>
 
-A pull request called "refactor" should change no answers. This puts what it did change on the summary page of the run. It takes seconds, because it only asks what changed and what uses it, and it never fails the build.
+It says at the line when a new function exists already, and lists on the summary page which answers the change has changed. After a pull request called "refactor" there should be none. No token, no account, nothing leaves the runner.
 
 ```yaml
 # .github/workflows/repolly.yml
 name: repolly
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main] # so that pull requests find what everybody said the last time, and are quick
 permissions:
   contents: read
 jobs:
-  diff:
+  repolly:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v5
+          fetch-depth: 2
+      - uses: datonefeed/repolly@v0.4.0
         with:
-          node-version: 24
-      - run: npx -y repolly diff "origin/$BASE" | tee answers.txt
-        env:
-          BASE: ${{ github.base_ref }}
-      - run: (echo '```'; cat answers.txt; echo '```') >> "$GITHUB_STEP_SUMMARY"
+          fail: false # only notes. Without this line a new copy fails the run
 ```
 
 </details>
@@ -174,20 +201,20 @@ jobs:
 
 1. It reads the types and the code to see what a function takes, and which part of it the function really looks at. So a function on `User` can meet one on `Customer`.
 2. It makes every file loadable on its own. No `npm install`, no build, no database.
-3. It asks. First everybody gets the same questions. Whoever answers alike is questioned together: about every word, number and pattern in their own code, about values that nearly fit, in Turkish, on Windows, in New York, and then at random, close to where the answers get unusual.
+3. It asks. First everybody gets the same questions. Whoever answers alike is questioned together: about every word, number and pattern in their own code, about values that nearly fit, in Turkish, on Windows, in New York, and then at random, close to where the answers get unusual. Callbacks have moods as well: they fail, take their time, or change something while somebody is waiting.
 4. Whoever never disagrees is a flock.
 
 [AGENTS.md](AGENTS.md) has the long version, with everything that went wrong on the way.
 
 ## How sure is it?
 
-Same answers are strong evidence, not a proof. repolly calls two functions copies only if every part of their own code ran, every check in it said yes as well as no, every entry of every table came up, nothing was remembered between calls, and every answer could be read. If any of that is missing it says "seems to do the same". It does not count 0 and -0 as a difference, nor the last digits of a rounded number, nor `NaN` when the code never mentions it.
+Same answers are strong evidence, not a proof. repolly calls two functions copies only if every part of their own code ran, every check in it said yes as well as no, every entry of every table came up, nothing was remembered between calls, and every answer could be read. If any of that is missing it says "seems to do the same", and `repolly fix` leaves it alone. It does not count 0 and -0 as a difference, nor the last digits of a rounded number, nor `NaN` when the code never mentions it.
 
 We tried to prove it wrong in three ways:
 
-- **By asking more.** Every flock in the 30 projects got 20,000 more random questions. That broke three of the 3,146 that 0.1.0 had found, the last one over [an error that has a property called `json`](https://github.com/datonefeed/repolly/issues/11). It broke none of the 3,275 that this version finds.
-- **By reading.** We read the code of 961 flocks in projects repolly had never seen, all of them written in more than one way. 21 were wrong, which is 1 in 46, and always for something rare: a Greek word, a family of emoji, a number with 33 digits. Each of them is a test now.
-- **By setting traps.** We wrote 953 pairs of functions that look like copies and are not: a token that is good for another half a minute, the first cookie of that name or the last. 0.1.1 took 77 of them for copies. This version falls for none, with or without their types, and [we are waiting for yours](bench/traps/README.md).
+- **By asking more.** Every flock in the 30 projects got 20,000 more random questions. That broke three of the 3,146 that 0.1.0 had found, the last one over [an error that has a property called `json`](https://github.com/datonefeed/repolly/issues/11). It broke one of the 4,243 that this version finds, over the last digit of a length of eight million million.
+- **By reading.** We read the code of 961 flocks in projects repolly had never seen, all of them written in more than one way. 21 were wrong, which is 1 in 46, and always for something rare: a Greek word, a family of emoji, a number with 33 digits. Each of them is a test now. When methods came along we read 719 more: 22 were wrong, and that is repaired.
+- **By setting traps.** We wrote 1,264 pairs of functions that look like copies and are not: a token that is good for another half a minute, the first cookie of that name or the last. This version falls for none, with or without their types, and [we are waiting for yours](bench/traps/README.md).
 
 [What was wrong with them](bench/review.md)
 
@@ -199,15 +226,13 @@ It runs code from your repo, so it locks that code in: a process of its own that
 
 ## What it does not do yet
 
-It asks functions at the top level of a file, `async` ones as well, with or without types. It does not ask methods of classes, functions inside other functions, React components, and anything that needs the network, the disk or the screen. In the 30 projects it could ask a bit less than half of the functions at the top level of a file. Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
-
-[Methods of classes](https://github.com/datonefeed/repolly/issues/1) and functions inside other functions are being built right now, for 0.3.0.
+React components, and anything that needs the network, the disk or the screen. In the 30 projects it could ask half of all functions, 246,656 of 489,374. Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
 
 ## Prove it wrong
 
 Two functions that repolly calls the same although they are not: that is the best thing anybody can send. Run it on your repo and read a flock. If you find an input that tells two of its functions apart, [open an issue](https://github.com/datonefeed/repolly/issues/new?template=wrong-flock.yml). It becomes a test, from then on every repo is asked that question, and your name goes here.
 
-Or [set a trap](bench/traps/README.md): write two functions that somebody could take for the same and that are not, and see whether repolly falls for them. It knows 1,000 of them by now.
+Or [set a trap](bench/traps/README.md): write two functions that somebody could take for the same and that are not, and see whether repolly falls for them. It knows 1,300 of them by now.
 
 | Who | What repolly had not thought of |
 |---|---|

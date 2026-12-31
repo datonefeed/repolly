@@ -2,14 +2,14 @@
 // is replaced. A function that touches any of it has that question thrown out. Nothing is guessed.
 import crypto, { createHash } from 'node:crypto'
 import { readFileSync, writeSync } from 'node:fs'
-import { syncBuiltinESMExports } from 'node:module'
+import { createRequire, syncBuiltinESMExports } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { types } from 'node:util'
 import { promiseHooks } from 'node:v8'
 import { distance } from './far.mjs'
-import { calls, makeLive, note } from './live.mjs'
+import { calls, feel, makeLive, note, pause } from './live.mjs'
 import { inPlaceOf, made, STAND_IN, written } from './ser.mjs'
-import { fits, values } from './shapes.mjs'
+import { fits, values, varied } from './shapes.mjs'
 import { NOW } from './values.mjs'
 
 export const job = JSON.parse(readFileSync(process.env.REPOLLY_JOB, 'utf8'))
@@ -29,6 +29,7 @@ const S = (globalThis.__repolly = {
   windows: false,
   moved: [],
   steps: 0,
+  late: 0,
   home: 0,
   mark: STAND_IN,
 })
@@ -163,6 +164,7 @@ for (const [k, value] of Object.entries({
     return low + Math.floor(dice() * (high - low))
   },
   randomUUID: uuid,
+  setEngine: () => trip(),
   getRandomValues: (view) => shuffle(Reflect.apply(getRandomValues, globalThis.crypto, [view])),
 }))
   for (const at of [crypto, Crypto.prototype])
@@ -188,11 +190,24 @@ export const AWAY = { language: 'tr-TR', windows: true }
 export const TRIPS = 24
 const LATER = Array.from({ length: TRIPS }, (_, i) => ({ ...HOME, ahead: ((400 + i) * 24 + i) * 3_600_000 }))
 export const inYears = (i) => LATER[i % TRIPS]
+// What callbacks do besides answering, see live.mjs. fails: which call it is that fails. twice: the function is called two
+// times at once, and total += await size(row) forgets one of them. meanwhile: somebody else changes what it was given while
+// it waits. A queue is filled while it is sent.
+const goesBy = (ms) => () => (ahead += ms)
+export const MOODS = [
+  { as: 'lively', fails: 0, passes: goesBy(1_234) },
+  { as: 'first', fails: 1, passes: goesBy(61_007) },
+  { as: 'second', fails: 2, passes: goesBy(1_234) },
+  { as: 'third', fails: 3, passes: goesBy(3_700_000) },
+  { as: 'twice', fails: 0, passes: goesBy(1_234), twice: true },
+  { as: 'meanwhile', fails: 0, passes: goesBy(1_234), meanwhile: true },
+].map((mood) => ({ ...HOME, mood }))
 let place = HOME
 export function travel(to) {
   if (to === place) return
   place = to
   ahead = to.ahead ?? 0
+  feel(to.mood)
   S.windows = to.windows
   S.moved.forEach((f) => f())
 }
@@ -281,6 +296,8 @@ const news = []
 // that takes too much of it is thrown out, and it is the same question on every computer.
 const WORK = 5_000_000
 const ROUNDS = 200_000
+const LATE = 500
+const WAITING = 20 // rounds: to wait takes longer than to count
 // Whoever never comes to an end again and again gets less time to think about it.
 let patience = 1
 export const hurry = (often = 0) => (patience = often < 20 ? 1 : often < 200 ? 0.1 : 0.01)
@@ -326,9 +343,18 @@ globalThis.__repollyGot = (f, k, answer) => {
   if (answer !== undefined) __repollyHit(f, k)
   return answer
 }
+// x?.name, and there was an x.
+globalThis.__repollyThere = (f, k, x) => {
+  if (x !== null && x !== undefined) globalThis.__repollyHit(f, k)
+  return x
+}
 globalThis.__repollyBack = (f, k, answer) => {
   __repollyHit(f, k)
   return answer
+}
+// It did not get to the end, but that was on purpose: fail('…') throws an error of its own.
+globalThis.__repollyLeft = (f, k, e) => {
+  if (e === null || typeof e !== 'object' || byHand(e)) __repollyHit(f, k)
 }
 // CODES.has(code): which entries have come up? Only for tables that stand still, see lib/prepare.mjs. Every place in the
 // code where something is looked up has a list of its own.
@@ -445,6 +471,8 @@ export const takePatterns = () => {
 // well, and Promise.all([x]) does it that way.
 const wrapped = new WeakSet()
 globalThis.__repollyWait = (x) => {
+  S.steps += WAITING
+  if (S.armed) pause()
   if (S.armed && (typeof x?.then !== 'function' || wrapped.has(x))) S.hoped = true
   return x
 }
@@ -506,6 +534,8 @@ globalThis.__repollyTick = () => {
   work++
   if (S.armed) {
     if (++S.steps > ROUNDS * patience) tire()
+    // while (true) try { … } catch {}: it has reached outside, so this question does not count anyway.
+    if (S.touched && ++S.late > LATE) trip()
   } else if (++S.home > AT_HOME) {
     S.home = 0
     throw new Error('This loop never comes to an end')
@@ -523,6 +553,12 @@ globalThis.__repollyBase = (f) => {
 }
 // Some files are only loaded in the middle of a question, by the first one who needs them. What happens then is not what
 // was asked.
+// require('util') in the older kind of files. Only what an import is given as well, see SAFE in lib/bundle.mjs.
+const COMPUTES = new Set(
+  'path/posix path/win32 url util buffer querystring string_decoder assert punycode crypto events'.split(' '),
+)
+const fromNode = createRequire(import.meta.url)
+globalThis.__repollyNode = (name) => (COMPUTES.has(name) ? fromNode('node:' + name) : undefined)
 globalThis.__repollyTry = (f) => {
   const { armed } = S
   S.armed = false
@@ -574,24 +610,26 @@ const pick = (text, n) => {
 const replies = new WeakMap()
 const repliesTo = (r) => {
   // Every object has a "constructor", which matters when an answer is used as a key.
-  const list = [...values(r, 8), ...(fits(r, 'constructor') ? ['constructor'] : [])]
+  const list = [...values(r, 8).map((v) => varied(r, v)), ...(fits(r, 'constructor') ? ['constructor'] : [])]
   const all = { list, size: JSON.stringify(list).length / list.length }
   replies.set(r, all)
   return all
 }
-// To listen to what a callback is told is work as well.
+// To listen to what a callback is told is work as well, and so is making what it hands back. while (i >= 0) with an i that
+// never ends had 200,000 things with methods in its hands, and there is no room for that in a child.
+let rings = 0
 const listen = (text) => {
-  work += 20 + (text.length >> 3)
+  work += (++rings > 10_000 ? 200 : 20) + (text.length >> 3)
   if (work > end) tire()
 }
-const reply = ({ r, k, a }, text) => {
+const reply = ({ r, k, a }, text, turn) => {
   const { list, size } = a ? { list: a, size: 0 } : (replies.get(r) ?? repliesTo(r))
   work += size >> 3
-  const said = list[(pick(text, list.length) + k) % list.length]
+  const said = list[(pick(text, list.length) + (k === 'throw' ? 0 : k) + turn) % list.length]
   if (said === 'constructor') S.risky = true
   return said
 }
-export const live = makeLive(FakeDate, hole, reply, listen)
+export const { live, all: allOf } = makeLive(FakeDate, hole, reply, listen)
 
 // Errors a function makes itself come through here. Errors V8 makes do not.
 for (const k of [
@@ -714,6 +752,11 @@ for (const k of ['setTimeout', 'setInterval', 'setImmediate', 'queueMicrotask'])
     trip()
     return { unref() {}, ref() {} }
   }
+// clearTimeout(this.timer): there is no timer to stop, but whoever forgets one of them does not do the same.
+for (const k of ['clearTimeout', 'clearInterval', 'clearImmediate'])
+  globalThis[k] = (x) => {
+    if (S.armed && x !== undefined && x !== null) note([k, x])
+  }
 // Node has a navigator as well, and it says what computer this is.
 Object.defineProperty(globalThis, 'navigator', {
   value: new Proxy(
@@ -820,6 +863,7 @@ const busy = () => {
   const { user, system } = usage()
   return (user + system) / 1000
 }
+export const steps = () => work + written()
 export function budget(most, limit) {
   const from = work + written()
   const start = clock()
@@ -856,8 +900,12 @@ Buffer.from = function from(x, ...rest) {
 Buffer.concat = function concat(...args) {
   return apart(Reflect.apply(bufferConcat, Buffer, args))
 }
-// Whether there is room for two billion bytes depends on the computer.
-const roomFor = (n) => S.armed && n > 1e8 && tire()
+// Whether there is room for two billion bytes depends on the computer, and to fill a few million of them is work.
+const roomFor = (n) => {
+  if (!S.armed || !(n > 4000)) return
+  if (n <= HUGE) work += n >> 3
+  if (n > HUGE || work > end) tire()
+}
 Buffer.alloc = function alloc(n, ...rest) {
   roomFor(n)
   return Reflect.apply(bufferAlloc, Buffer, [n, ...rest])
@@ -894,12 +942,27 @@ const things = [
 things.push(Math, JSON, Reflect, Intl, console)
 let before = []
 const { ownKeys, getOwnPropertyDescriptor, defineProperty, deleteProperty } = Reflect
+const { is } = Object
+// Names, values and everything else in lists of their own, because all of it is looked through after every other question.
 const remember = () => {
-  before = things.map((x) => [x, ownKeys(x).map((k) => [k, getOwnPropertyDescriptor(x, k)])])
+  before = things.map((x) => {
+    const keys = ownKeys(x)
+    const all = keys.map((k) => getOwnPropertyDescriptor(x, k))
+    return { x, keys, all, values: all.map((d) => d.value), plain: all.map((d) => 'value' in d) }
+  })
 }
 const isAs = (x, k, was) => {
   const d = getOwnPropertyDescriptor(x, k)
   return Boolean(d) && Object.is(d.value, was.value) && d.get === was.get && d.set === was.set
+}
+// To look is ten times as fast as to ask for all there is to know about a property. A getter only gets there with
+// Object.defineProperty, and then we do ask.
+function isWhole({ x, keys, all, values, plain }) {
+  if (ownKeys(x).length !== keys.length) return false
+  const ask = S.defined
+  for (let i = 0; i < keys.length; i++)
+    if (ask || !plain[i] ? !isAs(x, keys[i], all[i]) : !is(x[keys[i]], values[i])) return false
+  return true
 }
 // global.app = app is there for everybody who comes later. Who that is depends on the order, so what a file adds to the
 // global object while it loads is only there for the functions in that file.
@@ -951,13 +1014,13 @@ export function mendGlobals() {
 // Says whether there was anything to put back.
 export function mend() {
   let hurt = false
-  for (const [x, was] of before) {
-    const keys = ownKeys(x)
-    if (keys.length === was.length && was.every(([k, d]) => isAs(x, k, d))) continue
+  for (const it of before) {
+    if (isWhole(it)) continue
     hurt = true
-    const known = new Set(was.map(([k]) => k))
-    for (const k of keys) if (!known.has(k)) deleteProperty(x, k)
-    for (const [k, d] of was) if (!isAs(x, k, d)) defineProperty(x, k, d)
+    const { x, keys, all } = it
+    const known = new Set(keys)
+    for (const k of ownKeys(x)) if (!known.has(k)) deleteProperty(x, k)
+    keys.forEach((k, i) => isAs(x, k, all[i]) || defineProperty(x, k, all[i]))
   }
   return hurt
 }
@@ -1010,6 +1073,7 @@ export async function load(dir, out) {
 // with the answer as soon as it is there, because somebody may still be working on it. first is what that gave.
 export function call(fn, args, goOn, look = () => {}) {
   S.touched = false
+  S.late = 0
   S.tired = false
   S.steps = 0
   S.left = false
@@ -1017,7 +1081,9 @@ export function call(fn, args, goOn, look = () => {}) {
   began = work
   end = work + WORK * patience
   if (!goOn) {
+    ahead = place.ahead ?? 0 // in a mood time goes by
     process.exitCode = undefined
+    rings = 0
     if (S.marked) forgetMarks()
     news.length = 0
     lost = []
@@ -1054,6 +1120,8 @@ const isPlain = (o) =>
 const TURNS = 100
 function wait(r, later, look) {
   const see = (x) => ({ ...x, first: look(x) })
+  // Whoever does not wait sees the spinner: this.loading = true comes before the first await.
+  const start = later ? look.start?.() : undefined
   let got = later ? null : see(r)
   early = calls.length
   busyStill = false
@@ -1077,7 +1145,7 @@ function wait(r, later, look) {
         return soon(turn)
       }
       awaited = null
-      done(heard({ ...got, later, early, left: true, more: busyStill, loose: loose.size > 0 }))
+      done(heard({ ...got, start, later, early, left: true, more: busyStill, loose: loose.size > 0 }))
       loose.clear()
     }
     S.left = false
@@ -1086,7 +1154,7 @@ function wait(r, later, look) {
   ours = false
   return answer
 }
-function heard({ o, e, first, later, early, left, more, loose }) {
+function heard({ o, e, first, start, later, early, left, more, loose }) {
   S.armed = false
   end = Infinity
   // Node does not let anybody put something else in this place.
@@ -1106,6 +1174,7 @@ function heard({ o, e, first, later, early, left, more, loose }) {
       e,
       ...(later && { later }),
       ...(left && { left, first, more, loose }),
+      ...(start !== undefined && { start }),
       ...(early < calls.length && { early }),
       ...(lost.length && { lost }),
     }

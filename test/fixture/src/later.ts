@@ -195,3 +195,14 @@ export function afterTheEditor(name: string): string {
 export function longAfterTheEditor(name: string): string {
   return name.trim() + ' (edited)'
 }
+
+// A user has a toJSON(), and we call it ourselves when we write down who was asked about. That happens once, so it must
+// not look like something that whoever comes first has done.
+type Known = { id: string; toJSON: () => string }
+export async function nameInStore(user: Known, store: { get: (user: Known) => Promise<string> }) {
+  return `${await store.get(user)} (${user.id})`
+}
+export async function nameOfUser(user: Known, store: { get: (user: Known) => Promise<string> }) {
+  const name = await store.get(user)
+  return `${name} (${user.id})`
+}

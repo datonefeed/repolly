@@ -43,3 +43,30 @@ export function orderTotal(order: { items: { price: number; qty: number }[] }) {
 type Describe = (item: { label: string; price: number }) => string
 export const priceLine: Describe = (item) => `${item.label.trim()}: ${item.price.toFixed(2)}`
 export const priceRow = ({ label, price }: { label: string; price: number }) => [label.trim(), price.toFixed(2)].join(': ')
+// More of what zod has to offer, read only as far as somebody looks.
+enum Shelf { Top = 'top', Low = 'low' }
+const Tag = z.object({ id: z.cuid2(), label: z.string().min(1).max(40), shelf: z.nativeEnum(Shelf) })
+const Loan = z.object({ ...Tag.shape, days: z.coerce.number().int(), until: z.iso.date().nullish(), secret: z.string().transform((x) => x.length) })
+const Shelves = z.array(Loan.omit({ secret: true }).extend({ kind: z.literal(['book', 'film']) }))
+export const longLoans = (all: z.infer<typeof Shelves>) => all.filter((x) => x.days > 14 && x.shelf === 'top').map((x) => x.label)
+export function topLoans(list: z.infer<typeof Shelves>) {
+  const out: string[] = []
+  for (const { days, shelf, label } of list) if (shelf === Shelf.Top && !(days <= 14)) out.push(label)
+  return out
+}
+export const lowLoans = (all: z.infer<typeof Shelves>) => all.filter((x) => x.days > 14 && x.shelf !== 'top').map((x) => x.label)
+export const loanNote = (loan: z.infer<typeof Loan>) => `${loan.label} (${loan.days})`
+export const loanLine = (row: { label: string; days: number }) => row.label + ' (' + row.days + ')'
+
+// Types that are made from other types.
+type Flat<T> = { [K in keyof T]: T[K] } & {}
+type Click = { type: 'click'; x: number }
+type Key = { type: 'key'; code: string }
+const makeFrame = (width: number): Promise<{ width: number; tall?: boolean }> => Promise.resolve({ width })
+type Frame = Awaited<ReturnType<typeof makeFrame>>
+export const clickIn = (e: Flat<Extract<Click | Key, { type: 'click' }>>, frame: Frame) => (frame.tall ? 0 : e.x * frame.width)
+export function pressIn(e: Click, { width, tall }: { width: number; tall?: boolean }) {
+  if (tall) return 0
+  return width * e.x
+}
+export const clickOver = (e: Flat<Extract<Click | Key, { type: 'click' }>>, frame: Frame) => (frame.tall ? 0 : e.x + frame.width)

@@ -231,7 +231,19 @@ export const ANY_OBJECT = [
 // Capitals and small letters. In Turkish the small I has no dot and the capital i has one (every other question is
 // asked in Turkish, so there are always two of a kind next to each other). In Greek the small sigma looks different at
 // the end of a word. And the German sharp s becomes two letters.
-export const CASES = ['TITLE', 'INDEX', 'title', 'index', 'İI', 'iı', 'ΟΔΟΣ', 'ΟΔΟΣ ΑΒ', 'ΟΔΟΣ-ΑΒ', 'straße']
+export const CASES = [
+  'TITLE',
+  'INDEX',
+  'title',
+  'index',
+  'İI',
+  'iı',
+  'ΟΔΟΣ',
+  'ΟΔΟΣ ΑΒ',
+  'ΟΔΟΣ-ΑΒ',
+  'ΟΔΟΣ.ΑΒ',
+  'straße',
+]
 // Dates from the year 1000 to the year 9999. Before and after there are too many ways to write one, and nobody cares.
 export const isOurTime = (ms) => !(ms < -30_610_224_000_000 || ms > 253_402_300_799_999)
 // normalize() changes these, and what NFC and NFKC make of them is not the same.

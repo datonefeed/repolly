@@ -45,6 +45,53 @@ test('compares functions on different types, as long as they read the same thing
   assert.equal(verdict('sumItems', 'orderTotal'), 'certain')
   assert.equal(verdict('priceLine', 'priceRow'), 'certain')
 })
+test('reads types that are made from other types', () => {
+  assert.equal(verdict('clickIn', 'pressIn'), 'certain')
+  assert.equal(verdict('clickIn', 'clickOver'), 'no')
+})
+test('does not fall again for what people found who read every flock', () => {
+  assert.equal(
+    verdict('langOf', 'langIn'),
+    'no',
+    'a part that the type does not have, as far as we can read it',
+  )
+  assert.equal(verdict('langOf', 'langToo'), 'certain')
+  assert.equal(verdict('patternText', 'patternPlain'), 'no', 'a pattern with a quote')
+  assert.equal(verdict('waitsFor', 'waitsForAny'), 'no', 'a function with a then()')
+  assert.equal(verdict('isNear', 'isNearBoth'), 'no', 'nearly too far apart')
+  assert.notEqual(
+    verdict('joinedText', 'joinedToLimit'),
+    'certain',
+    'a limit that is too far away to ask about',
+  )
+  assert.equal(
+    verdict('AgentOwner.describeOwner', 'PersonOwner.describePerson'),
+    'no',
+    'a field that never changes',
+  )
+  assert.notEqual(
+    verdict('Mirror.acceptNote', 'Mirror.removeNote'),
+    'certain',
+    'they call two methods of what they get',
+  )
+  assert.notEqual(
+    verdict('Mirror.setTitle', 'Mirror.setAbout'),
+    'certain',
+    'they write into two parts of what they get',
+  )
+  assert.notEqual(
+    verdict('Mirror.labelOf', 'Mirror.aboutOf'),
+    'certain',
+    'they read two parts of what they get',
+  )
+  assert.equal(verdict('placeKey', 'plainPlaceKey'), 'no', 'a toString() that takes something')
+  assert.equal(verdict('placeKey', 'placeKeyToo'), 'certain')
+})
+test('reads what zod knows about a type', () => {
+  assert.equal(verdict('longLoans', 'topLoans'), 'certain')
+  assert.equal(verdict('longLoans', 'lowLoans'), 'no')
+  assert.equal(verdict('loanNote', 'loanLine'), 'certain', 'and nobody looks at the part that is transformed')
+})
 test('reads types all the way down, so that no possible value is forgotten', () => {
   assert.equal(verdict('isLinear', 'hasPoints'), 'certain')
   assert.equal(verdict('isLinear', 'isArrow'), 'no')
@@ -100,16 +147,12 @@ test('waits for async functions, and only puts them with each other', () => {
   assert.equal(verdict('shoutedLater', 'shoutedThenable'), 'no', 'a thenable is not a promise')
 })
 test('is not certain about whoever waits for something that is no promise', () => {
-  assert.equal(verdict('reserved', 'reservedNearly'), 'maybe', 'a promise nobody waits for always means yes')
-  assert.equal(verdict('askedInTurn', 'askedAtOnce'), 'maybe', 'one after the other, or all at once')
-  assert.equal(verdict('logsParams', 'logsParamsLater'), 'maybe', 'one logs the promise')
+  assert.equal(verdict('reserved', 'reservedNearly'), 'no', 'a promise nobody waits for always means yes')
+  assert.equal(verdict('askedInTurn', 'askedAtOnce'), 'no', 'one after the other, or all at once')
+  assert.equal(verdict('logsParams', 'logsParamsLater'), 'no', 'one logs the promise')
   assert.equal(verdict('putAway', 'putAside'), 'certain', 'written the same, letter for letter')
   assert.equal(verdict('shoutedNames', 'loudNames'), 'certain', 'neither of them waits')
-  assert.equal(
-    verdict('answeredOrNot', 'answeredOrNone'),
-    'maybe',
-    'only one of them catches what comes later',
-  )
+  assert.equal(verdict('answeredOrNot', 'answeredOrNone'), 'no', 'only one of them catches what comes later')
   assert.equal(verdict('wrappedId', 'idWrapped'), 'maybe', 'the promise is around the id, or in it')
   assert.notEqual(verdict('loudlyAsked', 'askedLoudly'), 'certain')
 })
@@ -418,6 +461,15 @@ test('counts a function that only calls another one when somebody wrote it twice
   const g = flockOf('waitingTime', ix.flocks)
   assert.deepEqual(names(g.fns), ['waitingTime', 'waitingTime'])
   assert.equal(g.copies, 1)
+  // And the ones they call may be there twice as well.
+  assert.equal(verdict('inMarks', 'markedText'), 'certain')
+  const [does, calls] = ['inMarks', 'framed'].map((name) => flockOf(name, ix.flocks))
+  assert.deepEqual(names(calls.fns), ['framed', 'framed'])
+  assert.ok(!does.wraps && !names(does.fns).includes('framed'))
+})
+test('somebody who is never asked the deciding question does not spoil it for the others', () => {
+  assert.equal(verdict('isGiven', 'isPresent'), 'certain')
+  assert.equal(verdict('isGiven', 'isAlwaysFine'), 'no')
 })
 test('finds functions with the same name that no longer agree', () => {
   for (const name of ['isInside', 'isBlank', 'formatCount']) assert.ok(drifted(name), name)
@@ -503,8 +555,11 @@ test('knows a copy from the thing itself, but does not call them drifted', () =>
 })
 test('is not fooled by files that fail to load', () => {
   assert.equal(verdict('packagePath', 'rootPath'), 'no', 'both know which folder they are in')
+  assert.equal(verdict('askedFor', 'askedForToo'), 'certain', "require('querystring') is the real one")
+  assert.equal(verdict('lookAt', 'lookAtKeys'), 'no', 'and so is util')
   assert.ok(!ran.has('brokenPath') && !ran.has('brokenToo'), 'both need settings that are not there')
   assert.ok(ran.has('stillHere'), 'one bad line does not cost the whole file')
+  assert.ok(ran.has('plural') && ran.has('afterAll'), 'nor does one in a namespace or in a block')
 })
 test('does not take a stand-in for a missing package for an answer', () => {
   assert.ok(ran.has('allShades'))
@@ -617,6 +672,37 @@ test('gives everybody the same dice before it shows what they say', () => {
   const { show } = drifted('isLucky')
   assert.ok(show.every(([, answers]) => new Set(answers.map((a) => a.v)).size === 2))
   assert.ok(show.every(([, answers]) => answers.every((a) => !a.tr && !a.win)))
+})
+test('asks methods as if the object they belong to were one more thing they take', () => {
+  assert.equal(verdict('Basket.basketTotal', 'totalOfRows'), 'certain')
+  assert.equal(verdict('Basket.basketTotal', 'Invoice.invoiceTotal'), 'no', 'another round() next to it')
+  assert.equal(verdict('Basket.basketIsFull', 'isPacked'), 'certain', 'a getter')
+  assert.equal(verdict('Basket.noteAdded', 'Basket.noteTaken'), 'no', '{ from: this.owner, kind }')
+  assert.equal(verdict('mailOpen', 'mailShut'), 'no', 'what another function does with it')
+  assert.equal(verdict('sendOpen', 'sendShut'), 'maybe', 'the last line fails every time')
+  assert.ok(!ran.has('Basket.mailAll'), 'another function gets all of it')
+})
+test('puts the very same thing in two places', () => {
+  assert.equal(verdict('Radio.tuneOut', 'Siren.tuneAway'), 'no', 'still in the other list')
+  assert.equal(verdict('Radio.dropFirst', 'Siren.dropLast'), 'no', 'only for one that is in there twice')
+  assert.equal(
+    verdict('Radio.tellAll', 'Siren.tellEach'),
+    'no',
+    'only when somebody leaves in the middle of it',
+  )
+  assert.equal(verdict('Radio.leaveRadio', 'Siren.leaveSiren'), 'certain', 'x !== ear has to say no as well')
+  assert.equal(verdict('SmallBox.smallIsFull', 'LargeBox.largeIsFull'), 'no', 'Object.assign(this, …)')
+  assert.equal(verdict('GuestController.makeGuest', 'GuestController.findGuest'), 'no', '@Body and @Query')
+  assert.equal(verdict('GuestController.makeGuest', 'GuestController.askGuest'), 'certain')
+})
+test('makes up instances of the classes in the repo', () => {
+  assert.equal(verdict('shelfPrice', 'shelfWorth'), 'certain')
+  assert.equal(verdict('pickedPrice', 'pickedName'), 'no', 'a price of 0')
+})
+test('asks functions in an object, inside of another function, and without a name', () => {
+  assert.equal(verdict('labels.tidyLabel', 'printLabels.cleaned'), 'certain')
+  assert.equal(verdict('labels.deep.cutLabel', 'default'), 'certain')
+  assert.ok(!ran.has('printLabels.numbered'), 'it takes something from around it')
 })
 test('knows why the others were not asked', () => {
   const { named, ran: n, left } = ix.count

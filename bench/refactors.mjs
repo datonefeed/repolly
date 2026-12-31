@@ -52,7 +52,13 @@ for (const [id, [repo, end]] of Object.entries(ends)) {
       encoding: 'utf8',
       maxBuffer: 1 << 28,
     })
-    const { changed } = JSON.parse(r.stdout)
+    let changed
+    try {
+      ;({ changed } = JSON.parse(r.stdout))
+    } catch {
+      console.log(`  ${sha} ${title}\n    could not be compared: ${r.stderr.trim().split('\n').at(-1)}`)
+      continue
+    }
     list.push({
       sha,
       title,

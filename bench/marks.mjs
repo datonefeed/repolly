@@ -6,12 +6,12 @@
 import { readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { extname, join, relative } from 'node:path'
 import { transform } from 'esbuild'
-import ts from 'typescript'
+import { disk } from '../lib/files.mjs'
+import { modules } from '../lib/modules.mjs'
 import { prepare } from '../lib/prepare.mjs'
 import { chosen, fetchRepo } from './repos.mjs'
 
 const LOADERS = { ts: 'ts', mts: 'ts', cts: 'ts', tsx: 'tsx', js: 'jsx', jsx: 'jsx', mjs: 'js', cjs: 'js' }
-const KINDS = { ts: ts.ScriptKind.TS, tsx: ts.ScriptKind.TSX, js: ts.ScriptKind.JS, jsx: ts.ScriptKind.JSX }
 // Files that are there to be hard to read, and syntax that TypeScript does not know yet.
 const HARD = /(^|\/)(tests?|fixtures?|testdata|turbopack-tests|__testfixtures__)\/|\bimport source\b/
 const reads = (code, loader) =>
@@ -24,6 +24,7 @@ const reads = (code, loader) =>
     (e) => e.errors?.[0]?.text ?? String(e),
   )
 
+const mods = modules(() => null, disk())
 let files = 0
 let broken = 0
 for (const r of chosen(process.argv.slice(2))) {
@@ -43,7 +44,8 @@ for (const r of chosen(process.argv.slice(2))) {
       const text = readFileSync(file, 'utf8')
       if (text.length > 400_000 || HARD.test(text)) continue
       files++
-      const src = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, KINDS[loader])
+      // With its methods as functions of their own at the end, see lib/lift.mjs.
+      const { src } = mods.open(file)
       const why = await reads(prepare(src, 1, null, false).text, loader)
       if (!why || (await reads(text, loader))) continue
       broken++

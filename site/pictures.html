@@ -100,7 +100,7 @@ const PICTURES = {
     const g = d.flocks[0]
     const { s, flag } = sky(d, 1280, 720, { hour: 12.5, pick: [0], hush: 1, lines: 0.8, cam: { yaw: 0.9, pitch: 0.13, far: 62, at: [0, 0, 0], shift: [0.4, 0.24] } })
     title(`${g.n} functions,\none answer`, `They have ${g.names.length} names, and ${num(g.asked)} questions could not tell them apart.`)
-    pic.querySelector('small').style.maxWidth = '470px'
+    pic.querySelector('small').style.maxWidth = '400px'
     flag(0, g.names[0][0], g.n)
     const [a, b] = [g.code[0], g.code[1]]
     const row = el('div', 'row', code(`${a.n} times like this`, '', a.text), code(`${b.n} times like this`, '', b.text), sign(SAME))
@@ -110,7 +110,7 @@ const PICTURES = {
     const home = (x, k) => x.versions.some((v) => d.flocks[k].who.includes(v.who[0]))
     const both = d.drift.filter((x) => home(x, 0) && home(x, 1)), q = both.find((x) => x.name === 'isObject') ?? both[0], [ask, says] = q.show[0]
     const places = (a) => q.versions.reduce((n, v, k) => n + (says[k] === a ? v.n : 0), 0)
-    const { flag } = sky(d, 1280, 720, { hour: 22, pick: [0, 1], hush: 1, cam: { yaw: 1.56, pitch: 0.2, far: 78, at: 'half', shift: [0.46, 0.2] } })
+    const { flag } = sky(d, 1280, 720, { hour: 22, pick: [0, 1], hush: 1, cam: { yaw: 1.56, pitch: 0.2, far: 96, at: 'half', shift: [0.46, 0.12] } })
     title('Same name,\nnot the same answer')
     pic.append(Object.assign(el('div', 'flag bare', ask), { style: 'left:56px;top:214px;font-size:28px;line-height:44px;padding:4px 20px' }))
     flag(0, says[0], '×' + places(says[0]), true)
