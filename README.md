@@ -194,7 +194,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 2
-      - uses: datonefeed/repolly@v0.4.0
+      - uses: datonefeed/repolly@v0.4.1
         with:
           fail: false # only notes. Without this line a new copy fails the run
 ```

@@ -3,7 +3,7 @@
 #   - uses: actions/checkout@v5
 #     with:
 #       fetch-depth: 2
-#   - uses: datonefeed/repolly@v0.4.0
+#   - uses: datonefeed/repolly@v0.4.1
 name: repolly
 description: Says which new functions in a pull request exist already, and which answers it changes
 author: Phạm Thành Đạt
