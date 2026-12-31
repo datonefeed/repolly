@@ -25,6 +25,7 @@ import {
   mendGlobals,
   MOODS,
   sameDice,
+  steps,
   say,
   takeMarks,
   takePatterns,
@@ -59,6 +60,7 @@ import {
   cannotSee,
   code,
   editedVersions,
+  forgiven,
   nameOfError,
   restOfError,
   sawStandIn,
@@ -306,7 +308,8 @@ const makeAll = (question) => {
 }
 const firstOf = (question) => (question.linked ? makeAll(question)[0] : live(question.q[0]))
 // The question as it was, to compare with.
-const asItWas = (question) => (question.before ??= aside(() => write(afresh(() => makeAll(question)))))
+const asGiven = (look) => forgiven(() => aside(() => afresh(() => write(look()))))
+const asItWas = (question) => (question.before ??= asGiven(() => makeAll(question)))
 // One answer as text: what came back or was thrown, what happened to the input, which callbacks were called.
 // line is what gets compared: an answer that comes later is never the same as one that is there at once.
 // stirs: it changes something on the way, so it also matters what is in there when somebody is called, or when it says
@@ -382,12 +385,15 @@ function read(r, args, had, all, question, watchInput, gets) {
         else if ((last = write(r.o)) !== out) text += ' ... ' + last
         else last = undefined
       }
+      // How far down it gets before the stack ends is never the same twice, and neither is what it has done on the way.
+      const fell = !own && r.e instanceof Error && `${r.e.message}`.startsWith('Maximum call stack')
+      if (fell) hush()
       // Before anybody looks into the question itself: that may call something as well.
       const said = calls.slice(0, 50)
       const was = calledWith(said)
       const rang = whoRang(all)
       let changed = false
-      if (watchInput && question.things) {
+      if (watchInput && question.things && !fell) {
         const [after, dark] = aside(() => write(args))
         if (after !== asItWas(question)[0]) {
           text += ' ~ ' + after
@@ -409,11 +415,11 @@ function read(r, args, had, all, question, watchInput, gets) {
       const line = r.later ? `${r.later} ${text}` : text
       const more = between(question.before?.[0])
       if (r.start !== undefined && r.start !== question.before[0]) more.push('at first ' + r.start)
-      if ((r.later || r.left) && inTurns()) more.push('turns ' + inTurns())
       const sort =
         nature(r.o, had, defined) +
         (changed ? brought(args, had, defined) : '') +
         (said.length ? handed(said, r.o, had) : '') +
+        ((r.later || r.left) && inTurns() ? ' turns ' + inTurns() : '') +
         (more.length ? ' ' + print(more) : '')
       return { text, line, out, plus, last, args, had, r, changed, wrote, said, was, rang, lost, sort }
     },
@@ -508,7 +514,7 @@ async function survey(item) {
   if (!fn) return { skip: fn === undefined ? 'load' : 'gone' }
   let list = askList(job.sigs[item.s], item.alone ? 12 : job.max)
   if (item.alone) list = list.slice(0, 12)
-  const tired = budget(60_000_000, 20_000)
+  const tired = budget(25_000_000, 20_000)
   const spared = modest(fn)
   const lines = []
   let bad = 0
@@ -621,6 +627,8 @@ const person = (k, fn, m, text) => ({
   strange: [], // questions where it did not just hand back what it got
   whole: null,
   blind: 0,
+  cost: 0, // steps, for so many questions
+  count: 0,
   ran: new Map(), // file number -> the spots in its code and its helpers' that were reached
   tables: new Map(), // where something was looked up -> which entries came up, see swaps()
 })
@@ -669,6 +677,7 @@ async function interview(p, list, at, common, numbers) {
   say({ alive: 1 }) // it is loaded already, so silence now means that a question hangs
   const tired = budget(400_000_000, 100_000)
   const spared = modest(p.fn, numbers)
+  const from = steps()
   await breath()
   takeMarks()
   p.lines = []
@@ -745,7 +754,7 @@ async function interview(p, list, at, common, numbers) {
     // An error of the JavaScript engine only says that a function did not expect the question.
     if (!a.r.e || byHand(a.r.e)) {
       p.said.set(text, (p.said.get(text) ?? 0) + 1)
-      if (a.r.e || a.text !== (question.first ??= aside(() => write(afresh(() => firstOf(question))))[0])) {
+      if (a.r.e || a.text !== (question.first ??= asGiven(() => firstOf(question))[0])) {
         p.ownCount++
         if (p.strange.length < 60 && !p.own.has(text)) p.strange.push(question.q)
         p.own.add(text)
@@ -761,6 +770,8 @@ async function interview(p, list, at, common, numbers) {
   openly = true
   hurry()
   travel(HOME)
+  p.cost += steps() - from
+  p.count += list.length
   p.print = print(p.lines, p.sorts)
   for (const [file, spots] of list[0]?.later ? [] : takeMarks()) {
     const all = p.ran.get(file) ?? p.ran.set(file, new Set()).get(file)
@@ -1067,6 +1078,11 @@ function inMoods({ rang, later }) {
 // How many random questions a function deserves. Loops hide more than straight code.
 const effort = (text) => (job.exam + text.length * 4) * (/\b(for|while)\b|\.reduce\(/.test(text) ? 2 : 1)
 
+// Unless every question is ten thousand steps of work. Two that fill a drawing with lines took 22 seconds each, a third of all
+// the time for Excalidraw. Steps are counted, so this is the same on every computer.
+const HARDEST = 20_000_000
+const FEWEST = 600
+
 // Second round. A group that answered alike is questioned together, about the words and numbers in its own code.
 // Whoever answers differently leaves. The rest go on until everybody's own questions have been put to all of
 // them, and then sit an exam of random questions.
@@ -1100,8 +1116,9 @@ async function cross(group, at) {
     const heard = new Set(list.map(idOf))
     for (const p of part) p.heard = [...p.heard, heard]
     const all = await interviews(part, list, at)
-    // What sets them apart in a mood is hard to show to anybody.
-    if (all.length > 1 && !list[0]?.later?.mood) await quarrel(all, list, at, group.any, group.need)
+    // What sets them apart in a mood is only for whoever asks about just these two.
+    if (all.length > 1 && (group.any || !list[0]?.later?.mood))
+      await quarrel(all, list, at, group.any, group.need)
     return all.filter(many)
   }
 
@@ -1209,9 +1226,11 @@ async function cross(group, at) {
     // then that has to come up more often before it means something.
     if (part.length > 1 || !isTelling(part[0])) {
       // The more there is to a function, the longer its exam.
-      const size =
+      const long =
         Math.min(job.exam * 5, Math.max(...part.map((p) => effort(code(p.fn))))) *
         (numbersIn(group.need) > 4 ? 2 : 1)
+      const each = Math.max(...part.map((p) => p.cost / (p.count || 1)))
+      const size = Math.min(long, Math.max(FEWEST, Math.ceil(HARDEST / each)))
       sitting = await ask(part, exam(group, part, Math.ceil(size / 2)))
       for (const round of [1, 2]) {
         const next = []
@@ -1549,7 +1568,9 @@ async function answers(reps, question, sorts) {
     [{ ...HOME, language: AWAY.language }, { tr: 1 }],
     [{ ...HOME, windows: true }, { win: 1 }],
     [AWAY, { tr: 1, win: 1 }],
-    ...(question.later ? [[question.later, { yr: 1 }]] : []),
+    ...(question.later
+      ? [[question.later, question.later.mood ? { md: question.later.mood.as } : { yr: 1 }]]
+      : []),
   ]) {
     travel(place)
     const says = []

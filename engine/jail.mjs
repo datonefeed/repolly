@@ -195,12 +195,12 @@ export const inYears = (i) => LATER[i % TRIPS]
 // it waits. A queue is filled while it is sent.
 const goesBy = (ms) => () => (ahead += ms)
 export const MOODS = [
-  { fails: 0, passes: goesBy(1_234) },
-  { fails: 1, passes: goesBy(61_007) },
-  { fails: 2, passes: goesBy(1_234) },
-  { fails: 3, passes: goesBy(3_700_000) },
-  { fails: 0, passes: goesBy(1_234), twice: true },
-  { fails: 0, passes: goesBy(1_234), meanwhile: true },
+  { as: 'lively', fails: 0, passes: goesBy(1_234) },
+  { as: 'first', fails: 1, passes: goesBy(61_007) },
+  { as: 'second', fails: 2, passes: goesBy(1_234) },
+  { as: 'third', fails: 3, passes: goesBy(3_700_000) },
+  { as: 'twice', fails: 0, passes: goesBy(1_234), twice: true },
+  { as: 'meanwhile', fails: 0, passes: goesBy(1_234), meanwhile: true },
 ].map((mood) => ({ ...HOME, mood }))
 let place = HOME
 export function travel(to) {
@@ -861,6 +861,7 @@ const busy = () => {
   const { user, system } = usage()
   return (user + system) / 1000
 }
+export const steps = () => work + written()
 export function budget(most, limit) {
   const from = work + written()
   const start = clock()
@@ -939,8 +940,14 @@ const things = [
 things.push(Math, JSON, Reflect, Intl, console)
 let before = []
 const { ownKeys, getOwnPropertyDescriptor, defineProperty, deleteProperty } = Reflect
+const { is } = Object
+// Names, values and everything else in lists of their own, because all of it is looked through after every other question.
 const remember = () => {
-  before = things.map((x) => [x, ownKeys(x).map((k) => [k, getOwnPropertyDescriptor(x, k)])])
+  before = things.map((x) => {
+    const keys = ownKeys(x)
+    const all = keys.map((k) => getOwnPropertyDescriptor(x, k))
+    return { x, keys, all, values: all.map((d) => d.value), plain: all.map((d) => 'value' in d) }
+  })
 }
 const isAs = (x, k, was) => {
   const d = getOwnPropertyDescriptor(x, k)
@@ -948,7 +955,13 @@ const isAs = (x, k, was) => {
 }
 // To look is ten times as fast as to ask for all there is to know about a property. A getter only gets there with
 // Object.defineProperty, and then we do ask.
-const holds = (x, k, was) => ('value' in was ? Object.is(x[k], was.value) : isAs(x, k, was))
+function isWhole({ x, keys, all, values, plain }) {
+  if (ownKeys(x).length !== keys.length) return false
+  const ask = S.defined
+  for (let i = 0; i < keys.length; i++)
+    if (ask || !plain[i] ? !isAs(x, keys[i], all[i]) : !is(x[keys[i]], values[i])) return false
+  return true
+}
 // global.app = app is there for everybody who comes later. Who that is depends on the order, so what a file adds to the
 // global object while it loads is only there for the functions in that file.
 let usual // name -> what it is before anything has loaded
@@ -999,17 +1012,13 @@ export function mendGlobals() {
 // Says whether there was anything to put back.
 export function mend() {
   let hurt = false
-  for (const [x, was] of before) {
-    const keys = ownKeys(x)
-    if (
-      keys.length === was.length &&
-      was.every(S.defined ? ([k, d]) => isAs(x, k, d) : ([k, d]) => holds(x, k, d))
-    )
-      continue
+  for (const it of before) {
+    if (isWhole(it)) continue
     hurt = true
-    const known = new Set(was.map(([k]) => k))
-    for (const k of keys) if (!known.has(k)) deleteProperty(x, k)
-    for (const [k, d] of was) if (!isAs(x, k, d)) defineProperty(x, k, d)
+    const { x, keys, all } = it
+    const known = new Set(keys)
+    for (const k of ownKeys(x)) if (!known.has(k)) deleteProperty(x, k)
+    keys.forEach((k, i) => isAs(x, k, all[i]) || defineProperty(x, k, all[i]))
   }
   return hurt
 }

@@ -197,7 +197,22 @@ export class LargeBox {
 declare const Body: () => ParameterDecorator, Query: () => ParameterDecorator
 type Guest = { name: string; age: number }
 export class GuestController {
-  makeGuest(@Body() guest: Guest) { return `${guest.name.trim()} is ${Math.round(guest.age)}` }
-  findGuest(@Query() guest: Guest) { return `${guest.name.trim()} is ${Math.round(guest.age)}` }
-  askGuest(@Body() guest: Guest) { return `${guest.name.trim()} is ${Math.round(guest.age)}` }
+  makeGuest(@Body() guest: Guest) {
+    const name = guest.name.trim().split(/\s+/).join(' ')
+    return guest.age < 18 ? `${name} is only ${Math.round(guest.age)}` : `${name}, ${Math.round(guest.age)}`
+  }
+  findGuest(@Query() guest: Guest) {
+    const name = guest.name.trim().split(/\s+/).join(' ')
+    return guest.age < 18 ? `${name} is only ${Math.round(guest.age)}` : `${name}, ${Math.round(guest.age)}`
+  }
+  askGuest(@Body() guest: Guest) {
+    const name = guest.name.trim().split(/\s+/).join(' ')
+    return guest.age < 18 ? `${name} is only ${Math.round(guest.age)}` : `${name}, ${Math.round(guest.age)}`
+  }
+}
+// Somebody puts another function there later on, so it is no method. If this went wrong, the whole file would be left out.
+export class LateBell {
+  #ring: (n: number) => string = (n) => `once: ${n}`
+  useLoudBell(name: string) { this.#ring = (n) => `${name.trim()}! ${n}`; return name.trim().length }
+  ringTwice(n: number) { return this.#ring(n) + this.#ring(n + 1) }
 }

@@ -10,6 +10,15 @@ const PARTS = 30_000
 let parts = 0
 let total = 0
 export const written = () => total
+// What we write down for ourselves is not the work of whoever happens to be asked first.
+export const forgiven = (fn) => {
+  const before = total
+  try {
+    return fn()
+  } finally {
+    total = before
+  }
+}
 const md5 = (b) => createHash('md5').update(b).digest('base64').slice(0, 10)
 let blind = 0
 export const blindSpots = () => {

@@ -27,6 +27,8 @@ for (const name of files) {
   writeFileSync(join(plain, 'src', name.replace(/\.ts$/, '.js')), code)
 }
 
+// Only the type of its parameter says that it can be read once, and never again.
+const NEEDS_ITS_TYPE = new Set(['half-hidden.js u37_D'])
 let fell = 0
 async function set(root, typed) {
   const ix = await build(root)
@@ -46,7 +48,7 @@ async function set(root, typed) {
     const said = []
     for (const pair of pairs) {
       // Some are only the same because of their types.
-      if (!typed && pair.endsWith('S')) continue
+      if (!typed && (pair.endsWith('S') || NEEDS_ITS_TYPE.has(`${name} ${pair}`))) continue
       const [a, b] = ['a', 'b'].map((x) => `src/${name}#${pair}_${x}`)
       if (!ran.has(a) || !ran.has(b)) {
         sum.silent++

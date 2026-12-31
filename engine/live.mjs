@@ -261,17 +261,20 @@ export function hush() {
   plan = null
   where.length = 0
 }
-// The same question once more, to look at it. Its callbacks go by the same numbers.
-export function afresh(make) {
-  const [n, all, now] = [made, names, here]
+// The same question once more, to look at it. Its callbacks go by the same numbers, and what a toJSON in there calls is
+// nobody's answer. We only look once, so it would be the answer of whoever happens to be the first one.
+export function afresh(look) {
+  const [n, all, now, was] = [made, names, here, busy]
   made = 0
   names = []
+  busy = true
   try {
-    return make()
+    return look()
   } finally {
     names = all
     made = n
     here = now
+    busy = was
   }
 }
 // How many callbacks there are in a question, to be asked right after it was made.
@@ -434,8 +437,8 @@ export function makeLive(FakeDate, hole, reply, listen) {
             calledOn(this, f, n)
             if (tell(args, text)) rung.push(n)
             if (x.$off) takeOff(f, x.$off)
+            if (mayWait(x.$cb.r)) owed = true
           }
-          if (mayWait(x.$cb.r)) owed = true
           if (!busy) turn++
           if (mood && !busy) moody(n, args)
           else if (x.$cb.k === 'throw') throw new Error('callback failed')

@@ -65,3 +65,23 @@ jobs:
       - run: node bench/doubt.mjs $P || true
       - run: node bench/order.mjs $P || true
       - run: node bench/marks.mjs $P || true
+  refactors:
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ai, better-auth, cline, excalidraw, hono, opencode]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      REPOLLY_CACHE: /home/claude/lab/fresh/cache-v
+      P: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.24.0
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - run: rm -f bench/refactors.json && node bench/refactors.mjs $P || true
+      - name: The refactorings
+        run: echo "=====REFACTORS $P"; gzip -9c bench/refactors.json | base64 -w 4000; echo "=====END"

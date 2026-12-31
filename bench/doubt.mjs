@@ -37,7 +37,9 @@ for (const r of chosen(args)) {
     `${r.id.padEnd(15)} ${String(groups.length).padStart(4)} flocks, ${wrong.length} proved wrong${differ.length > wrong.length ? `, ${differ.length - wrong.length} only in the last digits of a number` : ''}${bad.length > differ.length ? `, ${bad.length - differ.length} too slow to finish` : ''}`,
   )
   for (const { fns, show } of wrong)
-    console.log(`  ${fns.map(label).join('\n  ')}\n    ${JSON.stringify(show[0]).slice(0, 400)}`)
+    console.log(
+      `  ${fns.map(label).join('\n  ')}\n    ${JSON.stringify(show.find((x) => !onlyRounding(x))).slice(0, 400)}`,
+    )
 }
 console.log(
   `${broken} of ${all - slow} flocks proved wrong by ${n.toLocaleString('en-US')} more questions each.${rounded ? ` ${rounded} more only differ in the last digits of a number.` : ''}${slow ? ` ${slow} more were too slow to finish.` : ''}`,

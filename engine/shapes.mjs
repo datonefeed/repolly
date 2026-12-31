@@ -69,25 +69,44 @@ export const textFor = (name) => byName(TEXT_BY_NAME, name)
 const OMIT = { $omit: 1 }
 const key = (v) => JSON.stringify(v) + (Object.is(v, -0) ? '-' : '')
 // A question about a whole session has three hundred parts, and nearly all of them are the very same objects as in the one
-// before. So what has been written down once gets a number, and is not written down again.
-let written = new Map()
+// before. So everything gets a number, equal things the same one, and is not looked through again. Writing them down to
+// compare them took more time than asking. For an object the number is found by a sum of 53 bits over the numbers of its
+// parts. Two that differ in one part never have the same sum.
+let count = 0
+let plain = new Map() // what is no object -> its number
+let sums = new Map()
 let numbered = new WeakMap()
+const turn = (h, n) => (h << n) | (h >>> (32 - n))
+const numberIn = (all, x) => {
+  let n = all.get(x)
+  if (n === undefined) all.set(x, (n = ++count))
+  return n
+}
 const brief = (v) => {
-  if (v === null || typeof v !== 'object') return JSON.stringify(v)
-  if (!numbered.has(v)) {
+  // In JSON there is no NaN, and -0 is 0.
+  if (v === null || typeof v !== 'object')
+    return numberIn(plain, typeof v === 'number' && !Number.isFinite(v) ? null : v)
+  let n = numbered.get(v)
+  if (n === undefined) {
     const isList = Array.isArray(v)
-    let text = isList ? '[' : '{'
-    for (const k of Object.keys(v)) text += (isList ? '' : k + ':') + brief(v[k]) + ','
-    if (!written.has(text)) written.set(text, '#' + written.size)
-    numbered.set(v, written.get(text))
+    let a = isList ? 7 : 11
+    let b = isList ? 13 : 17
+    for (const k of Object.keys(v)) {
+      const name = isList ? 0 : numberIn(plain, k)
+      const x = brief(v[k])
+      a = Math.imul(turn(Math.imul(turn(a, 5) ^ name, 0x9e3779b1), 5) ^ x, 0x9e3779b1)
+      b = Math.imul(turn(Math.imul(turn(b, 13) + name, 0x85ebca6b), 13) + x, 0x85ebca6b)
+    }
+    n = numberIn(sums, (a >>> 0) * 0x200000 + (b >>> 11))
+    numbered.set(v, n)
   }
-  return numbered.get(v)
+  return n
 }
 const uniq = (list) => {
-  if (written.size > 300_000) [written, numbered] = [new Map(), new WeakMap()]
+  if (count > 500_000) [count, plain, sums, numbered] = [0, new Map(), new Map(), new WeakMap()]
   const seen = new Set()
   return list.filter((v) => {
-    const k = typeof v === 'object' ? brief(v) : Object.is(v, -0) ? '-0' : v
+    const k = typeof v !== 'number' ? brief(v) : Object.is(v, -0) ? '-0' : `${v}`
     return !seen.has(k) && seen.add(k)
   })
 }
