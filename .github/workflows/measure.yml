@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [trigger.dev, payload, opencode, next.js, playwright, cline, langfuse]
+        project: [vscode, next.js, storybook, playwright, mermaid, backstage, webpack, prettier, supabase, strapi, lobe-chat, n8n, grafana, twenty, payload, cline, formbricks, assistant-ui, opencode, langfuse, ai, inbox-zero, trigger.dev, better-auth, astro, typescript-sdk, tldraw, goose, excalidraw, documenso]
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -38,24 +38,3 @@ jobs:
           node --max-old-space-size=13000 bench/fix.mjs $P --patch=/tmp/patch || true
           for f in /tmp/patch/*.patch; do echo "=====PATCH $(basename $f .patch)"; gzip -9c $f | base64 -w 4000; echo "=====END"; done
           echo "=====FIXES $(node -p "JSON.stringify(JSON.parse(fs.readFileSync('/tmp/patch/fixes.json')))")"
-  refactors:
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [ai, better-auth, cline, excalidraw, hono, opencode]
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    env:
-      REPOLLY_CACHE: /home/claude/lab/fresh/cache-v
-      P: ${{ matrix.project }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22.24.0
-      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - run: npm ci
-      - run: sudo mkdir -p /home/claude && sudo chown -R "$USER" /home/claude
-      - run: rm -f bench/refactors.json && node bench/refactors.mjs $P || true
-      - name: The refactorings
-        run: echo "=====REFACTORS $P"; gzip -9c bench/refactors.json | base64 -w 4000; echo "=====END"

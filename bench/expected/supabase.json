@@ -57,6 +57,11 @@
    "normalizeTitle apps/kb/scripts/federated-content/troubleshooting-sync-shared.ts:137"
   ],
   [
+   "BigQueryConnectionFields.handleNumberChange apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/BigQuery/ConnectionFields.tsx:21",
+   "DuckLakeConnectionFields.handleNumberChange apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/DuckLake/ConnectionFields.tsx:14",
+   "ReplicationFields.handleNumberChange apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/ReplicationFields.tsx:34"
+  ],
+  [
    "breadcrumbListSchema apps/kb/src/lib/json-ld.ts:106",
    "breadcrumbListSchema apps/ui-library/lib/json-ld.ts:50",
    "breadcrumbListSchema apps/www/lib/json-ld.ts:136"
@@ -65,6 +70,11 @@
    "capitalizeFirstLetter apps/studio/components/interfaces/Support/SupportStatus.utils.ts:7",
    "formatPermissionDescription apps/studio/components/interfaces/Organization/OAuthApps/AuthorizeRequesterDetails.tsx:417",
    "toTitle packages/generator/helpers.ts:16"
+  ],
+  [
+   "decodeRouteParam apps/www/lib/helpers.tsx:244",
+   "parseConnectionParams.decode apps/studio/components/interfaces/ConnectSheet/ConnectionString.utils.ts:62",
+   "safeDecodeURIComponent apps/studio/components/interfaces/Reports/Reports.utils.tsx:34"
   ],
   [
    "getTableKey apps/studio/components/layouts/ProjectNeedsSecuring/ProjectNeedsSecuring.utils.ts:6",
@@ -80,6 +90,22 @@
    "serializeJsonLd apps/kb/src/lib/json-ld.ts:19",
    "serializeJsonLd apps/ui-library/lib/json-ld.ts:4",
    "serializeJsonLd apps/www/lib/json-ld.ts:21"
+  ],
+  [
+   "EntityListItem.formatTooltipText apps/studio/components/layouts/TableEditorLayout/EntityListItem.tsx:158",
+   "TableList.formatTooltipText apps/studio/components/interfaces/Database/Tables/TableList.tsx:217"
+  ],
+  [
+   "LaunchWeekPrizeCard.getAnimationFrom apps/www/components/LaunchWeek/7/LaunchWeekPrizeCard.tsx:24",
+   "LaunchWeekPrizeCard.getAnimationFrom apps/www/components/LaunchWeek/8/LaunchWeekPrizeCard.tsx:25"
+  ],
+  [
+   "Performance.easeOutQuad apps/www/pages/beta.tsx:263",
+   "easeOutQuad apps/www/components/CountUp.tsx:10"
+  ],
+  [
+   "SQLEventParser.removeComments apps/studio/lib/sql-event-parser.ts:125",
+   "removeCommentsFromSql apps/studio/lib/helpers.ts:310"
   ],
   [
    "addSelfClosingTags apps/www/lib/mdx/addSelfClosingTags.ts:7",
@@ -106,8 +132,8 @@
    "createRemarkCollectToc apps/www/lib/mdx/mdxSerialize.ts:101"
   ],
   [
-   "decodeRouteParam apps/www/lib/helpers.tsx:244",
-   "safeDecodeURIComponent apps/studio/components/interfaces/Reports/Reports.utils.tsx:34"
+   "createRemarkCollectToc.slugify apps/www/lib/mdx/extractToc.ts:18",
+   "createRemarkCollectToc.slugify apps/www/lib/mdx/mdxSerialize.ts:113"
   ],
   [
    "distance apps/kb/src/lib/ascii/warp-canvas.ts:136",
@@ -154,8 +180,16 @@
    "getDistance apps/www/components/Wrapped/Pages/Intro.tsx:29"
   ],
   [
+   "getEdgeFunctionsLastHourStats.toSafeNumber apps/studio/data/edge-functions/edge-functions-last-hour-stats-query.ts:115",
+   "toNumber apps/studio/components/interfaces/DiskManagement/ComputeAndDiskUsageCharts.utils.ts:24"
+  ],
+  [
    "getIdentifierWhereClause packages/pg-meta/src/pg-meta-publications.ts:53",
    "getIdentifierWhereClause packages/pg-meta/src/pg-meta-roles.ts:74"
+  ],
+  [
+   "getPayloadConfigFromPayload apps/ui-library/registry/default/components/ui/chart.tsx:294",
+   "getPayloadConfigFromPayload packages/ui/src/components/shadcn/ui/chart.tsx:300"
   ],
   [
    "getRandomNumber apps/www/components/Products/Functions/QueryLogs.tsx:46",
@@ -196,6 +230,10 @@
   [
    "isMetadataListErrorVisible apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/useRefreshOnOpen.ts:17",
    "isMetadataListLoading apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/useRefreshOnOpen.ts:14"
+  ],
+  [
+   "isPresent packages/common/agent-setup-prompt-self-hosted.ts:55",
+   "isPresent packages/common/agent-setup-prompt.ts:90"
   ],
   [
    "isRouteCommand packages/ui-patterns/src/CommandMenu/internal/CommandMenuItem.tsx:14",
@@ -256,6 +294,10 @@
   [
    "productStageToSlug apps/www/lib/changelog.utils.ts:111",
    "toSectionId packages/ui-patterns/src/CommandMenu/internal/CommandSection.tsx:3"
+  ],
+  [
+   "remarkNormalizeHtmlImages.getAttrFromString apps/www/lib/mdx/mdxOptionsBlog.ts:32",
+   "remarkNormalizeHtmlImages.getAttrFromString apps/www/lib/mdx/mdxSerialize.ts:45"
   ],
   [
    "resolveChartColor apps/studio/components/ui/Charts/ComposedChart.utils.tsx:61",
