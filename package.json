@@ -54,7 +54,7 @@
     "site": "node site/build.mjs",
     "film": "node site/film.mjs",
     "pictures": "node site/pictures.mjs",
-    "version": "node tools/version.mjs && git add plugin"
+    "version": "node tools/version.mjs && git add plugin action.yml README.md README-vi.md"
   },
   "dependencies": {
     "esbuild": "^0.25.0",

@@ -136,7 +136,19 @@ npx repolly fix                # writes it, and commits nothing
 npx repolly fix isValidEmail   # only this one
 ```
 
-@@FIXOUTPUT
+That is what it says in Supabase, where the check of an email address is written thirteen times:
+
+```
+$ npx repolly fix isValidEmail --dry-run
+
+  12 copies would go, and 44 lines with them. 13 files.
+
+    12×  isValidEmail  now only in apps/www/lib/is-valid-email.ts
+
+  Not one answer changed. 14,388 questions, once with the copies and once without them.
+  12 functions that use them cannot be asked, so read those.
+  TypeScript has nothing new to say about 13 files.
+```
 
 It keeps the best copy, puts imports where the others were, and takes away what nobody needs any more. Then it asks everything that has changed, and everything that uses it, once more. If one answer is different, that copy stays where it was. No file is written before all of them have come through.
 
@@ -220,7 +232,7 @@ React components, and anything that needs the network, the disk or the screen. @
 
 Two functions that repolly calls the same although they are not: that is the best thing anybody can send. Run it on your repo and read a flock. If you find an input that tells two of its functions apart, [open an issue](https://github.com/datonefeed/repolly/issues/new?template=wrong-flock.yml). It becomes a test, from then on every repo is asked that question, and your name goes here.
 
-Or [set a trap](bench/traps/README.md): write two functions that somebody could take for the same and that are not, and see whether repolly falls for them. It knows 1,000 of them by now.
+Or [set a trap](bench/traps/README.md): write two functions that somebody could take for the same and that are not, and see whether repolly falls for them. It knows 1,300 of them by now.
 
 | Who | What repolly had not thought of |
 |---|---|

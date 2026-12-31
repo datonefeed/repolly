@@ -100,7 +100,19 @@ npx repolly fix                # ghi vào file, không commit
 npx repolly fix isValidEmail   # chỉ một hàm này
 ```
 
-@@FIXOUTPUT
+Đây là lời nó nói ở Supabase, nơi phép kiểm tra địa chỉ email được viết mười ba lần:
+
+```
+$ npx repolly fix isValidEmail --dry-run
+
+  12 copies would go, and 44 lines with them. 13 files.
+
+    12×  isValidEmail  now only in apps/www/lib/is-valid-email.ts
+
+  Not one answer changed. 14,388 questions, once with the copies and once without them.
+  12 functions that use them cannot be asked, so read those.
+  TypeScript has nothing new to say about 13 files.
+```
 
 Nó giữ lại bản tốt nhất, thêm import vào chỗ các bản kia, và dọn những gì không còn ai dùng. Sau đó nó hỏi lại mọi hàm vừa đổi và mọi hàm có dùng chúng. Chỉ cần một câu trả lời khác đi là bản chép đó được để nguyên. Khi tất cả đều qua, nó mới ghi file.
 
@@ -146,7 +158,7 @@ Component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. @@COULD
 
 Hai hàm bị repolly gọi là giống nhau trong khi không phải: đó là thứ quý nhất bạn có thể gửi. Chạy nó trên repo của bạn, đọc thử một đàn. Nếu tìm ra một câu hỏi làm hai hàm trong đàn trả lời khác nhau, hãy [mở issue](https://github.com/datonefeed/repolly/issues/new?template=wrong-flock.yml). Nó sẽ thành một bài test, từ đó mọi repo đều được hỏi câu ấy, và tên bạn có trong [danh sách](README.md#prove-it-wrong).
 
-Hoặc [gài bẫy nó](bench/traps/README.md): viết hai hàm mà ai nhìn cũng tưởng giống nhau, nhưng không phải, rồi xem repolly có sập bẫy không. Hiện nó đã biết 1.000 cái bẫy.
+Hoặc [gài bẫy nó](bench/traps/README.md): viết hai hàm mà ai nhìn cũng tưởng giống nhau, nhưng không phải, rồi xem repolly có sập bẫy không. Hiện nó đã biết 1.300 cái bẫy.
 
 Những lỗi chúng tôi tự tìm ra đều được [ghi lại](bench/review.md), từ chữ Hy Lạp tới emoji gia đình.
 

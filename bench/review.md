@@ -27,6 +27,12 @@ That is 1 in 46 of the flocks that are written in more than one way, and 1 in 71
 
 The questions went on changing after that, and about 60 new flocks turned up in projects that had been read already. We read those as well. One was wrong.
 
+## Methods
+
+0.4.0 asks methods and functions inside other functions, and that is another kind of flock. While that was being built we read 719 of the new ones in the 30 projects. 22 were wrong, 1 in 33: over a limit that the class had set for itself, over a table or a number that stood a few files away, over something that was remembered in between. Each of those is a test or a trap now, or stands [further down](#what-we-let-pass).
+
+After that nobody has read all of them again, only those that came with a later change. The last ones were right.
+
 ## What was wrong with them
 
 The two functions gave the same answer, except

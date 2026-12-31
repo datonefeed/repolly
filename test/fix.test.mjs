@@ -210,6 +210,8 @@ put(
 // A package that does not ask for @shop/shared.
 put('apps/tool/package.json', '{ "name": "tool" }')
 put('apps/tool/src/slug.ts', slug('slugify', 'export ') + '\n')
+// A tool writes this one, and will do so again.
+put('apps/web/src/generated/client.ts', slug('slugOf', 'export ') + '\n')
 // Somebody has thought about this one.
 put(
   'apps/web/src/lib/worker.ts',
@@ -289,6 +291,7 @@ export function toPrice(cents: number, currency: string) {
   assert.equal(why['kindOfFile apps/web/src/lib/icon.ts'], 'types')
   assert.equal(why['initialsOf apps/old/src/people.ts'], 'answers')
   assert.equal(why['slugify apps/tool/src/slug.ts'], 'reach')
+  assert.equal(why['slugOf apps/web/src/generated/client.ts'], 'made')
   assert.ok(r.questions > 5000)
   assert.ok(r.checkedByTypeScript >= 4)
   // Nobody is left who could go, and nobody gives another answer than before.
