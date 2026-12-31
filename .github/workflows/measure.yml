@@ -17,4 +17,21 @@ jobs:
       - shell: bash
         env:
           REPOLLY_DEBUG: 2
-        run: node test/engine.test.mjs 2>&1 | grep -v '^\s*at ' | head -c 14000
+        run: |
+          cat > dbg.mjs <<'X'
+          import { mkdtempSync } from 'node:fs'
+          import { tmpdir } from 'node:os'
+          import { join } from 'node:path'
+          import { fileURLToPath } from 'node:url'
+          process.env.REPOLLY_CACHE = mkdtempSync(join(tmpdir(), 'repolly-test-'))
+          const { build } = await import('./lib/index.mjs')
+          const { scanner } = await import('./lib/scan.mjs')
+          const { real } = await import('./lib/index.mjs')
+          const R = fileURLToPath(new URL('./test/fixture', import.meta.url))
+          console.log(R, real(R), process.env.REPOLLY_CACHE)
+          const x = scanner(real(R)).scan()
+          console.log(x.files, x.named, x.found.length)
+          const ix = await build(R)
+          console.log(JSON.stringify(ix.count), ix.fns.slice(0, 3).map((f) => f.name + ' ' + f.file))
+          X
+          node dbg.mjs 2>&1 | head -c 9000
