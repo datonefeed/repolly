@@ -1,6 +1,6 @@
 // The commands, run the way people run them, in a small repository made for the occasion.
 import assert from 'node:assert/strict'
-import { spawn, spawnSync } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import {
   cpSync,
   existsSync,
@@ -134,6 +134,40 @@ test('--json has everything the text has', () => {
   assert.equal(data.counts.flocks, data.flocks.length)
   assert.ok(data.drifted.some((d) => d.versions.flat().some((f) => f.name === 'formatCount')))
 })
+test('fix keeps to the folders of the last scan, and what is left out goes on working', () => {
+  const cwd = mkdtempSync(join(temp, 'fix-folders-'))
+  const body = "(t: string) { return t.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) }\n"
+  for (const dir of ['src', 'docs', 'legacy']) mkdirSync(join(cwd, dir))
+  writeFileSync(join(cwd, 'src/slug.ts'), 'export function slugify' + body)
+  writeFileSync(join(cwd, 'src/post.ts'), 'export function slugify' + body)
+  writeFileSync(
+    join(cwd, 'docs/page.ts'),
+    'function slugify' + body + "export const page = (t: string) => '/' + slugify(t)\n",
+  )
+  writeFileSync(
+    join(cwd, 'legacy/old.ts'),
+    "import { slugify } from '../src/post'\nexport const old = (t: string) => slugify(t) + '!'\n",
+  )
+  writeFileSync(
+    join(cwd, 'legacy/copy.ts'),
+    'function slugify' + body + "export const copy = (t: string) => '?' + slugify(t)\n",
+  )
+  for (const args of [
+    ['init', '-q'],
+    ['add', '-A'],
+    ['-c', 'user.name=a', '-c', 'user.email=a@b', 'commit', '-qm', 'a'],
+  ])
+    execFileSync('git', args, { cwd })
+  assert.equal(run(['--json', '--include', 'docs', '--exclude', 'legacy'], { cwd }).code, 0)
+  const r = run(['fix'], { cwd })
+  assert.match(r.out, /1 copy is gone/, r.out + r.err)
+  assert.match(r.out, /1 copy stays/) // the one in docs, which nobody would have seen otherwise
+  const read = (f) => readFileSync(join(cwd, f), 'utf8')
+  assert.match(read('legacy/copy.ts'), /function slugify/)
+  const [, from] = /from '\.\.\/src\/(\w+)'/.exec(read('legacy/old.ts'))
+  assert.match(read(`src/${from}.ts`), /export function slugify/)
+})
+
 test('scan remembers folder choices for find and resets them on a plain scan', () => {
   const cwd = mkdtempSync(join(temp, 'folders-'))
   for (const name of ['docs', 'legacy']) {

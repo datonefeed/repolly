@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+Both of these are by [karabarez](https://github.com/karabarez).
+
+- `repolly find "HI" "hi" --and " OK " "ok"` takes more than one example, and only shows functions that get all of them right.
+- `repolly --include docs --exclude legacy` takes in folders that are left out otherwise, or leaves some out. `find`, `check`, `diff` and `fix` keep to what the last scan was told. When a file in a folder that you left out uses a function that `fix` moves, its import still changes with it.
+
 ## 0.4.0
 
 Methods, functions inside other functions, and a command that takes the copies out.
