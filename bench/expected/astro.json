@@ -45,6 +45,14 @@
    "removeLeadingForwardSlash packages/internal-helpers/src/path.ts:49"
   ],
   [
+   "AstroIntegrationLogger.close packages/astro/src/core/logger/core.ts:302",
+   "AstroLogger.close packages/astro/src/core/logger/core.ts:245"
+  ],
+  [
+   "AstroIntegrationLogger.flush packages/astro/src/core/logger/core.ts:293",
+   "AstroLogger.flush packages/astro/src/core/logger/core.ts:254"
+  ],
+  [
    "encodeActionPathKey packages/astro/src/actions/runtime/client.ts:245",
    "encodeModuleId packages/vite-plugin-astro/src/vite-plugin-component-assets/index.ts:503"
   ],
@@ -127,6 +135,14 @@
   [
    "joinSegments packages/astro/src/core/routing/create-manifest.ts:1014",
    "joinSegments packages/astro/src/core/routing/parse-route.ts:99"
+  ],
+  [
+   "loadDirective packages/runtime/src/internal/client/load.ts:3",
+   "onlyDirective packages/runtime/src/internal/client/only.ts:6"
+  ],
+  [
+   "printHelp.calculateTablePadding packages/create-astro/src/messages.ts:183",
+   "printHelp.calculateTablePadding packages/upgrade/src/messages.ts:205"
   ],
   [
    "resolveCommand packages/create-astro/src/shell.ts:31",

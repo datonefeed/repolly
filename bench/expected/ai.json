@@ -28,6 +28,14 @@
    "declareProviderOptions packages/xai/src/xai-model-catalog.ts:564"
   ],
   [
+   "createBlackForestLabs.embeddingModel packages/black-forest-labs/src/black-forest-labs-provider.ts:147",
+   "createFal.embeddingModel packages/fal/src/fal-provider.ts:204",
+   "createLuma.embeddingModel packages/luma/src/luma-provider.ts:91",
+   "createProdia.embeddingModel packages/prodia/src/prodia-provider.ts:144",
+   "createQuiverAI.embeddingModel packages/quiverai/src/quiverai-provider.ts:161",
+   "createReplicate.embeddingModel packages/replicate/src/replicate-provider.ts:131"
+  ],
+  [
    "errorMessage packages/workflow-harness/src/run-harness-agent.ts:808",
    "getErrorMessage packages/code-mode/src/utils/serialization.ts:69",
    "getErrorMessage packages/harness-fx/src/fx-drive.ts:383",
@@ -80,6 +88,13 @@
    "isRetryableStatusCode packages/xai/src/responses/xai-responses-language-model.ts:141"
   ],
   [
+   "isVideoFile packages/bytedance/src/bytedance-video-model.ts:127",
+   "isVideoFile packages/klingai/src/klingai-v4-video.ts:80",
+   "isVideoFile packages/klingai/src/klingai-video-model.ts:63",
+   "isVideoFile packages/tencent/src/tencent-video-inputs.ts:33",
+   "isVideoFile packages/xai/src/xai-video-model.ts:78"
+  ],
+  [
    "serializeCohereToolCallArguments packages/cohere/src/convert-to-cohere-chat-prompt.ts:23",
    "serializeDeepSeekToolCallArguments packages/deepseek/src/chat/convert-to-deepseek-chat-messages.ts:63",
    "serializeGroqToolCallArguments packages/groq/src/convert-to-groq-chat-messages.ts:14",
@@ -105,10 +120,10 @@
    "getLastFrameImage packages/xai/src/xai-video-model.ts:65"
   ],
   [
-   "isVideoFile packages/bytedance/src/bytedance-video-model.ts:127",
-   "isVideoFile packages/klingai/src/klingai-v4-video.ts:80",
-   "isVideoFile packages/klingai/src/klingai-video-model.ts:63",
-   "isVideoFile packages/xai/src/xai-video-model.ts:78"
+   "isAudioFile packages/bytedance/src/bytedance-video-model.ts:130",
+   "isAudioFile packages/klingai/src/klingai-v4-video.ts:83",
+   "isAudioFile packages/tencent/src/tencent-video-inputs.ts:36",
+   "isAudioReference packages/xai/src/xai-video-model.ts:86"
   ],
   [
    "setName packages/codemod/src/codemods/v7/rename-system-to-instructions.ts:10",
@@ -152,11 +167,6 @@
    "isAsciiSegment packages/harness/src/utils/write-protected-path-matching.ts:96"
   ],
   [
-   "isAudioFile packages/bytedance/src/bytedance-video-model.ts:130",
-   "isAudioFile packages/klingai/src/klingai-v4-video.ts:83",
-   "isAudioReference packages/xai/src/xai-video-model.ts:86"
-  ],
-  [
    "isError packages/ai/src/prompt/normalize-stream-provider-error.ts:97",
    "isError packages/provider-utils/src/speech-stream-envelope.ts:263",
    "isError packages/provider-utils/src/transcription-stream-envelope.ts:203"
@@ -190,6 +200,46 @@
    "waitFor tools/durable-harness-e2e/test-mcp-context7.mts:99",
    "waitFor tools/durable-harness-e2e/test-skill.mts:97",
    "waitFor tools/durable-harness-e2e/test-structured-output.mts:110"
+  ],
+  [
+   "AmazonBedrockEmbeddingModel.getUrl packages/amazon-bedrock/src/amazon-bedrock-embedding-model.ts:72",
+   "AmazonBedrockImageModel.getUrl packages/amazon-bedrock/src/amazon-bedrock-image-model.ts:75"
+  ],
+  [
+   "AmazonBedrockImageModel.supportsFileInputs packages/amazon-bedrock/src/amazon-bedrock-image-model.ts:61",
+   "AmazonBedrockImageModel.supportsMaskInputs packages/amazon-bedrock/src/amazon-bedrock-image-model.ts:68"
+  ],
+  [
+   "ClaudeCodeDrive.getPendingSubmissions packages/harness-claude-code/src/claude-code-drive.ts:836",
+   "CodexDrive.getPendingSubmissions packages/harness-codex/src/codex-drive.ts:850"
+  ],
+  [
+   "ClaudeCodeDrive.hasPendingCancel packages/harness-claude-code/src/claude-code-drive.ts:2529",
+   "CodexDrive.hasPendingCancel packages/harness-codex/src/codex-drive.ts:2906"
+  ],
+  [
+   "GatewayRealtimeModel.getWebSocketConfig packages/gateway/src/gateway-realtime-model.ts:84",
+   "GatewayRealtimeModelLive.getWebSocketConfig packages/gateway/src/gateway-realtime-model-live.ts:89"
+  ],
+  [
+   "HarnessAgentSession.toResumeStateWithContinuation packages/harness/src/agent/harness-agent-session.ts:694",
+   "toResumeState packages/workflow-harness/src/run-harness-agent.ts:739"
+  ],
+  [
+   "HttpMCPTransport.authorizeOnce packages/mcp/src/tool/mcp-http-transport.ts:212",
+   "SseMCPTransport.authorizeOnce packages/mcp/src/tool/mcp-sse-transport.ts:98"
+  ],
+  [
+   "OpenAIFiles.getHeaders packages/openai/src/files/openai-files.ts:70",
+   "XaiFiles.getHeaders packages/xai/src/files/xai-files.ts:70"
+  ],
+  [
+   "ReactChatState.snapshot packages/react/src/chat.react.ts:99",
+   "snapshotValue packages/vue/src/use-chat.ts:38"
+  ],
+  [
+   "asSpeechModelV3 packages/ai/src/model/as-speech-model-v3.ts:4",
+   "asTranscriptionModelV3 packages/ai/src/model/as-transcription-model-v3.ts:7"
   ],
   [
    "base64url packages/google-vertex/src/edge/google-vertex-auth-edge.ts:63",
@@ -228,8 +278,24 @@
    "removeUndefinedEntries packages/provider-utils/src/remove-undefined-entries.ts:6"
   ],
   [
+   "convertToOpenAICompatibleCompletionPrompt packages/openai-compatible/src/completion/convert-to-openai-compatible-completion-prompt.ts:6",
+   "convertToOpenAICompletionPrompt packages/openai/src/completion/convert-to-openai-completion-prompt.ts:6"
+  ],
+  [
+   "createCallbacksTransformer packages/langchain/src/stream-callbacks.ts:44",
+   "createCallbacksTransformer packages/llamaindex/src/stream-callbacks.ts:38"
+  ],
+  [
+   "createOpenCodeSandboxEnvironment.errorCode packages/harness-opencode/src/opencode-sandbox.ts:493",
+   "getStringErrorCode packages/mcp/src/tool/mcp-client.ts:151"
+  ],
+  [
    "dedupeToolNames packages/harness/src/agent/internal/tool-filtering.ts:83",
    "dedupeToolNames packages/harness/src/agent/v2/internal/tool-filtering.ts:114"
+  ],
+  [
+   "describeToolFailure packages/harness-fx/src/fx-tool-results.ts:23",
+   "describeToolFailure packages/harness-pi/src/pi-tool-results.ts:116"
   ],
   [
    "encodeHarnessPathSegment packages/harness/src/utils/harness-state-directory-path.ts:34",
@@ -244,8 +310,16 @@
    "formatFileUrl packages/mistral/src/convert-to-mistral-chat-messages.ts:21"
   ],
   [
+   "formatOpenCodeMcpToolName.sanitize packages/harness-opencode/src/opencode-mcp.ts:125",
+   "sanitizeSegment packages/harness-ai-sdk/src/ai-sdk-mcp.ts:133"
+  ],
+  [
    "formatStreamError packages/tui/src/agent-tui-runner.ts:676",
    "formatStreamError packages/tui/src/tui/terminal-renderer.ts:999"
+  ],
+  [
+   "formatToolParams.formatValue packages/devtools/src/viewer/client/utils.ts:324",
+   "formatToolParamsInline.formatValue packages/devtools/src/viewer/client/utils.ts:361"
   ],
   [
    "getBuiltinToolFilteringDenialReason packages/harness-deepagents/src/bridge/tool-filtering.ts:29",
@@ -276,6 +350,10 @@
    "getOpenAIRealtimeConnection packages/openai/src/transcription/openai-transcription-model.ts:700"
   ],
   [
+   "getPendingSteers packages/harness-fx/src/fx-log-state.ts:382",
+   "getPendingSteers packages/harness-pi/src/pi-log-state.ts:466"
+  ],
+  [
    "getProviderOptionsName packages/anthropic/src/anthropic-language-model.ts:297",
    "stripFileExtension packages/provider-utils/src/strip-file-extension.ts:9"
   ],
@@ -298,6 +376,22 @@
   [
    "getTurnKey packages/harness-claude-code/src/claude-code-drive.ts:2934",
    "getTurnKey packages/harness-codex/src/codex-drive.ts:3447"
+  ],
+  [
+   "getTurnSettings packages/harness-claude-code/src/claude-code-drive.ts:2942",
+   "getTurnSettings packages/harness-codex/src/codex-drive.ts:3455"
+  ],
+  [
+   "groupIntoBlocks packages/amazon-bedrock/src/convert-to-amazon-bedrock-chat-messages.ts:852",
+   "groupIntoBlocks packages/anthropic/src/convert-to-anthropic-prompt.ts:1819"
+  ],
+  [
+   "hasPendingCancel packages/harness-fx/src/fx-log-state.ts:402",
+   "hasPendingCancel packages/harness-pi/src/pi-log-state.ts:486"
+  ],
+  [
+   "hydrateFxSandboxSkills packages/harness-fx/src/fx-skills.ts:32",
+   "hydrateOpenCodeSandboxSkills packages/harness-opencode/src/opencode-skills.ts:32"
   ],
   [
    "isAbsoluteSandboxHomeDir packages/harness/src/utils/sandbox-home-dir.ts:86",
@@ -350,6 +444,10 @@
   [
    "isStatementOrVarDecl packages/codemod/src/codemods/v5/not-implemented/move-tool-invocations-to-parts.ts:8",
    "isStatementOrVarDecl packages/codemod/src/codemods/v5/not-implemented/pattern.ts:48"
+  ],
+  [
+   "loadGoogleVertexMaasBaseURL.getHost packages/google-vertex/src/maas/google-vertex-maas-provider.ts:97",
+   "vertexHost packages/google-vertex/src/gemini-transcription/google-vertex-gemini-transcription-model.ts:62"
   ],
   [
    "mapAnthropicResponseContextManagement packages/anthropic/src/anthropic-batch.ts:1180",

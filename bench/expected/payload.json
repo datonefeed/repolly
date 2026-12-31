@@ -18,6 +18,12 @@
    "isSelectTree packages/graphql/src/utilities/select.ts:191"
   ],
   [
+   "authenticated templates/website/src/access/authenticated.ts:7",
+   "authenticated templates/with-vercel-website/src/access/authenticated.ts:7",
+   "authenticatedAccess packages/payload/src/auth/withBaseAccess.ts:24",
+   "defaultAccess packages/plugin-mcp/src/defaultAccess.ts:3"
+  ],
+  [
    "escapeRegExp packages/create-payload-app/src/lib/configure-pnpm-builds.ts:106",
    "escapeRegExp packages/payload/src/utilities/escapeRegExp.ts:6",
    "escapeRegex packages/plugin-import-export/src/utilities/buildDisabledFieldRegex.ts:44",
@@ -30,9 +36,9 @@
    "toKebabCase templates/with-vercel-website/src/utilities/toKebabCase.ts:1"
   ],
   [
-   "authenticated templates/website/src/access/authenticated.ts:7",
-   "authenticated templates/with-vercel-website/src/access/authenticated.ts:7",
-   "defaultAccess packages/plugin-mcp/src/defaultAccess.ts:3"
+   "Pages.generateFrontendURL templates/ecommerce/src/collections/Pages/index.ts:26",
+   "Pages.generateFrontendURL templates/website/src/collections/Pages/index.ts:41",
+   "Pages.generateFrontendURL templates/with-vercel-website/src/collections/Pages/index.ts:41"
   ],
   [
    "failure packages/create-payload-app/src/lib/tanstack/transform-root-route.ts:136",
@@ -101,6 +107,10 @@
    "deepMergeSimple packages/ui/src/utilities/deepMerge.ts:13"
   ],
   [
+   "defaultAccess packages/payload/src/auth/defaultAccess.ts:3",
+   "defaultUnlockAccess packages/payload/src/auth/defaultUnlockAccess.ts:3"
+  ],
+  [
    "defineCollectionTool packages/plugin-mcp/src/defineTool.ts:24",
    "defineGlobalTool packages/plugin-mcp/src/defineTool.ts:32"
   ],
@@ -127,6 +137,10 @@
   [
    "generateURL packages/codemod/src/transforms/remove-seo-generate-url/aliased.input.ts:4",
    "generateURL packages/codemod/src/transforms/remove-seo-generate-url/aliased.output.ts:4"
+  ],
+  [
+   "getLanguage packages/codemod/src/transforms/migrate-admin-context-properties/no-match.input.ts:20",
+   "getLanguage packages/codemod/src/transforms/migrate-admin-context-properties/no-match.output.ts:20"
   ],
   [
    "getMediaUrl templates/website/src/utilities/getMediaUrl.ts:11",
@@ -181,6 +195,10 @@
    "revalidateFooter templates/with-vercel-website/src/Footer/hooks/revalidateFooter.ts:5"
   ],
   [
+   "revalidateHeader templates/website/src/Header/hooks/revalidateHeader.ts:5",
+   "revalidateHeader templates/with-vercel-website/src/Header/hooks/revalidateHeader.ts:5"
+  ],
+  [
    "revalidatePage templates/website/src/collections/Pages/hooks/revalidatePage.ts:7",
    "revalidatePage templates/with-vercel-website/src/collections/Pages/hooks/revalidatePage.ts:7"
   ],
@@ -191,6 +209,10 @@
   [
    "setsAreEqual packages/payload/src/utilities/setsAreEqual.ts:1",
    "setsAreEqual packages/ui/src/utilities/setsAreEqual.ts:4"
+  ],
+  [
+   "sqliteAdapter.sanitizeStatements packages/db-sqlite/src/index.ts:117",
+   "sqliteD1Adapter.sanitizeStatements packages/db-d1-sqlite/src/index.ts:99"
   ]
  ],
  "drifted": [
@@ -208,6 +230,10 @@
   [
    "asRecord tools/upgrade/index.ts:968",
    "asRecord tools/upgrade/toolchain.ts:290"
+  ],
+  [
+   "createNestedClientFieldPath packages/plugin-import-export/src/components/FieldsToExport/reduceFields.tsx:18",
+   "createNestedClientFieldPath packages/ui/src/forms/Form/createNestedClientFieldPath.ts:6"
   ],
   [
    "deepMerge templates/ecommerce/src/utilities/deepMerge.ts:17",

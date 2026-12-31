@@ -1,6 +1,13 @@
 {
  "flocks": [
   [
+   "PointingArrowLabel.complete packages/tldraw/src/lib/tools/SelectTool/childStates/PointingArrowLabel.ts:161",
+   "PointingResizeHandle.cancel packages/tldraw/src/lib/tools/SelectTool/childStates/PointingResizeHandle.ts:112",
+   "PointingResizeHandle.complete packages/tldraw/src/lib/tools/SelectTool/childStates/PointingResizeHandle.ts:99",
+   "PointingRotateHandle.cancel packages/tldraw/src/lib/tools/SelectTool/childStates/PointingRotateHandle.ts:87",
+   "PointingRotateHandle.complete packages/tldraw/src/lib/tools/SelectTool/childStates/PointingRotateHandle.ts:73"
+  ],
+  [
    "isJsonObject apps/dotcom/sync-worker/src/routes/tla/libraryItems.ts:103",
    "isPlainObject apps/dotcom/sync-worker/src/routes/tla/mcpTabRender.ts:460",
    "isPlainObject apps/mcp-app/src/shared/generated-data.ts:49",
@@ -8,9 +15,35 @@
    "isPlainRecord packages/store/src/lib/StoreSchema.ts:126"
   ],
   [
+   "BaseAgentAppManager.dispose templates/agent/client/agent/managers/BaseAgentAppManager.ts:31",
+   "BaseAgentManager.dispose templates/agent/client/agent/managers/BaseAgentManager.ts:28",
+   "EditorManager.dispose packages/editor/src/lib/editor/managers/EditorManager.ts:68",
+   "UserPreferencesManager.dispose packages/editor/src/lib/editor/managers/UserPreferencesManager/UserPreferencesManager.ts:12"
+  ],
+  [
+   "Brushing.onTick packages/tldraw/src/lib/tools/SelectTool/childStates/Brushing.ts:84",
+   "Resizing.onTick packages/tldraw/src/lib/tools/SelectTool/childStates/Resizing.ts:109",
+   "Translating.onTick packages/tldraw/src/lib/tools/SelectTool/childStates/Translating.ts:122"
+  ],
+  [
+   "ConnectionCenterHandleOverlayUtil.isActive templates/branching-chat/client/connection/ConnectionCenterHandleOverlayUtil.tsx:34",
+   "ConnectionCenterHandleOverlayUtil.isActive templates/image-pipeline/src/connection/ConnectionCenterHandleOverlayUtil.tsx:34",
+   "ConnectionCenterHandleOverlayUtil.isActive templates/workflow/src/connection/ConnectionCenterHandleOverlayUtil.tsx:34"
+  ],
+  [
+   "Pointing.onLongPress packages/editor/src/lib/editor/tools/BaseBoxShapeTool/children/Pointing.ts:68",
+   "Pointing.onLongPress packages/tldraw/src/lib/shapes/arrow/toolStates/Pointing.tsx:80",
+   "Pointing.onLongPress packages/tldraw/src/lib/shapes/geo/toolStates/Pointing.ts:20"
+  ],
+  [
    "convertSimpleIdToTldrawId apps/mcp-app/src/widget/focused/format.ts:184",
    "ensureShapeId apps/dotcom/sync-worker/src/routes/tla/boardTools.ts:2056",
    "ensureTldrawShapeId apps/mcp-app/src/widget/exec-helpers.ts:19"
+  ],
+  [
+   "defaultAssetResolve packages/editor/src/lib/config/createTLStore.ts:84",
+   "multiplayerAssets.resolve templates/simple-server-example/src/client/App.tsx:62",
+   "multiplayerAssets.resolve templates/socketio-server-example/src/client/App.tsx:140"
   ],
   [
    "escape internal/scripts/lib/editor-cost/report.ts:81",
@@ -26,6 +59,98 @@
    "r2 apps/dotcom/client/src/hooks/usePerformanceTracking.ts:12",
    "toFixed packages/editor/src/lib/primitives/Vec.ts:10",
    "toFixed packages/editor/src/lib/primitives/utils.ts:358"
+  ],
+  [
+   "Box.From packages/editor/src/lib/primitives/Box.ts:382",
+   "Box.clone packages/editor/src/lib/primitives/Box.ts:245"
+  ],
+  [
+   "Box.toJson packages/editor/src/lib/primitives/Box.ts:304",
+   "toBoxModel templates/agent/client/overlays/AgentHighlightOverlayUtil.ts:372"
+  ],
+  [
+   "DrawShapeTool.onExit packages/tldraw/src/lib/shapes/draw/DrawShapeTool.ts:17",
+   "HighlightShapeTool.onExit packages/tldraw/src/lib/shapes/highlight/HighlightShapeTool.ts:17"
+  ],
+  [
+   "DrawShapeUtil.onResize packages/tldraw/src/lib/shapes/draw/DrawShapeUtil.tsx:223",
+   "HighlightShapeUtil.onResize packages/tldraw/src/lib/shapes/highlight/HighlightShapeUtil.tsx:212"
+  ],
+  [
+   "EASINGS.easeOutCubic packages/editor/src/lib/primitives/easings.ts:8",
+   "easeOutCubic packages/tldraw/src/lib/shapes/shared/freehand/core.ts:26"
+  ],
+  [
+   "EASINGS.easeOutQuad packages/editor/src/lib/primitives/easings.ts:5",
+   "easeOutQuad packages/tldraw/src/lib/shapes/shared/freehand/core.ts:25"
+  ],
+  [
+   "Erasing.pushPointToScribble packages/tldraw/src/lib/tools/EraserTool/childStates/Erasing.ts:59",
+   "ScribbleBrushing.pushPointToScribble packages/tldraw/src/lib/tools/SelectTool/childStates/ScribbleBrushing.ts:78"
+  ],
+  [
+   "Idle.cancel packages/tldraw/src/lib/tools/SelectTool/childStates/Crop/children/Idle.ts:203",
+   "Idle.onCancel packages/tldraw/src/lib/tools/SelectTool/childStates/Crop/children/Idle.ts:36"
+  ],
+  [
+   "ImageEllipse2d.ignoreHit packages/tldraw/src/lib/shapes/image/ImageAlphaGeometry.ts:58",
+   "ImageRectangle2d.ignoreHit packages/tldraw/src/lib/shapes/image/ImageAlphaGeometry.ts:34"
+  ],
+  [
+   "InMemoryLibrarySource.getItem packages/libraries/src/lib/InMemoryLibrarySource.ts:463",
+   "InMemoryLibrarySource.getLibrary packages/libraries/src/lib/InMemoryLibrarySource.ts:449"
+  ],
+  [
+   "InMemorySyncStorageTransaction.assertNotClosed packages/sync-core/src/lib/InMemorySyncStorage.ts:323",
+   "SQLiteSyncStorageTransaction.assertNotClosed packages/sync-core/src/lib/SQLiteSyncStorage.ts:610"
+  ],
+  [
+   "PointingArrowLabel.onExit packages/tldraw/src/lib/tools/SelectTool/childStates/PointingArrowLabel.ts:76",
+   "PointingRotateHandle.onExit packages/tldraw/src/lib/tools/SelectTool/childStates/PointingRotateHandle.ts:31"
+  ],
+  [
+   "PointingResizeHandle.onEnter packages/tldraw/src/lib/tools/SelectTool/childStates/PointingResizeHandle.ts:44",
+   "PointingRotateHandle.onEnter packages/tldraw/src/lib/tools/SelectTool/childStates/PointingRotateHandle.ts:22"
+  ],
+  [
+   "PointingResizeHandle.updateCursor packages/tldraw/src/lib/tools/SelectTool/childStates/PointingResizeHandle.ts:36",
+   "PointingRotateHandle.updateCursor packages/tldraw/src/lib/tools/SelectTool/childStates/PointingRotateHandle.ts:15"
+  ],
+  [
+   "RainbowShaderManager.pageToCanvas templates/shader/src/rainbow/RainbowShaderManager.ts:254",
+   "ShadowShaderManager.pageToCanvas templates/shader/src/shadow/ShadowShaderManager.ts:245"
+  ],
+  [
+   "RainbowShaderManager.pointerMove templates/shader/src/rainbow/RainbowShaderManager.ts:247",
+   "ShadowShaderManager.pointerMove templates/shader/src/shadow/ShadowShaderManager.ts:238"
+  ],
+  [
+   "TLSocketRoom.handleSocketClose packages/sync-core/src/lib/TLSocketRoom.ts:613",
+   "TLSocketRoom.handleSocketError packages/sync-core/src/lib/TLSocketRoom.ts:587"
+  ],
+  [
+   "TargetAreaPointing.onPointerMove templates/agent/client/tools/TargetAreaTool.tsx:53",
+   "TargetShapePointing.onPointerMove templates/agent/client/tools/TargetShapeTool.tsx:69"
+  ],
+  [
+   "TextHelpers.normalizeTextForDom packages/tldraw/src/lib/shapes/shared/TextHelpers.ts:12",
+   "normalizeTextForDom packages/editor/src/lib/editor/managers/TextManager/TextManager.ts:23"
+  ],
+  [
+   "Vec.Clockwise packages/editor/src/lib/primitives/Vec.ts:537",
+   "ccw packages/editor/src/lib/primitives/intersect.ts:233"
+  ],
+  [
+   "Vec.From packages/editor/src/lib/primitives/Vec.ts:402",
+   "Vec.clone packages/editor/src/lib/primitives/Vec.ts:65"
+  ],
+  [
+   "Vec.ToCss packages/editor/src/lib/primitives/Vec.ts:562",
+   "getPointId packages/editor/src/lib/primitives/intersect.ts:344"
+  ],
+  [
+   "ZoomQuick.onPointerUp packages/tldraw/src/lib/tools/ZoomTool/childStates/ZoomQuick.ts:90",
+   "ZoomTool.complete packages/tldraw/src/lib/tools/ZoomTool/ZoomTool.ts:54"
   ],
   [
    "agentNameKey apps/dotcom/sync-worker/src/mcpAgentStorage.ts:34",
@@ -48,6 +173,10 @@
    "clamp packages/editor/src/lib/primitives/utils.ts:53"
   ],
   [
+   "classifyBrowserRenderFailure apps/dotcom/render-worker/src/errors.ts:72",
+   "classifyBrowserRenderFailure apps/dotcom/sync-worker/src/routes/tla/thumbnailShared.ts:142"
+  ],
+  [
    "cleanParamValue apps/analytics/src/utils/attribution.ts:44",
    "cleanParamValue apps/dotcom/client/src/utils/appOriginLinks.ts:14"
   ],
@@ -60,16 +189,16 @@
    "convertFocusedGeoTypeToTldrawGeoGeoType templates/agent/shared/format/convertFocusedShapeToTldrawShape.ts:114"
   ],
   [
-   "convertSimpleIdToTldrawId templates/agent/shared/format/convertFocusedShapeToTldrawShape.ts:99",
-   "toTldrawShapeId templates/agent/shared/types/ids-schema.ts:11"
-  ],
-  [
    "convertTldrawIdToSimpleId apps/mcp-app/src/widget/focused/format.ts:189",
    "convertTldrawIdToSimpleId templates/agent/shared/format/convertTldrawShapeToFocusedShape.ts:97"
   ],
   [
    "decodeHtmlAttribute apps/dotcom/render-worker/src/render.ts:346",
    "decodeHtmlAttribute apps/dotcom/sync-worker/src/routes/tla/thumbnailRender.ts:716"
+  ],
+  [
+   "disableTransparency templates/image-pipeline/src/disableTransparency.tsx:3",
+   "disableTransparency templates/workflow/src/disableTransparency.tsx:3"
   ],
   [
    "displayRelative apps/vscode/editor/scripts/cli.ts:3",
@@ -82,6 +211,10 @@
   [
    "formatOps internal/scripts/benchmark-dict-validator.ts:47",
    "formatOps internal/scripts/benchmark-validators.ts:47"
+  ],
+  [
+   "getConnectionControlPoints templates/image-pipeline/src/connection/ConnectionShapeUtil.tsx:350",
+   "getConnectionControlPoints templates/workflow/src/connection/ConnectionShapeUtil.tsx:327"
   ],
   [
    "getDirname apps/vscode/editor/scripts/path.ts:4",

@@ -26,6 +26,31 @@
    "features code/renderers/web-components/src/preset.ts:12"
   ],
   [
+   "describeFirstDifference.isRecord code/lib/docgen-harness/src/sandbox-baselines/compare-baselines.ts:227",
+   "isObjectValue code/renderers/web-components/src/snippet-values.ts:115",
+   "isRecord code/renderers/web-components/src/docgen/component-docgen/utils.ts:1",
+   "isRecord scripts/eval/lib/result-docs.ts:521",
+   "isRecordObject code/core/src/core-server/utils/runtime-instance-registry.ts:219"
+  ],
+  [
+   "ButtonComponent.classes code/frameworks/angular-vite/template/cli/button.component.ts:45",
+   "ButtonComponent.classes code/frameworks/angular/template/cli/button.component.ts:45",
+   "FrameworkButtonComponent.classes code/frameworks/angular-vite/template/components/button.component.ts:44",
+   "FrameworkButtonComponent.classes code/frameworks/angular/template/components/button.component.ts:44"
+  ],
+  [
+   "FORMATS.lit.bindsAsProperty code/renderers/web-components/src/docgen/story-docs/build-story-docs.ts:100",
+   "isBareTypeName code/lib/angular-cm/src/type-detail.ts:22",
+   "isValidIdentifier code/frameworks/angular-vite/src/snippet-values.ts:19",
+   "isValidIdentifier code/frameworks/angular/src/client/angular-beta/ComputesTemplateFromComponent.ts:16"
+  ],
+  [
+   "collectMisusePanel.toPosix agent-eval/lib/agentic-reference/comparison/misuse.ts:198",
+   "toPosix agent-eval/lib/agentic-reference/comparison/emit.ts:61",
+   "toPosixPath agent-eval/lib/templates.ts:1187",
+   "toPosixPath scripts/eval/lib/utils.ts:252"
+  ],
+  [
    "escapePatternForRegex code/core/src/common/js-package-manager/util.ts:27",
    "escapeRegExp code/addons/a11y/src/withVisionSimulator.ts:9",
    "escapeRegExp scripts/ci/utils/workspace.ts:11",
@@ -38,16 +63,25 @@
    "hasNoTemplate code/frameworks/angular/src/client/decorateStory.ts:49"
   ],
   [
-   "isObjectValue code/renderers/web-components/src/snippet-values.ts:115",
-   "isRecord code/renderers/web-components/src/docgen/component-docgen/utils.ts:1",
-   "isRecord scripts/eval/lib/result-docs.ts:521",
-   "isRecordObject code/core/src/core-server/utils/runtime-instance-registry.ts:219"
-  ],
-  [
    "layoutIdFor code/frameworks/tanstack-react/src/routing/duplicate-tree.ts:67",
    "removeTrailingSlash code/frameworks/nextjs-vite/src/export-mocks/link/index.tsx:12",
    "removeTrailingSlash code/frameworks/nextjs/src/export-mocks/link/index.tsx:12",
    "removeTrailingSlash code/lib/vite-plugin-storybook-nextjs/src/plugins/next-mocks/alias/link/index.tsx:13"
+  ],
+  [
+   "BUNProxy.getInstallArgs code/core/src/common/js-package-manager/BUNProxy.ts:115",
+   "NPMProxy.getInstallArgs code/core/src/common/js-package-manager/NPMProxy.ts:101",
+   "Yarn2Proxy.getInstallArgs code/core/src/common/js-package-manager/Yarn2Proxy.ts:101"
+  ],
+  [
+   "BUNProxy.getResolutions code/core/src/common/js-package-manager/BUNProxy.ts:191",
+   "NPMProxy.getResolutions code/core/src/common/js-package-manager/NPMProxy.ts:173",
+   "PNPMProxy.getResolutions code/core/src/common/js-package-manager/PNPMProxy.ts:220"
+  ],
+  [
+   "SignalButtonComponent.classes code/frameworks/angular-vite/template/stories_angular-cli-default-ts/signal/button.component.ts:38",
+   "SignalButtonComponent.classes code/frameworks/angular-vite/template/stories_angular-cli-prerelease/signal/button.component.ts:38",
+   "SignalButtonComponent.classes code/frameworks/angular/template/stories_angular-cli-default-ts/signal/button.component.ts:38"
   ],
   [
    "code code/addons/vitest/src/node/toolset/format.ts:288",
@@ -75,11 +109,6 @@
    "isAgentFacingError code/lib/mcp/src/tools/register.ts:218"
   ],
   [
-   "isBareTypeName code/lib/angular-cm/src/type-detail.ts:22",
-   "isValidIdentifier code/frameworks/angular-vite/src/snippet-values.ts:19",
-   "isValidIdentifier code/frameworks/angular/src/client/angular-beta/ComputesTemplateFromComponent.ts:16"
-  ],
-  [
    "isFunction code/core/src/common/presets.ts:35",
    "isFunction code/core/src/highlight/utils.ts:76",
    "isFunction code/core/src/manager-api/modules/layout.ts:20"
@@ -105,13 +134,48 @@
    "pluralize code/core/src/manager/components/review/screens/SummaryScreen.tsx:263"
   ],
   [
-   "toPosix agent-eval/lib/agentic-reference/comparison/emit.ts:61",
-   "toPosixPath agent-eval/lib/templates.ts:1187",
-   "toPosixPath scripts/eval/lib/utils.ts:252"
+   "AddonStore.getChannel code/core/src/manager-api/lib/addons.ts:52",
+   "AddonStore.getChannel code/core/src/preview-api/modules/addons/main.ts:21"
+  ],
+  [
+   "AddonStore.setChannel code/core/src/manager-api/lib/addons.ts:75",
+   "AddonStore.setChannel code/core/src/preview-api/modules/addons/main.ts:44"
+  ],
+  [
+   "CsfDocsRender.isEqual code/core/src/preview-api/modules/preview-web/render/CsfDocsRender.ts:92",
+   "StoryRender.isEqual code/core/src/preview-api/modules/preview-web/render/StoryRender.ts:153"
+  ],
+  [
+   "CsfDocsRender.teardown code/core/src/preview-api/modules/preview-web/render/CsfDocsRender.ts:164",
+   "MdxDocsRender.teardown code/core/src/preview-api/modules/preview-web/render/MdxDocsRender.ts:172"
+  ],
+  [
+   "CsfShapes.set.disabled code/lib/docgen-harness/src/web-components/story-docs/__testfixtures__/csf-shapes/csf-shapes.js:26",
+   "VanillaBasic.set.disabled code/lib/docgen-harness/src/web-components/__testfixtures__/vanilla-basic/vanilla-basic.js:34"
+  ],
+  [
+   "META_PROPERTIES.excludeStories.isValid code/lib/eslint-plugin/src/rules/static-csf-properties.ts:72",
+   "META_PROPERTIES.includeStories.isValid code/lib/eslint-plugin/src/rules/static-csf-properties.ts:67"
+  ],
+  [
+   "PreComponent.finalText code/frameworks/angular-vite/template/components/pre.component.ts:21",
+   "PreComponent.finalText code/frameworks/angular/template/components/pre.component.ts:23"
+  ],
+  [
+   "PropertyExtractor.isDecoratorInstanceOf code/frameworks/angular-vite/src/client/renderer/utils/PropertyExtractor.ts:170",
+   "PropertyExtractor.isDecoratorInstanceOf code/frameworks/angular/src/client/angular-beta/utils/PropertyExtractor.ts:188"
+  ],
+  [
+   "Yarn1Proxy.getResolutions code/core/src/common/js-package-manager/Yarn1Proxy.ts:134",
+   "Yarn2Proxy.getResolutions code/core/src/common/js-package-manager/Yarn2Proxy.ts:183"
   ],
   [
    "argsToTemplate code/frameworks/angular-vite/src/client/argsToTemplate.ts:59",
    "argsToTemplate code/frameworks/angular/src/client/argsToTemplate.ts:59"
+  ],
+  [
+   "buildApiDescription.memberKey code/renderers/vue3/src/docgen/component-docgen/api-description/api-description.ts:37",
+   "memberKey code/renderers/svelte/src/docgen/component-docgen/api-description/api-description.ts:65"
   ],
   [
    "capitalizeFirst scripts/eval/lib/utils.ts:105",
@@ -294,6 +358,10 @@
    "parseJson agent-eval/lib/shell-parse.ts:722"
   ],
   [
+   "mapPropertyToSection code/lib/angular-cm/src/extract-arg-types.ts:100",
+   "mapPropertyToSection code/lib/angular-compodoc/src/extract-arg-types.ts:91"
+  ],
+  [
    "matches code/core/src/csf/export-story.ts:10",
    "matches code/core/src/preview-api/modules/store/filterArgTypes.ts:7"
   ],
@@ -379,6 +447,10 @@
    "normalizePath agent-eval/lib/test-utils.ts:1408",
    "normalizePath code/core/src/common/utils/normalize-path.ts:17",
    "normalizePath code/core/src/common/utils/tsconfig.ts:473"
+  ],
+  [
+   "AbstractRenderer.generateTargetSelectorFromStoryId code/frameworks/angular-vite/src/client/renderer/AbstractRenderer.ts:178",
+   "AbstractRenderer.generateTargetSelectorFromStoryId code/frameworks/angular/src/client/angular-beta/AbstractRenderer.ts:183"
   ],
   [
    "basename agent-eval/lib/agentic-reference/metrics/churn.ts:90",

@@ -1,6 +1,7 @@
 {
  "flocks": [
   [
+   "OtelIngestionProcessor.isPlainObject packages/shared/src/server/otel/OtelIngestionProcessor.ts:1516",
    "isJsonSchemaObject web/src/features/batch-actions/components/AddObservationsToDatasetDialog/utils/extractSchemaFields.ts:90",
    "isObject packages/shared/src/server/media/MediaPayloadProcessor.ts:852",
    "isPlainObject packages/shared/src/features/onboarding/starterOrganization.ts:11",
@@ -36,7 +37,6 @@
    "projectScopedKey worker/src/features/eventPropagation/handleExperimentBackfill.ts:346"
   ],
   [
-   "isMockViewQueryResult web/src/features/filters/savedViewImplicitEnvironmentRegression.clienttest.tsx:42",
    "isRecord packages/shared/src/utils/chatml/adapters/microsoft-agent.ts:35",
    "isRecord web/src/features/evals/v2/fns/variableMapping/prepareModernRuleVariableMapping.ts:14",
    "isRecord web/src/features/form-validation/validationIssues.ts:46",
@@ -64,10 +64,22 @@
    "text web/src/ee/features/scim/server/scimUserPayload.ts:45"
   ],
   [
+   "dateInputValue web/src/features/blobstorage-integration/components/ExportScheduleFields.tsx:36",
+   "toCsvFileName.day web/src/features/organization-usage/components/OrganizationUsageBreakdown.tsx:136",
+   "toDay web/src/features/mcp/server/apps/tools/renderWidget.ts:184",
+   "toIsoUtcDate web/src/ee/features/sfdc-sync/server/sfdcService.ts:112"
+  ],
+  [
    "facetColumns web/src/features/evals/constants/tableSearchRegistry.ts:6",
    "facetColumns web/src/features/evals/v2/constants/tableSearchRegistry.ts:12",
    "facetColumns web/src/features/filters/config/sessionsSearchRegistry.ts:20",
    "usersColumns web/src/features/filters/config/usersSearchRegistry.ts:31"
+  ],
+  [
+   "formatDurationMs.pad web/src/features/traces/components/TraceTimeline/components/Timeline/fns/formatDurationMs.ts:5",
+   "formatIntervalSeconds.pad web/src/fns/formatting/formatIntervalSeconds.pure.ts:5",
+   "formatLocalIsoDate.pad web/src/fns/formatting/formatLocalIsoDate.pure.ts:10",
+   "pad2 web/src/features/reports/server/fns/renderReportChartSvg.ts:119"
   ],
   [
    "normalize scripts/model-price-audit/audit-output-contract.mjs:13",
@@ -141,6 +153,26 @@
    "isUndefinedOrNull web/src/utils/types.ts:17"
   ],
   [
+   "EventsAggregationQueryBuilder.withStartTimeFrom packages/shared/src/server/queries/clickhouse-sql/event-query-builder.ts:883",
+   "EventsSessionAggregationQueryBuilder.withStartTimeFrom packages/shared/src/server/queries/clickhouse-sql/event-query-builder.ts:1032"
+  ],
+  [
+   "OUTLIER_STRIP_METRICS.count.format web/src/features/events/components/outlier-strip/lib/binning.ts:213",
+   "SCORE_OUTLIER_STRIP_METRICS.count.format web/src/features/scores-chart-view/constants/scoreOutlierStripMetrics.ts:42"
+  ],
+  [
+   "OtelIngestionProcessor.hasMeaningfulValue packages/shared/src/server/otel/OtelIngestionProcessor.ts:999",
+   "hasMeaningfulValue packages/shared/src/server/otel/ObservationTypeMapper.ts:119"
+  ],
+  [
+   "ScoreDistributionCategoricalChart.unmatched web/src/features/score-analytics/components/charts/ScoreDistributionCategoricalChart.tsx:31",
+   "calculateUnmatchedScore2Distribution.isUnmatchedKey web/src/features/score-analytics/components/cards/DistributionCategoricalCard.tsx:53"
+  ],
+  [
+   "TimedByteCounter.creditBackpressure worker/src/features/blobstorage/byteCounters.ts:33",
+   "TimedGzip.creditBackpressure worker/src/features/blobstorage/gzipStream.ts:47"
+  ],
+  [
    "agentTimeFilter web/src/features/agents/hooks/useAgentDiscovery.ts:24",
    "toStartTimeFilterState web/src/features/events/components/EventsTable.tsx:342"
   ],
@@ -157,6 +189,10 @@
    "joinPath web/src/features/skills/components/SkillFileExplorer.tsx:723"
   ],
   [
+   "buildGatewayPagePath web/src/features/ai-gateway/fns/gatewayUrls/buildGatewayPagePath.ts:6",
+   "requestableFeatures.aiGateway.settingsPath web/src/features/feature-enablement-requests/features.ts:34"
+  ],
+  [
    "canResume web/src/features/topics/TopicRunDetails.tsx:71",
    "canResume web/src/features/topics/server/topicsRouter.ts:264"
   ],
@@ -171,6 +207,14 @@
   [
    "clamp web/src/features/traces/components/TraceTimeline/components/Timeline/fns/clamp.ts:1",
    "clampWidthFraction web/src/components/table/peek/store/peekPanelStore.ts:46"
+  ],
+  [
+   "clickhouseHistogramToChartData.round web/src/features/dashboard/server/dashboard-router.ts:147",
+   "round web/src/features/dashboard/lib/score-analytics-utils.ts:25"
+  ],
+  [
+   "clusterFacet.plural worker/src/features/topics/processTopicsExecution.ts:1510",
+   "topicCountLabel web/src/features/topics/TopicsTraceToolbar.tsx:146"
   ],
   [
    "codePointLength packages/shared/src/server/clickhouse/eventsCoreTruncation.ts:86",
@@ -197,10 +241,6 @@
    "pluralize web/src/features/form-validation/validationIssues.ts:56"
   ],
   [
-   "createBasicAuthHeader packages/shared/src/server/test-utils/org-factory.ts:11",
-   "generateAuth web/src/__e2e__/api.servertest.ts:14"
-  ],
-  [
    "dailyEstimate web/src/features/topics/TopicSetupFlowDialog.tsx:452",
    "dailyEstimate web/src/features/topics/TopicSliceFields.tsx:99"
   ],
@@ -215,6 +255,10 @@
   [
    "dimensionAlias packages/shared/src/features/query/server/viewQuerySteps.ts:964",
    "pairExpandKeyColumn packages/shared/src/features/query/server/sqlTextQuery.ts:395"
+  ],
+  [
+   "embedding packages/shared/scripts/seeder/scenarios/topics-groups.ts:844",
+   "embedding packages/shared/scripts/seeder/scenarios/topics-map.ts:652"
   ],
   [
    "emptyToNull packages/shared/src/server/repositories/auditLogs.ts:406",
@@ -341,12 +385,20 @@
    "sessionContainsTrace web/src/features/traces/components/TraceMessagesView/components/SessionTraceNavigationBar/sessionTraceProgress.ts:8"
   ],
   [
+   "isPrismaRecordNotFoundError packages/shared/src/server/prismaErrors.ts:4",
+   "isRecordNotFoundError worker/src/features/integrations/prismaErrors.ts:6"
+  ],
+  [
    "isSameJudgeModel web/src/features/evals/v2/hooks/useProjectDefaultModel.ts:11",
    "sameModel web/src/features/topics/ConfigureTopicsDialog.tsx:712"
   ],
   [
    "isSessionStartTimeFilter web/src/features/sessions/sessionFilterOptions.ts:3",
    "isStartTimeCondition web/src/features/events/lib/facet-query-plan.ts:37"
+  ],
+  [
+   "isString web/src/utils/types.ts:10",
+   "normalizeColumnOrder.isColumnId web/src/features/column-visibility/hooks/useColumnOrder.ts:22"
   ],
   [
    "isSystemPresetId web/src/components/table/table-view-presets/components/data-table-view-presets-drawer.tsx:103",
@@ -373,10 +425,6 @@
    "mapEvaluatorVersionToCoreDataRow worker/src/queues/coreDataS3ExportQueue.ts:126"
   ],
   [
-   "mapStripeProductIdToPlan packages/shared/src/features/entitlements/stripeProducts.ts:13",
-   "planOfProduct web/src/ee/features/billing/server/billingEvents.ts:48"
-  ],
-  [
    "matchesFilterMapping web/src/features/dashboard/lib/dashboardUiTableToViewMapping.ts:401",
    "matchesUiColumnMapping packages/shared/src/tableDefinitions/types.ts:32"
   ],
@@ -389,8 +437,8 @@
    "nameLookupMessage web/src/features/agents/components/AgentSplitView.tsx:42"
   ],
   [
-   "node web/src/features/trace-graph-view/layout/elkLayout.clienttest.ts:15",
-   "node web/src/features/trace-graph-view/layout/graphLayoutWorkerClient.clienttest.ts:13"
+   "normalizeCell web/src/features/in-app-agent/components/utils/tableCopy.ts:15",
+   "renderTranscript.comparable packages/shared/src/server/topics/render/renderer.ts:349"
   ],
   [
    "normalizeFilterState web/src/features/sessions/session-detail-presets.ts:137",
@@ -399,10 +447,6 @@
   [
    "normalizeTailwindToken packages/eslint-plugin/src/rule-helpers/tailwind.ts:5",
    "normalizeTailwindToken packages/eslint-plugin/src/rules/no-overlay-zindex.ts:48"
-  ],
-  [
-   "observation web/src/features/traces/components/TracePanelDetail.clienttest.tsx:94",
-   "observation web/src/features/traces/hooks/useSelectedObservation.clienttest.tsx:25"
   ],
   [
    "operatorNeedsNoValue web/src/components/design-system/ControlledFilterBuilderEditor/ControlledFilterBuilderEditor.tsx:293",
@@ -497,10 +541,6 @@
    "sum web/src/features/dashboard/hooks/useHomeGlance.ts:44"
   ],
   [
-   "toDay web/src/features/mcp/server/apps/tools/renderWidget.ts:184",
-   "toIsoUtcDate web/src/ee/features/sfdc-sync/server/sfdcService.ts:112"
-  ],
-  [
    "toNumberOrNull web/src/features/events/components/outlier-strip/lib/binning.ts:306",
    "toNumberOrNull web/src/features/scores-chart-view/fns/binning/scoreOutlierBinning.ts:73"
   ],
@@ -567,6 +607,10 @@
    "formatCount web/src/features/topics/TopicRunDetails.tsx:67"
   ],
   [
+   "formatError packages/shared/src/server/evals/localCodeEvalDispatcher.ts:141",
+   "formatError scripts/code-eval-runners/node/code-based-eval-handler.mjs:73"
+  ],
+  [
    "isPlainRecord packages/shared/src/server/ingestion/extractToolsBackend.ts:411",
    "isPlainRecord web/src/utils/superjson.ts:24"
   ],
@@ -585,6 +629,10 @@
   [
    "quote web/src/features/search-bar/lib/explain.ts:40",
    "quote web/src/features/search-bar/lib/quoting.ts:20"
+  ],
+  [
+   "resolveSelection web/src/features/evals/v2/components/Evaluators/Testing/components/EvaluatorSampleObservationSelector/EvaluatorSampleObservationSelector.tsx:22",
+   "resolveSelection web/src/features/evals/v2/components/Evaluators/Testing/components/RuleSampleObservationSelector/RuleSampleObservationSelector.tsx:37"
   ],
   [
    "topicCountLabel web/src/features/topics/TopicGroupRail.tsx:76",

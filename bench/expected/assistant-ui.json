@@ -91,6 +91,13 @@
    "touches scripts/vercel-ignore-unchanged.mjs:39"
   ],
   [
+   "A2AThreadController.subscribe packages/react-a2a/src/A2AThreadController.ts:133",
+   "AdkThreadController.subscribe packages/react-google-adk/src/AdkThreadController.ts:25",
+   "AgUiThreadController.subscribe packages/react-ag-ui/src/runtime/AgUiThreadController.ts:455",
+   "LangChainThreadController.subscribe packages/react-langchain/src/LangChainThreadController.ts:13",
+   "LangGraphThreadController.subscribe packages/react-langgraph/src/LangGraphThreadController.ts:16"
+  ],
+  [
    "isThenable packages/assistant-stream/src/core/tool/toolResultStream.ts:53",
    "isThenable packages/generative-frame/src/json-schema.ts:277",
    "isThenable packages/react/src/unstable/webmcp/convertTools.ts:117",
@@ -224,6 +231,11 @@
    "questionAcceptsText templates/minimal/components/assistant-ui/elements/tool-fallback.aui.tsx:407"
   ],
   [
+   "AssistantFrameHost.subscribe packages/core/src/model-context/frame/host.ts:366",
+   "BaseSubscribable.subscribe packages/core/src/subscribable/subscribable.ts:96",
+   "ModelContextRegistry.subscribe packages/core/src/model-context/registry.ts:87"
+  ],
+  [
    "approvalReceipt packages/ui/src/components/react/assistant-ui/elements/tool-fallback.aui.tsx:434",
    "approvalReceipt templates/cloud-harness/components/assistant-ui/elements/tool-fallback.aui.tsx:434",
    "approvalReceipt templates/minimal/components/assistant-ui/elements/tool-fallback.aui.tsx:434"
@@ -239,9 +251,19 @@
    "sliceAtCodePoint packages/ui/src/components/react/assistant-ui/elements/conversation-map.aui.tsx:51"
   ],
   [
+   "claudeCodeFold.parse packages/trajectory/src/convert/claude-code-fold.ts:1137",
+   "parse packages/trajectory/src/convert/claude-code-channels.ts:212",
+   "parseObject scripts/check-version-patch.mjs:61"
+  ],
+  [
    "findBundled packages/ui/src/components/react/assistant-ui/elements/shiki-highlighter.tsx:102",
    "getOwn packages/react-mcp/src/resources/validateElicitationContent.ts:9",
    "ownValue packages/unist-util-statepatch/src/diff.ts:9"
+  ],
+  [
+   "formatDuration.pad packages/trajectory/src/format.ts:14",
+   "formatDuration.pad packages/ui/src/components/react/assistant-ui/utils/duration.ts:16",
+   "pad packages/generative-ui/src/temporal.ts:125"
   ],
   [
    "formatPassRate evals/src/suites/comment-hygiene/report.ts:14",
@@ -269,9 +291,34 @@
    "isStandardSchemaV1 packages/assistant-stream/src/core/tool/toolResultStream.ts:41"
   ],
   [
+   "isStringArray packages/react-devtools/src/utils/common.ts:13",
+   "normalizeQuestionAnswer packages/react-opencode/src/openCodeQuestionApproval.ts:54",
+   "parseVerdict.strings evals/src/suites/docs-exam/judge.ts:52"
+  ],
+  [
    "sameList packages/variants/src/canvas.ts:136",
    "sameList packages/variants/src/outline.ts:321",
    "shallowArrayEqual packages/core/src/runtime/utils/external-message-conversion.ts:440"
+  ],
+  [
+   "AssistantCloudJWTAuthStrategy.createAuthHeaders packages/cloud/src/AssistantCloudAuthStrategy.ts:180",
+   "bearer apps/setup/lib/checkout/providers.ts:45"
+  ],
+  [
+   "DiffHeader.isDevNull packages/react-ink/src/primitives/diff/DiffHeader.tsx:16",
+   "isDevNull packages/react-ink/src/primitives/diff/DiffView.tsx:45"
+  ],
+  [
+   "EditComposerRuntimeImpl.path packages/core/src/runtime/api/composer-runtime.ts:546",
+   "ThreadComposerRuntimeImpl.path packages/core/src/runtime/api/composer-runtime.ts:472"
+  ],
+  [
+   "ExternalStoreThreadListRuntimeCore.initialize packages/core/src/runtimes/external-store/external-store-thread-list-runtime-core.ts:271",
+   "LocalThreadListRuntimeCore.initialize packages/core/src/runtimes/local/local-thread-list-runtime-core.ts:108"
+  ],
+  [
+   "SliderField.precision packages/generative-ui/src/native/vocabulary/interactive.tsx:889",
+   "decimalPlaces packages/generative-ui/src/a2ui/convert.ts:478"
   ],
   [
    "announced packages/ui/src/components/react/assistant-ui/utils/range.ts:27",
@@ -310,8 +357,16 @@
    "columns packages/react-streamdown/src/remend.ts:157"
   ],
   [
+   "commentHygiene.view evals/src/suites/comment-hygiene/index.ts:22",
+   "testQuality.view evals/src/suites/test-quality/index.ts:45"
+  ],
+  [
    "compareVersions scripts/check-changeset-semver.mjs:38",
    "compareVersions scripts/check-unmanaged-pins.mjs:29"
+  ],
+  [
+   "createRenderCounter.bump packages/x-performance/src/render-counter.tsx:40",
+   "incrementCount packages/react-lexical/src/plugins/SyncPlugin.tsx:167"
   ],
   [
    "escape packages/generative-ui/src/vue/testUtils.tsx:23",
@@ -374,6 +429,10 @@
    "hasOwn packages/react-pi/src/client/eventSource.ts:98"
   ],
   [
+   "hasSameStructure packages/ui/src/components/react-native/assistant-ui/elements/conversation-map.aui.tsx:128",
+   "hasSameStructure packages/ui/src/components/react/assistant-ui/elements/conversation-map.aui.tsx:161"
+  ],
+  [
    "hasVisibleText packages/react-langchain/src/converter.ts:241",
    "isNonEmptyString packages/react-mcp/src/resources/storage/McpStoredDataNormalization.ts:21"
   ],
@@ -418,16 +477,16 @@
    "isOptionalBoolean packages/react-pi/src/client/validation.ts:14"
   ],
   [
+   "isOutsideCaretRange scripts/check-changeset-semver.mjs:24",
+   "writeReleaseSummary.isOutsideCaretRange scripts/write-release-summary.mjs:38"
+  ],
+  [
    "isSize packages/generative-frame/src/widget.ts:407",
    "nonNeg packages/remote-components-protocol/src/validate.ts:21"
   ],
   [
    "isSpace packages/generative-ui/src/a2ui/valueFunctions.ts:29",
    "isSpace packages/markdown/src/complete.ts:24"
-  ],
-  [
-   "isStringArray packages/react-devtools/src/utils/common.ts:13",
-   "normalizeQuestionAnswer packages/react-opencode/src/openCodeQuestionApproval.ts:54"
   ],
   [
    "isTaskPart packages/ui/src/components/react-native/assistant-ui/elements/task-card.aui.tsx:47",
@@ -446,16 +505,16 @@
    "list packages/generative-frame/src/spec/prompt.ts:20"
   ],
   [
+   "main.plural scripts/check-unmanaged-pins.mjs:365",
+   "plural scripts/review-tier/comment.mjs:78"
+  ],
+  [
    "normalizeBaseUrl packages/cloud/src/baseUrl.ts:1",
    "trimTrailingSlashes packages/react-google-adk/src/adkUrls.ts:1"
   ],
   [
    "pad packages/generative-ui/src/a2ui/valueFunctions.ts:365",
    "pad packages/generative-ui/src/temporal.ts:125"
-  ],
-  [
-   "parse packages/trajectory/src/convert/claude-code-channels.ts:212",
-   "parseObject scripts/check-version-patch.mjs:61"
   ],
   [
    "readOutcome apps/registry/templates/eve/components/eve-ask-question.tsx:22",
@@ -468,6 +527,10 @@
   [
    "roleOfAll packages/cmdfold/src/roles.ts:2919",
    "roleOfAll packages/trajectory/src/tree/statements.ts:36"
+  ],
+  [
+   "setOwn packages/generative-frame/src/spec/pointer.ts:76",
+   "setOwn packages/generative-ui/src/a2ui/reducer.ts:136"
   ],
   [
    "setOwnProperty packages/generative-ui/src/setOwnProperty.ts:2",
@@ -512,6 +575,10 @@
   [
    "truncate packages/generative-frame/src/runtime/diagnostics.ts:15",
    "truncate packages/generative-frame/src/widget.ts:401"
+  ],
+  [
+   "truncateTextPart packages/assistant-stream/src/core/modules/text.ts:85",
+   "truncateToolCall packages/assistant-stream/src/core/modules/tool-call.ts:156"
   ],
   [
    "utf8ByteLength packages/generative-ui/src/teams/constants.ts:45",

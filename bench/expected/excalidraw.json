@@ -11,6 +11,10 @@
    "rectangle packages/math/src/rectangle.ts:6"
   ],
   [
+   "RemoteCursors.subscribe packages/excalidraw/remoteCursors.ts:975",
+   "RemoteTransforms.subscribe packages/excalidraw/remoteTransforms.ts:703"
+  ],
+  [
    "_shouldKeepAspectRatio packages/excalidraw/components/Stats/Dimension.tsx:39",
    "isImageElement packages/element/src/typeChecks.ts:43"
   ],

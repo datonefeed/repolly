@@ -135,8 +135,16 @@
    "daysUntilNextMonday apps/web/app/(app)/[emailAccountId]/mail/snooze-command-palette.ts:162"
   ],
   [
+   "descriptorToAttachment apps/web/utils/mail-engine/conversation-thread.ts:170",
+   "descriptorToInline apps/web/utils/mail-engine/conversation-thread.ts:182"
+  ],
+  [
    "extractAadstsCode apps/web/utils/calendar/oauth-callback-helpers.ts:215",
    "extractAadstsCode apps/web/utils/oauth/microsoft-oauth.ts:1"
+  ],
+  [
+   "extractSSOProviderConfigFromXML.getStringValue apps/web/utils/sso/extract-sso-provider-config-from-xml.ts:54",
+   "getStringProp apps/web/utils/error.ts:635"
   ],
   [
    "firstSearchParam apps/web/utils/mobile-auth/app-callback-url.ts:56",
@@ -209,6 +217,10 @@
   [
    "isStatusOk apps/web/utils/actions/mail.ts:35",
    "isSuccessfulStatusCode apps/web/utils/outbound-webhook/call-webhook.ts:162"
+  ],
+  [
+   "messageKeyId packages/mail-core/src/engine.ts:2368",
+   "messageKeyIdentity packages/mail-sqlite/src/store.ts:2829"
   ],
   [
    "normalizeSnippetQuery apps/web/utils/snippets/match-snippets.ts:46",

@@ -36,6 +36,10 @@
   [
    "locStart src/language-markdown/loc.js:1",
    "locStart src/language-yaml/loc.js:1"
+  ],
+  [
+   "markAlignedList.getListItemStart src/language-markdown/print/preprocess.js:394",
+   "markAlignedListLegacy.getListItemStart src/language-markdown/print/preprocess.js:503"
   ]
  ],
  "drifted": [

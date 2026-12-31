@@ -47,13 +47,20 @@
    "capitalise packages/core/admin/admin/src/utils/strings.ts:1",
    "capitalise packages/core/content-manager/admin/src/utils/strings.ts:1",
    "capitalize packages/core/content-type-builder/admin/src/components/AIChat/components/Messages/Message.tsx:210",
-   "capitalize packages/plugins/i18n/admin/src/utils/strings.ts:1"
+   "capitalize packages/plugins/i18n/admin/src/utils/strings.ts:1",
+   "transformUidToValidOpenApiName.capitalize packages/core/utils/src/validation/utilities.ts:16"
   ],
   [
    "getDisplayName packages/core/admin/admin/src/utils/users.ts:10",
    "getDisplayName packages/core/content-manager/admin/src/utils/users.ts:6",
    "getDisplayName packages/core/content-manager/server/src/history/services/utils.ts:107",
    "getDisplayName packages/core/review-workflows/admin/src/utils/users.ts:6"
+  ],
+  [
+   "hasSuperAdminRole packages/core/admin/server/src/domain/user.ts:24",
+   "isSuperAdmin packages/core/admin/server/src/controllers/admin-token.ts:34",
+   "isSuperAdmin packages/core/admin/server/src/services/api-token.ts:78",
+   "isSuperAdmin packages/core/admin/server/src/services/permission/ceiling-requester.ts:73"
   ],
   [
    "isObject packages/core/core/src/services/content-source-maps.ts:55",
@@ -79,11 +86,6 @@
    "getFileExtension packages/core/upload/admin/src/utils/files.ts:43"
   ],
   [
-   "hasSuperAdminRole packages/core/admin/server/src/domain/user.ts:24",
-   "isSuperAdmin packages/core/admin/server/src/controllers/admin-token.ts:34",
-   "isSuperAdmin packages/core/admin/server/src/services/api-token.ts:78"
-  ],
-  [
    "joinDateTimeFilterValue packages/core/admin/admin/src/utils/dateTimeFilters.ts:63",
    "joinScheduleFilterValue packages/core/content-releases/admin/src/utils/scheduleFilters.ts:55",
    "toKey packages/core/upload/admin/src/pages/Assets/components/DateRangeCalendar.tsx:47"
@@ -97,6 +99,10 @@
    "toPickerDate packages/core/admin/admin/src/components/DateTimeFilterInput.tsx:13",
    "toPickerDate packages/core/content-releases/admin/src/components/ScheduleFilterInput.tsx:10",
    "toUTCMidnight packages/core/admin/admin/src/components/FormInputs/Date.tsx:71"
+  ],
+  [
+   "Panel.isNotReady packages/core/content-releases/admin/src/components/ReleasesPanel.tsx:46",
+   "isActionNotReady packages/core/content-releases/admin/src/components/ReleaseActionStatus.tsx:10"
   ],
   [
    "alphabetically packages/core/review-workflows/server/src/audit-logs.ts:112",
@@ -121,6 +127,14 @@
   [
    "chunk packages/core/upload/server/src/services/ai-metadata.ts:22",
    "chunkArray packages/core/core/src/migrations/database/5.0.0-discard-drafts.ts:566"
+  ],
+  [
+   "clamp packages/core/content-type-builder/admin/src/components/ContentTypeBuilderNav/lib/dropProjection.ts:16",
+   "useCropImg.clamp packages/core/upload/admin/src/pages/Assets/components/AssetDetails/useCropImg.ts:147"
+  ],
+  [
+   "coversCondition packages/core/admin/admin/src/pages/Settings/pages/Roles/utils/createPermissionChecker.ts:170",
+   "coversCondition packages/core/admin/server/src/domain/permission/ceiling.ts:254"
   ],
   [
    "deletePathValue packages/core/admin/admin/src/utils/objects.ts:36",
@@ -157,6 +171,10 @@
   [
    "getAdminService packages/core/review-workflows/server/src/utils/index.ts:3",
    "getService packages/core/admin/ee/server/src/utils/index.ts:3"
+  ],
+  [
+   "getComponentJoinTableName packages/core/core/src/utils/transform-content-types-to-models.ts:20",
+   "getDzJoinTableName packages/core/core/src/utils/transform-content-types-to-models.ts:27"
   ],
   [
    "getDynamicZoneBlockUid packages/core/content-manager/admin/src/pages/EditView/components/FormInputs/Component/utils/componentCopy.ts:57",
@@ -209,6 +227,10 @@
   [
    "isInteger packages/core/core/src/services/entity-validator/index.ts:63",
    "isValidInteger packages/core/core/src/services/entity-validator/validators.ts:84"
+  ],
+  [
+   "isPathContainer packages/core/admin/admin/src/utils/objects.ts:7",
+   "isPathContainer packages/core/content-manager/admin/src/utils/objects.ts:7"
   ],
   [
    "isPathTraversable packages/core/admin/admin/src/utils/objects.ts:8",
@@ -288,6 +310,11 @@
   ]
  ],
  "drifted": [
+  [
+   "default packages/generators/generators/src/plops/utils/validate-attribute-input.ts:1",
+   "default packages/generators/generators/src/plops/utils/validate-file-name-input.ts:1",
+   "default packages/generators/generators/src/plops/utils/validate-input.ts:1"
+  ],
   [
    "isPlainObject packages/core/admin/server/src/utils/debug-dump/redact.ts:79",
    "isPlainObject packages/core/content-manager/server/src/mcp/component-ids.ts:8",

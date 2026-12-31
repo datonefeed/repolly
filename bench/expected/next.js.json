@@ -58,8 +58,20 @@
    "toZipEntryPath scripts/upload-adapter-test-results.mjs:99"
   ],
   [
+   "CatchError.getDerivedStateFromError packages/next/src/client/components/catch-error.tsx:57",
+   "ErrorBoundaryHandler.getDerivedStateFromError packages/next/src/client/components/error-boundary.tsx:57"
+  ],
+  [
    "LocalComponent packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/no-transform-local-call.input.js:1",
    "LocalComponent packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/no-transform-local-call.output.js:1"
+  ],
+  [
+   "StaleTimeIterable.close packages/next/src/server/app-render/stale-time.ts:33",
+   "VaryParamsAccumulator.close packages/next/src/server/app-render/vary-params.ts:64"
+  ],
+  [
+   "TurbopackManifestLoader.mergePagesManifests packages/next/src/shared/lib/turbopack/manifest-loader.ts:876",
+   "TurbopackManifestLoader.mergeSriManifests packages/next/src/shared/lib/turbopack/manifest-loader.ts:884"
   ],
   [
    "callback packages/next-codemod/transforms/__testfixtures__/next-async-request-api-dynamic-apis/async-api-01.input.tsx:8",
@@ -78,6 +90,10 @@
    "createSyncIORuntimeError packages/next/src/server/app-render/sync-io-messages.ts:95"
   ],
   [
+   "defaultNormalizer.normalize packages/next/src/server/lib/router-utils/normalize-catchall-routes.ts:46",
+   "normalizeAppPageEntryPathname packages/next/src/shared/lib/router/utils/app-paths.ts:71"
+  ],
+  [
    "encodeBranchPath scripts/release-github-api.js:379",
    "encodeURIPath packages/next/src/shared/lib/encode-uri-path.ts:1"
   ],
@@ -88,6 +104,10 @@
   [
    "escapeStringRegexp packages/font/src/google/loader.ts:20",
    "escapeStringRegexp packages/next/src/shared/lib/escape-regexp.ts:5"
+  ],
+  [
+   "eventBuildFeatureUsage packages/next/src/telemetry/events/build.ts:221",
+   "eventBuildFeatureUsageFromTurbopack packages/next/src/telemetry/events/build.ts:238"
   ],
   [
    "feedbackCommandInvocationCount evals/evals/agent-057-agent-feedback-anonymization/EVAL.ts:90",
@@ -148,6 +168,10 @@
   [
    "isMatchableSlot packages/next/src/server/lib/router-utils/normalize-catchall-routes.ts:508",
    "isParallelRouteSegment packages/next/src/shared/lib/segment.ts:12"
+  ],
+  [
+   "isPagesAPIRouteMatch packages/next/src/server/route-matches/pages-api-route-match.ts:13",
+   "isPagesAPIRouteModule packages/next/src/server/route-modules/checks.ts:28"
   ],
   [
    "isPlainObject packages/next/src/shared/lib/is-plain-object.ts:5",

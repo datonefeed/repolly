@@ -84,6 +84,17 @@
    "numberValue sdk/packages/shared/src/services/telemetry.ts:474"
   ],
   [
+   "asRecord apps/cli/src/connectors/adapters/discord.ts:167",
+   "asRecord apps/cli/src/connectors/adapters/gchat.ts:104",
+   "asRecord apps/cli/src/connectors/adapters/linear.ts:127",
+   "asRecord apps/cli/src/connectors/adapters/slack.ts:122",
+   "asRecord apps/cli/src/connectors/adapters/telegram.ts:191",
+   "asRecord apps/cli/src/connectors/adapters/whatsapp.ts:124",
+   "asRecord apps/cline-hub/src/server/utils.ts:35",
+   "asRecord apps/cline-hub/src/webview/src/components/TeamTasks.tsx:21",
+   "usageFor.pick apps/cline-hub/src/server/session-mapping.ts:41"
+  ],
+  [
    "normalize apps/vscode/src/utils/model-utils.ts:112",
    "normalizeAgentName sdk/packages/core/src/extensions/tools/team/configured-agent-config.ts:109",
    "normalizeMatchValue apps/cline-hub/src/webview/src/components/views/marketplace-view.tsx:126",
@@ -93,16 +104,6 @@
    "normalizeModelId apps/vscode/src/shared/utils/model-filters.ts:3",
    "normalizeModelId apps/vscode/webview-ui/src/components/settings/ClineModelPicker.tsx:80",
    "normalizeName sdk/packages/core/src/extensions/config/user-instruction-config-loader.ts:121"
-  ],
-  [
-   "asRecord apps/cli/src/connectors/adapters/discord.ts:167",
-   "asRecord apps/cli/src/connectors/adapters/gchat.ts:104",
-   "asRecord apps/cli/src/connectors/adapters/linear.ts:127",
-   "asRecord apps/cli/src/connectors/adapters/slack.ts:122",
-   "asRecord apps/cli/src/connectors/adapters/telegram.ts:191",
-   "asRecord apps/cli/src/connectors/adapters/whatsapp.ts:124",
-   "asRecord apps/cline-hub/src/server/utils.ts:35",
-   "asRecord apps/cline-hub/src/webview/src/components/TeamTasks.tsx:21"
   ],
   [
    "errorMessage apps/cli/src/tui/hooks/use-cloud-sessions.tsx:54",
@@ -123,6 +124,14 @@
    "isPathWithin sdk/packages/core/src/services/plugin-tools.ts:16",
    "isPathWithin sdk/packages/core/src/settings/settings-service.ts:76",
    "isPathWithin sdk/packages/shared/src/storage/paths.ts:763"
+  ],
+  [
+   "ConnectorBase.sanitizeKey apps/cli/src/connectors/base.ts:216",
+   "sanitizeApprovalToken sdk/packages/core/src/runtime/tools/tool-approval.ts:13",
+   "sanitizeKey apps/cli/src/connectors/adapters/slack.ts:91",
+   "sanitizeKey sdk/packages/core/src/hub/discovery/index.ts:65",
+   "sanitizeSessionToken apps/cli/src/utils/helpers.ts:11",
+   "sanitizeSessionToken sdk/packages/core/src/session/models/session-graph.ts:5"
   ],
   [
    "isClineAccountOAuthProvider apps/cli/src/tui/views/onboarding/auth.ts:23",
@@ -157,6 +166,13 @@
    "truncateText apps/cli/src/connectors/adapters/whatsapp.ts:77"
   ],
   [
+   "AgentRuntime.subscribe sdk/packages/agents/src/agent-runtime.ts:668",
+   "InMemoryWorkspaceManager.subscribe sdk/packages/core/src/services/workspace/workspace-manager.ts:67",
+   "PluginRegistry.subscribe sdk/packages/core/src/extensions/plugin/plugin-registry.ts:315",
+   "SessionRuntime.subscribeEvents sdk/packages/core/src/runtime/orchestration/session-runtime-orchestrator.ts:624",
+   "UnifiedConfigFileWatcher.subscribe sdk/packages/core/src/extensions/config/unified-config-file-watcher.ts:160"
+  ],
+  [
    "asStringArray apps/vscode/src/core/controller/marketplace/marketplace-helpers.ts:66",
    "asStringArray sdk/packages/core/src/hub/server/handlers/connector-handlers.ts:169",
    "readStringArray apps/cli/src/connectors/adapters/discord.ts:187",
@@ -178,11 +194,16 @@
    "normalizeSkillToken sdk/packages/core/src/hub/server/hub-client-contributions.ts:263"
   ],
   [
-   "sanitizeApprovalToken sdk/packages/core/src/runtime/tools/tool-approval.ts:13",
-   "sanitizeKey apps/cli/src/connectors/adapters/slack.ts:91",
-   "sanitizeKey sdk/packages/core/src/hub/discovery/index.ts:65",
-   "sanitizeSessionToken apps/cli/src/utils/helpers.ts:11",
-   "sanitizeSessionToken sdk/packages/core/src/session/models/session-graph.ts:5"
+   "DiscordConnector.resolveBindingsPath apps/cli/src/connectors/adapters/discord.ts:895",
+   "GoogleChatConnector.resolveBindingsPath apps/cli/src/connectors/adapters/gchat.ts:360",
+   "LinearConnector.resolveBindingsPath apps/cli/src/connectors/adapters/linear.ts:428",
+   "TelegramConnector.resolveBindingsPath apps/cli/src/connectors/adapters/telegram.ts:581"
+  ],
+  [
+   "DiscordConnector.resolveConnectorStatePath apps/cli/src/connectors/adapters/discord.ts:891",
+   "GoogleChatConnector.resolveConnectorStatePath apps/cli/src/connectors/adapters/gchat.ts:356",
+   "LinearConnector.resolveConnectorStatePath apps/cli/src/connectors/adapters/linear.ts:424",
+   "TelegramConnector.resolveConnectorStatePath apps/cli/src/connectors/adapters/telegram.ts:577"
   ],
   [
    "asPlainRecord sdk/packages/core/src/hub/server/handlers/context.ts:150",
@@ -225,6 +246,11 @@
    "textFromMessageContent apps/vscode/src/sdk/hooks-adapter.ts:81",
    "textFromMessageContent sdk/packages/core/src/hooks/hook-file-hooks.ts:568",
    "textFromRuntimeMessage sdk/packages/core/src/hooks/subprocess.ts:322"
+  ],
+  [
+   "OpenTelemetryAdapter.updateCommonProperties sdk/packages/core/src/services/telemetry/OpenTelemetryAdapter.ts:189",
+   "OptedOutTelemetryService.updateCommonProperties sdk/packages/core/src/services/telemetry/OpenTelemetryProvider.ts:80",
+   "TelemetryService.updateCommonProperties sdk/packages/core/src/services/telemetry/TelemetryService.ts:65"
   ],
   [
    "asError sdk/packages/core/src/runtime/tools/subprocess-sandbox.ts:70",
@@ -282,6 +308,11 @@
    "mapParams sdk/packages/core/src/hooks/subprocess.ts:246"
   ],
   [
+   "messageText sdk/packages/core/src/services/telemetry/run-health.ts:24",
+   "textFromMessage sdk/packages/agents/src/agent-runtime.ts:500",
+   "textFromMessage sdk/packages/core/src/runtime/orchestration/runtime-event-adapter.ts:119"
+  ],
+  [
    "redactOutput apps/cline-hub/src/server/marketplace.ts:275",
    "redactOutput apps/vscode/src/core/controller/marketplace/marketplace-helpers.ts:232",
    "redactOutput sdk/packages/core/src/services/marketplace.ts:88"
@@ -292,14 +323,61 @@
    "resolveToolPresetName sdk/packages/core/src/extensions/tools/presets.ts:118"
   ],
   [
+   "reviveTeamRuntimeStateDates sdk/packages/core/src/services/storage/file-team-store.ts:31",
+   "reviveTeamRuntimeStateDates sdk/packages/core/src/services/storage/sqlite-team-store.ts:82",
+   "reviveTeamStateDates sdk/packages/core/src/session/models/session-row.ts:171"
+  ],
+  [
    "sortBySourceThenName apps/cli/src/tui/views/config-view-helpers.ts:92",
    "sortBySourceThenName apps/cli/src/tui/views/config-view.tsx:80",
    "toSorted apps/cli/src/tui/interactive-config.ts:150"
   ],
   [
+   "sortJsonValue sdk/packages/shared/src/vcr.ts:169",
+   "sortKeys sdk/packages/core/src/runtime/safety/loop-detection.ts:40",
+   "sortKeysDeep apps/vscode-rollout/scripts/gen-manifest.mjs:258"
+  ],
+  [
+   "sourceRank apps/cli/src/tui/views/config-view-helpers.ts:77",
+   "sourceRank apps/cli/src/tui/views/config-view.tsx:65",
+   "toSorted.sourceRank apps/cli/src/tui/interactive-config.ts:152"
+  ],
+  [
    "usesClineAccountAuth apps/vscode/src/sdk/SdkController.ts:140",
    "usesClineAccountAuth apps/vscode/src/sdk/sdk-mode-coordinator.ts:22",
    "usesClineAccountAuth apps/vscode/src/sdk/sdk-task-start-coordinator.ts:25"
+  ],
+  [
+   "ConversationStore.clearHistory sdk/packages/core/src/session/stores/conversation-store.ts:79",
+   "ConversationStore.resetForRun sdk/packages/core/src/session/stores/conversation-store.ts:73"
+  ],
+  [
+   "GoogleChatConnector.readConnectorState apps/cli/src/connectors/adapters/gchat.ts:370",
+   "LinearConnector.readConnectorState apps/cli/src/connectors/adapters/linear.ts:438"
+  ],
+  [
+   "HubEventLogStore.close sdk/packages/core/src/hub/server/hub-event-log.ts:225",
+   "HubRunQueue.close sdk/packages/core/src/hub/server/hub-run-queue.ts:282"
+  ],
+  [
+   "MessageBuilder.isToolResultOnlyMessage sdk/packages/core/src/session/services/message-builder.ts:715",
+   "isToolResultOnlyUserMessage sdk/packages/core/src/extensions/context/compaction-shared.ts:303"
+  ],
+  [
+   "MessageTranslatorState.checkDeniedToolApproval apps/vscode/src/sdk/message-translator.ts:310",
+   "MessageTranslatorState.isToolApprovalDenied apps/vscode/src/sdk/message-translator.ts:301"
+  ],
+  [
+   "OpenAICodexOAuthTokenError.isLikelyInvalidGrant sdk/packages/core/src/auth/codex.ts:74",
+   "OpenAiCodexOAuthTokenError.isLikelyInvalidGrant apps/vscode/src/integrations/openai-codex/oauth.ts:236"
+  ],
+  [
+   "OpenTelemetryAdapter.isEnabled sdk/packages/core/src/services/telemetry/OpenTelemetryAdapter.ts:177",
+   "TelemetryLoggerSink.isEnabled sdk/packages/core/src/services/telemetry/TelemetryLoggerSink.ts:114"
+  ],
+  [
+   "SdkCompactionCoordinator.getCurrentMode apps/vscode/src/sdk/sdk-compaction-coordinator.ts:294",
+   "SdkTaskStartCoordinator.getCurrentMode apps/vscode/src/sdk/sdk-task-start-coordinator.ts:240"
   ],
   [
    "agentMetricsToMetrics sdk/packages/core/src/runtime/config/agent-message-codec.ts:321",
@@ -362,6 +440,10 @@
    "classNames sdk/packages/ui/components/agent-chat/index.tsx:31"
   ],
   [
+   "clineReasoningDisabledThinkingRule.build sdk/packages/llms/src/providers/routing/provider-option-rules.ts:406",
+   "kimiK26ThinkingRule.build sdk/packages/llms/src/providers/routing/provider-option-rules.ts:423"
+  ],
+  [
    "cloneJsonObject sdk/packages/core/src/session/session-snapshot.ts:56",
    "toJsonRecord sdk/packages/core/src/hub/runtime-host/hub-runtime-host.ts:95"
   ],
@@ -418,6 +500,10 @@
    "filterToolsByPolicies sdk/packages/core/src/runtime/orchestration/session-runtime-orchestrator.ts:168"
   ],
   [
+   "findFirstTypedUserMessageIndex sdk/packages/core/src/extensions/context/budget-projection/project.ts:85",
+   "findFirstUserMessageIndex sdk/packages/core/src/extensions/context/compaction-shared.ts:324"
+  ],
+  [
    "findPluginSkillOwner apps/cli/src/tui/interactive-config.ts:304",
    "findPluginSkillOwner sdk/packages/core/src/settings/settings-service.ts:222"
   ],
@@ -434,6 +520,10 @@
    "formatHubUptimeFromStartedAt apps/cli/src/commands/hub.ts:83"
   ],
   [
+   "formatSearchRegex apps/vscode/webview-ui/src/components/chat/RequestStartRow.tsx:32",
+   "getActivityText.formatSearchRegex apps/vscode/webview-ui/src/components/chat/chat-view/components/messages/ToolGroupRenderer.tsx:30"
+  ],
+  [
    "formatTokenCount apps/cli/src/tui/utils/compaction-status.ts:53",
    "formatTokenCount apps/vscode/webview-ui/src/components/chat/CompactionRow.tsx:6"
   ],
@@ -448,6 +538,10 @@
   [
    "getBooleanField apps/vscode/src/sdk/message-translator.ts:1069",
    "readBoolean apps/vscode/src/sdk/model-catalog/effective-config.ts:157"
+  ],
+  [
+   "getMarketplaceSkillCandidates sdk/packages/core/src/services/marketplace.ts:222",
+   "getSkillInstallCandidates apps/cline-hub/src/server/marketplace.ts:622"
   ],
   [
    "getOwnServerRecord apps/cli/src/wizards/mcp/settings.ts:65",
@@ -550,10 +644,6 @@
    "shouldEmitAnthropicReasoning sdk/packages/llms/src/providers/routing/anthropic-compatible.ts:319"
   ],
   [
-   "messageText sdk/packages/core/src/services/telemetry/run-health.ts:24",
-   "textFromMessage sdk/packages/agents/src/agent-runtime.ts:500"
-  ],
-  [
    "metadataBoolean apps/vscode/src/sdk/SdkController.ts:144",
    "metadataBoolean apps/vscode/src/sdk/sdk-task-history.ts:70"
   ],
@@ -646,10 +736,6 @@
    "requiredString sdk/packages/core/src/tasks/agenda-task-tool.ts:125"
   ],
   [
-   "reviveTeamRuntimeStateDates sdk/packages/core/src/services/storage/file-team-store.ts:31",
-   "reviveTeamRuntimeStateDates sdk/packages/core/src/services/storage/sqlite-team-store.ts:82"
-  ],
-  [
    "sanitizeRemoteSegment apps/vscode/src/sdk/slash-command-expansion.ts:35",
    "sanitizeSegment sdk/packages/shared/src/remote-config/materializer.ts:13"
   ],
@@ -670,16 +756,8 @@
    "shouldIncludeField apps/cline-hub/src/webview/src/components/views/settings/channels-view.tsx:158"
   ],
   [
-   "sortJsonValue sdk/packages/shared/src/vcr.ts:169",
-   "sortKeys sdk/packages/core/src/runtime/safety/loop-detection.ts:40"
-  ],
-  [
    "sortObjectByKey sdk/packages/llms/scripts/generate-models.ts:19",
    "sortObjectByKey sdk/packages/llms/scripts/models/generate-models-dev.ts:10"
-  ],
-  [
-   "sourceRank apps/cli/src/tui/views/config-view-helpers.ts:77",
-   "sourceRank apps/cli/src/tui/views/config-view.tsx:65"
   ],
   [
    "splitCsv apps/cline-hub/src/webview/src/components/views/settings/mcp-view.tsx:88",

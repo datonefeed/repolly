@@ -1,10 +1,55 @@
 {
  "flocks": [
   [
+   "CSharpLocatorFactory.quote packages/isomorphic/locatorGenerators.ts:744",
+   "JavaLocatorFactory.quote packages/isomorphic/locatorGenerators.ts:632",
+   "PythonLocatorFactory.quote packages/isomorphic/locatorGenerators.ts:520",
+   "quote packages/isomorphic/codegen/csharp.ts:363",
+   "quote packages/isomorphic/codegen/java.ts:308",
+   "quote packages/isomorphic/codegen/python.ts:317"
+  ],
+  [
+   "BidiConnection.rawSend packages/playwright-core/src/server/bidi/bidiConnection.ts:65",
+   "FFConnection._rawSend packages/playwright-core/src/server/firefox/ffConnection.ts:69",
+   "WKConnection.rawSend packages/playwright-core/src/server/webkit/wkConnection.ts:67",
+   "WVConnection.rawSend packages/playwright-core/src/server/webkit/webview/wvConnection.ts:57"
+  ],
+  [
+   "CSharpCodeGen.stringLiteral packages/trace-viewer/src/ui/codegen.ts:257",
+   "JavaCodeGen.stringLiteral packages/trace-viewer/src/ui/codegen.ts:287",
+   "PythonCodeGen.stringLiteral packages/trace-viewer/src/ui/codegen.ts:174",
+   "tomlBasicString packages/isomorphic/stringUtils.ts:244"
+  ],
+  [
    "toButtonsMask packages/playwright-core/src/server/chromium/crProtocolHelper.ts:119",
    "toButtonsMask packages/playwright-core/src/server/firefox/ffInput.ts:66",
    "toButtonsMask packages/playwright-core/src/server/webkit/webview/wvInput.ts:45",
    "toButtonsMask packages/playwright-core/src/server/webkit/wkInput.ts:41"
+  ],
+  [
+   "BidiPage._onFrameAttached packages/playwright-core/src/server/bidi/bidiPage.ts:142",
+   "WKPage._onFrameAttached packages/playwright-core/src/server/webkit/wkPage.ts:481",
+   "WVPage._onFrameAttached packages/playwright-core/src/server/webkit/webview/wvPage.ts:440"
+  ],
+  [
+   "CRNetworkManager._timestampToWallTimeMsForWebSocket packages/playwright-core/src/server/chromium/crNetworkManager.ts:573",
+   "WKPage._timestampToWallTimeMsForWebSocket packages/playwright-core/src/server/webkit/wkPage.ts:1248",
+   "WVPage._timestampToWallTimeMsForWebSocket packages/playwright-core/src/server/webkit/webview/wvPage.ts:1215"
+  ],
+  [
+   "JavaLanguageGenerator._pageAlias packages/isomorphic/codegen/java.ts:55",
+   "JavaScriptLanguageGenerator._pageAlias packages/isomorphic/codegen/javascript.ts:44",
+   "PythonLanguageGenerator._pageAlias packages/isomorphic/codegen/python.ts:51"
+  ],
+  [
+   "TeleSuite.fail packages/playwright/src/isomorphic/teleReceiver.ts:644",
+   "TeleSuite.fixme packages/playwright/src/isomorphic/teleReceiver.ts:641",
+   "TeleSuite.skip packages/playwright/src/isomorphic/teleReceiver.ts:638"
+  ],
+  [
+   "TeleTestCase.fail packages/playwright/src/isomorphic/teleReceiver.ts:702",
+   "TeleTestCase.fixme packages/playwright/src/isomorphic/teleReceiver.ts:699",
+   "TeleTestCase.skip packages/playwright/src/isomorphic/teleReceiver.ts:696"
   ],
   [
    "disposeAll packages/isomorphic/disposable.ts:21",
@@ -17,9 +62,108 @@
    "isRegExp packages/protocol/src/serializers.ts:196"
   ],
   [
-   "quote packages/isomorphic/codegen/csharp.ts:363",
-   "quote packages/isomorphic/codegen/java.ts:308",
-   "quote packages/isomorphic/codegen/python.ts:317"
+   "BidiBrowserContext.doSetHTTPCredentials packages/playwright-core/src/server/bidi/bidiBrowser.ts:428",
+   "WKBrowserContext.doSetHTTPCredentials packages/playwright-core/src/server/webkit/wkBrowser.ts:328"
+  ],
+  [
+   "BidiChromium.doRewriteStartupLog packages/playwright-core/src/server/bidi/bidiChromium.ts:59",
+   "Chromium.doRewriteStartupLog packages/playwright-core/src/server/chromium/chromium.ts:195"
+  ],
+  [
+   "BrowserContext._disposeHarRouters packages/playwright-core/src/client/browserContext.ts:423",
+   "Page._disposeHarRouters packages/playwright-core/src/client/page.ts:599"
+  ],
+  [
+   "BrowserContext.exposeBinding packages/playwright-core/src/client/browserContext.ts:378",
+   "Page.exposeBinding packages/playwright-core/src/client/page.ts:379"
+  ],
+  [
+   "CSharpFormatter.add packages/isomorphic/codegen/csharp.ts:332",
+   "PythonFormatter.add packages/isomorphic/codegen/python.ts:287"
+  ],
+  [
+   "CSharpFormatter.prepend packages/isomorphic/codegen/csharp.ts:328",
+   "PythonFormatter.prepend packages/isomorphic/codegen/python.ts:283"
+  ],
+  [
+   "DisposableObject.dispose packages/playwright-core/src/client/disposable.ts:36",
+   "JSHandle.dispose packages/playwright-core/src/client/jsHandle.ts:81"
+  ],
+  [
+   "FFPage.updateFileChooserInterception packages/playwright-core/src/server/firefox/ffPage.ts:423",
+   "WKPage.updateFileChooserInterception packages/playwright-core/src/server/webkit/wkPage.ts:777"
+  ],
+  [
+   "InternalReporter.printsToStdio packages/playwright/src/reporters/internalReporter.ts:112",
+   "ReporterV2Wrapper.printsToStdio packages/playwright/src/reporters/reporterV2.ts:155"
+  ],
+  [
+   "Request._internalResponse packages/playwright-core/src/client/network.ts:220",
+   "Request.response packages/playwright-core/src/client/network.ts:216"
+  ],
+  [
+   "Request.failure packages/playwright-core/src/client/network.ts:264",
+   "Request.failure packages/playwright-core/src/server/network.ts:376"
+  ],
+  [
+   "RouteHandler.prepareInterceptionPatterns packages/playwright-core/src/client/network.ts:879",
+   "WebSocketRouteHandler.prepareInterceptionPatterns packages/playwright-core/src/client/network.ts:625"
+  ],
+  [
+   "WKBrowserContext.doAddInitScript packages/playwright-core/src/server/webkit/wkBrowser.ts:334",
+   "WVBrowserContext.doAddInitScript packages/playwright-core/src/server/webkit/webview/wvBrowser.ts:390"
+  ],
+  [
+   "WKBrowserContext.doExposePlaywrightBinding packages/playwright-core/src/server/webkit/wkBrowser.ts:357",
+   "WVBrowserContext.doExposePlaywrightBinding packages/playwright-core/src/server/webkit/webview/wvBrowser.ts:405"
+  ],
+  [
+   "WKBrowserContext.doRemoveInitScripts packages/playwright-core/src/server/webkit/wkBrowser.ts:339",
+   "WVBrowserContext.doRemoveInitScripts packages/playwright-core/src/server/webkit/webview/wvBrowser.ts:395"
+  ],
+  [
+   "WKBrowserContext.doUpdateExtraHTTPHeaders packages/playwright-core/src/server/webkit/wkBrowser.ts:312",
+   "WVBrowserContext.doUpdateExtraHTTPHeaders packages/playwright-core/src/server/webkit/webview/wvBrowser.ts:379"
+  ],
+  [
+   "WKBrowserContext.doUpdateRequestInterception packages/playwright-core/src/server/webkit/wkBrowser.ts:344",
+   "WVBrowserContext.doUpdateRequestInterception packages/playwright-core/src/server/webkit/webview/wvBrowser.ts:400"
+  ],
+  [
+   "WKBrowserContext.setUserAgent packages/playwright-core/src/server/webkit/wkBrowser.ts:317",
+   "WVBrowserContext.setUserAgent packages/playwright-core/src/server/webkit/webview/wvBrowser.ts:384"
+  ],
+  [
+   "WKExecutionContext.releaseHandle packages/playwright-core/src/server/webkit/wkExecutionContext.ts:102",
+   "WVExecutionContext.releaseHandle packages/playwright-core/src/server/webkit/webview/wvExecutionContext.ts:102"
+  ],
+  [
+   "WKPage._onFrameNavigatedWithinDocument packages/playwright-core/src/server/webkit/wkPage.ts:496",
+   "WVPage._onFrameNavigatedWithinDocument packages/playwright-core/src/server/webkit/webview/wvPage.ts:463"
+  ],
+  [
+   "WKPage._removeContextsForFrame packages/playwright-core/src/server/webkit/wkPage.ts:504",
+   "WVPage._removeContextsForFrame packages/playwright-core/src/server/webkit/webview/wvPage.ts:471"
+  ],
+  [
+   "WKPage.validateScreenshotDimension packages/playwright-core/src/server/webkit/wkPage.ts:879",
+   "WVPage.validateScreenshotDimension packages/playwright-core/src/server/webkit/webview/wvPage.ts:775"
+  ],
+  [
+   "WKRouteImpl.continue packages/playwright-core/src/server/webkit/wkInterceptableRequest.ts:152",
+   "WVRouteImpl.continue packages/playwright-core/src/server/webkit/webview/wvInterceptableRequest.ts:151"
+  ],
+  [
+   "WKRouteImpl.fulfill packages/playwright-core/src/server/webkit/wkInterceptableRequest.ts:129",
+   "WVRouteImpl.fulfill packages/playwright-core/src/server/webkit/webview/wvInterceptableRequest.ts:128"
+  ],
+  [
+   "WKSession.dispose packages/playwright-core/src/server/webkit/wkConnection.ts:146",
+   "WVSession.dispose packages/playwright-core/src/server/webkit/webview/wvConnection.ts:129"
+  ],
+  [
+   "WKSession.send packages/playwright-core/src/server/webkit/wkConnection.ts:120",
+   "WVSession.send packages/playwright-core/src/server/webkit/webview/wvConnection.ts:103"
   ],
   [
    "addSuffixToFilePath packages/playwright/src/util.ts:161",
@@ -28,6 +172,10 @@
   [
    "authAttemptKey packages/playwright-core/src/server/bidi/bidiNetworkManager.ts:450",
    "authAttemptKey packages/playwright-core/src/server/chromium/crNetworkManager.ts:966"
+  ],
+  [
+   "b64UrlToBuf packages/playwright-core/src/server/credentials.ts:247",
+   "nodeBase64.decode packages/isomorphic/typedArrays.ts:161"
   ],
   [
    "base64ByteLength packages/isomorphic/base64.ts:17",
@@ -46,12 +194,20 @@
    "calculateSha1 packages/utils/crypto.ts:25"
   ],
   [
+   "escapeTemplateString packages/isomorphic/stringUtils.ts:30",
+   "quoteMultiline.escape packages/isomorphic/codegen/javascript.ts:277"
+  ],
+  [
    "expectTypes packages/playwright/src/matchers/matcherHint.ts:59",
    "expectTypes packages/playwright/src/util.ts:149"
   ],
   [
    "formatRouteStatus packages/playwright-core/src/tools/trace/traceRequests.ts:204",
    "formatRouteStatus packages/trace-viewer/src/ui/networkTab.tsx:269"
+  ],
+  [
+   "frameSnapshotStreamer.removeHash packages/playwright-core/src/server/trace/recorder/snapshotterInjected.ts:81",
+   "removeHash packages/isomorphic/trace/snapshotServer.ts:127"
   ],
   [
    "hashStringToInt packages/html-reporter/src/utils.ts:18",
@@ -100,6 +256,14 @@
   [
    "printSubstring packages/playwright/src/matchers/expectLibrary.ts:508",
    "printSubstring packages/playwright/src/matchers/matcherHint.ts:90"
+  ],
+  [
+   "rewriteError packages/playwright-core/src/server/webkit/webview/wvExecutionContext.ts:119",
+   "rewriteError packages/playwright-core/src/server/webkit/wkExecutionContext.ts:119"
+  ],
+  [
+   "sanitizeForFilePath packages/utils/fileUtils.ts:84",
+   "sanitizeForFilePath.sanitize packages/playwright-core/src/tools/backend/tab.ts:817"
   ],
   [
    "serializeError packages/playwright-core/src/client/errors.ts:52",

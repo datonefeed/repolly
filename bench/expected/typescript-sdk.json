@@ -21,9 +21,18 @@
    "messageOf packages/client/src/ext/events/recovery.ts:123"
   ],
   [
+   "ClientCredentialsProvider.prepareTokenRequest packages/client/src/client/authExtensions.ts:243",
+   "PrivateKeyJwtProvider.prepareTokenRequest packages/client/src/client/authExtensions.ts:398",
+   "StaticPrivateKeyJwtProvider.prepareTokenRequest packages/client/src/client/authExtensions.ts:519"
+  ],
+  [
    "toError packages/server/src/ext/events/webhookEngine.ts:287",
    "toError packages/server/src/server/createMcpHandler.ts:303",
    "toError packages/server/src/server/serveStdio.ts:842"
+  ],
+  [
+   "SSEClientTransport._redirects packages/client/src/client/sse.ts:214",
+   "StreamableHTTPClientTransport._redirects packages/client/src/client/streamableHttp.ts:482"
   ],
   [
    "base64UrlEncode packages/client/src/client/dpop.ts:93",

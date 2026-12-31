@@ -54,6 +54,8 @@
   ],
   [
    "JSONSafeParse packages/nodes-base/nodes/NocoDB/v2/helpers/index.ts:4",
+   "N8nClient.parseExportCounts packages/@n8n/cli/src/client.ts:948",
+   "N8nMemoryImpl.parseThreadMetadata packages/cli/src/modules/agents/integrations/n8n-memory.ts:1032",
    "parseJsonSafe packages/cli/src/modules/instance-ai/storage/typeorm-agent-memory.ts:47",
    "parseLine packages/@n8n/instance-ai/evaluations/cli/claude-stream.ts:109",
    "safeJson packages/cli/src/modules/mcp-guard/http-router.ts:289",
@@ -82,6 +84,9 @@
    "validateJSON packages/nodes-base/nodes/Zulip/GenericFunctions.ts:82"
   ],
   [
+   "AwsSecretsManager.isRecord packages/cli/src/modules/external-secrets.ee/providers/aws-secrets-manager.ts:292",
+   "NodeDefinedFieldRedactionStrategy.isRecord packages/cli/src/modules/redaction/executions/strategies/node-defined-field-redaction.strategy.ts:164",
+   "ObjectUtils.isObject packages/@n8n/typeorm/src/util/ObjectUtils.ts:9",
    "isContainer packages/@n8n/utils/src/json/json-size-exceeds.ts:319",
    "isCursorObject packages/cli/src/public-api/v1/controllers/executions.public.controller.ts:60",
    "isJsonContainer packages/@n8n/expression-runtime/src/runtime/quickjs-transfer.ts:388",
@@ -97,7 +102,8 @@
    "isRecord packages/quality/environments/containers/services/localstack.ts:83",
    "isStringRecord packages/@n8n/agents/src/runtime/model/provider-credentials.ts:232",
    "isTarget packages/core/src/execution-engine/node-execution-context/utils/request-helpers/request-target.ts:10",
-   "isWrappableError packages/@n8n/errors/src/wrapped-execution.error.ts:44"
+   "isWrappableError packages/@n8n/errors/src/wrapped-execution.error.ts:44",
+   "mergeIntoEmbeddedSettings.isObject packages/quality/testing/playwright/utils/requirements.ts:90"
   ],
   [
    "decode packages/@n8n/ai-gym-ts/src/providers/gmail/service.ts:112",
@@ -115,6 +121,7 @@
    "safeDecode packages/nodes-base/nodes/Aws/SQS/AwsSqs.node.ts:19"
   ],
   [
+   "AgentChannelStatusReporter.describe packages/cli/src/modules/agents/integrations/agent-channel-status-reporter.ts:191",
    "describeError packages/@n8n/instance-ai/src/simulated-user/agent-user.ts:108",
    "errText packages/@n8n/instance-ai/evaluations/harness/credential-setup-checks.ts:425",
    "errorDetail packages/cli/src/modules/agents/simulation/simulation-session.ts:787",
@@ -126,6 +133,44 @@
    "errorMessage packages/quality/environments/containers/resource-tracker.ts:16",
    "message packages/quality/testing/fault-harness/src/scenario.ts:55",
    "samlRejectionReasonOf packages/cli/src/modules/inbound-auth-core/saml/saml-response.verifier.ts:13"
+  ],
+  [
+   "MetadataSchemaCache.normalizeHost packages/nodes-base/nodes/SAP/OData/helpers/MetadataSchema.ts:414",
+   "MetadataSchemaCache.normalizePath packages/nodes-base/nodes/SAP/OData/helpers/MetadataSchema.ts:418",
+   "removeTrailingSlash packages/cli/src/utils.ts:72",
+   "removeTrailingSlash packages/nodes-base/utils/utilities.ts:488",
+   "trimTrailingSlash packages/@n8n/backend-services/src/services/protected-resource.registry.ts:58",
+   "trimTrailingSlash packages/@n8n/instance-ai/evaluations/report/workflow-report.ts:530",
+   "trimTrailingSlash packages/cli/src/modules/oauth-server/protected-resource-resolvers/utils.ts:68",
+   "trimTrailingSlash packages/nodes-base/nodes/Form/utils/utils.ts:898",
+   "trimTrailingSlash packages/workflow/src/n8n-oauth2-auth.ts:32",
+   "userBaseUri packages/nodes-base/nodes/SeaTable/v1/GenericFunctions.ts:27",
+   "userBaseUri packages/nodes-base/nodes/SeaTable/v2/GenericFunctions.ts:33",
+   "withoutTrailingSlash packages/cli/src/services/database-independent-routes.service.ts:18"
+  ],
+  [
+   "ActiveCampaignTrigger.webhook packages/nodes-base/nodes/ActiveCampaign/ActiveCampaignTrigger.node.ts:168",
+   "AutopilotTrigger.webhook packages/nodes-base/nodes/Autopilot/AutopilotTrigger.node.ts:131",
+   "EmeliaTrigger.webhook packages/nodes-base/nodes/Emelia/EmeliaTrigger.node.ts:182",
+   "FlowTrigger.webhook packages/nodes-base/nodes/Flow/FlowTrigger.node.ts:188",
+   "GumroadTrigger.webhook packages/nodes-base/nodes/Gumroad/GumroadTrigger.node.ts:169",
+   "LemlistTrigger.webhook packages/nodes-base/nodes/Lemlist/LemlistTrigger.node.ts:149",
+   "LoneScaleTrigger.webhook packages/nodes-base/nodes/LoneScale/LoneScaleTrigger.node.ts:125",
+   "MailjetTrigger.webhook packages/nodes-base/nodes/Mailjet/MailjetTrigger.node.ts:127",
+   "PostmarkTrigger.webhook packages/nodes-base/nodes/Postmark/PostmarkTrigger.node.ts:252",
+   "WebflowTriggerV1.webhook packages/nodes-base/nodes/Webflow/V1/WebflowTriggerV1.node.ts:204"
+  ],
+  [
+   "BackgroundTaskManager.workflowKey packages/@n8n/instance-ai/src/runtime/background-task-manager.ts:115",
+   "buildSectionId packages/frontend/editor-ui/src/features/ai/instanceAi/workflowSetup/workflowSetup.helpers.ts:2",
+   "cacheKey packages/frontend/editor-ui/src/features/agents/composables/useAgentCapabilitySummary.ts:19",
+   "channelKey packages/cli/src/modules/agents/integrations/channel-status-report.ts:90",
+   "pendingKey packages/cli/src/scheduling/schedule-trigger-node/schedule-trigger-job-registrar.ts:386",
+   "scopeKey packages/cli/src/modules/type-availability-policies/type-availability-policy-snapshot.ts:29",
+   "subWorkflowCheckKey packages/modules/type-availability-policies/frontend/src/type-availability-policies.store.ts:27",
+   "toPermissionKey packages/nodes-base/nodes/Microsoft/ExcelSharePoint/helpers/converters.ts:47",
+   "useAgentConfig.keyFor packages/frontend/editor-ui/src/features/agents/composables/useAgentConfig.ts:28",
+   "useAgentConfigValidation.keyFor packages/frontend/editor-ui/src/features/agents/composables/useAgentConfigValidation.ts:20"
   ],
   [
    "asCursor packages/nodes-base/nodes/Microsoft/SharePoint/transport/delta.ts:46",
@@ -140,16 +185,26 @@
    "toStringValue packages/frontend/editor-ui/src/features/agents/composables/useMcpServerAdapter.ts:33"
   ],
   [
-   "removeTrailingSlash packages/cli/src/utils.ts:72",
-   "removeTrailingSlash packages/nodes-base/utils/utilities.ts:488",
-   "trimTrailingSlash packages/@n8n/backend-services/src/services/protected-resource.registry.ts:58",
-   "trimTrailingSlash packages/@n8n/instance-ai/evaluations/report/workflow-report.ts:530",
-   "trimTrailingSlash packages/cli/src/modules/oauth-server/protected-resource-resolvers/utils.ts:68",
-   "trimTrailingSlash packages/nodes-base/nodes/Form/utils/utils.ts:898",
-   "trimTrailingSlash packages/workflow/src/n8n-oauth2-auth.ts:32",
-   "userBaseUri packages/nodes-base/nodes/SeaTable/v1/GenericFunctions.ts:27",
-   "userBaseUri packages/nodes-base/nodes/SeaTable/v2/GenericFunctions.ts:33",
-   "withoutTrailingSlash packages/cli/src/services/database-independent-routes.service.ts:18"
+   "ImpactAnalyzer.escapeRegex packages/quality/testing/janitor/src/core/impact-analyzer.ts:200",
+   "backslashEscape packages/workflow/src/node-reference-parser-utils.ts:62",
+   "escapeForRegExp packages/@n8n/instance-ai/evaluations/harness/conversation-seed.ts:357",
+   "escapeForRegExp packages/frontend/@n8n/frontend-vite-config/index.ts:74",
+   "escapeRegExp packages/@n8n/agents/src/context-cues/provider.ts:60",
+   "escapeRegExp packages/@n8n/ai-utilities/src/guardrails/mask.ts:4",
+   "escapeRegExp packages/cli/src/modules/mcp-guard/vendor-knowledge.ts:95",
+   "escapeRegexChars packages/@n8n/workflow-sdk/src/codegen/string-utils.ts:139",
+   "splitTextBySearch.escapeRegExp packages/frontend/editor-ui/src/app/utils/stringUtils.ts:16"
+  ],
+  [
+   "bootstrap.text scripts/cloud-session-opencode.mjs:133",
+   "isNonEmptyString packages/@n8n/backend-services/src/services/token-purposes.ts:58",
+   "isNonEmptyString packages/@n8n/db/src/migrations/common/1784000000051-BackfillInstanceAiEventLog.ts:121",
+   "isNonEmptyString packages/cli/src/modules/agents/scheduling/agent-task-job.ts:19",
+   "isNonEmptyString packages/cli/src/modules/agents/scheduling/agent-wakeup-timer-job.ts:18",
+   "isNonEmptyString packages/cli/src/scheduling/workflow-node-task-payload.ts:1",
+   "isString packages/nodes-base/nodes/StopAndError/utils.ts:13",
+   "isValidPrompt packages/@n8n/ai-workflow-builder.ee/evaluations/langsmith/types.ts:21",
+   "validId packages/nodes-base/nodes/Microsoft/Teams/v2/helpers/message-filters.ts:27"
   ],
   [
    "compare packages/cli/src/modules/promotions.ee/package-references.ts:167",
@@ -185,6 +240,36 @@
    "toPathValue packages/nodes-base/nodes/Xero/GenericFunctions.ts:71"
   ],
   [
+   "BLOCKING_FAILURES.fail packages/cli/src/modules/n8n-packages/entities/workflow/missing-node-type-mode.ts:41",
+   "IMPORT_ID_POLICIES.source packages/cli/src/modules/n8n-packages/entities/import-id-policy.ts:5",
+   "asResumable packages/@n8n/instance-ai/src/utils/stream-helpers.ts:59",
+   "noMultiLineLiteralFix.hold packages/@n8n/tournament/src/ExpressionBuilder.ts:273",
+   "noMultiLineLiteralFix.restore packages/@n8n/tournament/src/ExpressionBuilder.ts:274",
+   "sameKeys.agentId packages/cli/src/modules/skills/testing/skill-usage.fake.ts:14",
+   "sameKeys.projectId packages/cli/src/modules/skills/testing/skill-usage.fake.ts:13",
+   "sameKeys.skillId packages/cli/src/modules/skills/testing/skill-usage.fake.ts:15"
+  ],
+  [
+   "IntegrationMessageContextService.readStringArray packages/cli/src/modules/agents/integrations/integration-message-context.service.ts:362",
+   "parseSandboxErrors packages/@n8n/instance-ai/src/tools/workflows/workflow-source-compiler.ts:276",
+   "readStringList packages/@n8n/eslint-plugin-community-nodes/src/utils/file-utils.ts:93",
+   "stringList packages/@n8n/ai-gym-ts/src/providers/gmail/messages.ts:143",
+   "strings packages/@n8n/instance-ai/evaluations/sim/build-space.ts:45",
+   "strings packages/@n8n/instance-ai/evaluations/sim/sim-admin-client.ts:83",
+   "stringsOf packages/cli/src/modules/mcp-guard/google-drive-profile.ts:67",
+   "workflowIdsOf packages/cli/src/modules/instance-ai/assistant-agent/assistant-temporary-workflow-markers.ts:9"
+  ],
+  [
+   "asRouteParam packages/frontend/editor-ui/src/features/agents/n8nChatPage/useRecentChats.ts:13",
+   "asString packages/@n8n/ai-utilities/src/model-usage/langchain-usage-tracker.ts:24",
+   "asString packages/@n8n/ai-utilities/src/model-usage/provider-usage/formats.ts:23",
+   "asString packages/@n8n/instance-ai/evaluations/harness/langsmith-seed.ts:228",
+   "asString packages/@n8n/n8n-node-codegen/src/contract.ts:40",
+   "defaultDiscriminators.asString packages/cli/src/output-schema-parameter-defaults.ts:50",
+   "optionalString packages/@n8n/nodes-langchain/nodes/vector_store/VectorStoreDatabricks/DatabricksVectorStore.ts:74",
+   "optionalString packages/cli/src/public-api/v1/handlers/community-packages/community-packages.mapper.ts:8"
+  ],
+  [
    "checkpointKey packages/cli/src/modules/agents/repositories/agent-execution-thread.repository.ts:1206",
    "claimKeyOf packages/cli/src/modules/agents/simulation/simulation-world-store.ts:247",
    "counterKey packages/@n8n/db/src/repositories/workflow-statistics.repository.ts:67",
@@ -215,50 +300,22 @@
    "uniqueStrings packages/@n8n/agents/src/runtime/memory/memory-lifecycle.ts:38"
   ],
   [
-   "isNonEmptyString packages/@n8n/backend-services/src/services/token-purposes.ts:58",
-   "isNonEmptyString packages/@n8n/db/src/migrations/common/1784000000051-BackfillInstanceAiEventLog.ts:121",
-   "isNonEmptyString packages/cli/src/modules/agents/scheduling/agent-task-job.ts:19",
-   "isNonEmptyString packages/cli/src/modules/agents/scheduling/agent-wakeup-timer-job.ts:18",
-   "isNonEmptyString packages/cli/src/scheduling/workflow-node-task-payload.ts:1",
-   "isString packages/nodes-base/nodes/StopAndError/utils.ts:13",
-   "isValidPrompt packages/@n8n/ai-workflow-builder.ee/evaluations/langsmith/types.ts:21",
-   "validId packages/nodes-base/nodes/Microsoft/Teams/v2/helpers/message-filters.ts:27"
+   "AppAuthService.hash packages/modules/apps/backend/src/auth/app-auth.service.ts:310",
+   "AppPreviewService.hash packages/modules/apps/backend/src/preview/app-preview.service.ts:212",
+   "hash packages/cli/src/modules/instance-ai/instance-ai-hub-skills.ts:318",
+   "hashClientSecret packages/cli/src/modules/oauth-server/client-secret.ts:11",
+   "hashScimToken packages/cli/src/modules/scim/scim-token.service.ts:21",
+   "hashWorkflowSource packages/@n8n/instance-ai/src/tools/workflows/workflow-file-bindings.ts:46",
+   "sha256 packages/cli/src/modules/dynamic-credentials.ee/credential-resolvers/identifiers/oauth2-utils.ts:25"
   ],
   [
-   "asRouteParam packages/frontend/editor-ui/src/features/agents/n8nChatPage/useRecentChats.ts:13",
-   "asString packages/@n8n/ai-utilities/src/model-usage/langchain-usage-tracker.ts:24",
-   "asString packages/@n8n/ai-utilities/src/model-usage/provider-usage/formats.ts:23",
-   "asString packages/@n8n/instance-ai/evaluations/harness/langsmith-seed.ts:228",
-   "asString packages/@n8n/n8n-node-codegen/src/contract.ts:40",
-   "optionalString packages/@n8n/nodes-langchain/nodes/vector_store/VectorStoreDatabricks/DatabricksVectorStore.ts:74",
-   "optionalString packages/cli/src/public-api/v1/handlers/community-packages/community-packages.mapper.ts:8"
-  ],
-  [
-   "backslashEscape packages/workflow/src/node-reference-parser-utils.ts:62",
-   "escapeForRegExp packages/@n8n/instance-ai/evaluations/harness/conversation-seed.ts:357",
-   "escapeForRegExp packages/frontend/@n8n/frontend-vite-config/index.ts:74",
-   "escapeRegExp packages/@n8n/agents/src/context-cues/provider.ts:60",
-   "escapeRegExp packages/@n8n/ai-utilities/src/guardrails/mask.ts:4",
-   "escapeRegExp packages/cli/src/modules/mcp-guard/vendor-knowledge.ts:95",
-   "escapeRegexChars packages/@n8n/workflow-sdk/src/codegen/string-utils.ts:139"
-  ],
-  [
-   "buildSectionId packages/frontend/editor-ui/src/features/ai/instanceAi/workflowSetup/workflowSetup.helpers.ts:2",
-   "cacheKey packages/frontend/editor-ui/src/features/agents/composables/useAgentCapabilitySummary.ts:19",
-   "channelKey packages/cli/src/modules/agents/integrations/channel-status-report.ts:90",
-   "pendingKey packages/cli/src/scheduling/schedule-trigger-node/schedule-trigger-job-registrar.ts:386",
-   "scopeKey packages/cli/src/modules/type-availability-policies/type-availability-policy-snapshot.ts:29",
-   "subWorkflowCheckKey packages/modules/type-availability-policies/frontend/src/type-availability-policies.store.ts:27",
-   "toPermissionKey packages/nodes-base/nodes/Microsoft/ExcelSharePoint/helpers/converters.ts:47"
-  ],
-  [
-   "parseSandboxErrors packages/@n8n/instance-ai/src/tools/workflows/workflow-source-compiler.ts:276",
-   "readStringList packages/@n8n/eslint-plugin-community-nodes/src/utils/file-utils.ts:93",
-   "stringList packages/@n8n/ai-gym-ts/src/providers/gmail/messages.ts:143",
-   "strings packages/@n8n/instance-ai/evaluations/sim/build-space.ts:45",
-   "strings packages/@n8n/instance-ai/evaluations/sim/sim-admin-client.ts:83",
-   "stringsOf packages/cli/src/modules/mcp-guard/google-drive-profile.ts:67",
-   "workflowIdsOf packages/cli/src/modules/instance-ai/assistant-agent/assistant-temporary-workflow-markers.ts:9"
+   "list packages/cli/src/modules/mcp-guard/vendor-knowledge.ts:31",
+   "prepareFields packages/nodes-base/nodes/MongoDb/GenericFunctions.ts:244",
+   "source.toList packages/nodes-base/nodes/LoneScale/actions/contact.ts:74",
+   "splitByComma packages/@n8n/nodes-langchain/nodes/Guardrails/helpers/common.ts:1",
+   "splitByComma packages/@n8n/nodes-langchain/nodes/vendors/Anthropic/helpers/utils.ts:47",
+   "toArray packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/common.ts:4",
+   "toArray packages/@n8n/nodes-langchain/nodes/llms/LMChatOpenAi/common.ts:26"
   ],
   [
    "validateJSON packages/nodes-base/nodes/Hubspot/V1/GenericFunctions.ts:151",
@@ -268,6 +325,14 @@
    "validateJSON packages/nodes-base/nodes/LinkedIn/GenericFunctions.ts:82",
    "validateJSON packages/nodes-base/nodes/Mailchimp/GenericFunctions.ts:115",
    "validateJSON packages/nodes-base/nodes/PayPal/GenericFunctions.ts:119"
+  ],
+  [
+   "SyslogClient.normalizeError packages/@n8n/syslog-client/src/client.ts:501",
+   "toError packages/@n8n/mcp-browser/src/utils.ts:47",
+   "toError packages/frontend/editor-ui/src/app/stores/aiGateway.store.ts:64",
+   "toError packages/modules/inbox/frontend/src/reviews/workflowReviews.utils.ts:1",
+   "toExportError packages/@n8n/agents/src/integrations/langsmith.ts:73",
+   "useAgentConfigAutosave.toError packages/frontend/editor-ui/src/features/agents/composables/useAgentConfigAutosave.ts:80"
   ],
   [
    "asFilledString packages/nodes-base/credentials/common/client-credentials.ts:21",
@@ -294,12 +359,28 @@
    "isNotEmpty packages/workflow/src/extensions/array-extensions.ts:33"
   ],
   [
+   "clip packages/cli/src/modules/instance-ai/eval/mock-handler.ts:283",
+   "summarizeToolCallArgs.trunc packages/@n8n/instance-ai/evaluations/cli/compare-pairwise.ts:680",
+   "truncate packages/@n8n/agents/src/context-cues/provider.ts:56",
+   "truncate packages/cli/src/modules/agent-evals/case-generation/case-generation-prompt.ts:65",
+   "truncate packages/cli/src/modules/agents/agent-test-scenarios.service.ts:52",
+   "truncate packages/cli/src/modules/instance-ai/instance-ai-conversation-history.service.ts:184"
+  ],
+  [
    "isBindingList packages/@n8n/app-sdk/src/index.ts:137",
    "isHeaderEntry packages/cli/src/middlewares/content-security-policy.ts:49",
    "isIDataObjectArray packages/nodes-base/nodes/Airtable/v2/helpers/utils.ts:117",
    "isNodeList packages/workflow/src/expression-sandboxing.ts:32",
    "isUnknownArray packages/@n8n/instance-ai/evaluations/harness/artifacts/agent-artifact.ts:41",
    "isUnknownArray packages/@n8n/utils/src/is-unknown-array.ts:3"
+  ],
+  [
+   "isDataObject packages/cli/src/modules/apps/bindings/app-workflow.adapter.ts:108",
+   "isDataObject packages/cli/src/modules/instance-ai/eval/execution.service.ts:144",
+   "isDataObject packages/cli/src/modules/mcp-servers/node-tool.adapter.ts:63",
+   "isDataObject packages/cli/src/workflows/callable/callable-workflow-triggers.ts:108",
+   "isDataObject packages/nodes-base/nodes/Databricks/actions/lakebase/executeFunction.operation.ts:14",
+   "isDataObject packages/quality/testing/engine-parity/src/runners/code-runner.ts:49"
   ],
   [
    "isExternalUrl packages/quality/policy/code-health/src/rules/adr-conventions-markdown.ts:244",
@@ -318,19 +399,11 @@
    "isStringArray packages/frontend/editor-ui/src/features/agents/composables/useFixWithAssistantCalloutDismissal.ts:22"
   ],
   [
-   "list packages/cli/src/modules/mcp-guard/vendor-knowledge.ts:31",
-   "prepareFields packages/nodes-base/nodes/MongoDb/GenericFunctions.ts:244",
-   "splitByComma packages/@n8n/nodes-langchain/nodes/Guardrails/helpers/common.ts:1",
-   "splitByComma packages/@n8n/nodes-langchain/nodes/vendors/Anthropic/helpers/utils.ts:47",
-   "toArray packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/common.ts:4",
-   "toArray packages/@n8n/nodes-langchain/nodes/llms/LMChatOpenAi/common.ts:26"
-  ],
-  [
-   "clip packages/cli/src/modules/instance-ai/eval/mock-handler.ts:283",
-   "truncate packages/@n8n/agents/src/context-cues/provider.ts:56",
-   "truncate packages/cli/src/modules/agent-evals/case-generation/case-generation-prompt.ts:65",
-   "truncate packages/cli/src/modules/agents/agent-test-scenarios.service.ts:52",
-   "truncate packages/cli/src/modules/instance-ai/instance-ai-conversation-history.service.ts:184"
+   "BroadcastChannelTransport.onReceive packages/@n8n/crdt/src/transports/broadcast-channel.ts:76",
+   "MessagePortTransport.onReceive packages/@n8n/crdt/src/transports/message-port.ts:77",
+   "MockTransport.onReceive packages/@n8n/crdt/src/transports/mock.ts:44",
+   "WebSocketTransport.onReceive packages/@n8n/crdt/src/transports/websocket.ts:92",
+   "WorkerTransport.onReceive packages/@n8n/crdt/src/transports/worker.ts:92"
   ],
   [
    "hasProperties packages/@n8n/expression-runtime/src/bridge/host-data-resolver.ts:92",
@@ -340,18 +413,49 @@
    "isWrappable packages/@n8n/task-runner/src/js-task-runner/require-resolver.ts:31"
   ],
   [
-   "hash packages/cli/src/modules/instance-ai/instance-ai-hub-skills.ts:318",
-   "hashClientSecret packages/cli/src/modules/oauth-server/client-secret.ts:11",
-   "hashScimToken packages/cli/src/modules/scim/scim-token.service.ts:21",
-   "hashWorkflowSource packages/@n8n/instance-ai/src/tools/workflows/workflow-file-bindings.ts:46",
-   "sha256 packages/cli/src/modules/dynamic-credentials.ee/credential-resolvers/identifiers/oauth2-utils.ts:25"
-  ],
-  [
    "isEmpty packages/nodes-base/nodes/Notion/shared/GenericFunctions.ts:332",
    "isEmpty packages/nodes-base/nodes/Transform/Summarize/utils.ts:54",
    "isEmptyPlaceholderValue packages/nodes-base/utils/templated-auth.ts:23",
    "isEmptyValue packages/cli/src/managed-versions.ts:26",
    "isUnsetValue packages/cli/src/credentials/credentials.service.ts:271"
+  ],
+  [
+   "isWebUrl packages/@n8n/instance-ai/src/tools/orchestration/start-cloud-browser-task.tool.ts:14",
+   "isWebsiteUrl packages/@n8n/mcp-browser/src/tools/helpers.ts:65",
+   "isWebsiteUrl packages/cli/src/modules/agents/cloud-browser/cloud-browser-tools.ts:971",
+   "isWebsiteUrl packages/cli/src/modules/instance-ai/browser/cloud-browser-local-mcp-server.ts:1279",
+   "useCredentialOAuth.isValidHttpUrl packages/frontend/editor-ui/src/features/credentials/composables/useCredentialOAuth.ts:216"
+  ],
+  [
+   "quote packages/@n8n/node-engine-compatibility/src/errors.ts:3",
+   "quote packages/@n8n/workflow-engine-check/src/graph-rules.ts:373",
+   "quoteActions packages/@n8n/instance-ai/src/agent/sanitize-mcp-schemas.ts:493",
+   "validateAccessToReferencedSecretProviders.formatCredentialPropertyList packages/cli/src/credentials/validation.ts:152",
+   "validateExplicitPinNodes.formatNames packages/cli/src/modules/instance-ai/eval/workflow-analysis.ts:428"
+  ],
+  [
+   "AwsSecretsManager.getSecretNames packages/cli/src/modules/external-secrets.ee/providers/aws-secrets-manager.ts:226",
+   "AzureKeyVault.getSecretNames packages/cli/src/modules/external-secrets.ee/providers/azure-key-vault/azure-key-vault.ts:341",
+   "GcpSecretsManager.getSecretNames packages/cli/src/modules/external-secrets.ee/providers/gcp-secrets-manager/gcp-secrets-manager.ts:220",
+   "InfisicalProvider.getSecretNames packages/cli/src/modules/external-secrets.ee/providers/infisical.ts:376"
+  ],
+  [
+   "EvaluationCollectionService.formatDateLabel packages/cli/src/evaluation.ee/evaluation-collection.service.ts:743",
+   "toDay packages/@n8n/agents/src/runtime/memory/episodic-memory-defaults.ts:111",
+   "toUtcDay packages/modules/execution-limits/backend/src/execution-usage-period.ts:15",
+   "utcDay packages/cli/src/modules/instance-reporting.ee/database/repositories/instance-monitoring-report.repository.ts:232"
+  ],
+  [
+   "OAuthServerService.isLoopbackHost packages/cli/src/modules/oauth-server/oauth-server.service.ts:486",
+   "isLocalhost packages/cli/src/modules/agents/integrations/platforms/slack/slack-methods.service.ts:48",
+   "isLocalhost packages/cli/src/modules/mcp/dto/update-allowed-redirect-uris.dto.ts:4",
+   "isLoopbackHost packages/nodes-base/nodes/Telegram/hitl/setup.ts:11"
+  ],
+  [
+   "TelegramIntegration.isOkStatus packages/cli/src/modules/agents/integrations/platforms/telegram/telegram-integration.ts:442",
+   "isSuccess packages/cli/src/modules/agents/integrations/platforms/discord/discord-operations.ts:327",
+   "isSuccess packages/cli/src/modules/skills/sources/github/github-skill-source-client.ts:720",
+   "isSuccess packages/modules/code-sandbox/backend/src/runtime-volume/runtime-archive-source.ts:36"
   ],
   [
    "asRecord packages/@n8n/instance-ai/evaluations/checklist/verifier.ts:168",
@@ -360,10 +464,22 @@
    "record packages/nodes-base/nodes/SAP/OData/helpers/HttpStatus.ts:14"
   ],
   [
+   "buildAgentLibraryBundle.toSlash packages/cli/scripts/bundle-agent-library.mjs:26",
+   "toPosix packages/@n8n/backend-docs-site/plugins/remark-backend-docs.mjs:30",
+   "toPosix packages/@n8n/eslint-config/src/rules/project-owned-entity-transfer.ts:53",
+   "toPosixPath packages/@n8n/agents/src/skills/registry.ts:736"
+  ],
+  [
    "defineOwnDataField packages/@n8n/expression-runtime/src/runtime/lazy-proxy.ts:375",
    "defineOwnValue packages/@n8n/expression-runtime/src/runtime/transfer.ts:122",
    "defineOwnValue packages/@n8n/utils/src/view-bytes.ts:119",
    "setOwn packages/@n8n/ai-gym-ts/src/core/store.ts:333"
+  ],
+  [
+   "devTimestamp.pad packages/@n8n/mcp-browser-extension/src/logger.ts:27",
+   "devTimestamp.pad packages/@n8n/mcp-browser/src/logger.ts:29",
+   "pad packages/cli/src/modules/instance-reporting.ee/instance-reporting-settings.service.ts:179",
+   "pad packages/nodes-base/nodes/MySql/v2/helpers/load-data.ts:23"
   ],
   [
    "envelopeValue packages/@n8n/agents/src/skills/tools.ts:384",
@@ -426,6 +542,12 @@
    "not packages/workflow/src/extensions/extended-functions.ts:50"
   ],
   [
+   "isEstreeNode packages/@n8n/workflow-sdk/src/lint/ast-walk.ts:5",
+   "isJsonContent packages/frontend/@n8n/design-system/src/components/N8nMarkdownEditor/markdownEditorUtils.ts:45",
+   "makeAllPropertiesRequired.isPropertySchema packages/@n8n/nodes-langchain/utils/schemaParsing.ts:12",
+   "makeAllPropertiesRequired.isPropertySchema packages/nodes-base/nodes/MessageAnAgent/generateSchemaFromExample.ts:5"
+  ],
+  [
    "isExpression packages/@n8n/instance-ai/src/tools/workflows/detect-slack-blocks-shape.ts:15",
    "isExpression packages/cli/src/modules/breaking-changes/migrations/parameter-readers.ts:13",
    "isExpression packages/cli/src/modules/mcp/tools/workflow-form.tool.ts:92",
@@ -450,10 +572,10 @@
    "isSet packages/@n8n/ai-utilities/src/model-usage/model-call-detector.ts:104"
   ],
   [
-   "isWebUrl packages/@n8n/instance-ai/src/tools/orchestration/start-cloud-browser-task.tool.ts:14",
-   "isWebsiteUrl packages/@n8n/mcp-browser/src/tools/helpers.ts:65",
-   "isWebsiteUrl packages/cli/src/modules/agents/cloud-browser/cloud-browser-tools.ts:971",
-   "isWebsiteUrl packages/cli/src/modules/instance-ai/browser/cloud-browser-local-mcp-server.ts:1279"
+   "isPlainObject packages/@n8n/expression-runtime/src/runtime/transfer.ts:165",
+   "isPlainObject packages/@n8n/utils/src/view-bytes.ts:124",
+   "isPlainObject packages/cli/src/modules/agents/simulation/outbound-redaction.ts:118",
+   "redactValue.isPlainObject packages/cli/src/modules/agents/guardrail-checks.ts:186"
   ],
   [
    "nextArg packages/@n8n/instance-ai/evaluations/cli/args.ts:589",
@@ -468,6 +590,12 @@
    "parseMaybeJson packages/@n8n/instance-ai/evaluations/cli/claude-stream.ts:101"
   ],
   [
+   "put packages/@n8n/ai-gym-ts/src/providers/google-calendar/model.ts:58",
+   "put packages/@n8n/ai-gym-ts/src/providers/google-sheets/model.ts:53",
+   "put packages/@n8n/ai-gym-ts/src/providers/linear/world.ts:280",
+   "put packages/@n8n/ai-gym-ts/src/providers/slack/service.ts:690"
+  ],
+  [
    "quoteShellArg packages/cli/src/modules/knowledge/retrieval/commands.ts:499",
    "shellQuote packages/quality/environments/containers/services/sandbox.ts:48",
    "shellQuote scripts/experimental/rig/src/commands/tools.ts:57",
@@ -480,16 +608,76 @@
    "unescapeNodeName packages/@n8n/instance-ai/evaluations/binaryChecks/checks/valid-field-references.ts:55"
   ],
   [
-   "toError packages/@n8n/mcp-browser/src/utils.ts:47",
-   "toError packages/frontend/editor-ui/src/app/stores/aiGateway.store.ts:64",
-   "toError packages/modules/inbox/frontend/src/reviews/workflowReviews.utils.ts:1",
-   "toExportError packages/@n8n/agents/src/integrations/langsmith.ts:73"
+   "snapToGrid packages/@n8n/instance-ai/src/tools/workflows/preserve-node-positions.ts:38",
+   "snapToGrid packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:401",
+   "snapToGrid packages/frontend/editor-ui/src/app/utils/nodeViewUtils.ts:163",
+   "titleBarFromNodesRect.snap packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasMapping.groups.ts:101"
   ],
   [
    "wrapData packages/nodes-base/nodes/Google/BigQuery/v2/helpers/utils.ts:24",
    "wrapData packages/nodes-base/nodes/MySql/v2/helpers/utils.ts:528",
    "wrapData packages/nodes-base/nodes/Postgres/v2/helpers/utils.ts:55",
    "wrapData packages/nodes-base/utils/utilities.ts:269"
+  ],
+  [
+   "AbstractSqliteDriver.escape packages/@n8n/typeorm/src/driver/sqlite-abstract/AbstractSqliteDriver.ts:469",
+   "PostgresDriver.escape packages/@n8n/typeorm/src/driver/postgres/PostgresDriver.ts:790",
+   "formatFieldValue packages/@n8n/instance-ai/src/tools/workflows.tool.ts:2236"
+  ],
+  [
+   "AssistantAgentEvalController.requireInstanceAiEnabled packages/cli/src/modules/instance-ai/eval/assistant-agent-eval.controller.ts:332",
+   "InstanceAiController.requireInstanceAiEnabled packages/cli/src/modules/instance-ai/instance-ai.controller.ts:109",
+   "InstanceAiEvalController.requireInstanceAiEnabled packages/cli/src/modules/instance-ai/eval/eval.controller.ts:368"
+  ],
+  [
+   "BaseSyncProvider.onError packages/@n8n/crdt/src/sync/base-sync-provider.ts:91",
+   "BroadcastChannelTransport.onError packages/@n8n/crdt/src/transports/broadcast-channel.ts:90",
+   "WebSocketTransport.onError packages/@n8n/crdt/src/transports/websocket.ts:112"
+  ],
+  [
+   "CreateCredentialUsageTable1665484192211.down packages/@n8n/db/src/migrations/sqlite/1665484192211-CreateCredentialUsageTable.ts:19",
+   "CreateCredentialUsageTable1665484192212.down packages/@n8n/db/src/migrations/postgresdb/1665484192212-CreateCredentialUsageTable.ts:19",
+   "RemoveCredentialUsageTable1665754637024.up packages/@n8n/db/src/migrations/sqlite/1665754637024-RemoveCredentialUsageTable.ts:4"
+  ],
+  [
+   "CredentialResolverWorkflowService.extractWorkflowId packages/cli/src/modules/dynamic-credentials.ee/services/credential-resolver-workflow.service.ts:340",
+   "getMentionId packages/nodes-base/nodes/Notion/v3/helpers/utils.ts:113",
+   "resolveParameterValue packages/workflow/src/telemetry-helpers.ts:78"
+  ],
+  [
+   "DataTableFileCleanupService.isNotFound packages/modules/data-table/backend/src/data-table-file-cleanup.service.ts:41",
+   "FsByteStore.isFileNotFound packages/@n8n/blob-storage/src/fs-byte-store.ts:132",
+   "isMissingFileError packages/@n8n/instance-ai/evaluations/cli/report.ts:149"
+  ],
+  [
+   "ExampleApi.authenticate packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/credentials/ExampleApi.credentials.ts:42",
+   "ExampleApi.authenticate packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom/template/credentials/ExampleApi.credentials.ts:44",
+   "ExampleApi.authenticate packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-openai-compatible/template/credentials/ExampleApi.credentials.ts:42"
+  ],
+  [
+   "LicenseMetricsRepository.toTableName packages/@n8n/db/src/repositories/license-metrics.repository.ts:17",
+   "WorkflowPublicationOutboxRepository.getTableName packages/@n8n/db/src/repositories/workflow-publication-outbox.repository.ts:801",
+   "WorkflowPublicationRetryStateRepository.getTableName packages/@n8n/db/src/repositories/workflow-publication-retry-state.repository.ts:171"
+  ],
+  [
+   "NodeSearchEngine.isAiConnectionType packages/@n8n/ai-utilities/src/node-catalog/search-engine.ts:553",
+   "NodeSearchEngine.isAiConnectionType packages/@n8n/ai-workflow-builder.ee/src/tools/engines/node-search-engine.ts:201",
+   "isAiConnectionType packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:139"
+  ],
+  [
+   "OAuthBrowserBindingService.computeHash packages/cli/src/oauth/oauth-browser-binding.service.ts:48",
+   "digestOf packages/cli/src/modules/agents/format-agent-session-context.ts:292",
+   "hashPathSegment packages/@n8n/agents/src/workspace/tool-result-storage.ts:22"
+  ],
+  [
+   "PublishedWorkflowTriggerDeactivator.leaseMs packages/cli/src/workflows/publication/published-workflow-trigger-deactivator.ts:55",
+   "WorkflowPublicationOutboxConsumer.leaseMs packages/cli/src/workflows/publication/workflow-publication-outbox-consumer.ts:482",
+   "WorkflowPublicationReconciler.leaseMs packages/cli/src/workflows/publication/workflow-publication-reconciler.service.ts:120"
+  ],
+  [
+   "SplitInBatchesBuilderImpl.getAllNodes packages/@n8n/workflow-sdk/src/workflow-builder/control-flow-builders/split-in-batches.ts:198",
+   "SplitInBatchesBuilderWithExistingNode.getAllNodes packages/@n8n/workflow-sdk/src/workflow-builder/control-flow-builders/split-in-batches.ts:289",
+   "SplitInBatchesNamedSyntaxBuilder.getAllNodes packages/@n8n/workflow-sdk/src/workflow-builder/control-flow-builders/split-in-batches.ts:567"
   ],
   [
    "addTo packages/cli/src/modules/instance-ai/self-healing/self-healing-hierarchy.ts:61",
@@ -512,6 +700,11 @@
    "doRectsOverlap packages/frontend/editor-ui/src/app/utils/nodeViewUtils.ts:147"
   ],
   [
+   "capitalize packages/@n8n/module-cli/src/scaffold.mjs:24",
+   "capitalizeInitial packages/nodes-base/nodes/Zoho/GenericFunctions.ts:402",
+   "prettifyOperation.capitalize packages/@n8n/nodes-langchain/nodes/vendors/OpenAi/helpers/description.ts:20"
+  ],
+  [
    "checkMatchFieldsInput packages/nodes-base/nodes/CompareDatasets/GenericFunctions.ts:401",
    "checkMatchFieldsInput packages/nodes-base/nodes/Merge/v2/utils.ts:308",
    "checkMatchFieldsInput packages/nodes-base/nodes/Merge/v3/helpers/utils.ts:311"
@@ -522,9 +715,19 @@
    "getNestedRecord packages/@n8n/instance-ai/evaluations/utils/safe-extract.ts:6"
   ],
   [
+   "compositeBoundingBox packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:405",
+   "useCanvasLayout.compositeBoundingBox packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasLayout.ts:742",
+   "wrappingBox packages/@n8n/instance-ai/src/tools/workflows/sticky-note-wrapping.ts:36"
+  ],
+  [
    "constantTimeEqual packages/@n8n/mcp-browser/src/server.ts:54",
    "safeEqual packages/cli/src/modules/agents/integrations/platforms/webhook/webhook-auth.ts:70",
    "safeTokensMatch packages/nodes-base/nodes/Telegram/hitl/webhook.ts:12"
+  ],
+  [
+   "contains packages/@n8n/instance-ai/src/tools/workflows/sticky-note-wrapping.ts:27",
+   "isCoveredBy packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:452",
+   "useCanvasLayout.isCoveredBy packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasLayout.ts:804"
   ],
   [
    "containsExpression packages/quality/policy/code-health/src/rules/workflow-pr-target-safety.rule.ts:148",
@@ -535,6 +738,11 @@
    "creatorName packages/frontend/editor-ui/src/features/settings/users/users.utils.ts:20",
    "formatUserDisplayName packages/modules/inbox/frontend/src/reviews/workflowReviews.utils.ts:11",
    "preferenceUserName packages/frontend/editor-ui/src/features/settings/context/context.utils.ts:54"
+  ],
+  [
+   "decodeColumnNumber packages/nodes-base/nodes/Google/Sheet/GoogleSheetsTrigger.xlsx.ts:5",
+   "getColumnNumber packages/nodes-base/nodes/Google/Sheet/v2/helpers/GoogleSheets.utils.ts:69",
+   "nextExcelColumn.toNumber packages/nodes-base/nodes/Microsoft/Excel/v2/helpers/utils.ts:276"
   ],
   [
    "decodeOnce packages/nodes-base/nodes/SAP/OData/helpers/HttpStatus.ts:204",
@@ -637,11 +845,6 @@
    "isResourceLocatorLike packages/@n8n/workflow-sdk/src/workflow-builder/string-utils.ts:101"
   ],
   [
-   "isLocalhost packages/cli/src/modules/agents/integrations/platforms/slack/slack-methods.service.ts:48",
-   "isLocalhost packages/cli/src/modules/mcp/dto/update-allowed-redirect-uris.dto.ts:4",
-   "isLoopbackHost packages/nodes-base/nodes/Telegram/hitl/setup.ts:11"
-  ],
-  [
    "isObj packages/frontend/editor-ui/src/app/utils/typeGuards.ts:41",
    "isObjectLiteral packages/@n8n/backend-common/src/utils/is-object-literal.ts:10",
    "isPlainObject packages/@n8n/mcp-browser/src/redaction/redact.ts:176"
@@ -662,19 +865,9 @@
    "isPlaceholderValue packages/@n8n/workflow-sdk/src/workflow-builder/string-utils.ts:66"
   ],
   [
-   "isPlainObject packages/@n8n/expression-runtime/src/runtime/transfer.ts:165",
-   "isPlainObject packages/@n8n/utils/src/view-bytes.ts:124",
-   "isPlainObject packages/cli/src/modules/agents/simulation/outbound-redaction.ts:118"
-  ],
-  [
    "isString packages/frontend/editor-ui/src/app/utils/typeGuards.ts:47",
    "isStringParam packages/@n8n/workflow-sdk/src/generate-types/schema-harvest.ts:189",
    "isText packages/@n8n/ai-gym-ts/src/core/tenant.ts:94"
-  ],
-  [
-   "isSuccess packages/cli/src/modules/agents/integrations/platforms/discord/discord-operations.ts:327",
-   "isSuccess packages/cli/src/modules/skills/sources/github/github-skill-source-client.ts:720",
-   "isSuccess packages/modules/code-sandbox/backend/src/runtime-volume/runtime-archive-source.ts:36"
   ],
   [
    "isTriggerNode packages/@n8n/ai-workflow-builder.ee/src/validation/checks/trigger.ts:13",
@@ -685,6 +878,11 @@
    "limitOrUnset packages/@n8n/nodes-langchain/nodes/llms/LmChatCustomEndpoint/LmChatCustomEndpoint.node.ts:100",
    "limitOrUnset packages/@n8n/nodes-langchain/utils/custom-model-endpoint/responses.ts:36",
    "positive packages/@n8n/agents/src/runtime/memory/observation-policy.ts:104"
+  ],
+  [
+   "machineInfo.gb scripts/dev-metrics/track.mjs:161",
+   "memAsGb packages/frontend/editor-ui/src/features/settings/orchestration.ee/orchestration.utils.ts:9",
+   "toGb packages/@n8n/utils/src/number/bytes.ts:11"
   ],
   [
    "normaliseEntryPath packages/cli/src/modules/n8n-packages/io/directory/directory-package-writer.ts:7",
@@ -722,11 +920,6 @@
    "pluralize packages/@n8n/workflow-sdk/src/cli/validate.ts:141"
   ],
   [
-   "quote packages/@n8n/node-engine-compatibility/src/errors.ts:3",
-   "quote packages/@n8n/workflow-engine-check/src/graph-rules.ts:373",
-   "quoteActions packages/@n8n/instance-ai/src/agent/sanitize-mcp-schemas.ts:493"
-  ],
-  [
    "refKey packages/cli/src/modules/skills/services/skill-source.service.ts:1480",
    "toJsonString packages/@n8n/expression-runtime/src/extensions/object-extensions.ts:107",
    "toJsonString packages/workflow/src/extensions/object-extensions.ts:98"
@@ -735,11 +928,6 @@
    "sanitizeToolKey packages/@n8n/ai-utilities/src/agent-config/mcp-tool-permissions.ts:104",
    "sanitizeToolKey packages/frontend/editor-ui/src/features/shared/toolsConnection/normalizeMcpToolKeys.ts:11",
    "sanitizeToolName packages/@n8n/agents/src/sdk/tool.ts:619"
-  ],
-  [
-   "snapToGrid packages/@n8n/instance-ai/src/tools/workflows/preserve-node-positions.ts:38",
-   "snapToGrid packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:401",
-   "snapToGrid packages/frontend/editor-ui/src/app/utils/nodeViewUtils.ts:163"
   ],
   [
    "sort packages/nodes-base/nodes/Magento/GenericFunctions.ts:978",
@@ -752,6 +940,11 @@
    "sortKeysDeep packages/@n8n/instance-ai/evaluations/langtracer/push.ts:211"
   ],
   [
+   "sortOptionParameters packages/nodes-base/nodes/Cal/GenericFunctions.ts:71",
+   "sortOptionParameters packages/nodes-base/nodes/Pipedrive/v1/GenericFunctions.ts:304",
+   "sortOptionParameters packages/nodes-base/nodes/Pipedrive/v2/transport/pipedrive.api.ts:231"
+  ],
+  [
    "stringBytes packages/cli/src/node-catalog/node-catalog.service.ts:138",
    "utf8ByteLength packages/@n8n/api-types/src/agents/agent-skill.schema.ts:120",
    "utf8ByteLength packages/@n8n/api-types/src/schemas/instance-ai.schema.ts:4203"
@@ -762,24 +955,310 @@
    "withoutToolSuffix packages/@n8n/api-types/src/chat-hub.ts:742"
   ],
   [
-   "toDay packages/@n8n/agents/src/runtime/memory/episodic-memory-defaults.ts:111",
-   "toUtcDay packages/modules/execution-limits/backend/src/execution-usage-period.ts:15",
-   "utcDay packages/cli/src/modules/instance-reporting.ee/database/repositories/instance-monitoring-report.repository.ts:232"
-  ],
-  [
    "toMultiOptionsCsv packages/nodes-base/nodes/Slack/V1/GenericFunctions.ts:18",
    "toMultiOptionsCsv packages/nodes-base/nodes/Slack/V2/GenericFunctions.ts:48",
    "toMultiOptionsCsv packages/nodes-base/nodes/Zulip/GenericFunctions.ts:65"
   ],
   [
-   "toPosix packages/@n8n/backend-docs-site/plugins/remark-backend-docs.mjs:30",
-   "toPosix packages/@n8n/eslint-config/src/rules/project-owned-entity-transfer.ts:53",
-   "toPosixPath packages/@n8n/agents/src/skills/registry.ts:736"
-  ],
-  [
    "validateJSON packages/nodes-base/nodes/Freshdesk/GenericFunctions.ts:80",
    "validateJSON packages/nodes-base/nodes/Mandrill/GenericFunctions.ts:84",
    "validateJSON packages/nodes-base/nodes/Rocketchat/GenericFunctions.ts:75"
+  ],
+  [
+   "AbstractSqliteQueryRunner.createExclusionConstraints packages/@n8n/typeorm/src/driver/sqlite-abstract/AbstractSqliteQueryRunner.ts:895",
+   "AbstractSqliteQueryRunner.dropExclusionConstraints packages/@n8n/typeorm/src/driver/sqlite-abstract/AbstractSqliteQueryRunner.ts:915"
+  ],
+  [
+   "ActiveWorkflowManager.countTriggers packages/cli/src/active-workflow-manager.ts:959",
+   "TriggerCountService.count packages/cli/src/workflows/triggers/trigger-count.service.ts:13"
+  ],
+  [
+   "AgentChatController.listPendingWakeupDtos packages/cli/src/modules/agents/agent-chat.controller.ts:109",
+   "SystemAgentChatController.listPendingWakeupDtos packages/cli/src/modules/agents/system-agents/system-agent-chat.controller.ts:122"
+  ],
+  [
+   "AgentEvalRatingService.resolveResult packages/cli/src/modules/agent-evals/agent-eval-rating.service.ts:135",
+   "AgentEvalService.resolveResult packages/cli/src/modules/agent-evals/agent-eval.service.ts:589"
+  ],
+  [
+   "AgentEvalRunRepository.markAsRunning packages/@n8n/db/src/repositories/agent-eval-run.repository.ee.ts:40",
+   "TestRunRepository.markAsRunning packages/@n8n/db/src/repositories/test-run.repository.ee.ts:49"
+  ],
+  [
+   "AgentExecutionOrchestratorService.getSessionMode packages/cli/src/modules/agents/agent-execution-orchestrator.service.ts:500",
+   "AgentTurnExecutionService.getSessionMode packages/cli/src/modules/agents/agent-turn-execution.service.ts:175"
+  ],
+  [
+   "AgentExecutionService.toBlobRefs packages/cli/src/modules/agents/agent-execution.service.ts:1800",
+   "ExecutionPersistence.toBlobRefs packages/cli/src/executions/execution-persistence.ts:991"
+  ],
+  [
+   "AgentKnowledgeController.assertFileKnowledgeEnabled packages/cli/src/modules/agents/agent-knowledge.controller.ts:42",
+   "AgentSandboxController.assertFileKnowledgeEnabled packages/cli/src/modules/agents/agent-sandbox.controller.ts:37"
+  ],
+  [
+   "AssistantTurnInputBuilder.bestEffort packages/cli/src/modules/instance-ai/turn-setup/assistant-turn-input.builder.ts:923",
+   "InstanceAiService.bestEffort packages/cli/src/modules/instance-ai/instance-ai.service.ts:4718"
+  ],
+  [
+   "AtlassianServiceAccountApi.authenticate packages/nodes-base/credentials/AtlassianServiceAccountApi.credentials.ts:141",
+   "MicrosoftEntraServicePrincipalApi.authenticate packages/nodes-base/credentials/MicrosoftEntraServicePrincipalApi.credentials.ts:283"
+  ],
+  [
+   "AwsBedrockConnection.digest packages/cli/src/modules/instance-ai/aws-bedrock-connection.ts:202",
+   "CustomModelEndpointConnection.digest packages/cli/src/modules/instance-ai/custom-model-endpoint-connection.ts:73"
+  ],
+  [
+   "BreakingChangeService.loadPublishedNodes packages/cli/src/modules/breaking-changes/breaking-changes.service.ts:343",
+   "HardeningRuleScanner.loadPublishedNodes packages/cli/src/modules/hardening-rules/hardening-rule-scanner.ts:167"
+  ],
+  [
+   "BrevoTrigger.webhook packages/nodes-base/nodes/Brevo/BrevoTrigger.node.ts:283",
+   "InvoiceNinjaTrigger.webhook packages/nodes-base/nodes/InvoiceNinja/InvoiceNinjaTrigger.node.ts:219"
+  ],
+  [
+   "CanvasPage.getNodeIssuesByName packages/quality/testing/playwright/pages/CanvasPage.ts:346",
+   "CanvasPage.nodeIssuesBadge packages/quality/testing/playwright/pages/CanvasPage.ts:64"
+  ],
+  [
+   "CanvasPage.nodeCreatorItemByName packages/quality/testing/playwright/pages/CanvasPage.ts:36",
+   "CanvasPage.nodeCreatorSubItem packages/quality/testing/playwright/pages/CanvasPage.ts:40"
+  ],
+  [
+   "ChatHubWorkflowService.isTextFile packages/cli/src/modules/chat-hub/chat-hub-workflow.service.ts:1126",
+   "isTextFile packages/@n8n/nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/common.ts:39"
+  ],
+  [
+   "ClosureSubjectExecutor.getTableName packages/@n8n/typeorm/src/persistence/tree/ClosureSubjectExecutor.ts:290",
+   "NestedSetSubjectExecutor.getTableName packages/@n8n/typeorm/src/persistence/tree/NestedSetSubjectExecutor.ts:324"
+  ],
+  [
+   "Column.timestamp packages/@n8n/db/src/migrations/dsl/column.ts:84",
+   "Column.timestampTimezone packages/@n8n/db/src/migrations/dsl/column.ts:90"
+  ],
+  [
+   "CommunityNodes1652254514001.down packages/@n8n/db/src/migrations/sqlite/1652254514001-CommunityNodes.ts:29",
+   "CommunityNodes1652254514002.down packages/@n8n/db/src/migrations/postgresdb/1652254514002-CommunityNodes.ts:29"
+  ],
+  [
+   "CreateCredentialUsageTable1665484192211.up packages/@n8n/db/src/migrations/sqlite/1665484192211-CreateCredentialUsageTable.ts:4",
+   "RemoveCredentialUsageTable1665754637024.down packages/@n8n/db/src/migrations/sqlite/1665754637024-RemoveCredentialUsageTable.ts:8"
+  ],
+  [
+   "CreateCredentialUsageTable1665484192212.up packages/@n8n/db/src/migrations/postgresdb/1665484192212-CreateCredentialUsageTable.ts:4",
+   "RemoveCredentialUsageTable1665754637025.down packages/@n8n/db/src/migrations/postgresdb/1665754637025-RemoveCredentialUsageTable.ts:8"
+  ],
+  [
+   "CreateVariables1677501636752.down packages/@n8n/db/src/migrations/sqlite/1677501636752-CreateVariables.ts:16",
+   "CreateVariables1677501636754.down packages/@n8n/db/src/migrations/postgresdb/1677501636754-CreateVariables.ts:16"
+  ],
+  [
+   "CredentialAccessRepository.findRolesForAccessCheck packages/@n8n/db/src/repositories/credential-access.repository.ts:22",
+   "FolderAccessRepository.findRolesForAccessCheck packages/@n8n/db/src/repositories/folder-access.repository.ts:18"
+  ],
+  [
+   "CredentialExporter.ownerProjectId packages/cli/src/modules/n8n-packages/entities/credential/credential.exporter.ts:175",
+   "credentialOwnerProjectId packages/cli/src/modules/n8n-packages/entities/credential/credential-conflict-policy.ts:56"
+  ],
+  [
+   "CredentialTypes.getByName packages/cli/src/credential-types.ts:17",
+   "CredentialTypes.getByName packages/core/nodes-testing/credential-types.ts:14"
+  ],
+  [
+   "DataTableFileCleanupService.isErrnoException packages/modules/data-table/backend/src/data-table-file-cleanup.service.ts:32",
+   "isErrnoException packages/cli/src/modules/source-control.ee/source-control-helper.ee.ts:137"
+  ],
+  [
+   "DataTableRepository.getProjectFields packages/modules/data-table/backend/src/data-table.repository.ts:354",
+   "FolderRepository.getProjectFields packages/@n8n/db/src/repositories/folder.repository.ts:265"
+  ],
+  [
+   "DateUtils.stringToSimpleJson packages/@n8n/typeorm/src/util/DateUtils.ts:217",
+   "parseJson packages/@n8n/db/src/utils/workflow-collections.ts:140"
+  ],
+  [
+   "EnterpriseWorkflowService.isActiveWorkflow packages/cli/src/workflows/workflow.service.ee.ts:1566",
+   "isPublished packages/cli/src/modules/n8n-packages/entities/workflow/workflow-version-policy.ts:29"
+  ],
+  [
+   "EntityMetadataNotFoundError.stringifyTarget packages/@n8n/typeorm/src/error/EntityMetadataNotFoundError.ts:13",
+   "EntityNotFoundError.stringifyTarget packages/@n8n/typeorm/src/error/EntityNotFoundError.ts:24"
+  ],
+  [
+   "EvalInsightsService.formatScore packages/cli/src/evaluation.ee/insights/eval-insights.service.ts:468",
+   "percent packages/cli/src/memory-guard/memory-guard.service.ts:620"
+  ],
+  [
+   "EvalMockedCredentialsHelper.isCredentialUsableByNode packages/cli/src/modules/instance-ai/eval/eval-mocked-credentials-helper.ts:253",
+   "TestRunCredentialsHelper.isCredentialUsableByNode packages/cli/src/modules/agents/simulation/test-run-credentials-helper.ts:36"
+  ],
+  [
+   "ExecutionError.toMessageRow packages/@n8n/task-runner/src/js-task-runner/errors/execution-error.ts:74",
+   "findMessageRow packages/@n8n/code-runtime-js/src/task-error.ts:19"
+  ],
+  [
+   "HostnameMatcher.normalizeHostname packages/@n8n/backend-network/src/ssrf/hostname-matcher.ts:63",
+   "normalize packages/cli/src/utils/detect-managed-services.ts:7"
+  ],
+  [
+   "HttpHeaderExtractor.isApplicableToTriggerNode packages/cli/src/modules/dynamic-credentials.ee/context-establishment-hooks/http-header-extractor.ts:101",
+   "SlackSignatureExtractor.isApplicableToTriggerNode packages/cli/src/modules/dynamic-credentials.ee/context-establishment-hooks/slack-signature-extractor.ts:39"
+  ],
+  [
+   "InstanceAiSettingsService.extractModelName packages/cli/src/modules/instance-ai/instance-ai-settings.service.ts:2649",
+   "extractModelName packages/cli/src/modules/instance-ai/instance-ai-setup-telemetry.service.ts:40"
+  ],
+  [
+   "IsolatedVmBridge.timeoutError packages/@n8n/expression-runtime/src/bridge/isolated-vm-bridge.ts:533",
+   "QuickJsBridge.timeoutError packages/@n8n/expression-runtime/src/bridge/quickjs-bridge.ts:1393"
+  ],
+  [
+   "JoinAttribute.mapToPropertyPropertyName packages/@n8n/typeorm/src/query-builder/JoinAttribute.ts:250",
+   "RelationCountAttribute.mapToPropertyPropertyName packages/@n8n/typeorm/src/query-builder/relation-count/RelationCountAttribute.ts:113"
+  ],
+  [
+   "LowerCaseUserEmail1648740597343.up packages/@n8n/db/src/migrations/postgresdb/1648740597343-LowerCaseUserEmail.ts:4",
+   "LowerCaseUserEmail1648740597343.up packages/@n8n/db/src/migrations/sqlite/1648740597343-LowerCaseUserEmail.ts:4"
+  ],
+  [
+   "McpApiHelper.parseSSEResponse packages/quality/testing/playwright/services/mcp-api-helper.ts:795",
+   "McpApiHelper.parseSSEToolResponse packages/quality/testing/playwright/services/mcp-api-helper.ts:824"
+  ],
+  [
+   "McpServerAccessService.unknownPerson packages/modules/mcp-servers/backend/src/services/mcp-server-access.service.ts:219",
+   "unknownPerson packages/modules/mcp-servers/backend/src/services/mcp-server-tool-calls.service.ts:31"
+  ],
+  [
+   "MessageEventBusDestinations1671535397530.down packages/@n8n/db/src/migrations/postgresdb/1671535397530-MessageEventBusDestinations.ts:14",
+   "MessageEventBusDestinations1671535397530.down packages/@n8n/db/src/migrations/sqlite/1671535397530-MessageEventBusDestinations.ts:15"
+  ],
+  [
+   "MindeeInvoiceApi.authenticate packages/nodes-base/credentials/MindeeInvoiceApi.credentials.ts:35",
+   "MindeeReceiptApi.authenticate packages/nodes-base/credentials/MindeeReceiptApi.credentials.ts:35"
+  ],
+  [
+   "N8nClient.unwrapRestData packages/@n8n/instance-ai/evaluations/clients/n8n-client.ts:1753",
+   "unwrapData packages/@n8n/instance-ai/evaluations/clients/assistant-agents-api.ts:145"
+  ],
+  [
+   "N8nMemoryImpl.toObservationLogEntry packages/cli/src/modules/agents/integrations/n8n-memory.ts:956",
+   "toObservationLogEntry packages/cli/src/modules/instance-ai/storage/typeorm-observation-log-store.ts:35"
+  ],
+  [
+   "NewCredentialImpl.toJSON packages/@n8n/workflow-sdk/src/workflow-builder/node-builders/node-builder.ts:1349",
+   "toTagRef packages/cli/src/modules/n8n-packages/entities/tag/tag-importer.ts:163"
+  ],
+  [
+   "NoUrlConstraint.validate packages/@n8n/db/src/utils/validators/no-url.validator.ts:8",
+   "urlCheck packages/@n8n/api-types/src/dto/user/user-update-request.dto.ts:13"
+  ],
+  [
+   "NodeDetailsViewPage.getExecuteNodeButton packages/quality/testing/playwright/pages/NodeDetailsViewPage.ts:651",
+   "NodeDetailsViewPage.getExecuteStepButton packages/quality/testing/playwright/pages/NodeDetailsViewPage.ts:697"
+  ],
+  [
+   "NodeTypes.getByName packages/cli/src/node-types.ts:152",
+   "NodeTypes.getByName packages/core/nodes-testing/node-types.ts:11"
+  ],
+  [
+   "OauthService.normalizeResourceUrl packages/cli/src/oauth/oauth.service.ts:295",
+   "normalizeEndpoint packages/@n8n/nodes-langchain/utils/normalizeEndpoint.ts:6"
+  ],
+  [
+   "PROVIDER_CREDENTIAL_MAPPERS.anthropic packages/@n8n/agents/src/runtime/model/credential-field-mapping.ts:38",
+   "PROVIDER_CREDENTIAL_MAPPERS.openai packages/@n8n/agents/src/runtime/model/credential-field-mapping.ts:36"
+  ],
+  [
+   "PlatformTools.pathNormalize packages/@n8n/typeorm/src/platform/PlatformTools.ts:15",
+   "toPosix packages/quality/policy/code-health/src/rules/migration-backport.rule.ts:16"
+  ],
+  [
+   "PollBackoffService.enabled packages/cli/src/workflows/triggers/poll-backoff.service.ts:32",
+   "PollCursorService.enabled packages/cli/src/workflows/triggers/poll-cursor.service.ts:71"
+  ],
+  [
+   "PollContext.getCredentials packages/core/src/execution-engine/node-execution-context/poll-context.ts:80",
+   "TriggerContext.getCredentials packages/core/src/execution-engine/node-execution-context/trigger-context.ts:73"
+  ],
+  [
+   "PollTriggerJobRegistrar.remove packages/cli/src/scheduling/poll-trigger-node/poll-trigger-job-registrar.ts:116",
+   "ScheduleTriggerJobRegistrar.remove packages/cli/src/scheduling/schedule-trigger-node/schedule-trigger-job-registrar.ts:363"
+  ],
+  [
+   "ProjectController.assertProjectRolesNotManaged packages/cli/src/controllers/project.controller.ts:201",
+   "ProjectsPublicController.assertProjectRolesNotManaged packages/cli/src/public-api/v1/controllers/projects.public.controller.ts:276"
+  ],
+  [
+   "SAFE_STRING_METHODS.trim packages/@n8n/workflow-sdk/src/ast-interpreter/validators.ts:477",
+   "sanitizeValue packages/@n8n/ai-workflow-builder.ee/evaluations/cli/csv-prompt-loader.ts:22"
+  ],
+  [
+   "SecretsProvidersConnectionsService.findConnectionOrFail packages/cli/src/modules/external-secrets.ee/secrets-providers-connections.service.ee.ts:243",
+   "SecretsProvidersConnectionsService.getConnection packages/cli/src/modules/external-secrets.ee/secrets-providers-connections.service.ee.ts:251"
+  ],
+  [
+   "SidebarPage.clickHomeButton packages/quality/testing/playwright/pages/SidebarPage.ts:13",
+   "SidebarPage.clickHomeMenuItem packages/quality/testing/playwright/pages/SidebarPage.ts:40"
+  ],
+  [
+   "SoftDeleteQueryBuilder.createLimitExpression packages/@n8n/typeorm/src/query-builder/SoftDeleteQueryBuilder.ts:491",
+   "UpdateQueryBuilder.createLimitExpression packages/@n8n/typeorm/src/query-builder/UpdateQueryBuilder.ts:569"
+  ],
+  [
+   "SoftDeleteQueryBuilder.createOrderByExpression packages/@n8n/typeorm/src/query-builder/SoftDeleteQueryBuilder.ts:463",
+   "UpdateQueryBuilder.createOrderByExpression packages/@n8n/typeorm/src/query-builder/UpdateQueryBuilder.ts:541"
+  ],
+  [
+   "SplitInBatchesBuilderImpl.onDone packages/@n8n/workflow-sdk/src/workflow-builder/control-flow-builders/split-in-batches.ts:176",
+   "SplitInBatchesBuilderWithExistingNode.onDone packages/@n8n/workflow-sdk/src/workflow-builder/control-flow-builders/split-in-batches.ts:270"
+  ],
+  [
+   "SplitInBatchesBuilderImpl.onEachBatch packages/@n8n/workflow-sdk/src/workflow-builder/control-flow-builders/split-in-batches.ts:153",
+   "SplitInBatchesBuilderWithExistingNode.onEachBatch packages/@n8n/workflow-sdk/src/workflow-builder/control-flow-builders/split-in-batches.ts:247"
+  ],
+  [
+   "SqliteDriver.loadDependencies packages/@n8n/typeorm/src/driver/sqlite/SqliteDriver.ts:179",
+   "SqliteLibrary.loadLibrary packages/@n8n/typeorm/src/driver/sqlite-pooled/SqliteLibrary.ts:37"
+  ],
+  [
+   "SubnodeInstanceImpl.then packages/@n8n/workflow-sdk/src/workflow-builder/node-builders/subnode-builders.ts:143",
+   "SubnodeInstanceImpl.to packages/@n8n/workflow-sdk/src/workflow-builder/node-builders/subnode-builders.ts:150"
+  ],
+  [
+   "TableExclusion.clone packages/@n8n/typeorm/src/schema-builder/table/TableExclusion.ts:40",
+   "TableExclusion.create packages/@n8n/typeorm/src/schema-builder/table/TableExclusion.ts:54"
+  ],
+  [
+   "TestRunnerService.toJsonObject packages/cli/src/evaluation.ee/test-runner/test-runner.service.ee.ts:474",
+   "toPlainObject packages/@n8n/instance-ai/evaluations/harness/normalize-workflow.ts:88"
+  ],
+  [
+   "TextEditorDocument.escapeReplacement packages/@n8n/ai-utilities/src/utils/text-editor.ts:443",
+   "dollarEscape packages/workflow/src/node-reference-parser-utils.ts:68"
+  ],
+  [
+   "TypeAvailabilityPolicyRepository.forUpdateLock packages/cli/src/modules/type-availability-policies/database/repositories/type-availability-policy.repository.ts:40",
+   "TypeAvailabilityPolicyScopeRepository.forUpdateLock packages/cli/src/modules/type-availability-policies/database/repositories/type-availability-policy-scope.repository.ts:49"
+  ],
+  [
+   "TypeOrmExecutionStore.renewQueuedExecution packages/@n8n/engine/src/database/typeorm-execution-store.ts:349",
+   "TypeOrmStepStore.renewQueuedStep packages/@n8n/engine/src/database/typeorm-step-store.ts:636"
+  ],
+  [
+   "WebhookModel1589476000887.down packages/@n8n/db/src/migrations/postgresdb/1589476000887-WebhookModel.ts:10",
+   "WebhookModel1592445003908.down packages/@n8n/db/src/migrations/sqlite/1592445003908-WebhookModel.ts:10"
+  ],
+  [
+   "WorkflowExecute.continuesOnError packages/core/src/execution-engine/workflow-execute.ts:1106",
+   "nodeContinuesOnError packages/cli/src/modules/instance-ai/instance-ai.adapter.service.ts:5643"
+  ],
+  [
+   "WorkflowPublicationOutboxRepository.parseTimestamp packages/@n8n/db/src/repositories/workflow-publication-outbox.repository.ts:779",
+   "parseDbTime packages/@n8n/db/src/utils/dialect-time.ts:133"
+  ],
+  [
+   "WorkflowValidationService.hasValueProperty packages/cli/src/workflows/workflow-validation.service.ts:767",
+   "isResourceLocator packages/nodes-base/utils/atlassian.ts:132"
   ],
   [
    "_isInstanceOwner packages/frontend/@n8n/stores/src/users.store.ts:41",
@@ -792,6 +1271,18 @@
   [
    "accountsLabel packages/@n8n/nodes-langchain/nodes/trigger/ChatTrigger/connect-panel.ts:6",
    "accountsLabel packages/nodes-base/nodes/Form/utils/utils.ts:1361"
+  ],
+  [
+   "activeSeedAgentId.idOf packages/@n8n/instance-ai/evaluations/harness/conversation-seed.ts:701",
+   "idOf packages/@n8n/instance-ai/src/tools/orchestration/agent-target-binding.ts:200"
+  ],
+  [
+   "activeSeedAgentId.stamp packages/@n8n/instance-ai/evaluations/harness/conversation-seed.ts:695",
+   "stampOf packages/@n8n/instance-ai/src/tools/orchestration/agent-target-binding.ts:192"
+  ],
+  [
+   "addRemoteValue packages/nodes-base/nodes/Git/GenericFunctions.ts:317",
+   "linksOf.push packages/@n8n/instance-ai/src/tools/workflows/preserve-node-positions.ts:105"
   ],
   [
    "addSourceField packages/nodes-base/nodes/Merge/v2/utils.ts:350",
@@ -834,6 +1325,10 @@
    "assertNonEmptyArray packages/@n8n/agents/src/vector-stores/supabase.ts:290"
   ],
   [
+   "attachDefinitions packages/@n8n/expression-runtime/src/runtime/quickjs-transfer.ts:370",
+   "attachDefsForGuest packages/@n8n/expression-runtime/src/bridge/quickjs-value-transfer.ts:370"
+  ],
+  [
    "base64EncodedSize packages/@n8n/api-types/src/schemas/instance-ai.schema.ts:1778",
    "base64Size packages/cli/src/scaling/webhook-response-relay.ts:400"
   ],
@@ -842,12 +1337,20 @@
    "bearerAuthHeaders packages/@n8n/nodes-langchain/utils/host-env-guard.ts:136"
   ],
   [
+   "braveSearch.isRetryable packages/@n8n/ai-utilities/src/web-search/brave-search.ts:73",
+   "isRetryable scripts/codespace-preview/preview-remote-env.mjs:18"
+  ],
+  [
    "browserErrorResult packages/cli/src/modules/instance-ai/browser/browser.helpers.ts:95",
    "errorResult packages/cli/src/modules/agents/cloud-browser/cloud-browser-tools.ts:1034"
   ],
   [
    "buildAgentTestHref packages/frontend/editor-ui/src/features/agents/utils/agentTestUrl.ts:24",
    "buildAgentTestPath packages/cli/src/modules/agents/builder/agent-builder-test-path.ts:1"
+  ],
+  [
+   "buildSetupSavedOutcome.report packages/frontend/editor-ui/src/features/ai/instanceAi/workflowSetup/workflowSetupSavedTelemetry.ts:22",
+   "records packages/@n8n/nodes-langchain/nodes/vector_store/VectorStoreDatabricks/DatabricksVectorStore.ts:75"
   ],
   [
    "buildTargetUrl packages/@n8n/backend-network/src/http/axios/utils.ts:489",
@@ -870,8 +1373,8 @@
    "encodeCursor packages/cli/src/workflows/triggers/workflow-trigger-lease-source.ts:14"
   ],
   [
-   "capitalize packages/@n8n/module-cli/src/scaffold.mjs:24",
-   "capitalizeInitial packages/nodes-base/nodes/Zoho/GenericFunctions.ts:402"
+   "canonicalizeJson packages/cli/src/modules/agents/utils/agent-config-hash.ts:5",
+   "canonicalizeJson packages/cli/src/modules/skills/utils/skill-hash.ts:5"
   ],
   [
    "ceil packages/@n8n/expression-runtime/src/extensions/number-extensions.ts:37",
@@ -886,8 +1389,16 @@
    "toDisplayText packages/frontend/editor-ui/src/features/agents/utils/agentEvalCases.utils.ts:81"
   ],
   [
+   "centerHorizontally packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:461",
+   "useCanvasLayout.centerHorizontally packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasLayout.ts:818"
+  ],
+  [
    "changedFiles packages/quality/testing/playwright/scripts/count-test-distribution.mjs:24",
    "parseSpecList packages/quality/testing/test-impact/src/select.ts:84"
+  ],
+  [
+   "checkoutBranchName packages/cli/src/modules/promotions.ee/promotions-git.utils.ts:113",
+   "promotionEnvironmentBranch packages/modules/promotions/frontend/src/promotionsSettings.utils.ts:36"
   ],
   [
    "chunk packages/cli/src/modules/agents/integrations/agent-outbound-files.service.ts:279",
@@ -906,8 +1417,20 @@
    "cloneThreadForUpdate packages/@n8n/instance-ai/src/storage/thread-patch.ts:37"
   ],
   [
+   "cloudflared.env packages/quality/environments/containers/services/cloudflared.ts:37",
+   "ngrok.env packages/quality/environments/containers/services/ngrok.ts:37"
+  ],
+  [
+   "cloudflared.getOptions packages/quality/environments/containers/services/cloudflared.ts:32",
+   "ngrok.getOptions packages/quality/environments/containers/services/ngrok.ts:32"
+  ],
+  [
    "collectMatches packages/@n8n/ai-workflow-builder.ee/evaluations/evaluators/binary-checks/checks/expressions-reference-existing-nodes.ts:24",
    "collectMatches packages/@n8n/instance-ai/evaluations/binaryChecks/checks/expressions-reference-existing-nodes.ts:24"
+  ],
+  [
+   "columnLabels.leaf packages/@n8n/cli/src/output.ts:19",
+   "getTypeName packages/@n8n/ai-utilities/src/node-catalog/search-engine.ts:70"
   ],
   [
    "compact packages/@n8n/expression-runtime/src/extensions/array-extensions.ts:165",
@@ -930,14 +1453,6 @@
    "compareRuntimeSkills packages/@n8n/agents/src/skills/registry.ts:670"
   ],
   [
-   "compositeBoundingBox packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:405",
-   "wrappingBox packages/@n8n/instance-ai/src/tools/workflows/sticky-note-wrapping.ts:36"
-  ],
-  [
-   "contains packages/@n8n/instance-ai/src/tools/workflows/sticky-note-wrapping.ts:27",
-   "isCoveredBy packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:452"
-  ],
-  [
    "contains packages/cli/src/modules/agents/repositories/system-agent-conversation.repository.ts:30",
    "searchPattern packages/cli/src/modules/scim/database/scim-transfer-target.repository.ts:33"
   ],
@@ -958,16 +1473,16 @@
    "countEvents packages/@n8n/instance-ai/evaluations/outcome/event-parser.ts:582"
   ],
   [
+   "createOpenRouterFetch.isInvalidArgs packages/@n8n/nodes-langchain/nodes/llms/LmChatOpenRouter/LmChatOpenRouter.node.ts:68",
+   "isMissingBody packages/@n8n/workflow-sdk/src/workflow-builder/plugins/validators/http-request-validator.ts:45"
+  ],
+  [
    "createWorkflowDocumentId packages/frontend/editor-ui/src/app/stores/workflowDocument.store.ts:131",
    "withBuildScope packages/frontend/editor-ui/src/app/workers/constants.ts:27"
   ],
   [
    "credentialCacheKey packages/cli/src/workflow-helpers.ts:269",
    "promptStringArray packages/@n8n/agents/src/skills/prompt.ts:93"
-  ],
-  [
-   "decodeColumnNumber packages/nodes-base/nodes/Google/Sheet/GoogleSheetsTrigger.xlsx.ts:5",
-   "getColumnNumber packages/nodes-base/nodes/Google/Sheet/v2/helpers/GoogleSheets.utils.ts:69"
   ],
   [
    "decodeCookieValue packages/@n8n/nodes-langchain/nodes/trigger/ChatTrigger/shell.ts:122",
@@ -998,8 +1513,8 @@
    "getPreviousValue packages/modules/insights/frontend/src/insights.utils.ts:31"
   ],
   [
-   "digestOf packages/cli/src/modules/agents/format-agent-session-context.ts:292",
-   "hashPathSegment packages/@n8n/agents/src/workspace/tool-result-storage.ts:22"
+   "displayName packages/cli/src/modules/agents/agent-memory-entries.service.ts:63",
+   "ownerName packages/cli/src/modules/breaking-changes/migration-report-csv.ts:133"
   ],
   [
    "encodeSparseArray packages/@n8n/expression-runtime/src/runtime/quickjs-transfer.ts:342",
@@ -1008,6 +1523,14 @@
   [
    "endOfContainer packages/@n8n/ai-utilities/src/model-usage/provider-usage/large-json.ts:34",
    "findBalancedEnd packages/@n8n/ai-utilities/src/llm-output/extract-json.ts:10"
+  ],
+  [
+   "ensureAgent packages/@n8n/api-types/src/schemas/agent-run-reducer.ts:118",
+   "findAgent packages/@n8n/api-types/src/schemas/agent-run-reducer.ts:109"
+  ],
+  [
+   "entropy packages/@n8n/ai-utilities/src/guardrails/checks/secret-keys.ts:148",
+   "shannonEntropy packages/@n8n/mcp-browser/src/sensitivity/dom-matchers.ts:223"
   ],
   [
    "errMsg packages/cli/src/modules/mcp-guard/router.ts:21",
@@ -1118,6 +1641,18 @@
    "getFieldIdentifier packages/nodes-base/nodes/Form/utils/utils.ts:243"
   ],
   [
+   "filterSortSearchListItems packages/nodes-base/nodes/Jira/GenericFunctions.ts:315",
+   "filterSortSearchListItems packages/nodes-base/nodes/Microsoft/Teams/v2/helpers/utils.ts:463"
+  ],
+  [
+   "findBuilderHintForMethod.isCollection packages/cli/src/services/node-resource-explorer.service.ts:754",
+   "isCollection packages/core/src/nodes-loader/validate-node-description.ts:11"
+  ],
+  [
+   "findBuilderHintForMethod.isProperty packages/cli/src/services/node-resource-explorer.service.ts:757",
+   "isProperty packages/core/src/nodes-loader/validate-node-description.ts:15"
+  ],
+  [
    "findLinkedFile packages/@n8n/agents/src/skills/registry.ts:611",
    "findRegisteredLinkedFile packages/@n8n/agents/src/skills/tools.ts:362"
   ],
@@ -1206,12 +1741,12 @@
    "getItemFlowAnnotations packages/@n8n/instance-ai/evaluations/binaryChecks/checks/item-flow-paired-item-references.ts:42"
   ],
   [
-   "getMeetingMetadata packages/nodes-base/nodes/Hubspot/V1/GenericFunctions.ts:1994",
-   "getMeetingMetadata packages/nodes-base/nodes/Hubspot/V2/GenericFunctions.ts:1978"
+   "getLatestVersion packages/@n8n/ai-workflow-builder.ee/src/tools/utils/node-creation.utils.ts:41",
+   "useCanvasOperations.resolveNodeVersion packages/frontend/editor-ui/src/app/composables/useCanvasOperations.ts:1788"
   ],
   [
-   "getMentionId packages/nodes-base/nodes/Notion/v3/helpers/utils.ts:113",
-   "resolveParameterValue packages/workflow/src/telemetry-helpers.ts:78"
+   "getMeetingMetadata packages/nodes-base/nodes/Hubspot/V1/GenericFunctions.ts:1994",
+   "getMeetingMetadata packages/nodes-base/nodes/Hubspot/V2/GenericFunctions.ts:1978"
   ],
   [
    "getNameAndType packages/nodes-base/nodes/Notion/shared/GenericFunctions.ts:489",
@@ -1234,6 +1769,10 @@
    "optionalBoolean packages/cli/src/public-api/v1/handlers/community-packages/community-packages.mapper.ts:12"
   ],
   [
+   "getParameter packages/@n8n/nodes-langchain/nodes/vector_store/VectorStoreRedis/VectorStoreRedis.node.ts:324",
+   "getParameterAsNumber packages/@n8n/nodes-langchain/nodes/vector_store/VectorStoreRedis/VectorStoreRedis.node.ts:337"
+  ],
+  [
    "getSlackErrorCode packages/cli/src/modules/agents/integrations/platforms/slack/slack-bridge-behavior.ts:488",
    "slackErrorCode packages/cli/src/modules/agents/integrations/platforms/slack/slack-operations.ts:336"
   ],
@@ -1252,6 +1791,10 @@
   [
    "getTunnelTarget packages/quality/environments/containers/services/cloudflared.ts:16",
    "getTunnelTarget packages/quality/environments/containers/services/ngrok.ts:16"
+  ],
+  [
+   "getUnfitNodeConnections.portsOfType packages/workflow/src/node-helpers.ts:1999",
+   "useCanvasOperations.filterConnectionsByType packages/frontend/editor-ui/src/app/composables/useCanvasOperations.ts:2918"
   ],
   [
    "getUuidFromOtelSpanId packages/@n8n/agents/src/integrations/langsmith.ts:114",
@@ -1296,6 +1839,14 @@
   [
    "hexToRgb packages/nodes-base/nodes/Google/Sheet/v1/GenericFunctions.ts:99",
    "hexToRgb packages/nodes-base/nodes/Google/Sheet/v2/helpers/GoogleSheets.utils.ts:79"
+  ],
+  [
+   "idStringifier.from packages/@n8n/db/src/utils/transformers.ts:7",
+   "lockKey packages/@n8n/db/src/services/db-lock.service.ts:61"
+  ],
+  [
+   "intersects packages/@n8n/workflow-sdk/src/workflow-builder/layout-utils.ts:437",
+   "useCanvasLayout.intersects packages/frontend/editor-ui/src/features/workflows/canvas/composables/useCanvasLayout.ts:824"
   ],
   [
    "isAiRootNodeType packages/@n8n/workflow-sdk/src/mock-data/ai-root-shapes.ts:43",
@@ -1380,10 +1931,6 @@
   [
    "isErrorSentinel packages/@n8n/expression-runtime/src/bridge/host-functions.ts:25",
    "isErrorSentinel packages/@n8n/expression-runtime/src/runtime/lazy-proxy.ts:321"
-  ],
-  [
-   "isEstreeNode packages/@n8n/workflow-sdk/src/lint/ast-walk.ts:5",
-   "isJsonContent packages/frontend/@n8n/design-system/src/components/N8nMarkdownEditor/markdownEditorUtils.ts:45"
   ],
   [
    "isExperimentVariant packages/frontend/editor-ui/src/experiments/workflowPreviewsAboveAssistant/useWorkflowPreviewsAboveAssistantExperiment.ts:11",
@@ -1478,6 +2025,10 @@
    "isPinDataItems packages/@n8n/instance-ai/src/tools/workflows/workflow-source-compiler.ts:287"
   ],
   [
+   "isPendingStatus packages/frontend/editor-ui/src/features/agents/agentEvals.store.ts:83",
+   "useCompareCases.isInFlight packages/frontend/editor-ui/src/features/ai/evaluation.ee/composables/useCompareCases.ts:202"
+  ],
+  [
    "isPhoneValid packages/nodes-base/nodes/HighLevel/v1/GenericFunctions.ts:33",
    "isPhoneValid packages/nodes-base/nodes/HighLevel/v2/GenericFunctions.ts:32"
   ],
@@ -1526,6 +2077,10 @@
    "isToolCallContent packages/@n8n/agents/src/runtime/memory/observation-log-observer.ts:465"
   ],
   [
+   "isToolStepLoading packages/frontend/editor-ui/src/features/agents/composables/useAgentActivityItems.ts:122",
+   "useAgentChatStream.isToolCallInFlight packages/frontend/editor-ui/src/features/agents/composables/useAgentChatStream.ts:1273"
+  ],
+  [
    "isTriggerLikeNode packages/workflow/src/node-validation.ts:115",
    "isTriggerLikeNodeType packages/cli/src/workflows/triggers/enabled-trigger-nodes.ts:12"
   ],
@@ -1566,6 +2121,10 @@
    "joinExpression packages/workflow/src/extensions/expression-parser.ts:97"
   ],
   [
+   "keyColumnValues packages/@n8n/db/src/repositories/lease.repository.ts:173",
+   "keyOf packages/@n8n/db/src/repositories/lease.repository.ts:159"
+  ],
+  [
    "last packages/@n8n/expression-runtime/src/extensions/array-extensions.ts:37",
    "last packages/workflow/src/extensions/array-extensions.ts:37"
   ],
@@ -1580,6 +2139,10 @@
   [
    "length packages/@n8n/expression-runtime/src/extensions/string-extensions.ts:130",
    "length packages/workflow/src/extensions/string-extensions.ts:164"
+  ],
+  [
+   "log.header packages/quality/environments/containers/helm-start-stack.ts:21",
+   "log.header packages/quality/environments/containers/n8n-start-stack.ts:38"
   ],
   [
    "loginResultLines packages/cli/src/modules/instance-ai/assistant-agent/assistant-background-job-results.ts:146",
@@ -1602,12 +2165,12 @@
    "mean packages/frontend/editor-ui/src/features/agents/utils/change-detail.ts:38"
   ],
   [
-   "memAsGb packages/frontend/editor-ui/src/features/settings/orchestration.ee/orchestration.utils.ts:9",
-   "toGb packages/@n8n/utils/src/number/bytes.ts:11"
-  ],
-  [
    "memAsMb packages/frontend/editor-ui/src/features/settings/orchestration.ee/orchestration.utils.ts:13",
    "toMegaBytes packages/frontend/editor-ui/src/app/utils/typesUtils.ts:69"
+  ],
+  [
+   "memberFields packages/cli/src/public-api/v1/controllers/projects.public.controller.ts:61",
+   "toEligibleReviewer packages/cli/src/modules/workflow-reviews.ee/workflow-review.mapper.ts:27"
   ],
   [
    "memoText packages/@n8n/ai-gym-ts/src/providers/google-calendar/conformance.ts:12",
@@ -1640,6 +2203,10 @@
   [
    "nameKey packages/@n8n/db/src/migrations/common/1793370894943-MoveAgentSkillsToProjects.ts:204",
    "skillNameKey packages/@n8n/api-types/src/agents/skill-names.ts:5"
+  ],
+  [
+   "namesSameAccount.normalize packages/@n8n/instance-ai/src/tools/workflows/resolve-credentials.ts:793",
+   "normalizeModelId packages/@n8n/nodes-langchain/nodes/vendors/AlibabaCloud/helpers/wanImage.ts:31"
   ],
   [
    "nodeTypePackageResolver packages/cli/src/modules/type-availability-policies/policy-evaluator.ts:51",
@@ -1694,10 +2261,6 @@
    "packageNameOf packages/quality/testing/playwright/coverage-options.ts:16"
   ],
   [
-   "pad packages/cli/src/modules/instance-reporting.ee/instance-reporting-settings.service.ts:179",
-   "pad packages/nodes-base/nodes/MySql/v2/helpers/load-data.ts:23"
-  ],
-  [
    "parseAnalyzers packages/nodes-base/nodes/TheHive/GenericFunctions.ts:79",
    "parseAnalyzers packages/nodes-base/nodes/TheHiveProject/helpers/utils.ts:21"
   ],
@@ -1744,6 +2307,14 @@
   [
    "path packages/@n8n/ai-gym-ts/src/providers/linear/conformance.ts:67",
    "valueAt scripts/experimental/rig/src/config/env-yaml.ts:198"
+  ],
+  [
+   "pct packages/@n8n/instance-ai/evaluations/cli/compare-pairwise.ts:471",
+   "renderRun.pct packages/@n8n/instance-ai/evaluations/cli/report.ts:418"
+  ],
+  [
+   "persistSessionGrantIfRequested packages/@n8n/instance-ai/src/tools/workflows.tool.ts:413",
+   "persistSessionGrantIfRequested packages/@n8n/instance-ai/src/tools/workspace.tool.ts:145"
   ],
   [
    "pickLatestVersion packages/frontend/editor-ui/src/features/agents/composables/useAgentToolRefAdapter.ts:21",
@@ -1812,6 +2383,10 @@
   [
    "renderJudgeComments packages/@n8n/instance-ai/evaluations/cli/report.ts:242",
    "renderJudgeRows packages/@n8n/instance-ai/evaluations/cli/compare-pairwise.ts:567"
+  ],
+  [
+   "resolveAgentMode packages/@n8n/nodes-langchain/nodes/agents/Agent/utils.ts:113",
+   "resolveAgentMode packages/cli/src/modules/breaking-changes/rules/v3/agent-node-mode.ts:19"
   ],
   [
    "resolveBaseUri packages/nodes-base/nodes/SeaTable/v1/GenericFunctions.ts:43",
@@ -1886,12 +2461,12 @@
    "selectMergeMethod packages/nodes-base/nodes/Merge/v3/helpers/utils.ts:191"
   ],
   [
-   "shellQuote scripts/experimental/rig/src/runtime/split.ts:38",
-   "shellWord packages/quality/testing/fault-harness/src/cli/chaos-args.ts:119"
+   "selectMergeMethod.customizer packages/nodes-base/nodes/Merge/v2/utils.ts:192",
+   "selectMergeMethod.customizer packages/nodes-base/nodes/Merge/v3/helpers/utils.ts:195"
   ],
   [
-   "simplify packages/nodes-base/nodes/Google/Analytics/v1/GenericFunctions.ts:90",
-   "simplify packages/nodes-base/nodes/Google/Analytics/v2/helpers/utils.ts:12"
+   "shellQuote scripts/experimental/rig/src/runtime/split.ts:38",
+   "shellWord packages/quality/testing/fault-harness/src/cli/chaos-args.ts:119"
   ],
   [
    "someItemOf packages/@n8n/utils/src/view-bytes.ts:229",
@@ -1900,6 +2475,10 @@
   [
    "sortKeysReplacer packages/@n8n/workflow-sdk/src/generate-types/schema-harvest.ts:198",
    "sortObjectKeys packages/modules/durable-leases/backend/src/lease-data-hash.ts:3"
+  ],
+  [
+   "sortLoadOptions packages/nodes-base/nodes/Google/Analytics/v2/helpers/utils.ts:241",
+   "sortLoadOptions packages/nodes-base/nodes/Google/Sheet/v2/helpers/GoogleSheets.utils.ts:334"
   ],
   [
    "split packages/nodes-base/nodes/SeaTable/v1/GenericFunctions.ts:218",
@@ -1978,10 +2557,6 @@
    "toJsonValue packages/cli/src/public-api/media-types/json-stream-response.ts:25"
   ],
   [
-   "toJson packages/@n8n/node-engine-compatibility/src/sub-node-journal.ts:26",
-   "toJsonValue packages/@n8n/node-engine-compatibility/src/engine-actions.ts:161"
-  ],
-  [
    "toJsonString packages/@n8n/expression-runtime/src/extensions/array-extensions.ts:378",
    "toJsonString packages/workflow/src/extensions/array-extensions.ts:380"
   ],
@@ -1994,12 +2569,24 @@
    "toPathValue packages/nodes-base/nodes/Salesforce/GenericFunctions.ts:31"
   ],
   [
+   "toPathValue packages/nodes-base/nodes/FileMaker/GenericFunctions.ts:39",
+   "toPathValue packages/nodes-base/nodes/Magento/GenericFunctions.ts:20"
+  ],
+  [
    "toPositiveMs packages/cli/src/modules/agents/simulation/redis-simulation-world-store.ts:239",
    "wholeSeconds packages/@n8n/decorators/src/system-task/system-task.ts:214"
   ],
   [
    "toPrintable packages/@n8n/mcp-browser-extension/src/logger.ts:31",
    "toPrintable packages/@n8n/mcp-browser/src/logger.ts:33"
+  ],
+  [
+   "toPublicFolder packages/cli/src/public-api/v1/controllers/workflows.public.controller.ts:173",
+   "toUpdatedFolderPublicDto packages/cli/src/public-api/v1/controllers/folders.public.controller.ts:91"
+  ],
+  [
+   "toPublicTag packages/cli/src/public-api/v1/controllers/workflows.public.controller.ts:164",
+   "toTagPublicDto packages/cli/src/public-api/v1/controllers/tags.public.controller.ts:35"
   ],
   [
    "toRecord packages/@n8n/instance-ai/evaluations/outcome/foreign-reads.ts:7",
@@ -2024,6 +2611,14 @@
   [
    "toUnixEpoch packages/nodes-base/nodes/Splunk/v1/GenericFunctions.ts:122",
    "toUnixEpoch packages/nodes-base/nodes/Splunk/v2/helpers/utils.ts:82"
+  ],
+  [
+   "toUserV1 packages/cli/src/hooks-api/v1/public-ownership.service.ts:17",
+   "toWebhookUser packages/cli/src/webhooks/webhook-helpers.ts:884"
+  ],
+  [
+   "tokenKey packages/@n8n/ai-gym-ts/src/providers/gmail/service.ts:34",
+   "tokenKey packages/@n8n/ai-gym-ts/src/providers/google-sheets/service.ts:362"
   ],
   [
    "truncate packages/cli/src/modules/instance-ai/eval/llm-completion-mock.ts:98",
@@ -2198,6 +2793,14 @@
    "truncate packages/cli/src/modules/instance-ai/eval/llm-completion-mock.ts:98"
   ],
   [
+   "GoogleSheet.structureArrayDataByColumn packages/nodes-base/nodes/Google/Sheet/v1/GoogleSheet.ts:238",
+   "GoogleSheet.structureArrayDataByColumn packages/nodes-base/nodes/Google/Sheet/v2/helpers/GoogleSheet.ts:367"
+  ],
+  [
+   "OpenAIChatModel.generate packages/@n8n/ai-utilities/integration-tests/openai.ts:361",
+   "OpenAIChatModel.generate packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts:354"
+  ],
+  [
    "addAdditionalFields packages/nodes-base/nodes/ActiveCampaign/ActiveCampaign.node.ts:43",
    "addAdditionalFields packages/nodes-base/nodes/Pipedrive/v1/PipedriveV1.node.ts:38"
   ],
@@ -2212,6 +2815,10 @@
   [
    "clamp packages/@n8n/api-types/src/agents/agent-personalisation.ts:15",
    "clamp packages/@n8n/instance-ai/src/tools/n8n-docs.tool.ts:53"
+  ],
+  [
+   "classifyScope packages/modules/api-keys/frontend/src/apiKeys.utils.ts:19",
+   "classifyScope packages/modules/api-keys/frontend/src/components/scopes/scopes.utils.ts:22"
   ],
   [
    "compareModels packages/cli/src/modules/instance-ai/instance-ai-model-catalog.service.ts:28",
@@ -2236,6 +2843,10 @@
   [
    "errorChain packages/@n8n/utils/src/errors/error-chain.ts:13",
    "errorChain packages/nodes-base/nodes/SAP/OData/helpers/HttpStatus.ts:20"
+  ],
+  [
+   "errorDescriptionMapper packages/@n8n/nodes-langchain/nodes/llms/LmChatGoogleGemini/LmChatGoogleGemini.node.ts:147",
+   "errorDescriptionMapper packages/@n8n/nodes-langchain/nodes/llms/LmChatGoogleVertex/LmChatGoogleVertex.node.ts:36"
   ],
   [
    "errorNameOf packages/@n8n/expression-runtime/src/bridge/quickjs-bridge.ts:178",
@@ -2276,6 +2887,10 @@
   [
    "generateNodeName packages/@n8n/workflow-sdk/src/workflow-builder/node-builders/node-builder.ts:93",
    "generateNodeName packages/@n8n/workflow-sdk/src/workflow-builder/node-builders/subnode-builders.ts:65"
+  ],
+  [
+   "getReadOnlyScopes packages/modules/api-keys/frontend/src/apiKeys.utils.ts:23",
+   "getReadOnlyScopes packages/modules/api-keys/frontend/src/components/scopes/scopes.utils.ts:30"
   ],
   [
    "getTargetNodeName packages/@n8n/workflow-sdk/src/workflow-builder/plugins/composite-handlers/branch-handler-utils.ts:130",
@@ -2320,6 +2935,10 @@
   [
    "isJsonObject packages/@n8n/agents/src/runtime/model/messages.ts:106",
    "isJsonObject packages/modules/mcp-servers/backend/src/services/mcp-server-runtime.service.ts:283"
+  ],
+  [
+   "isLoopbackHost packages/nodes-base/nodes/Telegram/hitl/setup.ts:11",
+   "isLoopbackHost scripts/instance-seeding/inspectActivity.mjs:60"
   ],
   [
    "isObj packages/@n8n/expression-runtime/src/native-evaluation/grammar.ts:318",

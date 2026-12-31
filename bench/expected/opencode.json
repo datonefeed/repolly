@@ -1,6 +1,7 @@
 {
  "flocks": [
   [
+   "context.plain packages/cli-rs/crates/plugin/src/pipe/compat/v2.ts:1586",
    "isObject packages/cli-rs/parity/oracle/F.7-folds.ts:116",
    "isRecord packages/ai/script/catalog.ts:69",
    "isRecord packages/ai/script/recording-cost-report.ts:34",
@@ -88,6 +89,20 @@
    "ws services/site/src/component/site/voice/wisp-orb.ts:39"
   ],
   [
+   "OpenSourceProof.format services/site/src/component/site/open-source-proof.tsx:35",
+   "formatInteger packages/data/app/src/component/model-compare-detail.tsx:1197",
+   "formatInteger packages/data/app/src/routes/[lab]/[model].tsx:1457",
+   "number services/site/src/component/font/analysis.tsx:34",
+   "tokens packages/ai/script/recording-cost-report.ts:217"
+  ],
+  [
+   "contrast.channel packages/theme/src/tui/color.ts:84",
+   "resolveThemeVariant.lift packages/ui/src/theme/resolve.ts:117",
+   "srgbToLinear packages/theme/src/tui/color.ts:22",
+   "srgbToLinear packages/tui/src/mini/theme.ts:79",
+   "srgbToLinear packages/ui/src/theme/color.ts:56"
+  ],
+  [
    "formatTokens packages/data/app/src/component/model-compare-detail.tsx:1188",
    "formatTokens packages/data/app/src/lib/format.ts:3",
    "formatTokens packages/data/app/src/routes/[lab]/[model].tsx:1426",
@@ -100,6 +115,18 @@
    "trimNumber packages/data/app/src/routes/[lab]/[model].tsx:1496",
    "trimNumber packages/data/app/src/routes/[lab]/index.tsx:939",
    "trimNumber packages/data/app/src/routes/compare/index.tsx:594"
+  ],
+  [
+   "captions.pad services/site/src/component/font-film/timeline.ts:143",
+   "formatHeroRank packages/data/app/src/routes/[lab]/[model].tsx:1392",
+   "pad services/site/src/component/font-film/film.tsx:257",
+   "pad services/site/src/component/font/plate.tsx:9"
+  ],
+  [
+   "captions.pad services/site/src/component/font-film/timeline.ts:143",
+   "pad services/site/src/component/font-film/film.tsx:257",
+   "pad services/site/src/component/font/display.tsx:9",
+   "pad services/site/src/component/font/plate.tsx:9"
   ],
   [
    "digest packages/cli-rs/script/opentui-native.ts:153",
@@ -120,16 +147,21 @@
    "escapeXmlAttr packages/core/src/project/icon.ts:926"
   ],
   [
-   "formatInteger packages/data/app/src/component/model-compare-detail.tsx:1197",
-   "formatInteger packages/data/app/src/routes/[lab]/[model].tsx:1457",
-   "number services/site/src/component/font/analysis.tsx:34",
-   "tokens packages/ai/script/recording-cost-report.ts:217"
-  ],
-  [
    "nativeMetadata packages/ai/src/protocols/anthropic-messages.ts:484",
    "nativeMetadata packages/ai/src/protocols/bedrock-converse.ts:251",
    "nativeMetadata packages/ai/src/protocols/gemini.ts:261",
    "nativeMetadata packages/core/src/session/runner/to-llm-message.ts:202"
+  ],
+  [
+   "noise.ease services/site/src/lib/legal/pattern.ts:1424",
+   "smooth services/site/src/component/font/universe.tsx:30",
+   "smoothstep packages/cli/src/services/update-preflight.tsx:311",
+   "smoothstep packages/tui/src/ui/animation.ts:38"
+  ],
+  [
+   "Lightbox.file services/site/src/routes/press/media-gallery.tsx:496",
+   "Tile.file services/site/src/routes/press/media-gallery.tsx:191",
+   "normalizeBinName nix/scripts/normalize-bun-binaries.ts:124"
   ],
   [
    "asRecord packages/core/src/session/project-fallback.ts:107",
@@ -145,6 +177,11 @@
    "countLines packages/core/src/tool-output.ts:203",
    "countLines packages/desktop/scripts/guardrails/rust-scan.mjs:442",
    "lines packages/core/src/codemode/diffs.ts:99"
+  ],
+  [
+   "ease.inOut services/site/src/component/font/plate.tsx:104",
+   "inOut services/site/src/component/font-film/motion.ts:4",
+   "inOut services/site/src/component/font-share/timeline.ts:56"
   ],
   [
    "errorMessage packages/core/src/repository-cache.ts:241",
@@ -170,11 +207,6 @@
    "formatDollars packages/data/app/src/share/sections.ts:699",
    "formatPrice packages/data/app/src/lib/format.ts:15",
    "formatSessionCost packages/data/app/src/routes/[lab]/[model].tsx:1487"
-  ],
-  [
-   "formatHeroRank packages/data/app/src/routes/[lab]/[model].tsx:1392",
-   "pad services/site/src/component/font-film/film.tsx:257",
-   "pad services/site/src/component/font/plate.tsx:9"
   ],
   [
    "formatMoney packages/data/app/src/component/model-compare-detail.tsx:1205",
@@ -222,6 +254,11 @@
    "isXmlWs packages/desktop/scripts/web-icons.mjs:271"
   ],
   [
+   "larkString packages/ai/src/protocols/openai-freeform.ts:136",
+   "pageRules.text services/site/src/component/site/legal-print.tsx:657",
+   "quote packages/ai/script/setup-recording-env.ts:347"
+  ],
+  [
    "modelKey packages/data/core/src/domain/home.ts:1444",
    "sourceKey packages/tui/src/mini/stream-v2.subagent.ts:166",
    "streamPartKey packages/tui/src/mini/stream-v2.transport.ts:331"
@@ -232,24 +269,29 @@
    "moveToBack packages/desktop/plugins/sources/panel.js:40"
   ],
   [
+   "namespace packages/core/src/tool/mcp.ts:28",
+   "sanitize packages/core/src/plugin/command.ts:117",
+   "scrubToolCallID packages/ai/src/protocols/anthropic-messages.ts:529"
+  ],
+  [
    "normalizeBaseURL packages/ai/src/experimental/realtime.ts:157",
    "trimBaseUrl packages/ai/src/route/endpoint.ts:68",
    "trimTrailingSlashes packages/util/src/path.ts:41"
   ],
   [
-   "pad services/site/src/component/font-film/film.tsx:257",
-   "pad services/site/src/component/font/display.tsx:9",
-   "pad services/site/src/component/font/plate.tsx:9"
+   "normalizePath packages/desktop/scripts/guardrails/arch-check.mjs:190",
+   "normalizeRoot packages/desktop/scripts/guardrails/rust-scan.mjs:26",
+   "prepareCacheEnv.norm packages/desktop/scripts/guardrails/run.mjs:99"
   ],
   [
-   "smooth services/site/src/component/font/universe.tsx:30",
-   "smoothstep packages/cli/src/services/update-preflight.tsx:311",
-   "smoothstep packages/tui/src/ui/animation.ts:38"
+   "renderGanttGridText packages/merman/src/gantt/render-grid.ts:9",
+   "renderGitGraphGridText packages/merman/src/gitgraph/render-grid.ts:9",
+   "renderTimelineGridText packages/merman/src/timeline/render-grid.ts:9"
   ],
   [
-   "srgbToLinear packages/theme/src/tui/color.ts:22",
-   "srgbToLinear packages/tui/src/mini/theme.ts:79",
-   "srgbToLinear packages/ui/src/theme/color.ts:56"
+   "setCell packages/merman/src/sequence/drawing.ts:44",
+   "setCell packages/merman/src/state/drawing.ts:73",
+   "setCell packages/merman/src/timeline/drawing.ts:103"
   ],
   [
    "str packages/core/src/session/context-usage-classify.ts:14",
@@ -260,6 +302,14 @@
    "tool packages/cli-rs/parity/scenarios/E.6b/right-padding.app.ts:9",
    "tool packages/cli-rs/parity/scenarios/E.7a/tools.app.ts:20",
    "tool packages/cli-rs/parity/scenarios/E.7b/blocks.app.ts:20"
+  ],
+  [
+   "DialogUsage.key packages/tui/src/component/usage.tsx:84",
+   "advertisedModel packages/cli/src/acp/config-option.ts:138"
+  ],
+  [
+   "Typewriter.isPerfectAnagram services/site/src/component/font/typewriter.tsx:66",
+   "isPerfectAnagram services/site/public/font/confetti.mjs:33"
   ],
   [
    "asArray packages/codemode/src/codemode/openapi/spec.ts:20",
@@ -286,8 +336,8 @@
    "bump services/site/src/component/site/voice/wisp-orb.ts:43"
   ],
   [
-   "busy packages/ui/src/forms/typeahead/machine.ts:238",
-   "selectTypeaheadPending packages/ui/src/forms/typeahead/machine.ts:143"
+   "byte packages/theme/src/tui/v1-migrate.ts:478",
+   "xterm.hex packages/cli-rs/parity/pty/run.ts:379"
   ],
   [
    "capitalize packages/desktop/plugins/btw/panel.js:15",
@@ -300,6 +350,10 @@
   [
    "clampUsagePercent packages/data/app/src/routes/[lab]/[model].tsx:1362",
    "clampUsagePercent packages/data/app/src/routes/[lab]/index.tsx:998"
+  ],
+  [
+   "clean packages/core/src/session/subagent-completion.ts:42",
+   "readCopy.clean services/site/src/component/site/design-overlay.tsx:442"
   ],
   [
    "click packages/cli-rs/parity/scenarios/E.10b/queue.sim.ts:10",
@@ -320,6 +374,10 @@
   [
    "comparisonModelRequestKey packages/data/app/src/component/model-compare-detail.tsx:873",
    "modelKey packages/data/app/src/routes/compare-cards.tsx:184"
+  ],
+  [
+   "connectMethods packages/cli/src/commands/handlers/auth/shared.ts:48",
+   "connectMethods packages/tui/src/component/dialog-integration.tsx:105"
   ],
   [
    "decode packages/core/src/codemode/bun.ts:316",
@@ -426,6 +484,10 @@
    "formatCatalogDate packages/data/app/src/routes/compare/index.tsx:573"
   ],
   [
+   "formatCatalogLimit packages/data/app/src/component/model-compare-detail.tsx:1145",
+   "formatCatalogLimit packages/data/app/src/routes/compare/index.tsx:553"
+  ],
+  [
    "formatCatalogLimit packages/data/app/src/routes/[lab]/[model].tsx:1435",
    "formatCatalogLimit packages/data/app/src/routes/[lab]/index.tsx:892"
   ],
@@ -470,6 +532,10 @@
    "rowsFromAggregates packages/data/core/src/domain/geo.ts:299"
   ],
   [
+   "h2 packages/desktop/plugins/context/palette.js:55",
+   "hex.b packages/desktop/apps/desktop/tools/themes.ts:125"
+  ],
+  [
    "host packages/ai/src/providers/google-vertex.ts:85",
    "vertexEndpoint packages/core/src/plugin/provider/google-vertex.ts:38"
   ],
@@ -480,10 +546,6 @@
   [
    "hueDistance packages/theme/src/tui/v1-migrate.ts:343",
    "hueDistance packages/tui/src/component/terminal-pane.tsx:366"
-  ],
-  [
-   "inOut services/site/src/component/font-film/motion.ts:4",
-   "inOut services/site/src/component/font-share/timeline.ts:56"
   ],
   [
    "intKey packages/core/models/session-history.detailed.tear.ts:64",
@@ -524,10 +586,6 @@
   [
    "key packages/cli-rs/script/gen/plugin-types-ts.ts:243",
    "renderKey packages/codemode/src/codemode/tool-schema.ts:10"
-  ],
-  [
-   "larkString packages/ai/src/protocols/openai-freeform.ts:136",
-   "quote packages/ai/script/setup-recording-env.ts:347"
   ],
   [
    "linearToSrgb packages/theme/src/tui/color.ts:17",
@@ -610,10 +668,6 @@
    "trim services/site/src/component/site/search-reveal.ts:88"
   ],
   [
-   "normalizePath packages/desktop/scripts/guardrails/arch-check.mjs:190",
-   "normalizeRoot packages/desktop/scripts/guardrails/rust-scan.mjs:26"
-  ],
-  [
    "nuls packages/core/src/git.ts:1523",
    "nuls packages/core/src/plugin/vcs/git.ts:191"
   ],
@@ -624,6 +678,10 @@
   [
    "oklchToHex packages/theme/src/tui/color.ts:72",
    "oklchToHex packages/ui/src/theme/color.ts:170"
+  ],
+  [
+   "oklchToHex.toHex packages/theme/src/tui/color.ts:74",
+   "rgbToHex.toHex packages/ui/src/theme/color.ts:40"
   ],
   [
    "oklchToRgb packages/theme/src/tui/color.ts:42",
@@ -678,8 +736,8 @@
    "same services/site/src/component/site/settings.ts:1634"
   ],
   [
-   "sanitize packages/core/src/plugin/command.ts:117",
-   "scrubToolCallID packages/ai/src/protocols/anthropic-messages.ts:529"
+   "setText packages/merman/src/state/drawing.ts:77",
+   "setText packages/merman/src/timeline/drawing.ts:107"
   ],
   [
    "slash packages/core/src/file-access.ts:148",
@@ -720,6 +778,18 @@
   [
    "themeToCss packages/ui/src/theme/resolve.ts:557",
    "themeV2ToCss packages/ui/src/theme/v2/resolve.ts:407"
+  ],
+  [
+   "toGeoRow packages/data/core/src/honeycomb-backfill.ts:558",
+   "toRow packages/data/core/src/domain/geo.ts:315"
+  ],
+  [
+   "toModelRow packages/data/core/src/honeycomb-backfill.ts:550",
+   "toRow packages/data/core/src/domain/model.ts:282"
+  ],
+  [
+   "toProviderRow packages/data/core/src/honeycomb-backfill.ts:554",
+   "toRow packages/data/core/src/domain/provider.ts:188"
   ],
   [
    "trim packages/desktop/plugins/ssh/command.js:375",
@@ -767,6 +837,11 @@
    "addressInUse packages/server/src/process.ts:276"
   ],
   [
+   "compact packages/core/src/session/context-usage-classify.ts:15",
+   "compact packages/data/app/script/openmono.ts:27",
+   "compact packages/desktop/plugins/browser/mcp.js:49"
+  ],
+  [
    "escape packages/core/src/plugin/goal.ts:570",
    "escape services/site/src/lib/sitemap.ts:132",
    "escape services/update/src/index.ts:702"
@@ -797,10 +872,6 @@
   [
    "clip packages/core/src/session/compaction.ts:1162",
    "clip packages/core/src/tool/plugin/automation.ts:274"
-  ],
-  [
-   "compact packages/core/src/session/context-usage-classify.ts:15",
-   "compact packages/data/app/script/openmono.ts:27"
   ],
   [
    "countLines packages/core/src/tool-output.ts:203",
@@ -909,6 +980,10 @@
   [
    "route packages/data/app/src/lib/locale.ts:133",
    "route services/site/src/lib/language.ts:65"
+  ],
+  [
+   "setText packages/merman/src/sequence/drawing.ts:48",
+   "setText packages/merman/src/state/drawing.ts:77"
   ],
   [
    "slug services/site/src/component/site/on-this-page.tsx:229",
