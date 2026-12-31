@@ -619,7 +619,7 @@ const repliesTo = (r) => {
 // never ends had 200,000 things with methods in its hands, and there is no room for that in a child.
 let rings = 0
 const listen = (text) => {
-  work += (++rings > 1000 ? 200 : 20) + (text.length >> 3)
+  work += (++rings > 10_000 ? 200 : 20) + (text.length >> 3)
   if (work > end) tire()
 }
 const reply = ({ r, k, a }, text, turn) => {

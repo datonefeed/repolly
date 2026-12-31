@@ -51,13 +51,13 @@ No config, no account, no AI. Nothing leaves your computer. When it is done it o
 
 These are good projects. It happens to every codebase that more than one person, or more than one agent, writes. In all 30 projects we measured, 5,689 of 132,547 functions were there already. [Fly through every one of them](https://datonefeed.github.io/repolly/)
 
-## Four questions it answers
+## What it does for you
 
 ### What is in here twice?
 
 <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/copies.webp" width="100%" alt="55 functions in VS Code give one answer. They have 11 names, and 4,054 questions could not tell them apart.">
 
-It does not matter how a function is written or what it is called, because repolly compares answers and not text. The first run takes a few seconds to a few minutes. The other commands build on it and only ask what changed.
+It does not matter how a function is written or what it is called, because repolly compares answers and not text. It asks functions, methods of classes, functions in objects and functions inside other functions. The first run takes @@FIRSTRUN. The other commands build on it and only ask what changed.
 
 <details>
 <summary>These two are both in Next.js, have not one line in common, and gave the same answer to 3,240 questions</summary>
@@ -128,6 +128,22 @@ npx repolly check                                 # did I just write something a
 npx repolly same slugify src/new.ts:toSlug        # do these two do the same?
 ```
 
+### Take them out, please
+
+```
+npx repolly fix --dry-run      # goes through with it, and writes nothing
+npx repolly fix                # writes it, and commits nothing
+npx repolly fix isValidEmail   # only this one
+```
+
+@@FIXOUTPUT
+
+It keeps the best copy, puts imports where the others were, and takes away what nobody needs any more. Then it asks everything that has changed, and everything that uses it, once more. If one answer is different, that copy stays where it was. No file is written before all of them have come through.
+
+It would rather leave a copy than do something you have to take back: @@FIXNUMBERS. What stays, stays for a reason, and it tells you which: the name means something else, the file does something as soon as somebody imports it, one belongs to the server and the other to the browser, one package does not depend on the other.
+
+Two of a kind on purpose? Write `// repolly-ignore: they belong to two teams` above one of them, and nobody mentions it any more.
+
 ## For Claude Code and other agents
 
 Agents write helpers that are already there, because they cannot see the whole repo. repolly tells them.
@@ -144,28 +160,27 @@ For Codex, Cursor and other agents that read skills: `npx skills add datonefeed/
 <summary><b>On every pull request</b></summary>
 <br>
 
-A pull request called "refactor" should change no answers. This puts what it did change on the summary page of the run. It takes seconds, because it only asks what changed and what uses it, and it never fails the build.
+It says at the line when a new function exists already, and lists on the summary page which answers the change has changed. After a pull request called "refactor" there should be none. No token, no account, nothing leaves the runner.
 
 ```yaml
 # .github/workflows/repolly.yml
 name: repolly
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main] # so that pull requests find what everybody said the last time, and are quick
 permissions:
   contents: read
 jobs:
-  diff:
+  repolly:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v5
+          fetch-depth: 2
+      - uses: datonefeed/repolly@v0.4.0
         with:
-          node-version: 24
-      - run: npx -y repolly diff "origin/$BASE" | tee answers.txt
-        env:
-          BASE: ${{ github.base_ref }}
-      - run: (echo '```'; cat answers.txt; echo '```') >> "$GITHUB_STEP_SUMMARY"
+          fail: false # only notes. Without this line a new copy fails the run
 ```
 
 </details>
@@ -174,14 +189,14 @@ jobs:
 
 1. It reads the types and the code to see what a function takes, and which part of it the function really looks at. So a function on `User` can meet one on `Customer`.
 2. It makes every file loadable on its own. No `npm install`, no build, no database.
-3. It asks. First everybody gets the same questions. Whoever answers alike is questioned together: about every word, number and pattern in their own code, about values that nearly fit, in Turkish, on Windows, in New York, and then at random, close to where the answers get unusual.
+3. It asks. First everybody gets the same questions. Whoever answers alike is questioned together: about every word, number and pattern in their own code, about values that nearly fit, in Turkish, on Windows, in New York, and then at random, close to where the answers get unusual. Callbacks have moods as well: they fail, take their time, or change something while somebody is waiting.
 4. Whoever never disagrees is a flock.
 
 [AGENTS.md](AGENTS.md) has the long version, with everything that went wrong on the way.
 
 ## How sure is it?
 
-Same answers are strong evidence, not a proof. repolly calls two functions copies only if every part of their own code ran, every check in it said yes as well as no, every entry of every table came up, nothing was remembered between calls, and every answer could be read. If any of that is missing it says "seems to do the same". It does not count 0 and -0 as a difference, nor the last digits of a rounded number, nor `NaN` when the code never mentions it.
+Same answers are strong evidence, not a proof. repolly calls two functions copies only if every part of their own code ran, every check in it said yes as well as no, every entry of every table came up, nothing was remembered between calls, and every answer could be read. If any of that is missing it says "seems to do the same", and `repolly fix` leaves it alone. It does not count 0 and -0 as a difference, nor the last digits of a rounded number, nor `NaN` when the code never mentions it.
 
 We tried to prove it wrong in three ways:
 
@@ -199,9 +214,7 @@ It runs code from your repo, so it locks that code in: a process of its own that
 
 ## What it does not do yet
 
-Classes, functions inside other functions, React components, and anything that needs the network, the disk or the screen. In the 30 projects it could ask a bit less than half of the functions at the top level of a file. Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
-
-[Methods of classes](https://github.com/datonefeed/repolly/issues/1) come first. Do you want to build them?
+React components, and anything that needs the network, the disk or the screen. @@COULDASK Every run says how many were left out, and why. Other languages than JavaScript and TypeScript are not there yet.
 
 ## Prove it wrong
 

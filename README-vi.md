@@ -45,13 +45,13 @@ Không cần cấu hình, không cần tài khoản, không gọi AI. Code của
 
 Đây đều là những dự án tốt. Repo nào có từ hai người viết, hoặc hai agent viết, cũng sẽ như vậy. Tính cả 30 dự án chúng tôi đo, 5.689 trong 132.547 hàm là thứ đã có sẵn. [Bay qua từng dự án](https://datonefeed.github.io/repolly/)
 
-## Bốn câu hỏi nó trả lời
+## Nó làm gì cho bạn
 
 ### Trong repo có gì bị viết hai lần?
 
 <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/copies.webp" width="100%" alt="55 hàm trong VS Code luôn trả lời giống nhau. Chúng mang 11 cái tên, và 4.054 câu hỏi không phân biệt được chúng.">
 
-Viết khác nhau hay đặt tên khác nhau đều không sao, vì nó so câu trả lời chứ không so chữ. Lần đầu mất từ vài giây đến vài phút. Các lệnh khác dùng lại kết quả đó và chỉ hỏi phần vừa đổi.
+Viết khác nhau hay đặt tên khác nhau đều không sao, vì nó so câu trả lời chứ không so chữ. Nó hỏi cả hàm thường, hàm trong class, hàm trong object và hàm nằm trong hàm khác. Lần đầu mất @@FIRSTRUN. Các lệnh khác dùng lại kết quả đó và chỉ hỏi phần vừa đổi.
 
 ### Các bản chép còn giống nhau không?
 
@@ -92,6 +92,22 @@ npx repolly check                                 # tôi có vừa viết lại 
 npx repolly same slugify src/new.ts:toSlug        # hai hàm này có làm cùng một việc không?
 ```
 
+### Gộp giúp tôi luôn
+
+```
+npx repolly fix --dry-run      # làm thử, không ghi gì
+npx repolly fix                # ghi vào file, không commit
+npx repolly fix isValidEmail   # chỉ một hàm này
+```
+
+@@FIXOUTPUT
+
+Nó giữ lại bản tốt nhất, thêm import vào chỗ các bản kia, và dọn những gì không còn ai dùng. Sau đó nó hỏi lại mọi hàm vừa đổi và mọi hàm có dùng chúng. Chỉ cần một câu trả lời khác đi là bản chép đó được để nguyên. Khi tất cả đều qua, nó mới ghi file.
+
+Nó thà bỏ lại một bản chép còn hơn làm điều khiến bạn phải sửa lại: @@FIXNUMBERS. Bản nào ở lại cũng có lý do, và nó nói rõ: cái tên mang nghĩa khác, file đó tự chạy gì đó khi có người import, một bên là server còn bên kia là trình duyệt, hoặc package này không phụ thuộc package kia.
+
+Cố ý để hai bản? Ghi `// repolly-ignore: hai nhóm khác nhau giữ` ngay trên một hàm, từ đó nó không nhắc nữa.
+
 ## Dùng với Claude Code và các agent khác
 
 Agent hay viết lại hàm đã có, vì nó không nhìn thấy cả repo. repolly nhắc nó.
@@ -106,7 +122,7 @@ Với Codex, Cursor và các agent đọc được skill: `npx skills add datone
 
 ## Chắc đến đâu?
 
-Trả lời giống nhau là bằng chứng mạnh, không phải chứng minh. repolly chỉ gọi hai hàm là bản chép của nhau khi mọi phần code của chúng đã chạy, mọi phép kiểm tra trong đó đã trả lời cả có lẫn không, mọi dòng của mọi bảng tra đều đã được hỏi tới, không hàm nào nhớ gì từ lần gọi trước, và mọi câu trả lời đều đọc được. Thiếu một điều thì nó chỉ nói "có vẻ giống".
+Trả lời giống nhau là bằng chứng mạnh, không phải chứng minh. repolly chỉ gọi hai hàm là bản chép của nhau khi mọi phần code của chúng đã chạy, mọi phép kiểm tra trong đó đã trả lời cả có lẫn không, mọi dòng của mọi bảng tra đều đã được hỏi tới, không hàm nào nhớ gì từ lần gọi trước, và mọi câu trả lời đều đọc được. Thiếu một điều thì nó chỉ nói "có vẻ giống", và `repolly fix` không đụng vào.
 
 Chúng tôi thử bắt lỗi nó bằng ba cách:
 
@@ -124,9 +140,7 @@ Nó chạy code trong repo của bạn nên code đó bị khoá lại: một ti
 
 ## Chưa làm được gì
 
-Class, hàm nằm trong hàm khác, component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. Trong 30 dự án trên, nó hỏi được gần một nửa số hàm nằm ở cấp ngoài cùng của file. Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
-
-[Hàm trong class](https://github.com/datonefeed/repolly/issues/1) sẽ làm trước. Bạn muốn nhận phần đó không?
+Component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. @@COULDASK Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
 
 ## Chứng minh nó sai
 

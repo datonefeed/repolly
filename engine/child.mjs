@@ -520,7 +520,9 @@ async function survey(item) {
   if (!fn) return { skip: fn === undefined ? 'load' : 'gone' }
   let list = askList(job.sigs[item.s], item.alone ? 12 : job.max)
   if (item.alone) list = list.slice(0, 12)
-  const tired = budget(25_000_000, 20_000)
+  // Whoever was cut short four times has a tenth of the time for the rest. A loop over all pages is slow with some answers
+  // and quick with most of them.
+  const tired = budget(40_000_000, 20_000)
   const spared = modest(fn)
   const lines = []
   let bad = 0
@@ -540,7 +542,7 @@ async function survey(item) {
     let a = answer(fn, question, watchInput)
     if (a instanceof Later) a = await a
     if (!a) bad++
-    if (!a && wasTired()) hurry(++often)
+    if (!a && wasTired()) hurry((often += 5))
     if (!a && bad > 24 && bad === lines.length + 1) return { skip: 'outside' }
     lines.push(a ? brief(a.line) + ' ' + a.sort : '-')
     // A function that leaves its input alone ten times in a row is not one that changes it.

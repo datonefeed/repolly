@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.4.0
+
+Methods, functions inside other functions, and a command that takes the copies out.
+
+**`repolly fix` takes the copies out, and proves that no answer changes.**
+
+```
+npx repolly fix --dry-run       # goes through with it, and writes nothing
+npx repolly fix                 # writes it, and commits nothing
+npx repolly fix isRecord        # only this one
+```
+
+- It keeps the best copy, puts imports where the others were, and takes away what nobody needs any more. When there is no good place for the one that stays, it moves to one.
+- Then it asks everything that has changed, and everything that uses it, once more. If one answer is different, that copy stays where it was. When all of it is done it says how many questions that took.
+- It leaves alone what a careful person would leave alone: names that mean something else, files that do something as soon as somebody imports them, the server and the browser, packages that do not depend on each other, circles of imports, a file with changes that are not committed. It says how many it left, and why.
+- No file is written before all of them have come through.
+
+**It asks far more functions.**
+
+- Methods of classes, getters, setters and static ones. `this` is the first thing they are asked about, so `cart.total()` can meet `total(cart)`.
+- Functions inside other functions, and those in objects: `{ onSave() { … } }`.
+- What a class has decided by itself is a part of its methods. `private limit = 5` and `private limit = 50` are two different things, even when the methods are written the same.
+- Types it could not make up before: mapped types, `ReturnType`, `Extract`, more of zod, callbacks that hand back callbacks.
+
+**It asks harder.** Every pair that got away with it is one of the [traps](bench/traps/README.md) now.
+
+- Callbacks have moods. They fail the first time, or the second, or every time, take a while, or change something while somebody is waiting. So a `try` around one call and a `try` around the whole loop are no longer the same, and neither are `Promise.all` and one after the other.
+- Whatever remembers something is a maybe, also when it is three files away.
+- Lists as long as the numbers in the code: batches of 500, no more than 1,000 rows.
+- The very same thing in two places of a question, and what a callback hands back is asked about like a parameter.
+
+**For pull requests** there is an action. It says at the line when a new function exists already, and lists the answers that the change has changed.
+
+```yaml
+- uses: actions/checkout@v5
+  with:
+    fetch-depth: 2
+- uses: datonefeed/repolly@v0.4.0
+```
+
+Also new:
+
+- `// repolly-ignore: they belong to two teams` above a function, and nobody mentions it any more. It needs a reason.
+- `repolly same` says when two functions only part ways in one of those moods, such as "when the second call fails".
+
+The first run takes longer than with 0.2.0, because there are about twice as many functions to ask. After that only what has changed is asked again, as before.
+
 ## 0.2.0
 
 Async functions are asked as well. [Reece Harding](https://github.com/ReeceHarding) wrote that, and it is the first part of repolly by somebody else.
