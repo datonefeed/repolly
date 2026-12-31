@@ -17,4 +17,4 @@ jobs:
       - shell: bash
         env:
           REPOLLY_DEBUG: 2
-        run: node bin/repolly.mjs test/fixture --no-open 2>&1 | head -c 12000
+        run: node test/engine.test.mjs 2>&1 | grep -v '^\s*at ' | head -c 14000
