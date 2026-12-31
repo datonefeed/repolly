@@ -65,6 +65,7 @@ import {
   restOfError,
   sawStandIn,
   ser,
+  written,
 } from './ser.mjs'
 import { dreamer, nudger } from './random.mjs'
 import { fits, meet, numbersIn, questions, take } from './shapes.mjs'
@@ -314,6 +315,7 @@ const asItWas = (question) => (question.before ??= asGiven(() => makeAll(questio
 // line is what gets compared: an answer that comes later is never the same as one that is there at once.
 // stirs: it changes something on the way, so it also matters what is in there when somebody is called, or when it says
 // that the rest comes later.
+const LOOKS = 60_000
 function answer(fn, question, watchInput, stirs = false) {
   hush()
   goHome(fn)
@@ -330,7 +332,11 @@ function answer(fn, question, watchInput, stirs = false) {
   }
   if (stirs && watchInput && question.things) {
     asItWas(question)
-    watching(() => aside(() => write(args))[0])
+    // Six thousand pictures that are waited for one after the other, and the whole list written down each time: that took
+    // six seconds. So there is an end to that, after so many parts.
+    const from = written()
+    let last
+    watching(() => (written() - from > LOOKS ? last : (last = aside(() => write(args))[0])))
     look.start = () => aside(() => write(args))[0]
   }
   if (mood?.meanwhile) {

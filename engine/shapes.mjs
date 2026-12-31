@@ -1026,8 +1026,10 @@ const inShape = ([i, ...rest]) => [i, ...rest.flatMap((k) => ['p', k])]
 // Batches of 500 or of 1,000, the last 5,000 lines of a log, no more than 999 rows: nobody sees that on a short list. So lists
 // are also as long as the numbers in the code say. Whoever has a larger one and takes a list, see CROWD in lib/cross.mjs.
 const CROWD = 10_000
-function crowded(need, more) {
-  const sizes = [...new Set([...(more.edges ?? []), ...(more.numbers ?? [])])]
+const ROOM = 200_000
+const partsIn = (v) => (v && typeof v === 'object' ? Object.values(v).reduce((n, x) => n + partsIn(x), 1) : 1)
+function crowded(need, known) {
+  const sizes = [...new Set([...(known.edges ?? []), ...(known.numbers ?? [])])]
     .filter((n) => Number.isInteger(n) && n > 60 && n < CROWD)
     .slice(0, 8)
   if (!sizes.length) return []
@@ -1039,18 +1041,31 @@ function crowded(need, more) {
       for (const [k, x] of Object.entries(s.p)) look(x, [...path, k])
   }
   need.forEach((s, i) => look(s, [i]))
-  const base = need.map((s) => values(s, 1, more)[0])
-  const lengths = [...new Set(sizes.flatMap((n) => [n - 1, n, n + 1]))]
+  const base = need.map((s) => values(s, 1, known)[0])
+  let room = ROOM
   return spots.slice(0, 3).flatMap(([path, s]) => {
     const some =
-      s.t === 'map' ? [[values(s.k, 1, more)[0], values(s.v, 1, more)[0]]] : values(s.of, 3, more).slice(0, 3)
+      s.t === 'map'
+        ? [[values(s.k, 1, known)[0], values(s.v, 1, known)[0]]]
+        : values(s.of, 3, known).slice(0, 3)
     const as = !['a1', 1].some((v) => fits(s.t === 'map' ? s.k : s.of, v)) // one of a few words
     const full = (n, of) => {
-      const many = { $many: [n, ...of], ...(as && { as }) }
+      // Eight thousand lanes with all of their edges do not fit into a child. Then it is the same few again and again.
+      const heavy = (n / of.length) * JSON.stringify(of).length > 1_000_000
+      const many = { $many: [n, ...of], ...(as && { as }), ...(heavy && { heavy }) }
       return put(base, path, s.t === 'set' ? { $set: many } : s.t === 'map' ? { $map: many } : many)
     }
+    // One more than the number always, and the rest as long as there is room: all of it is written down several times.
+    const each = Math.max(1, some.reduce((n, v) => n + partsIn(v), 0) / some.length)
+    const takes = (n) => (room -= Math.min(30_000, n * each)) > 0
+    sizes.forEach(takes)
+    const out = sizes.map((n) => full(n + 1, some))
+    const more = (n, of) => takes(n) && out.push(full(n, of))
+    for (const n of sizes) more(n, some)
     // One of them without a name may be enough for NaN.
-    return lengths.flatMap((n, i) => [full(n, some), ...(i % 3 === 2 ? some.map((v) => full(n, [v])) : [])])
+    for (const n of sizes) for (const v of some) more(n + 1, [v])
+    for (const n of sizes) more(n - 1, some)
+    return out
   })
 }
 // '{a} and {b}' with { a: '{b}', b: 'x' }: what the first one has put in there looks like a place for the second one.

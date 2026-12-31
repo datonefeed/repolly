@@ -615,9 +615,11 @@ const repliesTo = (r) => {
   replies.set(r, all)
   return all
 }
-// To listen to what a callback is told is work as well.
+// To listen to what a callback is told is work as well, and so is making what it hands back. while (i >= 0) with an i that
+// never ends had 200,000 things with methods in its hands, and there is no room for that in a child.
+let rings = 0
 const listen = (text) => {
-  work += 20 + (text.length >> 3)
+  work += (++rings > 1000 ? 200 : 20) + (text.length >> 3)
   if (work > end) tire()
 }
 const reply = ({ r, k, a }, text, turn) => {
@@ -1081,6 +1083,7 @@ export function call(fn, args, goOn, look = () => {}) {
   if (!goOn) {
     ahead = place.ahead ?? 0 // in a mood time goes by
     process.exitCode = undefined
+    rings = 0
     if (S.marked) forgetMarks()
     news.length = 0
     lost = []

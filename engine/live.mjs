@@ -366,6 +366,10 @@ export function makeLive(FakeDate, hole, reply, listen) {
     // As many as that. No two of them are the same, unless there are only some that they can be.
     if (Array.isArray(x.$many)) {
       const [n, ...of] = x.$many
+      if (x.heavy) {
+        const few = live(of)
+        return Array.from({ length: n }, (_, i) => few[i % few.length])
+      }
       const one = (v, i) =>
         typeof v === 'string'
           ? v + i
