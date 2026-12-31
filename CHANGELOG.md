@@ -17,9 +17,9 @@ npx repolly fix isRecord        # only this one
 - It leaves alone what a careful person would leave alone: names that mean something else, files that do something as soon as somebody imports them, the server and the browser, packages that do not depend on each other, circles of imports, a file with changes that are not committed. It says how many it left, and why.
 - No file is written before all of them have come through.
 
-**It asks far more functions.**
+**It asks far more functions.** In the 30 projects we measure it is 246,656 instead of 132,547, and that is half of all there are.
 
-- Methods of classes, getters, setters and static ones. `this` is the first thing they are asked about, so `cart.total()` can meet `total(cart)`.
+- Methods of classes, with getters, setters and static ones. `this` is the first thing they are asked about, so `cart.total()` can meet `total(cart)`.
 - Functions inside other functions, and those in objects: `{ onSave() { … } }`.
 - What a class has decided by itself is a part of its methods. `private limit = 5` and `private limit = 50` are two different things, even when the methods are written the same.
 - Types it could not make up before: mapped types, `ReturnType`, `Extract`, more of zod, callbacks that hand back callbacks.

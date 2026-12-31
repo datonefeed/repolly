@@ -4,18 +4,19 @@
 #stage{min-height:720px}
 #over{grid-template-rows:auto auto 1fr auto auto auto;gap:clamp(12px,2vh,20px)}
 #hero{justify-self:start;display:grid;gap:clamp(14px,2.4vh,22px);max-width:min(100%,720px);transition:opacity .4s,visibility .4s;padding-top:clamp(0px,2vh,24px)}
+#hero{position:relative;isolation:isolate}#hero::before{content:"";position:absolute;inset:-6% -14% -8% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--page) 78%,transparent) 40%,transparent)}
 #hero h1{font-size:clamp(40px,5.6vw,84px)}
 #hero p{font-size:clamp(16px,1.3vw,19px);line-height:1.5;max-width:47ch}
 .held #hero{opacity:0;visibility:hidden}
 #copy{display:flex;align-items:center;gap:18px;height:54px;padding:0 16px 0 20px;justify-self:start;font:400 19px "JetBrains Mono",monospace}
 #copy .i{opacity:.7}
-#title{grid-row:4;transition:none}.held #title{opacity:1}
+#title{grid-row:4;transition:none;background:color-mix(in srgb,var(--glass) 88%,transparent);border-radius:12px;padding:7px 14px 8px}#title::before{display:none}.held #title{opacity:1}
 #title #head{font-size:clamp(20px,1.9vw,27px);letter-spacing:-.02em}
 #title #lead{display:none}
 #dock{grid-row:6}
 #repos{grid-row:5;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,2.6vw,38px));padding-inline:clamp(16px,2.6vw,38px);pointer-events:auto;margin-bottom:-6px}
 #repos button{flex:none;height:40px;padding:0 13px;border:0;border-radius:10px;font-weight:600;font-size:15px}
-#repos button{background:color-mix(in srgb,var(--glass) 48%,transparent)}#repos button:hover{background:var(--glass)}#repos button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#repos button{background:color-mix(in srgb,var(--glass) 88%,transparent)}#repos button:hover{background:var(--glass)}#repos button[aria-pressed=true]{background:var(--ink);color:var(--page)}
 #star{display:flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 13px;text-decoration:none;font-weight:600}
 #star:hover .i{fill:#ffb91a;stroke:#ffb91a}
 #snap{display:none}

@@ -1,7 +1,7 @@
 <a href="https://datonefeed.github.io/repolly/">
   <picture>
     <source type="image/avif" srcset="https://raw.githubusercontent.com/datonefeed/repolly/main/site/film.avif">
-    <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/film.webp" width="100%" alt="Mỗi con chim là một trong 13.496 hàm của VS Code đã được chạy. repolly hỏi tất cả cùng một bộ câu hỏi, và 542 hàm bay chung đàn vì luôn trả lời giống nhau.">
+    <img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/film.webp" width="100%" alt="Mỗi con chim là một trong 60.299 hàm của VS Code đã được chạy. repolly hỏi tất cả cùng một bộ câu hỏi, và 1.011 hàm bay chung đàn vì luôn trả lời giống nhau.">
   </picture>
 </a>
 
@@ -29,41 +29,41 @@ Không cần cấu hình, không cần tài khoản, không gọi AI. Code của
 ## Nó tìm thấy gì trong những dự án bạn biết
 
 <p align="center">
-  <a href="https://datonefeed.github.io/repolly/#vscode"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/vscode.webp" width="32.6%" alt="VS Code: 542 trong 13.496 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#n8n"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/n8n.webp" width="32.6%" alt="n8n: 773 trong 15.478 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#mermaid"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/mermaid.webp" width="32.6%" alt="Mermaid: 347 trong 8.536 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#cline"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/cline.webp" width="32.6%" alt="Cline: 293 trong 4.069 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#supabase"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/supabase.webp" width="32.6%" alt="Supabase: 97 trong 3.064 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#storybook"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/storybook.webp" width="32.6%" alt="Storybook: 118 trong 3.310 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#strapi"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/strapi.webp" width="32.6%" alt="Strapi: 109 trong 2.155 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#next.js"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/next.js.webp" width="32.6%" alt="Next.js: 66 trong 2.577 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#ai"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/ai.webp" width="32.6%" alt="Vercel AI SDK: 164 trong 3.295 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#twenty"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/twenty.webp" width="32.6%" alt="Twenty: 268 trong 5.992 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#excalidraw"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/excalidraw.webp" width="32.6%" alt="Excalidraw: 18 trong 913 hàm đã có sẵn"></a>
-  <a href="https://datonefeed.github.io/repolly/#astro"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/astro.webp" width="32.6%" alt="Astro: 42 trong 1.166 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#vscode"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/vscode.webp" width="32.6%" alt="VS Code: 1.011 trong 60.299 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#n8n"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/n8n.webp" width="32.6%" alt="n8n: 981 trong 33.101 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#mermaid"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/mermaid.webp" width="32.6%" alt="Mermaid: 406 trong 14.028 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#cline"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/cline.webp" width="32.6%" alt="Cline: 323 trong 6.652 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#supabase"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/supabase.webp" width="32.6%" alt="Supabase: 109 trong 3.698 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#storybook"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/storybook.webp" width="32.6%" alt="Storybook: 141 trong 4.502 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#strapi"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/strapi.webp" width="32.6%" alt="Strapi: 116 trong 2.710 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#next.js"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/next.js.webp" width="32.6%" alt="Next.js: 72 trong 3.484 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#ai"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/ai.webp" width="32.6%" alt="Vercel AI SDK: 193 trong 4.975 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#twenty"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/twenty.webp" width="32.6%" alt="Twenty: 327 trong 9.920 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#excalidraw"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/excalidraw.webp" width="32.6%" alt="Excalidraw: 19 trong 1.585 hàm đã có sẵn"></a>
+  <a href="https://datonefeed.github.io/repolly/#astro"><img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/astro.webp" width="32.6%" alt="Astro: 46 trong 1.698 hàm đã có sẵn"></a>
 </p>
 
-Đây đều là những dự án tốt. Repo nào có từ hai người viết, hoặc hai agent viết, cũng sẽ như vậy. Tính cả 30 dự án chúng tôi đo, 5.689 trong 132.547 hàm là thứ đã có sẵn. [Bay qua từng dự án](https://datonefeed.github.io/repolly/)
+Đây đều là những dự án tốt. Repo nào có từ hai người viết, hoặc hai agent viết, cũng sẽ như vậy. Tính cả 30 dự án chúng tôi đo, 7.115 trong 246.656 hàm là thứ đã có sẵn. [Bay qua từng dự án](https://datonefeed.github.io/repolly/)
 
 ## Nó làm gì cho bạn
 
 ### Trong repo có gì bị viết hai lần?
 
-<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/copies.webp" width="100%" alt="55 hàm trong VS Code luôn trả lời giống nhau. Chúng mang 11 cái tên, và 4.054 câu hỏi không phân biệt được chúng.">
+<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/copies.webp" width="100%" alt="56 hàm trong VS Code luôn trả lời giống nhau. Chúng mang 12 cái tên, và 4.066 câu hỏi không phân biệt được chúng.">
 
-Viết khác nhau hay đặt tên khác nhau đều không sao, vì nó so câu trả lời chứ không so chữ. Nó hỏi cả hàm thường, hàm trong class, hàm trong object và hàm nằm trong hàm khác. Lần đầu mất @@FIRSTRUN. Các lệnh khác dùng lại kết quả đó và chỉ hỏi phần vừa đổi.
+Viết khác nhau hay đặt tên khác nhau đều không sao, vì nó so câu trả lời chứ không so chữ. Nó hỏi cả hàm thường, hàm trong class, hàm trong object và hàm nằm trong hàm khác. Lần đầu mất một hai phút với dự án cỡ vừa, và lâu hơn với dự án rất lớn: VS Code có 100.000 hàm, mất 42 phút trên máy 4 nhân. Các lệnh khác dùng lại kết quả đó và chỉ hỏi phần vừa đổi.
 
 ### Các bản chép còn giống nhau không?
 
-<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/disagree.webp" width="100%" alt="isObject([]) trả lời false ở 57 chỗ và true ở 18 chỗ trong VS Code.">
+<img src="https://raw.githubusercontent.com/datonefeed/repolly/main/site/pictures/disagree.webp" width="100%" alt="isObject([]) trả lời false ở 59 chỗ và true ở 19 chỗ trong VS Code.">
 
 Đây là phần nên xem đầu tiên. Ai đó đã sửa một bản mà không biết còn những bản khác. Trong VS Code:
 
 | Hỏi câu này | nó trả lời | nhưng ở chỗ khác |
 |---|---|---|
-| `isObject([])` | `false` ở 57 chỗ | `true` ở 18 chỗ |
-| `isAbortError({ code: "ABORT_ERR" })` | `false` ở 2 chỗ | `true` ở 1 chỗ |
-| `isTokenCount(1.5)` | `false` ở 7 chỗ | `true` ở 4 chỗ |
+| `isObject([])` | `false` ở 59 chỗ | `true` ở 19 chỗ |
+| `isAbortError({ code: "ABORT_ERR" })` | `false` ở 3 chỗ | `true` ở 1 chỗ |
+| `isTokenCount(1.5)` | `false` ở 7 chỗ | `true` ở 5 chỗ |
 | `isLoopbackHost("::1")` | `true` ở 1 chỗ | `false` ở 1 chỗ |
 | `base64Encode("Đà Nẵng")` | `"EOAgTrVuZw=="` ở 2 chỗ | `throws InvalidCharacterError` ở 1 chỗ |
 
@@ -80,7 +80,7 @@ npx repolly diff main     # cả nhánh
 
 `git diff` cho biết dòng nào đổi. Lệnh này cho biết câu trả lời nào đổi, kể cả ở những hàm bạn không đụng vào nhưng có dùng thứ bạn vừa sửa. Refactor đúng thì danh sách phải trống.
 
-Commit trong hình là [có thật](https://github.com/vercel/ai/commit/958a7bf14): một bản chép vốn chặt hơn các bản kia, nó không coi `Error` là một record. Chúng tôi thử thêm trên 300 commit của sáu dự án, đều tự gọi là refactor, simplify, clean up hay tương tự. 49 commit có làm đổi câu trả lời.
+Commit trong hình là [có thật](https://github.com/vercel/ai/commit/958a7bf14): một bản chép vốn chặt hơn các bản kia, nó không coi `Error` là một record. Chúng tôi thử thêm trên 300 commit của sáu dự án, đều tự gọi là refactor, simplify, clean up hay tương tự. 63 commit có làm đổi câu trả lời.
 
 ### Có hàm nào làm việc này chưa?
 
@@ -116,7 +116,7 @@ $ npx repolly fix isValidEmail --dry-run
 
 Nó giữ lại bản tốt nhất, thêm import vào chỗ các bản kia, và dọn những gì không còn ai dùng. Sau đó nó hỏi lại mọi hàm vừa đổi và mọi hàm có dùng chúng. Chỉ cần một câu trả lời khác đi là bản chép đó được để nguyên. Khi tất cả đều qua, nó mới ghi file.
 
-Nó thà bỏ lại một bản chép còn hơn làm điều khiến bạn phải sửa lại: @@FIXNUMBERS. Bản nào ở lại cũng có lý do, và nó nói rõ: cái tên mang nghĩa khác, file đó tự chạy gì đó khi có người import, một bên là server còn bên kia là trình duyệt, hoặc package này không phụ thuộc package kia.
+Nó thà bỏ lại một bản chép còn hơn làm điều khiến bạn phải sửa lại. Trong 30 dự án, nó gộp khoảng một phần tám số bản chép, và không câu trả lời nào đổi. Bản nào ở lại cũng có lý do, và nó nói rõ: cái tên mang nghĩa khác, file đó tự chạy gì đó khi có người import, một bên là server còn bên kia là trình duyệt, hoặc package này không phụ thuộc package kia.
 
 Cố ý để hai bản? Ghi `// repolly-ignore: hai nhóm khác nhau giữ` ngay trên một hàm, từ đó nó không nhắc nữa.
 
@@ -138,9 +138,9 @@ Trả lời giống nhau là bằng chứng mạnh, không phải chứng minh. 
 
 Chúng tôi thử bắt lỗi nó bằng ba cách:
 
-- **Hỏi thêm.** Mỗi đàn trong 30 dự án bị hỏi thêm 20.000 câu ngẫu nhiên. Với bản 0.1.0, 3 trong 3.146 đàn bị vỡ, đàn cuối cùng là vì [một lỗi có thêm thuộc tính tên `json`](https://github.com/datonefeed/repolly/issues/11). Với bản này, không đàn nào trong 3.275 đàn bị vỡ.
-- **Đọc code.** Chúng tôi đọc 961 đàn ở những dự án repolly chưa gặp bao giờ, đàn nào cũng có ít nhất hai cách viết. 21 đàn sai, tức 1 trên 46, và luôn ở trường hợp hiếm: một từ tiếng Hy Lạp, một gia đình emoji, một số có 33 chữ số. Mỗi lỗi giờ là một bài test.
-- **Gài bẫy.** Chúng tôi viết 953 cặp hàm trông như bản sao mà không phải: một token còn hạn thêm nửa phút, lấy cookie đầu tiên hay cookie cuối cùng khi trùng tên. Bản 0.1.1 sập 77 bẫy. Bản này không sập bẫy nào, dù có ghi kiểu dữ liệu hay không, và [chúng tôi đang chờ bẫy của bạn](bench/traps/README.md).
+- **Hỏi thêm.** Mỗi đàn trong 30 dự án bị hỏi thêm 20.000 câu ngẫu nhiên. Với bản 0.1.0, 3 trong 3.146 đàn bị vỡ, đàn cuối cùng là vì [một lỗi có thêm thuộc tính tên `json`](https://github.com/datonefeed/repolly/issues/11). Với bản này, 1 trong 4.244 đàn bị vỡ, vì chữ số cuối của một độ dài cỡ tám nghìn tỷ.
+- **Đọc code.** Chúng tôi đọc 961 đàn ở những dự án repolly chưa gặp bao giờ, đàn nào cũng có ít nhất hai cách viết. 21 đàn sai, tức 1 trên 46, và luôn ở trường hợp hiếm: một từ tiếng Hy Lạp, một gia đình emoji, một số có 33 chữ số. Mỗi lỗi giờ là một bài test. Khi thêm hàm trong class, chúng tôi đọc thêm 719 đàn: 22 đàn sai và đã sửa.
+- **Gài bẫy.** Chúng tôi viết 1.264 cặp hàm trông như bản sao mà không phải: một token còn hạn thêm nửa phút, lấy cookie đầu tiên hay cookie cuối cùng khi trùng tên. Bản này không sập bẫy nào, dù có ghi kiểu dữ liệu hay không, và [chúng tôi đang chờ bẫy của bạn](bench/traps/README.md).
 
 [Chi tiết từng lỗi](bench/review.md)
 
@@ -152,7 +152,7 @@ Nó chạy code trong repo của bạn nên code đó bị khoá lại: một ti
 
 ## Chưa làm được gì
 
-Component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. @@COULDASK Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
+Component React, và mọi thứ cần mạng, ổ đĩa hay màn hình. Trong 30 dự án trên, nó hỏi được một nửa số hàm: 246.656 trong 489.374. Lần chạy nào nó cũng nói đã bỏ qua bao nhiêu hàm và vì sao. Chưa có ngôn ngữ nào ngoài JavaScript và TypeScript.
 
 ## Chứng minh nó sai
 

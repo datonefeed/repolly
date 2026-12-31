@@ -16,6 +16,13 @@
    "isRecord packages/sso/src/user-resolution.ts:23"
   ],
   [
+   "ExpoFocusManager.subscribe packages/expo/src/focus-manager.ts:11",
+   "ExpoOnlineManager.subscribe packages/expo/src/online-manager.ts:9",
+   "WindowBroadcastChannel.subscribe packages/better-auth/src/client/broadcast-channel.ts:28",
+   "WindowFocusManager.subscribe packages/better-auth/src/client/focus-manager.ts:14",
+   "WindowOnlineManager.subscribe packages/better-auth/src/client/online-manager.ts:19"
+  ],
+  [
    "decodePathParam packages/oauth-provider/src/oauthResource/endpoints.ts:39",
    "readSCIMPathIdentifier packages/scim/src/discovery.ts:62",
    "tryDecode packages/better-auth/src/cookies/cookie-utils.ts:1",
@@ -26,6 +33,10 @@
    "getAtomKey packages/better-auth/src/client/react/index.ts:20",
    "getAtomKey packages/better-auth/src/client/solid/index.ts:21",
    "getAtomKey packages/better-auth/src/client/vue/index.ts:25"
+  ],
+  [
+   "ConnectionMutex.unlock packages/kysely-adapter/src/bun-sqlite-dialect.ts:168",
+   "ConnectionMutex.unlock packages/kysely-adapter/src/node-sqlite-dialect.ts:168"
   ],
   [
    "buildResourceRow packages/oauth-provider/src/oauthResource/endpoints.ts:57",
@@ -70,6 +81,10 @@
   [
    "normalizeClientCredentialsScopes packages/oauth-provider/src/oauthClient/client-credentials.ts:16",
    "normalizeMappedRoles packages/scim/src/projection.ts:46"
+  ],
+  [
+   "parseStoredScopes packages/better-auth/src/api/routes/account.ts:42",
+   "requireOrgRole.parseMemberRoles packages/better-auth/src/api/middlewares/authorization.ts:103"
   ],
   [
    "readDriverRowCount packages/drizzle-adapter/src/drizzle-adapter.ts:109",

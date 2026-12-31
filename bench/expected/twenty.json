@@ -40,6 +40,14 @@
    "escapeRegularExpression packages/twenty-server/src/engine/twenty-orm/sql/utils/escape-regular-expression.util.ts:1"
   ],
   [
+   "MessageSuppressionService.normalizeEmailAddress packages/twenty-server/src/modules/emailing/services/message-suppression.service.ts:602",
+   "getEmailRecipientKey packages/twenty-front/src/modules/activities/emails/recipients/utils/getEmailRecipientKey.ts:1",
+   "normalize packages/twenty-apps/public/companion/src/logic-functions/flows/utils/getRecordingParticipants.ts:44",
+   "normalizeCampaignRecipientEmailAddress packages/twenty-server/src/modules/emailing/utils/normalize-campaign-recipient-email-address.util.ts:1",
+   "normalizeHandle packages/twenty-front/src/modules/settings/app-preferences/utils/groupConnectedAccountsByBuiltInAccount.ts:6",
+   "normalizeHandle packages/twenty-server/src/engine/core-modules/tool/tools/email-tool/utils/filter-connected-accounts-by-handle.util.ts:3"
+  ],
+  [
    "findInstagramMessageByExternalId packages/twenty-apps/public/instagram/src/logic-functions/utils/find-instagram-message-by-external-id.util.ts:4",
    "findLinkedinMessageByExternalId packages/twenty-apps/public/linkedin/src/logic-functions/utils/find-linkedin-message-by-external-id.util.ts:4",
    "findMessengerMessageByExternalId packages/twenty-apps/public/messenger/src/logic-functions/utils/find-messenger-message-by-external-id.util.ts:4",
@@ -54,18 +62,18 @@
    "findPersonIdsWithoutAvatar packages/twenty-apps/public/whatsapp/src/logic-functions/utils/set-missing-whatsapp-person-avatars.util.ts:23"
   ],
   [
-   "getEmailRecipientKey packages/twenty-front/src/modules/activities/emails/recipients/utils/getEmailRecipientKey.ts:1",
-   "normalize packages/twenty-apps/public/companion/src/logic-functions/flows/utils/getRecordingParticipants.ts:44",
-   "normalizeCampaignRecipientEmailAddress packages/twenty-server/src/modules/emailing/utils/normalize-campaign-recipient-email-address.util.ts:1",
-   "normalizeHandle packages/twenty-front/src/modules/settings/app-preferences/utils/groupConnectedAccountsByBuiltInAccount.ts:6",
-   "normalizeHandle packages/twenty-server/src/engine/core-modules/tool/tools/email-tool/utils/filter-connected-accounts-by-handle.util.ts:3"
-  ],
-  [
    "getInstagramChatJobIdSegment packages/twenty-apps/public/instagram/src/logic-functions/utils/get-instagram-history-import-job-id.util.ts:16",
    "getLinkedinChatJobIdSegment packages/twenty-apps/public/linkedin/src/logic-functions/utils/get-linkedin-history-import-job-id.util.ts:16",
    "getMessengerChatJobIdSegment packages/twenty-apps/public/messenger/src/logic-functions/utils/get-messenger-history-import-job-id.util.ts:16",
    "getTelegramChatJobIdSegment packages/twenty-apps/public/telegram/src/logic-functions/utils/get-telegram-history-import-job-id.util.ts:16",
    "getWhatsappChatJobIdSegment packages/twenty-apps/public/whatsapp/src/logic-functions/utils/get-whatsapp-history-import-job-id.util.ts:16"
+  ],
+  [
+   "getRateLimitWaitSeconds packages/twenty-apps/public/instagram/src/unipile/utils/request-unipile.util.ts:58",
+   "getRateLimitWaitSeconds packages/twenty-apps/public/linkedin/src/unipile/utils/request-unipile.util.ts:58",
+   "getRateLimitWaitSeconds packages/twenty-apps/public/messenger/src/unipile/utils/request-unipile.util.ts:58",
+   "getRateLimitWaitSeconds packages/twenty-apps/public/telegram/src/unipile/utils/request-unipile.util.ts:58",
+   "getRateLimitWaitSeconds packages/twenty-apps/public/whatsapp/src/unipile/utils/request-unipile.util.ts:58"
   ],
   [
    "getSelectedChatIds packages/twenty-apps/public/instagram/src/logic-functions/utils/has-instagram-import-setting-changed.util.ts:8",
@@ -152,6 +160,18 @@
    "truncateFilename packages/twenty-apps/public/whatsapp/src/logic-functions/utils/build-whatsapp-attachment-filename.util.ts:30"
   ],
   [
+   "AgentResolver.isCustom packages/twenty-server/src/engine/metadata-modules/ai/ai-agent/agent.resolver.ts:51",
+   "InboxChannelResolver.isCustom packages/twenty-server/src/engine/metadata-modules/ai/ai-chat/resolvers/inbox-channel.resolver.ts:57",
+   "SkillResolver.isCustom packages/twenty-server/src/engine/metadata-modules/skill/skill.resolver.ts:90",
+   "ViewResolver.isCustom packages/twenty-server/src/engine/metadata-modules/view/resolvers/view.resolver.ts:93"
+  ],
+  [
+   "EventStreamService.getActiveStreamExpirationMember packages/twenty-server/src/engine/subscriptions/event-stream.service.ts:307",
+   "buildFieldByObjectIdAndNameKey packages/twenty-server/src/engine/metadata-modules/flat-field-metadata/utils/build-field-by-object-id-and-name-key.util.ts:1",
+   "buildTrackKey packages/twenty-front-component-renderer/src/polyfills/media/utils/createWorkerMediaBridge.ts:16",
+   "getOnboardingInviteSuggestionsCacheKey packages/twenty-server/src/modules/onboarding-invite-suggestions/utils/get-onboarding-invite-suggestions-cache-key.util.ts:1"
+  ],
+  [
    "FIND_UNUSED_PERSON_ID packages/twenty-server/src/engine/workspace-manager/dev-seeder/data/constants/calendar-event-participant-data-seeds.constant.ts:73",
    "FIND_UNUSED_PERSON_ID packages/twenty-server/src/engine/workspace-manager/dev-seeder/data/constants/message-participant-data-seeds.constant.ts:84",
    "FIND_UNUSED_WORKSPACE_MEMBER_ID packages/twenty-server/src/engine/workspace-manager/dev-seeder/data/constants/calendar-event-participant-data-seeds.constant.ts:84",
@@ -230,9 +250,14 @@
    "toggleWhatsappChatSelection packages/twenty-apps/public/whatsapp/src/front-components/utils/toggle-whatsapp-chat-selection.util.ts:3"
   ],
   [
-   "buildFieldByObjectIdAndNameKey packages/twenty-server/src/engine/metadata-modules/flat-field-metadata/utils/build-field-by-object-id-and-name-key.util.ts:1",
-   "buildTrackKey packages/twenty-front-component-renderer/src/polyfills/media/utils/createWorkerMediaBridge.ts:16",
-   "getOnboardingInviteSuggestionsCacheKey packages/twenty-server/src/modules/onboarding-invite-suggestions/utils/get-onboarding-invite-suggestions-cache-key.util.ts:1"
+   "AgentInboxService.findThread packages/twenty-server/src/engine/metadata-modules/ai/ai-chat/services/agent-inbox.service.ts:585",
+   "InboxThreadRecordEventService.findThread packages/twenty-server/src/engine/metadata-modules/ai/ai-chat/services/inbox-thread-record-event.service.ts:182",
+   "InboxThreadService.findThread packages/twenty-server/src/engine/metadata-modules/ai/ai-chat/services/inbox-thread.service.ts:236"
+  ],
+  [
+   "TypeMapperService.isIdOrRelationType packages/twenty-server/src/engine/api/graphql/workspace-schema-builder/services/type-mapper.service.ts:129",
+   "isMorphOrRelationFieldMetadataType packages/twenty-server/src/database/commands/upgrade-version-command/2-19/2-19-workspace-command-1783100000000-backfill-deterministic-field-universal-identifiers.command.ts:86",
+   "isMorphOrRelationFieldMetadataType packages/twenty-server/src/engine/utils/is-morph-or-relation-field-metadata-type.util.ts:7"
   ],
   [
    "buildGoogleChatAssistantRequestName packages/twenty-apps/public/google-chat/src/logic-functions/utils/build-google-chat-assistant-request-name.ts:3",
@@ -258,6 +283,11 @@
    "decodeIdentifier packages/twenty-apps/public/linkedin/src/logic-functions/utils/get-linkedin-profile-identifier.util.ts:5",
    "safeDecodeURIComponent packages/twenty-shared/src/utils/url/safeDecodeURIComponent.ts:1",
    "safeDecodeUriComponent packages/twenty-server/src/modules/workflow/workflow-executor/workflow-actions/http-request/utils/build-http-request-step-log.util.ts:81"
+  ],
+  [
+   "doesCallRecordingMatchFilterOrThrow packages/twenty-apps/public/granola/src/logic-functions/utils/does-call-recording-match-filter-or-throw.util.ts:4",
+   "doesCallRecordingMatchOrThrow packages/twenty-apps/public/meet/src/logic-functions/utils/upsert-call-recording-or-throw.util.ts:7",
+   "doesCallRecordingMatchOrThrow packages/twenty-apps/public/teams/src/features/transcripts/logic-functions/utils/upsert-call-recording-or-throw.ts:7"
   ],
   [
    "formatDateTime packages/twenty-front/src/pages/settings/applications/SettingsApplicationConnectionDetail.tsx:66",
@@ -315,8 +345,121 @@
    "toOrigin packages/twenty-apps/public/google-chat/src/logic-functions/utils/parse-twenty-record-link.ts:9"
   ],
   [
+   "toScalarConditionField packages/twenty-server/src/engine/core-modules/application/application-manifest/utils/list-database-event-trigger-manifest-condition-fields.util.ts:12",
+   "toScalarFieldDescriptor packages/twenty-server/src/engine/core-modules/application/application-manifest/utils/add-validation-rule-manifests-to-flat-entity-maps-or-throw.util.ts:146",
+   "toScalarFieldDescriptor packages/twenty-server/src/engine/metadata-modules/validation-rule/utils/build-validation-rule-field-descriptors.util.ts:65"
+  ],
+  [
+   "AdminPanelApplicationRegistrationResolver.billingPrices packages/twenty-server/src/engine/core-modules/admin-panel/admin-panel-application-registration.resolver.ts:92",
+   "ApplicationRegistrationResolver.billingPrices packages/twenty-server/src/engine/core-modules/application/application-registration/application-registration.resolver.ts:693"
+  ],
+  [
+   "ApplicationToolsService.isMcpServersEnabled packages/twenty-server/src/engine/core-modules/application/application-tools/services/application-tools.service.ts:371",
+   "MarketplaceResolver.isMcpServersEnabled packages/twenty-server/src/engine/core-modules/application/application-marketplace/marketplace.resolver.ts:111"
+  ],
+  [
    "BUILD_BODY_TIPTAP packages/twenty-server/src/engine/workspace-manager/dev-seeder/data/constants/note-data-seeds.constant.ts:144",
    "BUILD_BODY_TIPTAP packages/twenty-server/src/engine/workspace-manager/dev-seeder/data/constants/task-data-seeds.constant.ts:186"
+  ],
+  [
+   "CalendarEventComposerService.parseAttendeeEmails packages/twenty-server/src/modules/calendar/calendar-event-creation-manager/services/calendar-event-composer.service.ts:241",
+   "splitLanguages packages/twenty-website/src/client-brief/build-client-brief-request-body.ts:4"
+  ],
+  [
+   "CalendarEventTargetCreateManyPreQueryHook.execute packages/twenty-server/src/modules/calendar/common/query-hooks/calendar-event-target/calendar-event-target-create-many.pre-query-hook.ts:9",
+   "MessageThreadTargetCreateManyPreQueryHook.execute packages/twenty-server/src/modules/messaging/common/query-hooks/message-thread-target/message-thread-target-create-many.pre-query-hook.ts:9"
+  ],
+  [
+   "CalendarEventTargetCreateOnePreQueryHook.execute packages/twenty-server/src/modules/calendar/common/query-hooks/calendar-event-target/calendar-event-target-create-one.pre-query-hook.ts:9",
+   "MessageThreadTargetCreateOnePreQueryHook.execute packages/twenty-server/src/modules/messaging/common/query-hooks/message-thread-target/message-thread-target-create-one.pre-query-hook.ts:9"
+  ],
+  [
+   "ConnectedAccountTokenEncryptionService.looksLikeCiphertext packages/twenty-server/src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.service.ts:117",
+   "isEncryptedString packages/twenty-server/src/engine/core-modules/secret-encryption/branded-strings/is-encrypted-string.util.ts:4"
+  ],
+  [
+   "DATABASE_CRUD_TOOL_SPECS.create_many.buildInputSchema packages/twenty-server/src/engine/core-modules/tool-provider/constants/database-crud-tool-specs.constant.ts:90",
+   "DATABASE_CRUD_TOOL_SPECS.upsert_many.buildInputSchema packages/twenty-server/src/engine/core-modules/tool-provider/constants/database-crud-tool-specs.constant.ts:141"
+  ],
+  [
+   "DropCodeStepLogicFunctionsCommand.hasWorkspaceTable packages/twenty-server/src/database/commands/upgrade-version-command/2-58/2-58-workspace-command-1794234108117-drop-code-step-logic-functions.command.ts:426",
+   "InlineCodeStepSourcesCommand.hasWorkspaceTable packages/twenty-server/src/database/commands/upgrade-version-command/2-56/2-56-workspace-command-1793797804387-inline-code-step-sources.command.ts:308"
+  ],
+  [
+   "FieldMetadataController.isNewMetadataFormat packages/twenty-server/src/engine/metadata-modules/field-metadata/controllers/field-metadata.controller.ts:252",
+   "ObjectMetadataController.isNewMetadataFormat packages/twenty-server/src/engine/metadata-modules/object-metadata/controllers/object-metadata.controller.ts:270"
+  ],
+  [
+   "FlatWebhookValidatorService.validateTargetUrl packages/twenty-server/src/engine/workspace-manager/workspace-migration/workspace-migration-builder/validators/services/flat-webhook-validator.service.ts:17",
+   "isSafeHttpUrl packages/twenty-website/src/partners-marketplace/is-safe-http-url.ts:3"
+  ],
+  [
+   "FlushWorkflowAutomatedTriggerMapsCommand.down packages/twenty-server/src/database/commands/upgrade-version-command/2-48/2-48-workspace-command-1792068879353-flush-workflow-automated-trigger-maps.command.ts:31",
+   "FlushWorkflowAutomatedTriggerMapsCommand.up packages/twenty-server/src/database/commands/upgrade-version-command/2-48/2-48-workspace-command-1792068879353-flush-workflow-automated-trigger-maps.command.ts:27"
+  ],
+  [
+   "GoogleAPIsService.enqueueWebhookSubscriptionCreation packages/twenty-server/src/engine/core-modules/auth/services/google-apis.service.ts:429",
+   "MicrosoftAPIsService.enqueueWebhookSubscriptionCreation packages/twenty-server/src/engine/core-modules/auth/services/microsoft-apis.service.ts:379"
+  ],
+  [
+   "InboxThreadDeleteManyPostQueryHook.execute packages/twenty-server/src/engine/metadata-modules/ai/ai-chat/query-hooks/inbox-thread-delete-many.post-query.hook.ts:21",
+   "InboxThreadDeleteOnePostQueryHook.execute packages/twenty-server/src/engine/metadata-modules/ai/ai-chat/query-hooks/inbox-thread-delete-one.post-query.hook.ts:21"
+  ],
+  [
+   "InlineWorkflowStepAgentsCommand.findWorkflowVersionTable packages/twenty-server/src/database/commands/upgrade-version-command/2-56/2-56-workspace-command-1793697418665-inline-workflow-step-agents.command.ts:322",
+   "RewriteLegacyAiRunScopesCommand.findWorkflowVersionTable packages/twenty-server/src/database/commands/upgrade-version-command/2-76/2-76-workspace-command-1798124573587-rewrite-legacy-ai-run-scopes.command.ts:92"
+  ],
+  [
+   "InstanceCommandRunnerService.safeInvalidateUpgradeStatusCache packages/twenty-server/src/engine/core-modules/upgrade/services/instance-command-runner.service.ts:109",
+   "RunInstanceCommandsCommand.safeInvalidateUpgradeStatusCache packages/twenty-server/src/database/commands/run-instance-commands.command.ts:112"
+  ],
+  [
+   "McpServerService.normalizeUrl packages/twenty-server/src/engine/metadata-modules/mcp-server/mcp-server.service.ts:405",
+   "WebhookService.normalizeTargetUrl packages/twenty-server/src/engine/metadata-modules/webhook/webhook.service.ts:32"
+  ],
+  [
+   "MetadataApiClient.assertResponseIsSuccessful packages/twenty-client-sdk/src/metadata/generated/index.ts:471",
+   "TwentyGeneratedClient.assertResponseIsSuccessful packages/twenty-client-sdk/src/generate/twenty-client-template.ts:435"
+  ],
+  [
+   "MetadataApiClient.getFetchImplementationOrThrow packages/twenty-client-sdk/src/metadata/generated/index.ts:444",
+   "TwentyGeneratedClient.getFetchImplementationOrThrow packages/twenty-client-sdk/src/generate/twenty-client-template.ts:408"
+  ],
+  [
+   "MetadataApiClient.resolveHeaders packages/twenty-client-sdk/src/metadata/generated/index.ts:455",
+   "TwentyGeneratedClient.resolveHeaders packages/twenty-client-sdk/src/generate/twenty-client-template.ts:419"
+  ],
+  [
+   "MetadataApiClient.shouldRefreshToken packages/twenty-client-sdk/src/metadata/generated/index.ts:463",
+   "TwentyGeneratedClient.shouldRefreshToken packages/twenty-client-sdk/src/generate/twenty-client-template.ts:427"
+  ],
+  [
+   "ObjectPermissionService.getFlatApplicationForWorkspace packages/twenty-server/src/engine/metadata-modules/object-permission/object-permission.service.ts:333",
+   "RelatedRecordPathService.findWorkspaceCustomFlatApplication packages/twenty-server/src/engine/metadata-modules/related-record-path/related-record-path.service.ts:65"
+  ],
+  [
+   "On packages/twenty-server/src/engine/metadata-modules/front-component/constants/seed-project/list-companies/index.mjs:1",
+   "extractCssText packages/twenty-shared/src/front-component-build/internal/jsx-runtime/utils/extract-css-text.ts:1"
+  ],
+  [
+   "RebuildApplicationDefaultDepsCommand.parseWorkspaceId packages/twenty-server/src/database/commands/rebuild-application-default-deps.command.ts:35",
+   "UpgradeCommand.parseWorkspaceId packages/twenty-server/src/database/commands/upgrade-version-command/upgrade.command.ts:76"
+  ],
+  [
+   "RecomputeRolesPermissionsWithCreateKeysCommand.runOnWorkspace packages/twenty-server/src/database/commands/upgrade-version-command/2-57/2-57-workspace-command-1794045345000-recompute-roles-permissions-with-create-keys.command.ts:23",
+   "RecomputeRolesPermissionsWithFieldListsCommand.runOnWorkspace packages/twenty-server/src/database/commands/upgrade-version-command/2-57/2-57-workspace-command-1794163150000-recompute-roles-permissions-with-field-lists.command.ts:23"
+  ],
+  [
+   "RowLevelPermissionPredicateGroupService.hasRowLevelPermissionFeature packages/twenty-server/src/engine/metadata-modules/row-level-permission-predicate/services/row-level-permission-predicate-group.service.ts:117",
+   "RowLevelPermissionPredicateService.hasRowLevelPermissionFeature packages/twenty-server/src/engine/metadata-modules/row-level-permission-predicate/services/row-level-permission-predicate.service.ts:515"
+  ],
+  [
+   "UpgradeCommand.parseWorkspaceCountLimit packages/twenty-server/src/database/commands/upgrade-version-command/upgrade.command.ts:100",
+   "WorkspaceCommandRunner.parseWorkspaceCountLimit packages/twenty-server/src/database/commands/command-runners/workspace.command-runner.ts:75"
+  ],
+  [
+   "WorkflowDatabaseEventTriggerListener.enrichDeletedEvent packages/twenty-server/src/modules/workflow/workflow-trigger/automated-trigger/listeners/workflow-database-event-trigger.listener.ts:214",
+   "WorkflowDatabaseEventTriggerListener.enrichDestroyedEvent packages/twenty-server/src/modules/workflow/workflow-trigger/automated-trigger/listeners/workflow-database-event-trigger.listener.ts:236"
   ],
   [
    "applySpringStep packages/twenty-website/src/platform/visuals/halftone-studio/engine/interaction-state.ts:64",
@@ -325,6 +468,10 @@
   [
    "belongsToTwentyStandardApp packages/twenty-server/src/engine/metadata-modules/utils/belongs-to-twenty-standard-app.util.ts:4",
    "isCallerTwentyStandardApp packages/twenty-server/src/engine/metadata-modules/utils/is-caller-twenty-standard-app.util.ts:4"
+  ],
+  [
+   "bigintColumnTransformer.from packages/twenty-server/src/engine/core-modules/billing/utils/bigint-column-transformer.util.ts:6",
+   "toNumber packages/twenty-server/src/engine/core-modules/application/application-monitoring/utils/map-application-monitoring-rows.util.ts:14"
   ],
   [
    "buildFailedTranscriptMarker packages/twenty-apps/public/call-recorder/src/logic-functions/domain/build-failed-transcript-marker.util.ts:3",
@@ -471,6 +618,10 @@
    "formatStepFailureMessage packages/twenty-apps/public/companion/src/logic-functions/utils/buildStepFailure.ts:3"
   ],
   [
+   "fromFlatObjectPermissionToObjectPermissionDto packages/twenty-server/src/engine/metadata-modules/object-permission/utils/from-flat-object-permission-to-object-permission-dto.util.ts:4",
+   "toObjectPermissionSummary packages/twenty-server/src/engine/metadata-modules/role/tools/utils/to-role-summary.util.ts:11"
+  ],
+  [
    "fullName packages/twenty-apps/public/companion/src/logic-functions/flows/utils/getRecordingParticipants.ts:46",
    "joinFullName packages/twenty-front/src/modules/object-record/record-field/ui/meta-types/input/utils/joinFullName.ts:3"
   ],
@@ -493,6 +644,10 @@
   [
    "getFieldFromPath packages/twenty-client-sdk/src/generate/genql/runtime/generateGraphqlOperation.ts:181",
    "getFieldFromPath packages/twenty-client-sdk/src/metadata/generated/runtime/generateGraphqlOperation.ts:182"
+  ],
+  [
+   "getFieldId packages/twenty-server/src/engine/workspace-manager/dev-seeder/core/utils/get-page-layout-widget-data-seeds-v2.util.ts:19",
+   "getFieldId packages/twenty-server/src/engine/workspace-manager/dev-seeder/core/utils/get-page-layout-widget-data-seeds.util.ts:96"
   ],
   [
    "getImagePreviewZoom packages/twenty-website/src/platform/visuals/halftone-studio/engine/footprint.ts:82",
@@ -525,6 +680,14 @@
   [
    "getRectArea packages/twenty-website/src/platform/visuals/halftone-studio/engine/footprint.ts:59",
    "getRectArea packages/twenty-website/src/platform/visuals/halftone/create-band-session.ts:66"
+  ],
+  [
+   "getSelectedCoreAgentRowIds packages/twenty-front/src/modules/object-core/agents/utils/getSelectedCoreAgentRowIds.ts:5",
+   "getSelectedCoreWorkflowRowIds packages/twenty-front/src/modules/object-core/workflows/utils/getSelectedCoreWorkflowRowIds.ts:7"
+  ],
+  [
+   "getSession packages/twenty-apps/public/companion/src/logic-functions/flows/utils/createDesktopRecordingUpload.ts:29",
+   "getSession packages/twenty-apps/public/companion/src/logic-functions/flows/utils/failDesktopRecordingCapture.ts:22"
   ],
   [
    "getSessionId packages/twenty-apps/public/companion/src/logic-functions/flows/utils/createDesktopRecordingUpload.ts:17",
@@ -567,6 +730,10 @@
    "getWorkspaceSchemaName packages/twenty-server/src/engine/workspace-datasource/utils/get-workspace-schema-name.util.ts:3"
   ],
   [
+   "handleWorkflowQueryValidationException packages/twenty-server/src/engine/core-modules/workflow/filters/workflow-query-validation-graphql-api-exception.filter.ts:11",
+   "workflowQueryValidationGraphqlApiExceptionHandler packages/twenty-server/src/modules/workflow/common/utils/workflow-query-validation-graphql-api-exception-handler.util.ts:9"
+  ],
+  [
    "hasAuthenticationErrorInGraphqlPayload packages/twenty-client-sdk/src/generate/twenty-client-template.ts:137",
    "hasAuthenticationErrorInGraphqlPayload packages/twenty-client-sdk/src/metadata/generated/index.ts:176"
   ],
@@ -591,24 +758,56 @@
    "isObjectMetadataEligibleAsRelationTarget packages/twenty-front/src/modules/object-metadata/utils/isObjectMetadataEligibleAsRelationTarget.ts:4"
   ],
   [
+   "isAndFilter packages/twenty-front/src/modules/object-record/record-filter/utils/isRecordMatchingFilter.ts:64",
+   "isAndFilter packages/twenty-server/src/engine/permissions/utils/is-record-matching-filter.util.ts:62"
+  ],
+  [
+   "isChartConfiguration packages/twenty-front/src/modules/side-panel/pages/page-layout/components/dropdown-content/ChartDateGranularitySelectionDropdownContent.tsx:53",
+   "isWidgetConfigurationOfTypeGraph packages/twenty-front/src/modules/side-panel/pages/page-layout/utils/isWidgetConfigurationOfTypeGraph.ts:9"
+  ],
+  [
+   "isCompositeFlatFieldMetadata packages/twenty-server/src/engine/metadata-modules/flat-field-metadata/utils/is-composite-flat-field-metadata.util.ts:9",
+   "isCompositeUniversalFlatFieldMetadata packages/twenty-server/src/engine/metadata-modules/flat-field-metadata/utils/is-composite-flat-field-metadata.util.ts:14"
+  ],
+  [
    "isDigitsOnly packages/twenty-server/src/engine/core-modules/logic-function/logic-function-drivers/constants/executor/outbound-host-guard.mjs:93",
    "isNumericCursor packages/twenty-server/src/modules/messaging/message-import-manager/utils/is-sync-cursor-newer.util.ts:1"
+  ],
+  [
+   "isEnumFlatFieldMetadata packages/twenty-server/src/engine/metadata-modules/flat-field-metadata/utils/is-enum-flat-field-metadata.util.ts:9",
+   "isEnumUniversalFlatFieldMetadata packages/twenty-server/src/engine/metadata-modules/flat-field-metadata/utils/is-enum-flat-field-metadata.util.ts:14"
+  ],
+  [
+   "isFieldMetadataEntityOfType packages/twenty-server/src/engine/utils/is-field-metadata-of-type.util.ts:5",
+   "isFlatFieldMetadataOfType packages/twenty-server/src/engine/metadata-modules/flat-field-metadata/utils/is-flat-field-metadata-of-type.util.ts:6"
   ],
   [
    "isHttpsUrl packages/twenty-front/src/modules/settings/applications/utils/getConnectionCheckBanner.ts:19",
    "isHttpsUrl packages/twenty-front/src/modules/settings/mcp/utils/mcpSetup.ts:8"
   ],
   [
-   "isMorphOrRelationFieldMetadataType packages/twenty-server/src/database/commands/upgrade-version-command/2-19/2-19-workspace-command-1783100000000-backfill-deterministic-field-universal-identifiers.command.ts:86",
-   "isMorphOrRelationFieldMetadataType packages/twenty-server/src/engine/utils/is-morph-or-relation-field-metadata-type.util.ts:7"
+   "isImplicitAndFilter packages/twenty-front/src/modules/object-record/record-filter/utils/isRecordMatchingFilter.ts:68",
+   "isImplicitAndFilter packages/twenty-server/src/engine/permissions/utils/is-record-matching-filter.util.ts:66"
+  ],
+  [
+   "isLicensedResourceCreditItem packages/twenty-server/src/engine/core-modules/billing/billing.validate.ts:14",
+   "isResourceCreditSubscriptionItem packages/twenty-front/src/modules/workspace/utils/isResourceCreditSubscriptionItem.ts:10"
   ],
   [
    "isNewer packages/twenty-apps/public/last-contact/src/utils/update-person-last-contact.ts:38",
    "isNewer packages/twenty-apps/public/last-contact/src/utils/update-related-last-contact.ts:24"
   ],
   [
+   "isNotFilter packages/twenty-front/src/modules/object-record/record-filter/utils/isRecordMatchingFilter.ts:96",
+   "isNotFilter packages/twenty-server/src/engine/permissions/utils/is-record-matching-filter.util.ts:73"
+  ],
+  [
    "isNumberValue packages/twenty-front-component-renderer/src/__stories__/shared/front-components/event-log.tsx:58",
    "isValidNumberPosition packages/twenty-server/src/engine/api/graphql/workspace-schema-builder/graphql-types/scalars/position.scalar.ts:10"
+  ],
+  [
+   "isOrFilter packages/twenty-front/src/modules/object-record/record-filter/utils/isRecordMatchingFilter.ts:92",
+   "isOrFilter packages/twenty-server/src/engine/permissions/utils/is-record-matching-filter.util.ts:69"
   ],
   [
    "isRecallServerError packages/twenty-apps/public/call-recorder/src/logic-functions/recall-api/recall-api-retry-policy.util.ts:11",
@@ -685,6 +884,10 @@
   [
    "selectRecallTranscriptArtifact packages/twenty-apps/public/call-recorder/src/logic-functions/flows/import-call-recording-transcript.util.ts:270",
    "selectRecallTranscriptArtifact packages/twenty-apps/public/companion/src/logic-functions/flows/utils/importCallRecordingTranscript.ts:163"
+  ],
+  [
+   "shouldGenerateFieldOutput packages/twenty-front/src/modules/workflow/workflow-variables/utils/generate/generateRecordEventOutputSchema.ts:27",
+   "shouldGenerateFieldOutput packages/twenty-front/src/modules/workflow/workflow-variables/utils/generate/generateRecordOutputSchema.ts:26"
   ],
   [
    "stripIpv6Brackets packages/twenty-server/src/engine/core-modules/logic-function/logic-function-drivers/constants/executor/egress-relay.mjs:27",

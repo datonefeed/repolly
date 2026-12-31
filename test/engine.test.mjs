@@ -152,11 +152,7 @@ test('is not certain about whoever waits for something that is no promise', () =
   assert.equal(verdict('logsParams', 'logsParamsLater'), 'no', 'one logs the promise')
   assert.equal(verdict('putAway', 'putAside'), 'certain', 'written the same, letter for letter')
   assert.equal(verdict('shoutedNames', 'loudNames'), 'certain', 'neither of them waits')
-  assert.equal(
-    verdict('answeredOrNot', 'answeredOrNone'),
-    'no',
-    'only one of them catches what comes later',
-  )
+  assert.equal(verdict('answeredOrNot', 'answeredOrNone'), 'no', 'only one of them catches what comes later')
   assert.equal(verdict('wrappedId', 'idWrapped'), 'maybe', 'the promise is around the id, or in it')
   assert.notEqual(verdict('loudlyAsked', 'askedLoudly'), 'certain')
 })

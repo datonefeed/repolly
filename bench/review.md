@@ -1,6 +1,6 @@
 # Read one by one
 
-`npm run bench:doubt` asks every flock 20,000 more questions. None of the 3,276 flocks of 0.2.0 fell apart. One of them only differs in the last digits, and one took too long to finish. Of the 3,146 that 0.1.0 had found three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not.
+`npm run bench:doubt` asks every flock 20,000 more questions. One of the 4,244 flocks of 0.4.0 fell apart, over a sum of eight million million: 7943282347240 for one and 7943282347243 for the other, because they add in another order. We let that pass. Of the 3,276 flocks of 0.2.0 none did. Of the 3,146 that 0.1.0 had found three fell apart: over a point whose height is `NaN`, over [an error with a property called `json`](https://github.com/datonefeed/repolly/issues/11), and over 659706316958623.25, which `toFixed(1)` rounds up and `String` does not.
 
 That finds a wrong flock only if some question can find it, so it says little about the kinds of question that nobody thought of. Reading does.
 

@@ -95,6 +95,16 @@
    "trimRemoved packages/conformance/src/timeline/grammar/reference.ts:92"
   ],
   [
+   "buildResult.xy packages/diagram-wardley/src/v12-specs/adapter.ts:20",
+   "centre packages/core/src/layout/swimlane/selfLoops.ts:66",
+   "copy packages/layout-tala/src/shape/fit.ts:81",
+   "copyPoint packages/layout-tala/src/geo/point.ts:25",
+   "point packages/conformance/src/tala/graphjson/deserialize.ts:140",
+   "point packages/conformance/src/wardley/v12.ts:107",
+   "pointOf packages/conformance/src/tala/graphjson/serialize.ts:176",
+   "wardleyV13Snapshot.xy packages/conformance/src/wardley/v13.ts:13"
+  ],
+  [
    "loopsNonNilEquals packages/layout-tala/src/loops/geometry.ts:12",
    "nonNilEquals packages/layout-tala/src/layoutgraph/segment-crossing.ts:20",
    "nonNilEquals packages/layout-tala/src/placement/optimizer-spatial-index.ts:331",
@@ -115,12 +125,13 @@
    "parserTokens packages/conformance/src/wardley/grammar/wardley-grammar.ts:62"
   ],
   [
-   "centre packages/core/src/layout/swimlane/selfLoops.ts:66",
-   "copy packages/layout-tala/src/shape/fit.ts:81",
-   "copyPoint packages/layout-tala/src/geo/point.ts:25",
-   "point packages/conformance/src/tala/graphjson/deserialize.ts:140",
-   "point packages/conformance/src/wardley/v12.ts:107",
-   "pointOf packages/conformance/src/tala/graphjson/serialize.ts:176"
+   "expectNoErrorsOrAlternatives packages/diagram-architecture/src/v12-specs/adapter.ts:239",
+   "expectNoErrorsOrAlternatives packages/diagram-packet/src/v12-specs/adapter.ts:142",
+   "expectNoErrorsOrAlternatives packages/diagram-pie/src/v12-specs/adapter.ts:138",
+   "expectNoErrorsOrAlternatives packages/diagram-radar/src/v12-specs/adapter.ts:169",
+   "expectNoErrorsOrAlternatives packages/diagram-railroad/src/v12-specs/adapter.ts:215",
+   "expectNoErrorsOrAlternatives packages/diagram-treemap/src/v12-specs/adapter.ts:122",
+   "expectNoErrorsOrAlternatives packages/diagram-treeview/src/v12-specs/adapter.ts:280"
   ],
   [
    "finite packages/layout-tala/src/layoutgraph/transaction-overlaps.ts:44",
@@ -129,6 +140,13 @@
    "isFinite packages/layout-tala/src/packing/routed-container-geometry.ts:57",
    "isFiniteResultNumber packages/layout-tala/src/adapter/result-validate.ts:257",
    "optimizerIndexFinite packages/layout-tala/src/placement/optimizer-spatial-index.ts:336"
+  ],
+  [
+   "across packages/core/src/layout/swimlane/selfLoops.ts:77",
+   "across packages/diagram-mindmap/src/render/edges.ts:12",
+   "across packages/layout-elk/src/spread.ts:63",
+   "isHorizontalSide packages/core/src/layout/swimlane/direction/endpointClip.ts:222",
+   "resolveRenderedOrthogonalCrossings.sideIsHorizontal packages/core/src/layout/swimlane/direction/materializedGeometry.ts:2613"
   ],
   [
    "byCodeUnit packages/core/src/layout/swimlane/compare.ts:6",
@@ -171,12 +189,6 @@
    "rectOf packages/core/src/layout/layered/end-markers.ts:45",
    "rectOf packages/core/src/layout/swimlane/endLabels.ts:18",
    "rectOf packages/layout-tala/src/adapter/end-labels.ts:27"
-  ],
-  [
-   "across packages/core/src/layout/swimlane/selfLoops.ts:77",
-   "across packages/diagram-mindmap/src/render/edges.ts:12",
-   "across packages/layout-elk/src/spread.ts:63",
-   "isHorizontalSide packages/core/src/layout/swimlane/direction/endpointClip.ts:222"
   ],
   [
    "asJison packages/conformance/src/ishikawa/grammar/ishikawa-grammar.ts:31",
@@ -239,6 +251,12 @@
    "sideways packages/shared/src/layout/graph.ts:17"
   ],
   [
+   "halfEm.metrics packages/diagram-eventmodeling/src/layout/layout.fixtures.ts:14",
+   "halfEm.metrics packages/diagram-treemap/src/layout/fixtures.ts:37",
+   "halfEm.metrics packages/diagram-treeview/src/layout/fixtures.ts:23",
+   "styled.metrics packages/diagram-treeview/src/layout/fixtures.ts:36"
+  ],
+  [
    "isAnnotatorPart packages/diagram-zenuml/src/parser/lexer.ts:116",
    "isIdPart packages/diagram-railroad/src/parser/lexer.ts:67",
    "isJsonWordChar packages/core/src/parser-kit/json-fold.ts:25",
@@ -263,6 +281,21 @@
    "rectOf packages/layout-grid/src/grid.ts:102"
   ],
   [
+   "Box.addDisc packages/diagram-radar/src/layout/layout.ts:367",
+   "Box.circle packages/diagram-pie/src/layout/layout.ts:309",
+   "Box.disc packages/diagram-wardley/src/layout/geometry.ts:48"
+  ],
+  [
+   "ClassDB.cleanupLabel packages/diagram-class/src/v12-specs/adapter.ts:124",
+   "cleanupLabel packages/diagram-class/src/parser/tables.ts:220",
+   "trimColon packages/diagram-state/src/parser/names.ts:24"
+  ],
+  [
+   "RuleParser.id packages/shared/src/parser/rule-parser.ts:190",
+   "TreeViewParser.id packages/diagram-treeview/src/parser/parser.ts:304",
+   "VennParser.id packages/diagram-venn/src/parser/parser.ts:345"
+  ],
+  [
    "along packages/layout-tala/src/placement/compaction.ts:120",
    "alongOf packages/layout-tala/src/placement/gapreduction-between.ts:22",
    "channelCoordinate packages/layout-tala/src/routing/nudge-channels.ts:58"
@@ -273,9 +306,19 @@
    "xy packages/diagram-sequence/src/layout/metrics.ts:163"
   ],
   [
+   "baseName packages/dev/src/browser/explorer/tabs/profile.ts:125",
+   "harvest.base packages/conformance/src/cli/harvest-v12.ts:66",
+   "name packages/conformance/src/gitgraph/harvest.ts:40"
+  ],
+  [
    "blank packages/diagram-block/src/layout/layout.ts:586",
    "blank packages/diagram-usecase/src/layout/prepare.ts:683",
    "blank packages/shared/src/svg/graph.ts:24"
+  ],
+  [
+   "boxOf packages/core/src/layout/swimlane/terminalReattach.ts:20",
+   "rectOf packages/core/src/layout/swimlane/selfLoops.ts:75",
+   "sides packages/core/src/layout/swimlane/placeholderRoutes.ts:22"
   ],
   [
    "boxesOverlap packages/layout-tidy-tree/src/groups.ts:639",
@@ -283,14 +326,19 @@
    "hits packages/core/src/layout/swimlane/endLabels.ts:28"
   ],
   [
+   "classWords packages/conformance/src/kanban/symbols-capture.ts:45",
+   "classWords packages/conformance/src/kanban/v12.ts:60",
+   "classWords packages/conformance/src/mindmap/v12.ts:56"
+  ],
+  [
    "code tools/gen-config/src/theme-inventory.ts:66",
    "code tools/labels/src/render.ts:21",
    "keyword packages/diagram-usecase/src/parser/tables.ts:132"
   ],
   [
-   "expectNoErrorsOrAlternatives packages/diagram-railroad/src/v12-specs/adapter.ts:215",
-   "expectNoErrorsOrAlternatives packages/diagram-treemap/src/v12-specs/adapter.ts:122",
-   "expectNoErrorsOrAlternatives packages/diagram-treeview/src/v12-specs/adapter.ts:280"
+   "extents.nums packages/conformance/src/svg-props.ts:22",
+   "numbers packages/conformance/src/svg-props.ts:91",
+   "numbers packages/diagram-timeline/src/render/properties.fixtures.ts:84"
   ],
   [
    "firstAtLeast packages/core/src/layout/swimlane/orthogonalRouter/routedSegmentIndex.ts:2",
@@ -328,6 +376,16 @@
    "isNameStart packages/diagram-treeview/src/parser/lexer.ts:72"
   ],
   [
+   "isTrivia packages/diagram-er/src/facet/completions.ts:45",
+   "isTrivia packages/diagram-usecase/src/facet/completions.ts:53",
+   "statementBefore.isTrivia packages/diagram-quadrant/src/facet/completions.ts:51"
+  ],
+  [
+   "kb packages/bench/src/gates.ts:153",
+   "kb packages/bench/src/md.ts:12",
+   "kb packages/bench/src/size-budget.ts:200"
+  ],
+  [
    "labelLines packages/conformance/src/ascii/chart-checks.ts:6",
    "linesOf packages/conformance/src/ascii/sequence-structure.ts:115",
    "plainLines packages/diagram-packet/src/ascii/draw.ts:68"
@@ -336,6 +394,16 @@
    "limits packages/diagram-agentflow/src/plugin.ts:14",
    "limits packages/diagram-er/src/plugin.ts:13",
    "limits packages/diagram-flowchart/src/plugin.ts:13"
+  ],
+  [
+   "lineRunsWidth packages/diagram-treemap/src/layout/text.ts:348",
+   "lineWidth packages/core/src/svg/writer.ts:440",
+   "lineWidth packages/core/src/text/label.ts:614"
+  ],
+  [
+   "localTime.two packages/conformance/src/ascii/time-chart-checks.ts:22",
+   "pad packages/conformance/src/gantt/fuzz.ts:32",
+   "pad2 packages/dev/src/browser/explorer/tabs/console-panel.ts:31"
   ],
   [
    "orientation packages/layout-tala/src/quality/crossings.ts:94",
@@ -368,12 +436,76 @@
    "trim packages/conformance/src/venn/grammar/reference.ts:45"
   ],
   [
+   "Box.rect packages/diagram-railroad/src/layout/geometry.ts:55",
+   "RectUnion.rect packages/shared/src/layout/bounds.ts:29"
+  ],
+  [
+   "ClassLexer.sourceEnd packages/diagram-class/src/parser/lexer.ts:176",
+   "TableLexer.sourceEnd packages/shared/src/parser/table.ts:395"
+  ],
+  [
+   "ClassLexer.sourceStart packages/diagram-class/src/parser/lexer.ts:169",
+   "TableLexer.sourceStart packages/shared/src/parser/table.ts:388"
+  ],
+  [
+   "ClassLexer.trivia packages/diagram-class/src/parser/lexer.ts:183",
+   "TableLexer.trivia packages/shared/src/parser/table.ts:402"
+  ],
+  [
+   "ErDB.getClasses packages/diagram-er/src/v12-specs/adapter.ts:101",
+   "RequirementDB.getClasses packages/diagram-requirement/src/v12-specs/adapter.ts:102"
+  ],
+  [
+   "ExactSliceSnapshot.restore packages/layout-tala/src/packing/combine-edge.ts:28",
+   "restoreSlice packages/layout-tala/src/routing/snapshot.ts:44"
+  ],
+  [
+   "ExistingOverlapSet.indexOf packages/layout-tala/src/layoutgraph/existing-overlaps.ts:31",
+   "SnapshotSlots.slotOf packages/layout-tala/src/layoutgraph/snapshot-slots.ts:104"
+  ],
+  [
+   "FlowParserBase.lineOf packages/shared/src/parser/flow-parser-base.ts:377",
+   "TreeParser.lineOf packages/shared/src/parser/tree-parser.ts:312"
+  ],
+  [
+   "GanttLexer.charEnd packages/diagram-gantt/src/parser/lexer.ts:232",
+   "TimelineLexer.charEnd packages/diagram-timeline/src/parser/lexer.ts:139"
+  ],
+  [
+   "GanttLexer.keyword packages/diagram-gantt/src/parser/lexer.ts:244",
+   "VennLexer.keyword packages/diagram-venn/src/parser/lexer.ts:208"
+  ],
+  [
+   "GanttParser.breaksIn packages/diagram-gantt/src/parser/parser.ts:427",
+   "TimelineParser.breaksIn packages/diagram-timeline/src/parser/parser.ts:265"
+  ],
+  [
+   "MentionIds.next packages/diagram-c4/src/parser/mention-ids.ts:12",
+   "NameIds.bump packages/diagram-requirement/src/parser/ids.ts:19"
+  ],
+  [
+   "PacketParser.span packages/diagram-packet/src/parser/parser.ts:182",
+   "RailroadParser.span packages/diagram-railroad/src/parser/parser.ts:211"
+  ],
+  [
+   "RectUnion.add packages/shared/src/layout/bounds.ts:23",
+   "includeRect packages/diagram-block/src/layout/layout.ts:614"
+  ],
+  [
+   "RuleLexer.brace packages/shared/src/parser/rule-lexer.ts:399",
+   "UsecaseLexer.brace packages/diagram-usecase/src/parser/lexer.ts:711"
+  ],
+  [
    "addToGroup packages/layout-tala/src/labeling/shared-segments.ts:63",
    "append packages/layout-tala/src/quality/shared-segments.ts:23"
   ],
   [
    "along packages/layout-grid/src/labels.ts:51",
    "pointAtParam packages/layout-elk/src/straighten.ts:155"
+  ],
+  [
+   "anchorLabelsToPolyline.clamp packages/core/src/layout/swimlane/direction/labelAnchoring.ts:352",
+   "clamp packages/layout-tala/src/adapter/box-ends.ts:64"
   ],
   [
    "applyEdits packages/conformance/src/text-edits.ts:16",
@@ -400,6 +532,10 @@
    "assert tools/release/src/rehearse-helpers.ts:39"
   ],
   [
+   "assignCoordinates.mean packages/core/src/layout/swimlane/phase4.coordinates.ts:515",
+   "mean packages/dev/src/browser/explorer/tabs/profile.ts:90"
+  ],
+  [
    "atLineStart packages/diagram-json/src/parser/yaml-lexer.ts:291",
    "atLineStart packages/shared/src/parser/facet.ts:187"
   ],
@@ -416,10 +552,6 @@
    "traversalDirectionValid packages/layout-tala/src/placement/axis.ts:50"
   ],
   [
-   "baseName packages/dev/src/browser/explorer/tabs/profile.ts:125",
-   "name packages/conformance/src/gitgraph/harvest.ts:40"
-  ],
-  [
    "bothBeyond packages/layout-tala/src/layoutgraph/node-geometry.ts:265",
    "rangeOutside packages/layout-tala/src/layoutgraph/segment-crossing.ts:45"
   ],
@@ -428,16 +560,24 @@
    "bottom packages/layout-tidy-tree/src/algorithm.ts:73"
   ],
   [
+   "boundsOf packages/core/src/layout/swimlane/selfLoops.ts:128",
+   "resolveRenderedOrthogonalCrossings.extentOf packages/core/src/layout/swimlane/direction/materializedGeometry.ts:2433"
+  ],
+  [
    "boxCenter packages/layout-tala/src/shape/trace.ts:48",
    "center packages/layout-tala/src/layoutgraph/node-geometry.ts:54"
+  ],
+  [
+   "boxContains packages/layout-tala/src/packing/routed-container-geometry.ts:90",
+   "containsPointOnBox packages/layout-tala/src/layoutgraph/node-routing.ts:39"
   ],
   [
    "boxInterval packages/layout-tala/src/routing/labeled-lanes-paint.ts:44",
    "corridorSideRange packages/layout-tala/src/routing/hierarchy-corridors.ts:147"
   ],
   [
-   "boxOf packages/core/src/layout/swimlane/terminalReattach.ts:20",
-   "sides packages/core/src/layout/swimlane/placeholderRoutes.ts:22"
+   "boxOverlapCount packages/layout-tala/src/quality/labels.ts:112",
+   "nodeOverlapCount packages/layout-tala/src/quality/labels.ts:82"
   ],
   [
    "boxOverlaps packages/conformance/src/agentflow/ascii/checks.ts:14",
@@ -480,6 +620,10 @@
    "cy packages/diagram-c4/src/layout/route.ts:76"
   ],
   [
+   "channelInputTooLarge packages/layout-tala/src/routing/nudge-channels.ts:35",
+   "shortcutInputTooLarge packages/layout-tala/src/routing/shortcut-routes.ts:63"
+  ],
+  [
    "checkGroup packages/layout-tidy-tree/src/check.ts:11",
    "validateGroup packages/layout-grid/src/check.ts:11"
   ],
@@ -498,14 +642,6 @@
   [
    "classNames packages/diagram-usecase/src/v12-specs/layout-data.ts:26",
    "classes packages/diagram-gantt/src/render/render.ts:191"
-  ],
-  [
-   "classWords packages/conformance/src/kanban/symbols-capture.ts:45",
-   "classWords packages/conformance/src/mindmap/v12.ts:56"
-  ],
-  [
-   "cleanupLabel packages/diagram-class/src/parser/tables.ts:220",
-   "trimColon packages/diagram-state/src/parser/names.ts:24"
   ],
   [
    "closedIntervalsOverlap packages/layout-tala/src/layoutgraph/node-geometry.ts:199",
@@ -564,6 +700,10 @@
    "distance packages/diagram-architecture/src/render/edges.ts:201"
   ],
   [
+   "done tools/ci/review-pr-vetting-run.ts:22",
+   "runPost.done tools/ci/review-pr-run.ts:179"
+  ],
+  [
    "drawnText packages/diagram-railroad/src/layout/text.ts:18",
    "oneLine packages/diagram-railroad/src/layout/text.ts:37"
   ],
@@ -612,12 +752,24 @@
    "pt packages/diagram-railroad/src/layout/invariants.ts:58"
   ],
   [
+   "fork.outline packages/shared/src/shapes/extended.ts:221",
+   "rectPolygon packages/shared/src/layout/symbol-end.ts:26"
+  ],
+  [
    "generatedId packages/conformance/src/usecase/symbols-capture.ts:33",
    "generatedId packages/diagram-usecase/src/parser/text.ts:50"
   ],
   [
    "grow packages/core/src/layout/tree/tree.ts:270",
    "mergeRect packages/layout-tidy-tree/src/groups.ts:86"
+  ],
+  [
+   "hasFixedOutsideLabel packages/layout-tala/src/packing/score.ts:164",
+   "hasTrimOutsideLabel packages/layout-tala/src/packing/combine.ts:231"
+  ],
+  [
+   "hasLoopOffsets packages/layout-tala/src/quality/inspection-geometry.ts:24",
+   "hasLoops packages/layout-tala/src/layoutgraph/node-overlap.ts:101"
   ],
   [
    "hash packages/core/src/text/font-tables.ts:166",
@@ -630,6 +782,10 @@
   [
    "highlighted packages/language-service-codemirror/src/language.ts:31",
    "highlighted packages/language-service-monaco/src/highlighters.ts:29"
+  ],
+  [
+   "idEscaper.hex packages/core/src/parser-kit/support.ts:23",
+   "idEscaper.hex packages/shared/src/parser/support.ts:34"
   ],
   [
    "inside packages/diagram-xychart/src/facet/hover.ts:21",
@@ -656,8 +812,16 @@
    "isBoxRun packages/diagram-treemap/src/layout/text.ts:263"
   ],
   [
+   "isDiamond packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:33",
+   "routeEdgesOrthogonal.isDiamondNode packages/core/src/layout/swimlane/orthogonalRouter/router.ts:607"
+  ],
+  [
    "isDigit packages/core/src/parser-kit/word-space.ts:22",
    "isDigit packages/diagram-gantt/src/parser/lexer.ts:86"
+  ],
+  [
+   "isException packages/layout-tala/src/placement/optimizer-spatial-index.ts:318",
+   "isExceptionStepped packages/layout-tala/src/placement/optimization-guard.ts:135"
   ],
   [
    "isLineBreak packages/diagram-kanban/src/parser/text.ts:31",
@@ -668,8 +832,12 @@
    "markdownName packages/diagram-treeview/src/parser/convert.ts:61"
   ],
   [
-   "isTrivia packages/diagram-er/src/facet/completions.ts:45",
-   "isTrivia packages/diagram-usecase/src/facet/completions.ts:53"
+   "isStrings tools/gen-grammar/src/generate.ts:43",
+   "upstreamOf.strings tools/release/src/licenses.ts:98"
+  ],
+  [
+   "isTrivia packages/diagram-requirement/src/facet/completions.ts:39",
+   "sourceName.skip packages/diagram-sankey/src/facet/tables.ts:49"
   ],
   [
    "isVertical packages/core/src/layout/layered/compound-layer.ts:35",
@@ -680,12 +848,12 @@
    "zeroSpacing packages/layout-tala/src/layoutgraph/node-overlap.ts:26"
   ],
   [
-   "kb packages/bench/src/gates.ts:153",
-   "kb packages/bench/src/size-budget.ts:200"
-  ],
-  [
    "key packages/conformance/src/tala/harness/ovg-case.ts:57",
    "key packages/conformance/src/tala/harness/route-search-case.ts:102"
+  ],
+  [
+   "labelsCheck.fold packages/conformance/src/ascii/c4-properties.ts:399",
+   "plain packages/conformance/src/eventmodeling/v12.ts:68"
   ],
   [
    "lastPoint packages/layout-tala/src/routing/standalone-route-guard-reorder.ts:87",
@@ -694,10 +862,6 @@
   [
    "lineBefore packages/shared/src/parser/facet.ts:168",
    "lineText packages/diagram-architecture/src/facet/completions.ts:42"
-  ],
-  [
-   "lineRunsWidth packages/diagram-treemap/src/layout/text.ts:348",
-   "lineWidth packages/core/src/svg/writer.ts:440"
   ],
   [
    "linesOf packages/conformance/src/ascii/c4-properties.ts:115",
@@ -720,16 +884,24 @@
    "shiftRange packages/mermaid-base/src/block-pass.ts:75"
   ],
   [
+   "near packages/shared/src/testing/layout-invariants.ts:15",
+   "packetLayoutViolations.near packages/diagram-packet/src/layout/invariants.ts:18"
+  ],
+  [
+   "newNodeEdgeLengthScorer packages/layout-tala/src/placementcost/edge-length-scorer.ts:62",
+   "newNodeEdgeLengthSweepScorer packages/layout-tala/src/placementcost/edge-length-scorer.ts:73"
+  ],
+  [
    "nextLine packages/core/src/preprocess/frontmatter.ts:63",
    "skipCrLf packages/core/src/parser-kit/source-view.ts:378"
   ],
   [
-   "numbers packages/conformance/src/svg-props.ts:91",
-   "numbers packages/diagram-timeline/src/render/properties.fixtures.ts:84"
-  ],
-  [
    "on packages/core/src/layout/layered/ports.ts:171",
    "portPoint packages/diagram-json/src/layout/alias-route.ts:61"
+  ],
+  [
+   "onSide.within packages/diagram-architecture/src/layout/invariants.ts:39",
+   "within packages/core/src/layout/swimlane/terminalReattach.ts:25"
   ],
   [
    "op packages/diagram-railroad/src/facet/completions.ts:41",
@@ -744,6 +916,10 @@
    "spans packages/layout-tala/src/routing/route.ts:45"
   ],
   [
+   "orientation packages/layout-tala/src/hierarchy/compound-order.ts:218",
+   "segmentsCrossStrict.side packages/layout-elk/src/straighten.ts:130"
+  ],
+  [
    "overlaps packages/core/src/layout/validate.ts:21",
    "overlaps packages/diagram-usecase/src/layout/invariants.ts:15"
   ],
@@ -754,10 +930,6 @@
   [
    "ownWeight packages/diagram-treemap/src/layout/tiles.ts:129",
    "ticksOf packages/diagram-radar/src/layout/layout.ts:229"
-  ],
-  [
-   "pad packages/conformance/src/gantt/fuzz.ts:32",
-   "pad2 packages/dev/src/browser/explorer/tabs/console-panel.ts:31"
   ],
   [
    "pathPoints packages/diagram-railroad/src/layout/geometry.ts:35",
@@ -772,10 +944,6 @@
    "plainText packages/diagram-railroad/src/layout/text.ts:47"
   ],
   [
-   "plainText packages/diagram-packet/src/layout/layout.ts:267",
-   "textOf packages/conformance/src/ascii/expected.ts:10"
-  ],
-  [
    "plural packages/diagram-gitgraph/src/facet/hover.ts:16",
    "plural packages/diagram-ishikawa/src/facet/hover.ts:18"
   ],
@@ -786,6 +954,10 @@
   [
    "posix packages/dev/src/explorer.ts:73",
    "toPosix tools/workspace/cdn-esbuild.ts:43"
+  ],
+  [
+   "queueCapPath packages/diagram-zenuml/src/render/icons/participants.ts:103",
+   "queueRim packages/shared/src/shapes/kit.ts:545"
   ],
   [
    "quoted packages/diagram-xychart/src/config.ts:75",
@@ -806,6 +978,10 @@
   [
    "rectOf packages/diagram-c4/src/beta/scene.ts:43",
    "topLeft packages/diagram-eventmodeling/src/layout/swimlane.ts:87"
+  ],
+  [
+   "resolveRenderedOrthogonalCrossings.pathLength packages/core/src/layout/swimlane/direction/materializedGeometry.ts:2560",
+   "shortcutLength packages/layout-tala/src/routing/shortcut-routes-geometry.ts:51"
   ],
   [
    "resolved packages/diagram-gantt/src/layout/chart.ts:12",
@@ -964,15 +1140,16 @@
    "clamp packages/layout-tala/src/adapter/box-ends.ts:64"
   ],
   [
+   "near packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:35",
+   "near packages/diagram-treeview/src/layout/invariants.ts:35",
+   "near packages/diagram-xychart/src/layout/invariants.ts:43",
+   "near packages/shared/src/testing/layout-invariants.ts:15"
+  ],
+  [
    "parserTokens packages/conformance/src/architecture/grammar/architecture-grammar.ts:51",
    "parserTokens packages/conformance/src/c4beta/grammar/c4beta-grammar.ts:51",
    "parserTokens packages/conformance/src/eventmodeling/grammar/eventmodeling-grammar.ts:110",
    "parserTokens packages/conformance/src/json/grammar/json-grammar.ts:28"
-  ],
-  [
-   "check packages/core/src/layout/compass/compass.ts:71",
-   "check packages/core/src/layout/swimlane/adapter.ts:27",
-   "check packages/core/src/layout/tree/tree.ts:43"
   ],
   [
    "contains packages/diagram-c4/src/layout/pairs.ts:121",
@@ -998,11 +1175,6 @@
    "lex packages/diagram-c4/src/beta/lexer.ts:81",
    "lex packages/diagram-json/src/parser/lexer.ts:345",
    "lex packages/diagram-zenuml/src/parser/lexer.ts:497"
-  ],
-  [
-   "near packages/core/src/layout/swimlane/direction/terminalLegAlignment.ts:35",
-   "near packages/diagram-treeview/src/layout/invariants.ts:35",
-   "near packages/shared/src/testing/layout-invariants.ts:15"
   ],
   [
    "overlaps packages/core/src/layout/validate.ts:21",

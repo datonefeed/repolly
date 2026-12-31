@@ -1,6 +1,11 @@
 {
  "flocks": [
   [
+   "AsyncWebAssemblyGenerator.getSize lib/wasm/AsyncWebAssemblyGenerator.js:57",
+   "WebAssemblyGenerator.getSize lib/wasm-sync/WebAssemblyGenerator.js:452",
+   "WebManifestGenerator.getSize lib/asset/WebManifestGenerator.js:91"
+  ],
+  [
    "escapeAttrChar lib/dependencies/html/HtmlInlineHtmlDependency.js:37",
    "escapeAttrChar lib/dependencies/html/HtmlInlineStyleDependency.js:40",
    "escapeFragmentAttributeChar lib/html/HtmlGenerator.js:612"
@@ -19,6 +24,74 @@
    "quoteMeta lib/devtool/SourceMapDevToolPlugin.js:224",
    "quoteMeta lib/optimize/RealContentHashPlugin.js:155",
    "quoteMeta tooling/generate-types.js:292"
+  ],
+  [
+   "AMDDefineDependencyParserPlugin.processContext lib/dependencies/amd/AMDDefineDependencyParserPlugin.js:283",
+   "AMDRequireDependenciesBlockParserPlugin.processContext lib/dependencies/amd/AMDRequireDependenciesBlockParserPlugin.js:330"
+  ],
+  [
+   "AssetBytesGenerator.generateError lib/asset/AssetBytesGenerator.js:123",
+   "AssetSourceGenerator.generateError lib/asset/AssetSourceGenerator.js:184"
+  ],
+  [
+   "AssetBytesGenerator.getSize lib/asset/AssetBytesGenerator.js:195",
+   "AssetSourceGenerator.getSize lib/asset/AssetSourceGenerator.js:256"
+  ],
+  [
+   "AssignLibraryPlugin.finishEntryModule lib/library/AssignLibraryPlugin.js:223",
+   "ExportPropertyLibraryPlugin.finishEntryModule lib/library/ExportPropertyLibraryPlugin.js:78"
+  ],
+  [
+   "AsyncWebAssemblyGenerator.generateError lib/wasm/AsyncWebAssemblyGenerator.js:82",
+   "WebAssemblyGenerator.generateError lib/wasm-sync/WebAssemblyGenerator.js:551"
+  ],
+  [
+   "AsyncWebAssemblyJavascriptGenerator.generateError lib/wasm/AsyncWebAssemblyJavascriptGenerator.js:338",
+   "WebAssemblyJavascriptGenerator.generateError lib/wasm-sync/WebAssemblyJavascriptGenerator.js:253"
+  ],
+  [
+   "CallbackTokenizer.onParseError lib/html/syntax-tokenizer.js:4971",
+   "CallbackTokenizer.onParseError lib/markdown/syntax-tokenizer.js:3483"
+  ],
+  [
+   "CallbackTokenizer.onText lib/html/syntax-tokenizer.js:4870",
+   "CallbackTokenizer.onXmlText lib/html/syntax-tokenizer.js:5035"
+  ],
+  [
+   "ChunkGraph.getChunkFullHashModulesIterable lib/graph/ChunkGraph.js:1583",
+   "ChunkGraph.getChunkFullHashModulesSet lib/graph/ChunkGraph.js:1593"
+  ],
+  [
+   "CssGenerator.sourceDependency lib/css/CssGenerator.js:449",
+   "HtmlGenerator.sourceDependency lib/html/HtmlGenerator.js:2288"
+  ],
+  [
+   "JavascriptGenerator.generateError lib/javascript/JavascriptGenerator.js:487",
+   "JsonGenerator.generateError lib/json/JsonGenerator.js:291"
+  ],
+  [
+   "RawDataUrlModule.readableIdentifier lib/asset/RawDataUrlModule.js:101",
+   "RawModule.readableIdentifier lib/module/RawModule.js:97"
+  ],
+  [
+   "RuntimeTemplate.supportsComputedPropertyKey lib/template/RuntimeTemplate.js:738",
+   "RuntimeTemplate.supportsMethodShorthand lib/template/RuntimeTemplate.js:726"
+  ],
+  [
+   "SerializerMiddleware.deserialize lib/serialization/SerializerMiddleware.js:62",
+   "SerializerMiddleware.serialize lib/serialization/SerializerMiddleware.js:48"
+  ],
+  [
+   "StatsFactory._forEachLevel lib/stats/StatsFactory.js:484",
+   "StatsPrinter._forEachLevel lib/stats/StatsPrinter.js:317"
+  ],
+  [
+   "StatsFactory._forEachLevelWaterfall lib/stats/StatsFactory.js:504",
+   "StatsPrinter._forEachLevelWaterfall lib/stats/StatsPrinter.js:336"
+  ],
+  [
+   "StatsFactory._getLevelKeys lib/stats/StatsFactory.js:459",
+   "StatsPrinter._getLevelKeys lib/stats/StatsPrinter.js:292"
   ],
   [
    "argument tooling/check-module-loading.js:32",
@@ -57,8 +130,16 @@
    "isXmlWhitespace lib/html/syntax-tokenizer.js:5159"
   ],
   [
+   "joinIterableWithComma lib/dependencies/esm/ESMExportInitFragment.js:25",
+   "joinIterableWithComma lib/optimize/ConcatenatedModule.js:472"
+  ],
+  [
    "quotePropertyName lib/util/property.js:73",
    "toStringLiteral lib/css/CssGenerator.js:107"
+  ],
+  [
+   "testRegExp lib/config/normalization.js:163",
+   "testRegExp lib/util/testRegExp.js:15"
   ]
  ],
  "drifted": [

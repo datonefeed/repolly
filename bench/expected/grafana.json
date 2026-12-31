@@ -58,6 +58,22 @@
    "inBounds public/app/plugins/panel/nodeGraph/usePanning.ts:182"
   ],
   [
+   "cloudItem.prepareData public/app/features/canvas/elements/cloud.tsx:107",
+   "ellipseItem.prepareData public/app/features/canvas/elements/ellipse.tsx:113",
+   "parallelogramItem.prepareData public/app/features/canvas/elements/parallelogram.tsx:107",
+   "triangleItem.prepareData public/app/features/canvas/elements/triangle.tsx:108"
+  ],
+  [
+   "BARGAUGE_CARD_OPTIONS.previewModifier public/app/plugins/panel/bargauge/suggestions.ts:20",
+   "PRESET_CARD_OPTIONS.previewModifier public/app/plugins/panel/stat/presets.ts:24",
+   "PRESET_CARD_OPTIONS.previewModifier public/app/plugins/panel/stat/v2/presets.ts:22"
+  ],
+  [
+   "PreviewResultViewer.isValidJson public/app/features/alerting/unified/components/receivers/TemplatePreview.tsx:82",
+   "isParsable public/app/core/history/RichHistoryLocalStorage.ts:310",
+   "isValidJson public/app/features/dashboard-scene/v2schema/DashboardSchemaEditor.tsx:242"
+  ],
+  [
    "backWardToOption packages/grafana-sql/src/types.ts:91",
    "stringToSelectableValue public/app/features/alerting/unified/utils/amroutes.ts:219",
    "toOption packages/grafana-data/src/utils/selectUtils.ts:3"
@@ -88,6 +104,16 @@
    "viewKey public/app/features/dashboard-scene/lifecycle/pendingChangePreview.ts:125"
   ],
   [
+   "getRefField packages/grafana-data/src/transformations/transformers/nulls/nullInsertThreshold.ts:20",
+   "getRefField packages/grafana-ui/src/graveyard/GraphNG/nullInsertThreshold.ts:20",
+   "getRefField public/app/core/components/GraphNG/utils.ts:21"
+  ],
+  [
+   "graphBounds public/app/plugins/panel/nodeGraph/forceLayout.js:140",
+   "graphBounds public/app/plugins/panel/nodeGraph/layeredLayout.js:193",
+   "graphBounds public/app/plugins/panel/nodeGraph/utils.ts:617"
+  ],
+  [
    "histSort packages/grafana-data/src/transformations/transformers/histogram.ts:46",
    "numericCompare packages/grafana-data/src/utils/arrayUtils.ts:39",
    "numericComparer packages/grafana-data/src/field/fieldComparers.ts:50"
@@ -98,6 +124,11 @@
    "toMatcherOperator public/app/features/alerting/unified/triage/scene/queries.ts:16"
   ],
   [
+   "metricValueItem.prepareData public/app/features/canvas/elements/metricValue.tsx:186",
+   "rectangleItem.prepareData public/app/features/canvas/elements/rectangle.tsx:78",
+   "textItem.prepareData public/app/features/canvas/elements/text.tsx:162"
+  ],
+  [
    "normalizeProposalQuery public/app/features/dashboard-scene/panel-edit/PanelEditNext/QueryEditor/coauthoring/queryCoauthoringPrompts.ts:107",
    "normalizeWhitespace public/app/features/notebook/scene/outline/NotebookOutline.tsx:259",
    "oneLine public/app/features/dashboard-scene/composer/ComposerOverlay.tsx:1548"
@@ -106,6 +137,38 @@
    "normalizeRepoPath public/app/features/provisioning/components/BulkActions/utils.ts:140",
    "stripSlashes public/app/features/provisioning/utils/git.ts:56",
    "trimSlashes public/app/features/provisioning/utils/markdownResourceLinks.ts:92"
+  ],
+  [
+   "Connections.connectionsNeedUpdate public/app/plugins/panel/canvas/components/connections/Connections.tsx:680",
+   "Connections2.connectionsNeedUpdate public/app/plugins/panel/canvas/components/connections/Connections2.tsx:649"
+  ],
+  [
+   "DateTime.numberingSystem packages/grafana-data/src/datetime/luxon_moment_compat/luxon.js:4533",
+   "Duration.numberingSystem packages/grafana-data/src/datetime/luxon_moment_compat/luxon.js:3065"
+  ],
+  [
+   "PanelDataAlertingTab.getLegacyPanelId public/app/features/dashboard-scene/panel-edit/PanelDataPane/PanelDataAlertingTab.tsx:51",
+   "PanelEditor.getPanelId public/app/features/dashboard-scene/panel-edit/PanelEditor.tsx:552"
+  ],
+  [
+   "RowItem._activationHandler public/app/features/dashboard-scene/scene/layout-rows/RowItem.tsx:97",
+   "TabItem._activationHandler public/app/features/dashboard-scene/scene/layout-tabs/TabItem.tsx:95"
+  ],
+  [
+   "RowItem.setIsDropTarget public/app/features/dashboard-scene/scene/layout-rows/RowItem.tsx:244",
+   "TabItem.setIsDropTarget public/app/features/dashboard-scene/scene/layout-tabs/TabItem.tsx:256"
+  ],
+  [
+   "SilenceFiltersController.addWip public/app/features/alerting/unified/components/silences/SilencesFilter.tsx:203",
+   "TraceAdHocFiltersController.addWip public/app/features/explore/TraceView/components/TracePageHeader/TraceAdHocFiltersController.ts:243"
+  ],
+  [
+   "SqlDatasource.filterQuery packages/grafana-sql/src/datasource/SqlDatasource.ts:114",
+   "isVisible public/app/features/explore/extensions/AddToDashboard/addToDashboard.ts:79"
+  ],
+  [
+   "V1DashboardSerializer.getElementIdForPanel public/app/features/dashboard-scene/serialization/DashboardSceneSerializer.ts:163",
+   "V2DashboardSerializer.getElementIdForPanel public/app/features/dashboard-scene/serialization/DashboardSceneSerializer.ts:409"
   ],
   [
    "arrayMove public/app/core/utils/arrayMove.ts:1",
@@ -156,6 +219,14 @@
    "cleanNeedle public/app/features/logs/components/panel/grammar.ts:88"
   ],
   [
+   "cloneDataFrame packages/grafana-o11y-ds-frontend/src/combineResponses.ts:151",
+   "cloneDataFrame public/app/features/loki-helpers/mergeResponses.ts:305"
+  ],
+  [
+   "cloneQueryResponse packages/grafana-o11y-ds-frontend/src/combineResponses.ts:143",
+   "cloneQueryResponse public/app/features/loki-helpers/mergeResponses.ts:297"
+  ],
+  [
    "compareAPIVersions packages/grafana-runtime/src/services/apiDiscovery/versions.ts:24",
    "compareVersions public/swagger/apiSpecs.ts:43"
   ],
@@ -180,8 +251,20 @@
    "getAnnotationKey public/app/plugins/panel/timeseries/plugins/AnnotationsPlugin.tsx:359"
   ],
   [
+   "defaultFormatter public/app/core/components/TimeSeries/utils.ts:109",
+   "getDisplayValuesForCalcs.defaultFormatter packages/grafana-ui/src/components/uPlot/utils.ts:427"
+  ],
+  [
    "drawRadialArcPath packages/grafana-ui/src/components/RadialGauge/utils.ts:240",
    "drawRadialArcPath public/app/plugins/panel/gauge/RadialGauge/utils.ts:240"
+  ],
+  [
+   "droneFrontItem.getNewOptions public/app/features/canvas/elements/droneFront.tsx:84",
+   "droneSideItem.getNewOptions public/app/features/canvas/elements/droneSide.tsx:83"
+  ],
+  [
+   "ellipseItem.getNewOptions public/app/features/canvas/elements/ellipse.tsx:89",
+   "triangleItem.getNewOptions public/app/features/canvas/elements/triangle.tsx:83"
   ],
   [
    "emptyToNull public/app/features/dashboard-scene/panel-edit/PanelEditNext/QueryEditor/Body/QueryEditorDetailsSidebar.tsx:23",
@@ -198,6 +281,14 @@
   [
    "extractV1Entries public/app/features/dashboard-scene/serialization/groupByMigration.ts:168",
    "extractV2Entries public/app/features/dashboard-scene/serialization/groupByMigration.ts:249"
+  ],
+  [
+   "findHeatmapFields public/app/features/transformers/calculateHeatmap/applicability.ts:17",
+   "findHeatmapFields public/app/features/transformers/calculateHeatmap/heatmap.ts:411"
+  ],
+  [
+   "findSourceField packages/grafana-o11y-ds-frontend/src/combineResponses.ts:103",
+   "findSourceField public/app/features/loki-helpers/mergeResponses.ts:232"
   ],
   [
    "formatLabels public/app/features/alerting/unified/components/expressions/util.ts:48",
@@ -232,6 +323,10 @@
    "getFilteredOptions packages/grafana-ui/src/components/Table/utils.ts:276"
   ],
   [
+   "getFormattedThresholds packages/grafana-ui/src/components/RadialGauge/utils.ts:301",
+   "getFormattedThresholds public/app/plugins/panel/gauge/RadialGauge/utils.ts:301"
+  ],
+  [
    "getGradientCss packages/grafana-ui/src/components/RadialGauge/colors.ts:168",
    "getGradientCss public/app/plugins/panel/gauge/RadialGauge/colors.ts:168"
   ],
@@ -248,8 +343,16 @@
    "getLabel public/app/plugins/panel/bargauge/quickEdits.ts:50"
   ],
   [
+   "getNamesToFieldIndex packages/grafana-ui/src/graveyard/TimeSeries/utils.ts:614",
+   "getNamesToFieldIndex public/app/core/components/TimeSeries/utils.ts:765"
+  ],
+  [
    "getOptimalSegmentCount packages/grafana-ui/src/components/RadialGauge/utils.ts:274",
    "getOptimalSegmentCount public/app/plugins/panel/gauge/RadialGauge/utils.ts:274"
+  ],
+  [
+   "getPanelDataFrames public/app/features/dashboard-scene/inspect/HelpWizard/utils.ts:24",
+   "getPanelDataFrames public/app/features/dashboard/components/HelpWizard/utils.ts:3"
   ],
   [
    "getProxyApiUrl public/app/features/alerting/unified/api/incidentsApi.ts:105",
@@ -284,8 +387,12 @@
    "getStyles public/app/features/canvas/elements/text.tsx:105"
   ],
   [
-   "graphBounds public/app/plugins/panel/nodeGraph/forceLayout.js:140",
-   "graphBounds public/app/plugins/panel/nodeGraph/layeredLayout.js:193"
+   "getThresholdPercentageValue packages/grafana-ui/src/components/RadialGauge/utils.ts:289",
+   "getThresholdPercentageValue public/app/plugins/panel/gauge/RadialGauge/utils.ts:289"
+  ],
+  [
+   "getVariableRefName public/app/features/manage-dashboards/import/utils/inputs.ts:573",
+   "makeExportableV2.getDatasourceVariableName public/app/features/dashboard-scene/scene/export/exporters.ts:448"
   ],
   [
    "hasValue public/app/plugins/panel/text/v2/suggestions.ts:193",
@@ -340,10 +447,6 @@
    "isUnhealthyHealthCheckError packages/grafana-runtime/src/services/pluginHealth/getAppPluginHealth.ts:13"
   ],
   [
-   "isParsable public/app/core/history/RichHistoryLocalStorage.ts:310",
-   "isValidJson public/app/features/dashboard-scene/v2schema/DashboardSchemaEditor.tsx:242"
-  ],
-  [
    "isPrivateLabelKey packages/grafana-alerting/src/grafana/rules/utils/labels.ts:55",
    "isPrivateLabelKey public/app/features/alerting/unified/utils/labels.ts:48"
   ],
@@ -352,12 +455,20 @@
    "isSameIdentifier public/app/features/expressions/components/SqlExpressions/SqlEditor/utils.ts:197"
   ],
   [
+   "isSmoothingApplicable public/app/features/transformers/smoothing/applicability.ts:3",
+   "isTimeSeriesTableApplicable public/app/features/transformers/timeSeriesTable/applicability.ts:3"
+  ],
+  [
    "isStringArray public/app/features/dashboard-scene/panel-edit/PanelEditNext/QueryEditor/coauthoring/queryCoauthoringMentions.ts:28",
    "isStringArray scripts/cli/bundleMetrics/chunks.mts:185"
   ],
   [
    "isVisibleBarField packages/grafana-ui/src/graveyard/GraphNG/utils.ts:16",
    "isVisibleBarField public/app/core/components/GraphNG/utils.ts:15"
+  ],
+  [
+   "kbn.slugifyForUrl public/app/core/utils/kbn.ts:84",
+   "slugify packages/grafana-test-utils/src/handlers/api/search/handlers.ts:13"
   ],
   [
    "labelsObjectToSortedEntries public/app/features/logs/components/panel/export.ts:15",
@@ -450,8 +561,20 @@
  ],
  "drifted": [
   [
+   "applyNullInsertThreshold packages/grafana-data/src/transformations/transformers/nulls/nullInsertThreshold.ts:28",
+   "applyNullInsertThreshold packages/grafana-ui/src/graveyard/GraphNG/nullInsertThreshold.ts:28"
+  ],
+  [
    "clamp public/app/features/dashboard-scene/composer/regionCapture.ts:153",
    "clamp public/app/features/dashboard-scene/scene/planningSampleData.ts:477"
+  ],
+  [
+   "combineResponses packages/grafana-o11y-ds-frontend/src/combineResponses.ts:18",
+   "combineResponses public/app/features/loki-helpers/mergeResponses.ts:42"
+  ],
+  [
+   "daysInMonth packages/grafana-data/src/datetime/easytz.js:264",
+   "daysInMonth packages/grafana-data/src/datetime/luxon_moment_compat/luxon.js:1911"
   ],
   [
    "filterRulerRulesConfig public/app/features/alerting/unified/components/import-to-gma/ConfirmConvertModal.tsx:271",
@@ -462,8 +585,16 @@
    "getCellOptions packages/grafana-ui/src/components/Table/cellUtils.ts:55"
   ],
   [
+   "getCombinedMetadataStats packages/grafana-o11y-ds-frontend/src/combineResponses.ts:119",
+   "getCombinedMetadataStats public/app/features/loki-helpers/mergeResponses.ts:249"
+  ],
+  [
    "getNameOrUid packages/grafana-runtime/src/services/dataSource/resolveRef.ts:117",
    "getNameOrUid public/app/features/plugins/datasource_srv.ts:361"
+  ],
+  [
+   "getTableSparklineCellOptions packages/grafana-ui/src/components/Table/Cells/SparklineCell.tsx:151",
+   "getTableSparklineCellOptions packages/grafana-ui/src/components/Table/TableNG/Cells/SparklineCell.tsx:121"
   ],
   [
    "isAllowedRefresh public/app/features/dashboard-scene/serialization/creationPreferences.ts:38",
