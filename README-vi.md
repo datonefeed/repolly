@@ -100,7 +100,7 @@ npx repolly fix                # ghi vào file, không commit
 npx repolly fix isValidEmail   # chỉ một hàm này
 ```
 
-Đây là lời nó nói ở Supabase, nơi phép kiểm tra địa chỉ email được viết mười ba lần:
+Đây là lời nó nói ở Supabase, nơi phép kiểm tra địa chỉ email được viết mười hai lần:
 
 ```
 $ npx repolly fix isValidEmail --dry-run

@@ -136,7 +136,7 @@ npx repolly fix                # writes it, and commits nothing
 npx repolly fix isValidEmail   # only this one
 ```
 
-That is what it says in Supabase, where the check of an email address is written thirteen times:
+That is what it says in Supabase, where the check of an email address is written twelve times:
 
 ```
 $ npx repolly fix isValidEmail --dry-run
